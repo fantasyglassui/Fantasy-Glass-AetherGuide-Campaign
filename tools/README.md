@@ -14,6 +14,18 @@ git checkout HEAD -- data/Forever support/Forever/Zones support/Forever/QuestXP/
 
 Needs Python 3 and `pip install lupa`.
 
+### Forever's new zones
+
+QuestieDB has no quests yet for Riverglades, Shen'dralas or Mount Hyjal. Those come from the [AllTheThings](https://github.com/ATTWoWAddon/AllTheThings) contributor database (MIT; its notice ships in `THIRD_PARTY_NOTICES.txt`), imported once into `tools/data/new_zones.json`:
+
+```
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ATTWoWAddon/AllTheThings
+cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/forever/'
+cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
+```
+
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective and turn-in steps are marked `gameWaypoint`, so the arrow follows the quest's own map marker in game. Quests that need centaur reputation (most of Shen'dralas) are left out. Re-run the import when ATT updates, then regenerate.
+
 ## Generate
 
 ```
@@ -26,11 +38,11 @@ What goes in:
 
 - **Zone quests**, including chain follow-ups that start in a capital.
 - **Group quests** (objectives that are all elite), as optional steps labelled "Group quest (skip if you're solo)".
-- **Dungeon quests**: objectives inside a dungeon point to its entrance, as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after.
+- **Dungeon quests**: objectives inside a dungeon point to its entrance (dungeon quests stay in a bracket up to 8 levels under it), as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after.
 - **Class quests** above level 12 (up to 12 are in the free starter routes, added by `add_class_quests.py`). They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
 - **Trainer visits**: a TRAIN step when the route passes your class trainer after two or more levels, and an optional detour to the nearest trainer when changing zones after four.
 
-Left out: profession quests, repeatable and holiday quests, and quests whose objectives are outside the guide's zones (other than dungeons).
+Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
 
 ## Starter route class quests
 

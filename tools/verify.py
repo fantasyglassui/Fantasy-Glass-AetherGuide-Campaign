@@ -14,6 +14,7 @@ Usage: python3 tools/verify.py [--questiedb PATH] [--starter PATH]
 Exits non-zero if anything fails.
 """
 import argparse
+import json
 import math
 import pathlib
 import re
@@ -60,6 +61,8 @@ def check_structure(name, guides, problems):
             if not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0:
                 problems.append(f"{where}: missing map ID")
             for c in ("x", "y"):
+                if s.get("gameWaypoint") and s.get("action") == "COMPLETE" and s.get(c) is None:
+                    continue                    # the game's quest waypoint guides this one
                 if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
                     problems.append(f"{where}: {c} out of range: {s.get(c)}")
             if s.get("action") == "GRIND" and not s.get("level"):
@@ -78,6 +81,36 @@ def check_structure(name, guides, problems):
 CARRY_IN = {109}   # Report to Gryan Stoutmantle: accepted at the end of the Elwynn starter route
 
 
+def load_new_zone_quests():
+    path = pathlib.Path(__file__).parent / "data/new_zones.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    return {q["id"]: q for z in data["zones"].values() for q in z["quests"]}
+
+
+NEW_ZONE_QUESTS = load_new_zone_quests()
+
+
+def check_new_zone(where, s, q, faction, done, problems):
+    """Quests from AllTheThings' data: faction, prerequisites and the giver's spot."""
+    a = s["action"]
+    if q["faction"] not in (None, faction):
+        problems.append(f"{where}: not available to {faction}")
+    if a == "ACCEPT":
+        need = q["preNeeded"] or len(q["pre"])
+        if q["pre"] and sum(1 for p in q["pre"] if p in done) < need:
+            problems.append(f"{where}: needs {q['pre']} turned in first")
+        near = min((math.hypot(p[1] - s["x"], p[2] - s["y"]) for p in q["points"] if p[0] == s["zoneMapId"]),
+                   default=None)
+        if near is None or near > 1.0:
+            problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
+    elif a == "TURNIN":
+        if not s.get("gameWaypoint"):
+            problems.append(f"{where}: inferred turn-in without gameWaypoint")
+        done.add(s["questId"])
+
+
 def check_against_db(name, guides, db, starter_done, problems, branch_ids):
     import questdata as qd  # noqa: F401
     faction = guides[0]["faction"]
@@ -89,6 +122,9 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
             if a not in ("ACCEPT", "COMPLETE", "TURNIN"):
                 continue
             where = f"{g['id']} #{i} ({a} {q})"
+            if q in NEW_ZONE_QUESTS:
+                check_new_zone(where, s, NEW_ZONE_QUESTS[q], faction, done, problems)
+                continue
             quest = db.quest(q)
             if not quest:
                 problems.append(f"{where}: quest not in the database")

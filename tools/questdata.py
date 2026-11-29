@@ -156,6 +156,17 @@ class DB:
         rec = (self.npcs if kind == "npc" else self.objects).get(eid)
         return area_dict((rec or {}).get("spawns"))
 
+    def spawn_areas(self, kind, eid):
+        """Every area the entity appears in, including dungeons, where QuestieDB
+        records spawns without a position (-1, -1)."""
+        rec = (self.npcs if kind == "npc" else self.objects).get(eid)
+        raw = (rec or {}).get("spawns")
+        if not raw:
+            return set()
+        if isinstance(raw, list):
+            return {i + 1 for i, x in enumerate(raw) if x}
+        return {a for a, pts in raw.items() if pts}
+
     def name(self, kind, eid):
         rec = (self.npcs if kind == "npc" else self.objects).get(eid)
         return (rec or {}).get("name") or f"{kind} {eid}"
