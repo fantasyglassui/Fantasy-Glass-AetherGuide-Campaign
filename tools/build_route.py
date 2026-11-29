@@ -21,6 +21,7 @@ XP_TO_NEXT = [0, 400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800,
 # Kills on the way to objectives add roughly this much on top of quest XP.
 KILL_XP_FACTOR = 2.0
 LOG_LIMIT = 20
+DUNGEON_GRACE = 8    # dungeon quests can be this many levels under a bracket
 NEAR = 4.0          # map units (percent) that count as "the same spot"
 CLUSTER_RADIUS = 7.0
 
@@ -98,7 +99,7 @@ class Planner:
             if not by_area:
                 # Objectives inside a dungeon: send players to its entrance.
                 for kind, eid in sources:
-                    for area in self.db.spawns(kind, eid):
+                    for area in self.db.spawn_areas(kind, eid):
                         d = self.db.dungeon_area.get(area)
                         if not d:
                             continue
@@ -108,7 +109,7 @@ class Planner:
                                 self.dungeon_of[qid] = name
                                 out.append((label, (z, x, y), False))
                                 return True
-            if not by_area and not any(self.db.spawns(k, e) for k, e in sources):
+            if not by_area and not any(self.db.spawn_areas(k, e) for k, e in sources):
                 # Nothing to place anywhere (summoned or scripted): do it at the quest giver.
                 for k, e in self.db.starters(qid):
                     if k != "item":
@@ -205,12 +206,19 @@ class Planner:
             return "profession quest"
         if (q["specialFlags"] or 0) & 1:
             return "repeatable"
+        if (q["zoneOrSort"] or 0) in HOLIDAY_SORTS | EVENT_SORTS or q["name"] in NOT_LEVELING:
+            return "event or level-60 upgrade quest"
         if qid in self.include:
             return None
         ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
-        if ql < self.lo - 3 or ql > self.hi + 2 or rl >= self.hi:
+        # Dungeon quests stay worth doing a few levels longer (checked in candidates()).
+        if ql < self.lo - DUNGEON_GRACE or ql > self.hi + 2 or rl >= self.hi:
             return "level"
         return None
+
+    def too_low(self, qid):
+        """Below this bracket, unless it's a dungeon quest."""
+        return (self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
 
     def candidates(self):
         found = {}
@@ -243,6 +251,8 @@ class Planner:
             if targets is None:
                 self.skipped[qid] = "objective outside these zones"
                 continue
+            if self.too_low(qid):
+                continue
             dungeon = self.dungeon_of.get(qid)
             group = any(t[2] for t in targets) and not dungeon
             races = self.race_filter(qid)
@@ -269,7 +279,7 @@ class Planner:
                 ends = [e for e in self.db.enders(qid) if self.db.friendly(*e, self.faction)]
                 targets = self.objective_targets(qid)
                 races = self.race_filter(qid)
-                if races == [] or targets is None:
+                if races == [] or targets is None or self.too_low(qid):
                     continue
                 dungeon = self.dungeon_of.get(qid)
                 found[qid] = {"races": races, "classes": None, "dungeon": dungeon,
@@ -458,7 +468,15 @@ class Planner:
     def plan(self, start_point=None):
         cands = self.candidates()
         if start_point is None:
-            start_point = self.busiest_hub(cands, self.areas[0])
+            # The first stop may be a dungeon zone with no givers of its own (its quests
+            # start in cities): start at the first zone that has a hub.
+            for area in self.areas:
+                start_point = self.busiest_hub(cands, area)
+                if start_point:
+                    break
+            else:
+                start_point = next((self.npc_point(k, e) for c in cands.values() for k, e in c["starts"]
+                                    if self.npc_point(k, e)), None)
         pos = start_point
         done = set(self.done)
         self.active = {}                 # qid -> list of remaining target indexes
@@ -662,7 +680,7 @@ def to_lua(guide, steps):
         return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
     order = ["action", "questId", "objective", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
-             "race", "optional", "placeholder", "note"]
+             "race", "optional", "gameWaypoint", "placeholder", "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
         if guide.get(k) is not None:
@@ -677,6 +695,9 @@ def to_lua(guide, steps):
 
 
 HOLIDAY_SORTS = {-22, -284, -364, -366, -369, -370, -376, -1001, -1002, -1003, -1005}
+# Ahn'Qiraj war effort and Scourge invasion turn-ins, plus the dungeon set upgrade chain.
+EVENT_SORTS = {-365, -369}
+NOT_LEVELING = {"An Earnest Proposition"}
 TASK_NOTES = {
     "Taming the Beast": "Taming the Beast: use the Taming Rod on the beast named in your quest log "
                         "(it lives nearby), then come back.",
