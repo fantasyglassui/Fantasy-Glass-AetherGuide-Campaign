@@ -23,6 +23,12 @@ IKEYS = ["name", "npcDrops", "objectDrops", "itemDrops", "startQuest", "questRew
          "foodType", "itemLevel", "requiredLevel", "ammoType", "class", "subClass", "vendors",
          "relatedQuests"]
 
+# Class mask bits (requiredClasses).
+CLASS_BITS = {1: "WARRIOR", 2: "PALADIN", 4: "HUNTER", 8: "ROGUE", 16: "PRIEST", 64: "SHAMAN",
+              128: "MAGE", 256: "WARLOCK", 1024: "DRUID"}
+CLASS_NAMES = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue",
+               "PRIEST": "Priest", "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
+
 # NPC flag bits (classic): FLIGHTMASTER 8, TRAINER 16, INNKEEPER 128
 NPC_FLIGHTMASTER, NPC_TRAINER, NPC_INNKEEPER = 8, 16, 128
 
@@ -55,12 +61,19 @@ def _seq(v, n):
 
 
 def area_dict(v):
-    """{areaId: [...]} even when the Lua table had keys 1..n and became a list."""
+    """{areaId: [(x, y), ...]} even when the Lua table had keys 1..n and became a list.
+    Points with unknown positions (negative coordinates) are dropped."""
     if not v:
         return {}
     if isinstance(v, list):
-        return {i + 1: x for i, x in enumerate(v) if x}
-    return v
+        v = {i + 1: x for i, x in enumerate(v) if x}
+    out = {}
+    for area, pts in v.items():
+        good = [p for p in (pts or []) if isinstance(p, list) and len(p) >= 2
+                and p[0] is not None and p[1] is not None and p[0] >= 0 and p[1] >= 0]
+        if good:
+            out[area] = good
+    return out
 
 
 class DB:
@@ -102,6 +115,23 @@ class DB:
             if src:
                 t = load(src) if isinstance(src, str) else src
                 self.map_to_area.update({int(k): int(v) for k, v in _py(t).items()})
+        # Dungeons: area -> (name, [other area ids], parent zone, [(zone, x, y), ...]).
+        # Forever runs Era content, so the Era entrances apply (no expansion overrides).
+        lua.execute("""
+            function UnitFactionGroup() return "Alliance" end
+            QuestieLoader.modules["Expansions"] = { Current = 1, Era = 1, Tbc = 2, Wotlk = 3, Cata = 4 }
+        """)
+        lua.execute((root / "support/Forever/Zones/dungeons.lua").read_text())
+        self.dungeons = {}
+        raw = g.QuestieLoader.modules["ZoneDB"].private.dungeons
+        for area, entry in raw.items():
+            e = _seq(_py(entry), 4)
+            locs = [tuple(l) for l in (e[3] or []) if isinstance(l, list) and len(l) == 3]
+            self.dungeons[int(area)] = (e[0], list(e[1] or []), e[2], locs)
+        self.dungeon_area = {}
+        for area, (name, alts, parent, locs) in self.dungeons.items():
+            for a in [area] + alts:
+                self.dungeon_area[a] = area
         xp = g.QuestieLoader.modules["QuestXP"].db
         self.xp = {int(k): _py(v) for k, v in (xp.items() if xp else [])}
 
