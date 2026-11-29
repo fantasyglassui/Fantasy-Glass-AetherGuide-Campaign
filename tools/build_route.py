@@ -1,0 +1,807 @@
+"""Build AetherGuide campaign routes from QuestieDB's Forever data.
+
+A route is planned by simulating a character: it walks between quest givers,
+objective areas and turn-ins, always taking the nearest useful thing in the
+current zone, tracking XP so level-gated quests appear when they should, and
+adding flight path, hearthstone and level-up steps along the way.
+
+Every quest ID, NPC and coordinate in the output comes from the database;
+the notes are written here from NPC, item and creature names.
+"""
+import math
+
+import questdata as qd
+
+# XP needed to go from level L to L+1 (Classic Era table).
+XP_TO_NEXT = [0, 400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900,
+              14400, 16000, 17700, 19400, 21300, 23200, 25200, 27300, 29400, 31700, 34000, 36400, 38900,
+              41400, 44300, 47400, 50800, 54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700,
+              95800, 101000, 106300, 111800, 117500, 123200, 129100, 135100, 141200, 147500, 153900,
+              160400, 167100, 173900, 180800, 187900, 195000, 202300, 209800, 0]
+# Kills on the way to objectives add roughly this much on top of quest XP.
+KILL_XP_FACTOR = 2.0
+LOG_LIMIT = 20
+DUNGEON_GRACE = 8    # dungeon quests can be this many levels under a bracket
+NEAR = 4.0          # map units (percent) that count as "the same spot"
+CLUSTER_RADIUS = 7.0
+
+
+def dist(a, b):
+    if a[0] != b[0]:
+        return 1000.0
+    return math.hypot(a[1] - b[1], a[2] - b[2])
+
+
+def densest(points, radius=CLUSTER_RADIUS):
+    """Centroid of the densest group of (x, y) points, and how many are in it."""
+    best, best_n = None, 0
+    for p in points:
+        group = [q for q in points if math.hypot(q[0] - p[0], q[1] - p[1]) <= radius]
+        if len(group) > best_n:
+            best, best_n = group, len(group)
+    if not best:
+        return None, 0
+    return (round(sum(q[0] for q in best) / len(best), 1), round(sum(q[1] for q in best) / len(best), 1)), best_n
+
+
+class Planner:
+    def __init__(self, db, faction, areas, level_range, done=(), start_level=None, extra_areas=(),
+                 include=(), exclude=(), notes=None, skip_flight=(), carry_in=(), visits=None):
+        self.db, self.faction = db, faction
+        # visits: ordered [(area, max quest level to start there), ...]. Without
+        # it, each area is one visit with no cap.
+        self.visits = list(visits) if visits else [(a, 99) for a in areas]
+        self.areas = list(dict.fromkeys(a for a, _ in self.visits))
+        self.allowed = set(areas) | set(extra_areas)
+        self.lo, self.hi = level_range
+        self.done = set(done)
+        self.include, self.exclude = set(include), set(exclude)
+        self.level = start_level or self.lo
+        self.xp = 0
+        self.notes = notes or {}
+        self.learned_fp = set(skip_flight)
+        self.hearth_zone = set()
+        self.steps = []
+        self.skipped = {}                          # qid -> reason
+        self.carry_in = list(carry_in)             # quests already in the log, ready to turn in
+        self.dungeon_of = {}                       # qid -> dungeon name, for quests done inside one
+        self.last_trained = {}                     # class -> level at the last trainer visit
+
+    # -- locations -----------------------------------------------------
+    def entity_points(self, kind, eid):
+        out = []
+        for area, pts in self.db.spawns(kind, eid).items():
+            if area in self.allowed:
+                out += [(area, p[0], p[1]) for p in (pts or []) if p and p[0] is not None]
+        return out
+
+    def objective_targets(self, qid):
+        """List of (label, (area, x, y), elite) per objective, or None if one can't be placed."""
+        q = self.db.quest(qid)
+        objs = q["objectives"] or []
+        objs = qd._seq(objs, 6) if objs else [None] * 6
+        out = []
+
+        def place(label, sources):
+            by_area = {}
+            placeable = [(k, e) for k, e in sources if self.entity_points(k, e)]
+            elite = bool(placeable) and all(
+                k == "npc" and ((self.db.npcs.get(e) or {}).get("rank") or 0) in (1, 2) for k, e in placeable)
+            for kind, eid in sources:
+                if kind == "npc" and ((self.db.npcs.get(eid) or {}).get("rank") or 0) in (1, 2):
+                    continue                               # send players to the non-elite sources
+                for area, x, y in self.entity_points(kind, eid):
+                    by_area.setdefault(area, []).append((x, y))
+            if not by_area and elite:
+                for kind, eid in placeable:
+                    for area, x, y in self.entity_points(kind, eid):
+                        by_area.setdefault(area, []).append((x, y))
+            if not by_area:
+                # Objectives inside a dungeon: send players to its entrance.
+                for kind, eid in sources:
+                    for area in self.db.spawn_areas(kind, eid):
+                        d = self.db.dungeon_area.get(area)
+                        if not d:
+                            continue
+                        name, _, _, locs = self.db.dungeons[d]
+                        for z, x, y in locs:
+                            if z in self.allowed:
+                                self.dungeon_of[qid] = name
+                                out.append((label, (z, x, y), False))
+                                return True
+            if not by_area and not any(self.db.spawn_areas(k, e) for k, e in sources):
+                # Nothing to place anywhere (summoned or scripted): do it at the quest giver.
+                for k, e in self.db.starters(qid):
+                    if k != "item":
+                        pt = self.npc_point(k, e)
+                        if pt:
+                            out.append((label, pt, False))
+                            return True
+            if not by_area:
+                return False
+            # Prefer the quest's own zone, then our zones in play order, then most spawns.
+            home = q["zoneOrSort"] if (q["zoneOrSort"] or 0) > 0 else None
+            if home in by_area:
+                area = home
+            else:
+                ordered = [a for a in self.areas if a in by_area]
+                area = ordered[0] if ordered else max(by_area, key=lambda a: len(by_area[a]))
+            c, _ = densest(by_area[area])
+            out.append((label, (area, c[0], c[1]), elite))
+            return True
+
+        def own_text(entry):
+            """The objective's own wording, when it isn't a plain kill (e.g. "Heal and fortify ...")."""
+            return entry[1] if isinstance(entry, list) and len(entry) > 1 and isinstance(entry[1], str) else None
+
+        for entry in objs[0] or []:                       # creatures
+            cid = entry[0] if isinstance(entry, list) else entry
+            text = own_text(entry)
+            label = ("do", text) if text else ("kill", self.db.name("npc", cid))
+            if not place(label, [("npc", cid)]):
+                return None
+        for entry in objs[1] or []:                       # objects
+            oid = entry[0] if isinstance(entry, list) else entry
+            text = own_text(entry)
+            label = ("do", text) if text else ("use", self.db.name("object", oid))
+            if not place(label, [("object", oid)]):
+                return None
+        for entry in objs[2] or []:                       # items
+            iid = entry[0] if isinstance(entry, list) else entry
+            item = self.db.items.get(iid) or {}
+            sources = [("npc", n) for n in (item.get("npcDrops") or [])]
+            sources += [("object", o) for o in (item.get("objectDrops") or [])]
+            if not sources and iid == q.get("sourceItemId"):
+                continue                                   # given by the quest giver
+            plain = [(k, e) for k, e in sources
+                     if not (k == "npc" and ((self.db.npcs.get(e) or {}).get("rank") or 0) in (1, 2))
+                     and self.entity_points(k, e)]
+            named = plain or sources
+            if not place(("collect", item.get("name") or f"item {iid}",
+                          [self.db.name(k, e) for k, e in named[:2]]), sources):
+                return None
+        for entry in objs[4] or []:                       # kill credit
+            ids = entry[0] if isinstance(entry, list) and isinstance(entry[0], list) else []
+            base = entry[1] if isinstance(entry, list) and len(entry) > 1 else None
+            if not place(("kill", self.db.name("npc", base) if base else "targets"),
+                         [("npc", i) for i in ids]):
+                return None
+        if not out and (q.get("specialFlags") or 0) & 2 and not q.get("triggerEnd"):
+            for k, e in self.db.starters(qid):
+                if k != "item":
+                    pt = self.npc_point(k, e)
+                    if pt:
+                        out.append((("task", q["name"]), pt, False))
+                        break
+        trig = q.get("triggerEnd")
+        if trig:
+            trig = qd._seq(trig, 2)
+            for area, pts in qd.area_dict(trig[1]).items():
+                if area in self.allowed and pts:
+                    c, _ = densest([(p[0], p[1]) for p in pts])
+                    out.append((("explore", trig[0] or "the marked area"), (area, c[0], c[1]), False))
+                    break
+            else:
+                return None
+        return out
+
+    def npc_point(self, kind, eid, near=None):
+        pts = self.entity_points(kind, eid)
+        if not pts:
+            return None
+        if near:
+            return min(pts, key=lambda p: dist(p, near))
+        return pts[0]
+
+    # -- quest selection -----------------------------------------------
+    def eligible(self, qid):
+        db, q = self.db, self.db.quest(qid)
+        if qid in self.exclude:
+            return "excluded"
+        if not db.faction_ok(qid, self.faction):
+            return "other faction"
+        if q["requiredClasses"]:
+            return "class quest"           # added afterwards by insert_class_quests
+        if q["requiredSkill"] or q["requiredSpecialization"] or q["requiredRanks"]:
+            return "profession quest"
+        if (q["specialFlags"] or 0) & 1:
+            return "repeatable"
+        if (q["zoneOrSort"] or 0) in HOLIDAY_SORTS | EVENT_SORTS or q["name"] in NOT_LEVELING:
+            return "event or level-60 upgrade quest"
+        if qid in self.include:
+            return None
+        ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
+        # Dungeon quests stay worth doing a few levels longer (checked in candidates()).
+        if ql < self.lo - DUNGEON_GRACE or ql > self.hi + 2 or rl >= self.hi:
+            return "level"
+        return None
+
+    def too_low(self, qid):
+        """Below this bracket, unless it's a dungeon quest."""
+        return (self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
+
+    def candidates(self):
+        found = {}
+        later = []
+        for qid in list(self.db.quests):
+            if qid in self.done:
+                continue
+            why = self.eligible(qid)
+            if why:
+                continue
+            starts = [s for s in self.db.starters(qid) if s[0] != "item"]
+            ends = self.db.enders(qid)
+            if not starts or not ends:
+                continue
+            spt = [self.npc_point(k, e) for k, e in starts if self.db.friendly(k, e, self.faction)]
+            spt = [p for p in spt if p]
+            ept = [self.npc_point(k, e) for k, e in ends if self.db.friendly(k, e, self.faction)]
+            ept = [p for p in ept if p]
+            if not spt or not ept:
+                continue
+            starts_here = any(p[0] in self.areas for p in spt) or qid in self.include
+            targets = self.objective_targets(qid)
+            if not starts_here:
+                # Outside our zones: only dungeon quests, and follow-ups of chains we're on
+                # (checked once everything else is known, below).
+                if targets is not None and (self.dungeon_of.get(qid) or self.db.quest(qid)["preQuestSingle"]
+                                            or self.db.quest(qid)["preQuestGroup"]):
+                    later.append(qid)
+                continue
+            if targets is None:
+                self.skipped[qid] = "objective outside these zones"
+                continue
+            if self.too_low(qid):
+                continue
+            dungeon = self.dungeon_of.get(qid)
+            group = any(t[2] for t in targets) and not dungeon
+            races = self.race_filter(qid)
+            if races == []:
+                self.skipped[qid] = "race restriction we can't express"
+                continue
+            classes = [n for b, n in qd.CLASS_BITS.items() if (self.db.quest(qid)["requiredClasses"] or 0) & b]
+            found[qid] = {"races": races, "classes": classes or None, "group": group, "dungeon": dungeon,
+                          "starts": [(k, e) for k, e in starts if self.db.friendly(k, e, self.faction)],
+                          "ends": [(k, e) for k, e in ends if self.db.friendly(k, e, self.faction)],
+                          "targets": targets}
+        # Quests starting in cities or other zones: keep dungeon quests, and follow-ups
+        # of quests already done or already on this route.
+        added = True
+        while added:
+            added = False
+            for qid in list(later):
+                q = self.db.quest(qid)
+                pre = (q["preQuestSingle"] or []) + (q["preQuestGroup"] or [])
+                if not self.dungeon_of.get(qid) and not any(x in found or x in self.done for x in pre):
+                    continue
+                later.remove(qid)
+                starts = [s for s in self.db.starters(qid) if s[0] != "item" and self.db.friendly(*s, self.faction)]
+                ends = [e for e in self.db.enders(qid) if self.db.friendly(*e, self.faction)]
+                targets = self.objective_targets(qid)
+                races = self.race_filter(qid)
+                if races == [] or targets is None or self.too_low(qid):
+                    continue
+                dungeon = self.dungeon_of.get(qid)
+                found[qid] = {"races": races, "classes": None, "dungeon": dungeon,
+                              "group": any(t[2] for t in targets) and not dungeon,
+                              "starts": starts, "ends": ends, "targets": targets}
+                added = True
+        return found
+
+    RACE_NAMES = {1: "Human", 2: "Orc", 4: "Dwarf", 8: "NightElf", 16: "Scourge", 32: "Tauren",
+                  64: "Gnome", 128: "Troll"}
+
+    def race_filter(self, qid):
+        """None if every race of our faction can take the quest, else the list of race names."""
+        mask = self.db.quest(qid)["requiredRaces"] or 0
+        fmask = qd.ALLIANCE_MASK if self.faction == "Alliance" else qd.HORDE_MASK
+        if mask == 0 or (mask & fmask) == fmask:
+            return None
+        allowed = mask & fmask
+        names = [n for bit, n in self.RACE_NAMES.items() if allowed & bit]
+        if allowed & ~sum(self.RACE_NAMES):        # Skyborne bits: no file name known yet
+            return []
+        return names
+
+    def prereqs_met(self, qid, done):
+        q = self.db.quest(qid)
+        single = q["preQuestSingle"] or []
+        group = q["preQuestGroup"] or []
+        if single and not any(p in done for p in single):
+            return False
+        if group and not all(p in done for p in group):
+            return False
+        if q["exclusiveTo"] and any(e in done or e in self.active for e in q["exclusiveTo"]):
+            return False
+        parent = q.get("parentQuest")
+        if parent and parent not in self.active:
+            return False
+        return True
+
+    def qfields(self, c):
+        """Step fields for a quest: race and class filters, optional for group and dungeon quests."""
+        f = {"race": c["races"]}
+        if c.get("classes"):
+            f["class"] = c["classes"][0] if len(c["classes"]) == 1 else c["classes"]
+        if c.get("group") or c.get("dungeon"):
+            f["optional"] = True
+        return f
+
+    def prefix(self, c):
+        if c.get("dungeon"):
+            head = f"Dungeon ({c['dungeon']}): "
+        elif c.get("group"):
+            head = "Group quest (skip if you're solo): "
+        else:
+            head = ""
+        if c.get("classes"):
+            head = "/".join(qd.CLASS_NAMES[x] for x in c["classes"]) + ": " + head
+        return head
+
+    # -- XP ---------------------------------------------------------------
+    def gain(self, qid, c=None):
+        if c and c.get("classes"):
+            return                      # only one class does these; don't move everyone's level
+        share = 0.5 if c and (c.get("group") or c.get("dungeon")) else 1.0
+        q = self.db.quest(qid)
+        base = (self.db.xp.get(qid) or [0, 0])
+        base = base[1] if isinstance(base, list) and len(base) > 1 else 0
+        diff = self.level - (q["questLevel"] or self.level)
+        factor = 1.0 if diff <= 5 else {6: 0.8, 7: 0.6, 8: 0.4, 9: 0.2}.get(diff, 0.1)
+        self.add_xp(base * factor * KILL_XP_FACTOR * share)
+
+    def add_xp(self, amount):
+        self.xp += amount
+        while self.level < 60 and self.xp >= XP_TO_NEXT[self.level]:
+            self.xp -= XP_TO_NEXT[self.level]
+            self.level += 1
+
+    # -- planning ---------------------------------------------------------
+    def emit(self, action, point, **fields):
+        area, x, y = point
+        step = {"action": action, "zoneMapId": self.db.area_to_map.get(area), "x": round(x, 1), "y": round(y, 1),
+                "_level": self.level}
+        step.update(fields)
+        self.steps.append(step)
+
+    def class_trainers(self):
+        """{CLASS: [(name, point), ...]} for friendly class trainers in our zones and cities."""
+        if hasattr(self, "_trainers"):
+            return self._trainers
+        names = {v + " Trainer": k for k, v in qd.CLASS_NAMES.items()}
+        out = {}
+        for nid, n in self.db.npcs.items():
+            cls = names.get(n.get("subName") or "")
+            if not cls or not (n.get("npcFlags") or 0) & qd.NPC_TRAINER:
+                continue
+            if not self.db.friendly("npc", nid, self.faction):
+                continue
+            for area, pts in qd.area_dict(n.get("spawns")).items():
+                if area in self.allowed:
+                    for pt in pts or []:
+                        out.setdefault(cls, []).append((n["name"], (area, pt[0], pt[1])))
+        self._trainers = out
+        return out
+
+    def train_steps(self, point, detour=False):
+        """TRAIN steps for classes due a visit: trainers right here, or (detour) the nearest anywhere."""
+        for cls, places in sorted(self.class_trainers().items()):
+            last = self.last_trained.get(cls, self.lo)
+            if self.level - last < (4 if detour else 2):
+                continue
+            here = [pl for pl in places if pl[1][0] == point[0] and dist(pl[1], point) <= 9]
+            if here:
+                name, spot = here[0]
+                self.emit("TRAIN", spot, **{"class": cls},
+                          note=f"{qd.CLASS_NAMES[cls]}: train your new spells with {name}.")
+            elif detour:
+                name, spot = min(places, key=lambda pl: (pl[1][0] != point[0], dist(pl[1], point)))
+                self.emit("TRAIN", spot, **{"class": cls}, optional=True,
+                          note=f"{qd.CLASS_NAMES[cls]}: you have new spells. Visit {name} to train "
+                               f"when it suits you (optional detour).")
+            else:
+                continue
+            self.last_trained[cls] = self.level
+
+    def visit_services(self, point):
+        """Flight path, hearthstone and class trainers at a hub we just reached."""
+        self.train_steps(point)
+        area = point[0]
+        for nid, n in self.db.npcs.items():
+            flags = n.get("npcFlags") or 0
+            if not flags & (qd.NPC_FLIGHTMASTER | qd.NPC_INNKEEPER):
+                continue
+            if not self.db.friendly("npc", nid, self.faction):
+                continue
+            for p in qd.area_dict(n.get("spawns")).get(area, []) or []:
+                spot = (area, p[0], p[1])
+                if dist(spot, point) > 9:
+                    continue
+                if flags & qd.NPC_FLIGHTMASTER and nid not in self.learned_fp:
+                    self.learned_fp.add(nid)
+                    self.emit("FLY", spot, note=f"Talk to {n['name']} to learn this flight path.")
+                if flags & qd.NPC_INNKEEPER and area not in self.hearth_zone and area in self.areas:
+                    self.hearth_zone.add(area)
+                    self.emit("HEARTH", spot, hearth="SET", optional=True,
+                              note=f"Optional: make {n['name']} your home so you can hearth back here.")
+
+    def objective_note(self, qid, targets):
+        parts = []
+        for label, _, _ in targets:
+            if label[0] == "kill":
+                parts.append(f"kill {label[1]}")
+            elif label[0] == "use":
+                parts.append(f"find {label[1]}")
+            elif label[0] == "collect":
+                src = " and ".join(label[2]) if label[2] else ""
+                parts.append(f"collect {label[1]}" + (f" from {src}" if src else ""))
+            elif label[0] == "do":
+                parts.append(label[1][0].lower() + label[1][1:])
+            elif label[0] == "task":
+                parts.append("do the task in your quest log, then come back")
+            elif label[0] == "explore":
+                parts.append(label[1][0].lower() + label[1][1:] if label[1] else "explore the area")
+        name = self.db.quest(qid)["name"]
+        text = "; ".join(parts) if parts else "finish the objectives"
+        return f"{name}: {text[0].upper() + text[1:]}."
+
+    def busiest_hub(self, cands, area):
+        """Quest giver in `area` who starts the most of our quests."""
+        counts = {}
+        for qid, c in cands.items():
+            for k, e in c["starts"]:
+                p = self.npc_point(k, e)
+                if p and p[0] == area:
+                    counts[(k, e, p)] = counts.get((k, e, p), 0) + 1
+        if not counts:
+            return None
+        return max(counts, key=counts.get)[2]
+
+    def can_start(self, qid, area, visit_idx):
+        """A quest may be started on this visit if it's in this visit's zone and under its cap,
+        or anywhere outside the main zones (cities)."""
+        varea, cap = self.visits[visit_idx]
+        if area not in self.areas:
+            return True
+        return area == varea and (self.db.quest(qid)["questLevel"] or 0) <= cap
+
+    def plan(self, start_point=None):
+        cands = self.candidates()
+        if start_point is None:
+            # The first stop may be a dungeon zone with no givers of its own (its quests
+            # start in cities): start at the first zone that has a hub.
+            for area in self.areas:
+                start_point = self.busiest_hub(cands, area)
+                if start_point:
+                    break
+            else:
+                start_point = next((self.npc_point(k, e) for c in cands.values() for k, e in c["starts"]
+                                    if self.npc_point(k, e)), None)
+        pos = start_point
+        done = set(self.done)
+        self.active = {}                 # qid -> list of remaining target indexes
+        ready = set()
+        zone_idx = 0
+        for qid in self.carry_in:
+            if qid in cands:
+                self.active[qid] = []
+                ready.add(qid)
+
+        def accept_here(point):
+            n = 0
+            for qid, c in sorted(cands.items()):
+                if qid in done or qid in self.active or len(self.active) >= LOG_LIMIT:
+                    continue
+                if (self.db.quest(qid)["requiredLevel"] or 0) > self.level:
+                    continue
+                if not self.prereqs_met(qid, done):
+                    continue
+                for k, e in c["starts"]:
+                    p = self.npc_point(k, e, near=point)
+                    if p and dist(p, point) <= NEAR and self.can_start(qid, p[0], zone_idx):
+                        self.emit("ACCEPT", p, questId=qid, **self.qfields(c),
+                                  note=self.notes.get(("ACCEPT", qid)) or self.prefix(c) +
+                                  f"Accept {self.db.quest(qid)['name']} from {self.db.name(k, e)}.")
+                        self.active[qid] = list(range(len(c["targets"])))
+                        if not c["targets"]:
+                            ready.add(qid)
+                        n += 1
+                        break
+            return n
+
+        def turnin_here(point):
+            n = 0
+            for qid in sorted(list(ready)):
+                for k, e in cands[qid]["ends"]:
+                    p = self.npc_point(k, e, near=point)
+                    if p and dist(p, point) <= NEAR:
+                        self.emit("TURNIN", p, questId=qid, **self.qfields(cands[qid]),
+                                  note=self.notes.get(("TURNIN", qid)) or self.prefix(cands[qid]) +
+                                  f"Turn in {self.db.quest(qid)['name']} to {self.db.name(k, e)}.")
+                        ready.discard(qid)
+                        self.active.pop(qid, None)
+                        done.add(qid)
+                        self.gain(qid, cands[qid])
+                        n += 1
+                        break
+            return n
+
+        def objectives_here(point):
+            for qid in sorted(list(self.active)):
+                if qid in ready:
+                    continue
+                targets = cands[qid]["targets"]
+                left = [i for i in self.active[qid] if dist(targets[i][1], point) > NEAR]
+                here = [i for i in self.active[qid] if i not in left]
+                if here:
+                    self.active[qid] = left
+                    if left:
+                        # Part of the quest is done here; name each objective so
+                        # the step finishes when that objective does.
+                        for i in here:
+                            label = targets[i][0]
+                            if label[0] in ("kill", "collect", "do") and label[1]:
+                                self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
+                                          objective=label[1],
+                                          note=self.prefix(cands[qid]) + self.objective_note(qid, [targets[i]]))
+                    if not left:
+                        last = [targets[i] for i in here] if len(here) < len(targets) else targets
+                        self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
+                                  note=self.notes.get(("COMPLETE", qid)) or self.prefix(cands[qid]) +
+                                  self.objective_note(qid, last))
+                        ready.add(qid)
+
+        guard = 0
+        while guard < 2000:
+            guard += 1
+            zone = self.visits[zone_idx][0]
+            options = []
+            for qid, c in cands.items():
+                if qid in done or qid in self.active:
+                    continue
+                if (self.db.quest(qid)["requiredLevel"] or 0) > self.level or not self.prereqs_met(qid, done):
+                    continue
+                if len(self.active) >= LOG_LIMIT:
+                    continue
+                for k, e in c["starts"]:
+                    p = self.npc_point(k, e, near=pos)
+                    if p and self.can_start(qid, p[0], zone_idx):
+                        options.append((p, 1))
+            for qid, left in self.active.items():
+                if qid in ready:
+                    for k, e in cands[qid]["ends"]:
+                        p = self.npc_point(k, e, near=pos)
+                        if p:
+                            options.append((p, 0))
+                else:
+                    options += [(cands[qid]["targets"][i][1], 2) for i in left]
+            in_zone = [o for o in options if o[0][0] == zone]
+
+            def cost(o):
+                d = dist(o[0], pos) if o[0][0] == pos[0] else 150.0
+                return d * (0.8 if o[1] == 0 else 1.0)
+
+            def startable(qid, j, ignore_level=False):
+                c = cands[qid]
+                if qid in done or qid in self.active:
+                    return None
+                if not ignore_level and (self.db.quest(qid)["requiredLevel"] or 0) > self.level:
+                    return None
+                if not self.prereqs_met(qid, done):
+                    return None
+                for k, e in c["starts"]:
+                    sp = self.npc_point(k, e, near=pos)
+                    if sp and sp[0] == self.visits[j][0] and self.can_start(qid, sp[0], j):
+                        return sp
+                return None
+
+            def visit_has_work(j):
+                varea = self.visits[j][0]
+                if any(o[0][0] == varea and o[1] != 1 for o in options):
+                    return min((o for o in options if o[0][0] == varea and o[1] != 1), key=lambda o: o[1])[0]
+                if len(self.active) < LOG_LIMIT:
+                    for qid in cands:
+                        sp = startable(qid, j)
+                        if sp:
+                            return sp
+                return None
+
+            if in_zone:
+                target = min(in_zone, key=cost)[0]
+            else:
+                errands = [o for o in options if o[0][0] not in self.areas and o[1] in (0, 1)]
+                if errands:
+                    target = min(errands, key=lambda o: (o[0][0], dist(o[0], pos)))[0]
+                else:
+                    moved = False
+                    for j in range(zone_idx + 1, len(self.visits)):
+                        first = visit_has_work(j)
+                        if first:
+                            zone_idx = j
+                            varea = self.visits[j][0]
+                            self.train_steps(pos, detour=True)
+                            self.emit("TRAVEL", first, radius=60, optional=True,
+                                      note=self.notes.get(("TRAVEL", varea)) or "Head to the next zone.")
+                            pos = first
+                            moved = True
+                            break
+                    if moved:
+                        continue
+                    finishing = [o for o in options if o[1] != 1]
+                    if finishing:
+                        target = min(finishing, key=lambda o: (o[0][0], o[1], dist(o[0], pos)))[0]
+                    else:
+                        # Nothing to do at this level: level up for the nearest blocked quest
+                        # in this visit or a later one.
+                        blocked = None
+                        for j in range(zone_idx, len(self.visits)):
+                            qs = [q for q in cands if startable(q, j, ignore_level=True)]
+                            if qs:
+                                blocked = qs
+                                break
+                        if not blocked or self.level >= self.hi:
+                            break
+                        need = min(self.db.quest(q)["requiredLevel"] for q in blocked)
+                        first = next(q for q in blocked if self.db.quest(q)["requiredLevel"] == need)
+                        k, e = cands[first]["starts"][0]
+                        local = [t for t in cands[first]["targets"] if t[1][0] == pos[0]]
+                        grind_at = local[0][1] if local else pos
+                        self.emit("GRIND", grind_at, level=need,
+                                  note=f"Kill monsters around here until you reach level {need}.")
+                        pos = grind_at
+                        while self.level < need:
+                            self.add_xp(XP_TO_NEXT[self.level])
+                        continue
+            pos = target
+            self.visit_services(pos)
+            before = len(self.steps)
+            turnin_here(pos)
+            objectives_here(pos)
+            turnin_here(pos)
+            accept_here(pos)
+            if len(self.steps) == before:
+                # Nothing could happen here after all (e.g. log full); stop this target.
+                options = [o for o in options if dist(o[0], pos) > NEAR]
+                if not options:
+                    break
+        # Hand anything still open to the next guide by not marking it done.
+        self.done_after = done
+        return self.steps
+
+
+def to_lua(guide, steps):
+    def val(v):
+        if isinstance(v, bool):
+            return "true" if v else "false"
+        if isinstance(v, (int, float)):
+            return repr(v)
+        if isinstance(v, (list, tuple)):
+            return "{ " + ", ".join(val(x) for x in v) + " }"
+        return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+    order = ["action", "questId", "objective", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
+             "race", "optional", "gameWaypoint", "placeholder", "note"]
+    lines = ["AetherGuide:RegisterGuide({"]
+    for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
+        if guide.get(k) is not None:
+            lines.append(f"    {k} = {val(guide[k])},")
+    lines.append("    steps = {")
+    for s in steps:
+        parts = [f"{k} = {val(s[k])}" for k in order if k in s and s[k] is not None]
+        lines.append("        { " + ", ".join(parts) + " },")
+    lines.append("    },")
+    lines.append("})")
+    return "\n".join(lines)
+
+
+HOLIDAY_SORTS = {-22, -284, -364, -366, -369, -370, -376, -1001, -1002, -1003, -1005}
+# Ahn'Qiraj war effort and Scourge invasion turn-ins, plus the dungeon set upgrade chain.
+EVENT_SORTS = {-365, -369}
+NOT_LEVELING = {"An Earnest Proposition"}
+TASK_NOTES = {
+    "Taming the Beast": "Taming the Beast: use the Taming Rod on the beast named in your quest log "
+                        "(it lives nearby), then come back.",
+}
+
+
+def insert_class_quests(db, faction, steps, level_range, done_before, class_done):
+    """Fit class quest chains into a planned route.
+
+    Each chain goes where the route reaches the chain's level, next to the route
+    step nearest the quest giver. Class quests can be anywhere in the world, since
+    only that class follows them. Returns (new steps, quest ids added, skipped notes).
+    """
+    lo, hi = level_range
+    every_area = set(db.area_to_map)
+    p = Planner(db, faction, areas=[], visits=[(0, 99)], level_range=level_range, extra_areas=every_area)
+    route_turnins = {s["questId"]: i for i, s in enumerate(steps) if s["action"] == "TURNIN" and s.get("questId")}
+    chosen, skipped = {}, []
+    for qid, q in db.quests.items():
+        if not q["requiredClasses"] or qid in done_before or qid in class_done:
+            continue
+        ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
+        if ql <= 12 or ql < lo - 2 or ql > hi + 2 or rl >= hi:
+            continue
+        if not db.faction_ok(qid, faction) or q["requiredSkill"] or (q["specialFlags"] or 0) & 1:
+            continue
+        if (q["zoneOrSort"] or 0) in HOLIDAY_SORTS:
+            continue
+        starts = [s for s in db.starters(qid) if s[0] != "item" and db.friendly(*s, faction)]
+        ends = [e for e in db.enders(qid) if db.friendly(*e, faction)]
+        sp = [x for x in (p.npc_point(k, e) for k, e in starts) if x]
+        ep = [x for x in (p.npc_point(k, e) for k, e in ends) if x]
+        if not sp or not ep:
+            continue
+        targets = p.objective_targets(qid)
+        if targets is None:
+            skipped.append(f"{qid} {q['name']}: objective can't be placed")
+            continue
+        races = p.race_filter(qid)
+        if races == []:
+            continue
+        chosen[qid] = dict(start=sp[0], end=ep[0], starts=starts, ends=ends, targets=targets, races=races,
+                           classes=[n for b, n in qd.CLASS_BITS.items() if q["requiredClasses"] & b],
+                           dungeon=p.dungeon_of.get(qid))
+
+    known = set(done_before) | set(class_done) | set(route_turnins)
+    changed = True
+    while changed:
+        changed = False
+        for qid in list(chosen):
+            q = db.quest(qid)
+            single, group = q["preQuestSingle"] or [], q["preQuestGroup"] or []
+            if (single and not any(x in known or x in chosen for x in single)) or \
+                    not all(x in known or x in chosen for x in group):
+                skipped.append(f"{qid} {q['name']}: needs a quest that isn't on the way")
+                del chosen[qid]
+                changed = True
+
+    def depth(qid, seen=()):
+        q = db.quest(qid)
+        pre = [x for x in (q["preQuestSingle"] or []) + (q["preQuestGroup"] or []) if x in chosen and x not in seen]
+        return 1 + max((depth(x, seen + (qid,)) for x in pre), default=0)
+    order = sorted(chosen, key=lambda qid: (depth(qid), db.quest(qid)["requiredLevel"] or 0, qid))
+
+    inserts, placed = {}, {}
+    for qid in order:
+        c, q = chosen[qid], db.quest(qid)
+        need = q["requiredLevel"] or 1
+        pre = (q["preQuestSingle"] or []) + (q["preQuestGroup"] or [])
+        earliest = max([route_turnins.get(x, 0) for x in pre] + [placed.get(x, 0) for x in pre] + [0])
+        eligible = [j for j in range(earliest, len(steps)) if steps[j].get("_level", 0) >= need] or [len(steps) - 1]
+        gmap = db.area_to_map.get(c["start"][0])
+
+        def d(j):
+            s = steps[j]
+            if s["zoneMapId"] != gmap:
+                return 500 + j
+            return math.hypot(s["x"] - c["start"][1], s["y"] - c["start"][2])
+        at = min(eligible[:15], key=d)
+        placed[qid] = at
+        who = "/".join(qd.CLASS_NAMES[x] for x in c["classes"])
+        head = f"{who}: " + (f"Dungeon ({c['dungeon']}): " if c["dungeon"] else "")
+        common = {"questId": qid, "class": c["classes"][0] if len(c["classes"]) == 1 else c["classes"]}
+        if c["races"]:
+            common["race"] = c["races"]
+        if c["dungeon"]:
+            common["optional"] = True
+        k, e = c["starts"][0]
+        new = [dict(action="ACCEPT", zoneMapId=gmap, x=round(c["start"][1], 1), y=round(c["start"][2], 1),
+                    **common, note=f"{head}accept {q['name']} from {db.name(k, e)}.")]
+        for n_i, (label, pt, _) in enumerate(c["targets"]):
+            note = TASK_NOTES.get(q["name"]) if label[0] == "task" else None
+            s = dict(action="COMPLETE", zoneMapId=db.area_to_map.get(pt[0]), x=round(pt[1], 1), y=round(pt[2], 1),
+                     **common, note=head + (note or p.objective_note(qid, [(label, pt, False)])))
+            if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
+                s["objective"] = label[1]
+            new.append(s)
+        ek, ee = c["ends"][0]
+        new.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
+                        y=round(c["end"][2], 1), **common, note=f"{head}turn in {q['name']} to {db.name(ek, ee)}."))
+        inserts.setdefault(at, []).extend(new)
+
+    out = []
+    for j, s in enumerate(steps):
+        out.append(s)
+        out.extend(inserts.get(j, []))
+    return out, set(chosen), skipped
