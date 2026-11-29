@@ -1,0 +1,8 @@
+package-as: AetherGuide_Campaign
+
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - README.md
+  - tests

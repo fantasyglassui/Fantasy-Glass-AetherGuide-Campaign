@@ -1,0 +1,25 @@
+name: Package AetherGuide Campaign
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Builds AetherGuide_Campaign.zip and attaches it to a release in this
+      # private repo. No CurseForge or Wago upload: the TOC has no project IDs.
+      - name: Package
+        uses: BigWigsMods/packager@v2
+        env:
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
