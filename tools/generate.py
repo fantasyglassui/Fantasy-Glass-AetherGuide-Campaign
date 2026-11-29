@@ -74,6 +74,7 @@ def build_faction(db, faction, starter_dir):
     base_done = starter_turnins(starter_dir, faction)
     out, summary = [], []
     done, level = set(base_done), None
+    class_done = set()
     branch_from = None
     for i, g in enumerate(guides):
         nxt = None
@@ -100,12 +101,17 @@ def build_faction(db, faction, starter_dir):
                           "level": top, "note": f"Reach level {top} before the next part: kill monsters "
                                                 f"near here, or run a dungeon at your level."})
             p.level = top
+        # A branch (Silverpine) runs alongside its sibling, so it gets its own class quests.
+        steps, added, class_skipped = br.insert_class_quests(
+            db, faction, steps, g["levels"], start_done, set() if g.get("branch") else class_done)
+        if not g.get("branch"):
+            class_done |= added
         guide = {"id": g["id"], "title": g["title"], "category": "Complete Campaign (12-60)",
                  "faction": faction, "minLevel": g["levels"][0], "maxLevel": g["levels"][1],
                  "nextGuideId": nxt, "protected": True}
         out.append(br.to_lua(guide, steps))
         quests = {s["questId"] for s in steps if s.get("questId")}
-        summary.append(f"{g['id']}: {len(steps)} steps, {len(quests)} quests, "
+        summary.append(f"{g['id']}: {len(steps)} steps, {len(quests)} quests ({len(added)} class), "
                        f"{sum(1 for s in steps if s['action'] == 'GRIND')} level-up stops, "
                        f"ends at level {p.level}")
         if not g.get("branch"):
