@@ -33,12 +33,10 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 125, zoneMapId = 1433, x = 30.7, y = 60.0, note = "Accept A Threat Within from Deputy Feldon." },
         { action = "ACCEPT", questId = 20, zoneMapId = 1433, x = 30.9, y = 47.3, note = "Accept Blackrock Menace from Marshal Marris." },
         { action = "ACCEPT", questId = 91, zoneMapId = 1433, x = 27.7, y = 47.4, note = "Accept Solomon's Law from Magistrate Solomon." },
-        { action = "ACCEPT", questId = 2281, zoneMapId = 1433, x = 27.7, y = 47.4, note = "Pick up Redridge Rendezvous (#2281) and check Lakeshire contracts (Innkeeper Brianna at 27.0, 44.8)." },
         { action = "COMPLETE", questId = 20, zoneMapId = 1433, x = 66.5, y = 55.2, note = "Collect 10 Battleworn Axes from Blackrock Orcs in eastern Redridge." },
         { action = "COMPLETE", questId = 91, zoneMapId = 1433, x = 63.0, y = 44.0, note = "Collect 10 Tough Condor Meat from Condors and Dire Condors." },
         { action = "TURNIN", questId = 20, zoneMapId = 1433, x = 30.9, y = 47.3, note = "Return to Marshal Marris in Lakeshire." },
         { action = "TURNIN", questId = 91, zoneMapId = 1433, x = 27.7, y = 47.4, note = "Return Tough Condor Meat to Magistrate Solomon." },
-        { action = "TURNIN", questId = 2281, zoneMapId = 1433, x = 27.7, y = 47.4, note = "Complete Redridge Rendezvous (#2281) near the Lakeshire docks before advancing." },
     }
 })
 
@@ -118,12 +116,11 @@ AetherGuide:RegisterGuide({
     minLevel = 45,
     maxLevel = 60,
     steps = {
-        { action = "ACCEPT", questId = 2866, zoneMapId = 1444, x = 31.7, y = 43.3, note = "At Feathermoon Stronghold in Feralas, accept Ruins of Isildien (#2866)." },
-        { action = "COMPLETE", questId = 2866, zoneMapId = 1444, x = 60.0, y = 65.0, note = "Slay Naga at the Ruins of Isildien in Feralas (#2866)." },
-        { action = "TURNIN", questId = 2866, zoneMapId = 1444, x = 31.7, y = 43.3, note = "Return to Feathermoon Stronghold to complete Ruins of Isildien (#2866)." },
-        { action = "ACCEPT", questId = 2978, zoneMapId = 1444, x = 31.7, y = 43.3, note = "Accept The Gordunni Scroll (#2978) at Feathermoon Stronghold." },
-        { action = "COMPLETE", questId = 2978, zoneMapId = 1444, x = 53.0, y = 55.0, note = "Recover The Gordunni Scroll from Gordunni ogres in Feralas (#2978)." },
-        { action = "TURNIN", questId = 2978, zoneMapId = 1444, x = 31.7, y = 43.3, note = "Turn in The Gordunni Scroll (#2978) at Feathermoon Stronghold." },
+        { action = "ACCEPT", questId = 2866, zoneMapId = 1444, x = 31.7, y = 43.3, note = "At Feathermoon Stronghold, accept The Ruins of Solarsal (#2866) from Shandris Feathermoon." },
+        { action = "COMPLETE", questId = 2866, zoneMapId = 1444, x = 31.7, y = 43.3, placeholder = true, note = "Explore the naga-held Ruins of Solarsal south of Feathermoon and find the Solarsal Gazebo (#2866)." },
+        { action = "TURNIN", questId = 2866, zoneMapId = 1444, x = 31.7, y = 43.3, placeholder = true, note = "Complete The Ruins of Solarsal (#2866) at the Solarsal Gazebo." },
+        { action = "ACCEPT", questId = 2867, zoneMapId = 1444, x = 31.7, y = 43.3, placeholder = true, note = "Accept Return to Feathermoon Stronghold (#2867) at the Solarsal Gazebo." },
+        { action = "TURNIN", questId = 2867, zoneMapId = 1444, x = 31.7, y = 43.3, note = "Report your findings to Shandris Feathermoon at Feathermoon Stronghold (#2867)." },
         { action = "ACCEPT", questId = 4284, zoneMapId = 1449, x = 44.2, y = 11.5, note = "Accept Crystals of Power from J.D. Collie at Marshal's Refuge in Un'Goro Crater." },
         { action = "ACCEPT", questId = 4288, zoneMapId = 1449, x = 44.2, y = 11.5, note = "Accept The Western Pylon." },
         { action = "ACCEPT", questId = 4501, zoneMapId = 1449, x = 44.6, y = 8.1, note = "Accept Beware of Pterrordax from Spraggle Frock." },
