@@ -1,0 +1,152 @@
+"""Check the campaign route files.
+
+Without --questiedb it checks structure only (used in CI):
+  - every step has an action, a map ID and coordinates in range
+  - quest steps come in order: ACCEPT before COMPLETE before TURNIN
+  - nextGuideId links point at guides in the same file, and every guide is protected
+
+With --questiedb it also checks each quest against the database:
+  - the quest exists and this faction can take it
+  - its prerequisites were turned in earlier in the route (or in the starter routes)
+  - ACCEPT and TURNIN coordinates are where the quest giver actually stands
+
+Usage: python3 tools/verify.py [--questiedb PATH] [--starter PATH]
+Exits non-zero if anything fails.
+"""
+import argparse
+import math
+import pathlib
+import re
+import sys
+
+from lupa import LuaRuntime
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
+
+
+def load_guides(path):
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.execute("""
+        guides = {}
+        AetherGuide = { API_VERSION = 1 }
+        function AetherGuide:RegisterGuide(g) table.insert(guides, g) end
+    """)
+    lua.execute(path.read_text())
+    out = []
+    for g in lua.globals().guides.values():
+        steps = [dict(s.items()) for s in g.steps.values()]
+        for s in steps:
+            for k in ("race", "class"):
+                if s.get(k) is not None and not isinstance(s[k], str):
+                    s[k] = list(s[k].values())
+        out.append({k: g[k] for k in ("id", "title", "faction", "minLevel", "maxLevel", "nextGuideId", "protected")}
+                   | {"steps": steps})
+    return out
+
+
+def check_structure(name, guides, problems):
+    ids = {g["id"] for g in guides}
+    accepted, completed = set(), set()
+    for g in guides:
+        if not g["protected"]:
+            problems.append(f"{g['id']}: not protected")
+        if g["nextGuideId"] and g["nextGuideId"] not in ids:
+            problems.append(f"{g['id']}: nextGuideId {g['nextGuideId']} isn't in {name}")
+        for i, s in enumerate(g["steps"], 1):
+            where = f"{g['id']} #{i}"
+            if s.get("action") not in VALID:
+                problems.append(f"{where}: bad action {s.get('action')}")
+            if not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0:
+                problems.append(f"{where}: missing map ID")
+            for c in ("x", "y"):
+                if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
+                    problems.append(f"{where}: {c} out of range: {s.get(c)}")
+            if s.get("action") == "GRIND" and not s.get("level"):
+                problems.append(f"{where}: GRIND without level")
+            q = s.get("questId")
+            if s.get("action") == "ACCEPT":
+                accepted.add(q)
+            elif s.get("action") == "COMPLETE" and q not in accepted:
+                problems.append(f"{where}: COMPLETE {q} before it was accepted")
+            elif s.get("action") == "TURNIN":
+                if q not in accepted and q not in CARRY_IN:
+                    problems.append(f"{where}: TURNIN {q} never accepted")
+                completed.add(q)
+
+
+CARRY_IN = {109}   # Report to Gryan Stoutmantle: accepted at the end of the Elwynn starter route
+
+
+def check_against_db(name, guides, db, starter_done, problems, branch_ids):
+    import questdata as qd  # noqa: F401
+    faction = guides[0]["faction"]
+    done_main = set(starter_done)
+    for g in guides:
+        done = set(starter_done) if g["id"] in branch_ids else done_main
+        for i, s in enumerate(g["steps"], 1):
+            q, a = s.get("questId"), s.get("action")
+            if a not in ("ACCEPT", "COMPLETE", "TURNIN"):
+                continue
+            where = f"{g['id']} #{i} ({a} {q})"
+            quest = db.quest(q)
+            if not quest:
+                problems.append(f"{where}: quest not in the database")
+                continue
+            if not db.faction_ok(q, faction):
+                problems.append(f"{where}: not available to {faction}")
+            if a == "ACCEPT":
+                single = quest["preQuestSingle"] or []
+                group = quest["preQuestGroup"] or []
+                if single and not any(p in done for p in single):
+                    problems.append(f"{where}: needs one of {single} turned in first")
+                if group and not all(p in done for p in group):
+                    problems.append(f"{where}: needs all of {group} turned in first")
+                givers = [x for x in db.starters(q) if x[0] != "item"]
+            elif a == "TURNIN":
+                givers = db.enders(q)
+                done.add(q)
+            else:
+                continue
+            area = db.map_to_area.get(s["zoneMapId"])
+            near = min((math.hypot(p[0] - s["x"], p[1] - s["y"])
+                        for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
+            if near is None or near > 1.0:
+                problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
+        if g["id"] not in branch_ids:
+            done_main = done
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questiedb")
+    ap.add_argument("--starter")
+    args = ap.parse_args()
+    problems = []
+    db = None
+    if args.questiedb:
+        sys.path.insert(0, str(pathlib.Path(__file__).parent))
+        import questdata as qd
+        db = qd.DB(args.questiedb)
+    for faction in ("Alliance", "Horde"):
+        path = ROOT / f"{faction}_Campaign_12_60.lua"
+        guides = load_guides(path)
+        n = sum(len(g["steps"]) for g in guides)
+        print(f"{path.name}: {len(guides)} guides, {n} steps")
+        check_structure(path.name, guides, problems)
+        if db:
+            starter_done = set()
+            if args.starter:
+                for f in list(pathlib.Path(args.starter).glob(f"{faction}_*.lua")) + \
+                        list(pathlib.Path(args.starter).glob("Skyborne_*.lua")):
+                    starter_done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', f.read_text())}
+            branch = {"campaign_horde_silverpine_12_20"}
+            check_against_db(path.name, guides, db, starter_done, problems, branch)
+    for p in problems:
+        print("FAIL " + p)
+    print(f"{len(problems)} problems")
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()
