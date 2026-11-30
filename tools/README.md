@@ -24,7 +24,7 @@ cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/f
 cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
 ```
 
-The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective and turn-in steps are marked `gameWaypoint`, so the arrow follows the quest's own map marker in game. Quests that need centaur reputation (most of Shen'dralas) are left out. Re-run the import when ATT updates, then regenerate.
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need centaur reputation (most of Shen'dralas) are left out. Re-run the import when ATT updates, then regenerate.
 
 ## Generate
 

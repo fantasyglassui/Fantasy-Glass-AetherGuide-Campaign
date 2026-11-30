@@ -9,7 +9,8 @@ objectives are, so:
   where this one is handed in (that's how chains work); otherwise the quest
   goes back to its own giver. Steps are marked gameWaypoint, so in game the
   arrow follows the quest's own waypoint and only falls back to this guess.
-- objectives: COMPLETE steps carry no fixed spot (gameWaypoint only).
+- objectives: COMPLETE steps point at the quest giver's area (Forever has no quest
+  objective markers for add-ons), and keep gameWaypoint in case it gets them.
 
 Play is hub by hub: take every quest a hub offers, do them, hand them in,
 then move to the nearest hub with work.
@@ -205,7 +206,11 @@ class ZoneRoute:
     def do_objectives(self, pending, ready):
         for qid in pending:
             q = self.quests[qid]
-            self.emit("COMPLETE", None, questId=qid, gameWaypoint=True, **self.flags(q),
-                      note=self.label(q) + f"{q['name']}: do the objectives in your quest log "
-                                           f"(the arrow follows the quest's map marker).")
+            # WoW: Forever doesn't give add-ons quest objective markers, so point at
+            # where the quest was given: objectives in these zones are close by.
+            # gameWaypoint stays on in case a later client adds the markers.
+            spot = self.giver_point(q) if q["points"] else None
+            self.emit("COMPLETE", spot, questId=qid, gameWaypoint=True, **self.flags(q),
+                      note=self.label(q) + f"{q['name']}: do the objectives in your quest log. "
+                                           f"They're in the area around where you got the quest.")
             ready.add(qid)
