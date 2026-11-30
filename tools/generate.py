@@ -67,9 +67,9 @@ GUIDES = {
              areas=[130], levels=(12, 20), extra=[85], branch=True),
         dict(id="campaign_horde_stonetalon_20_30", title="Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)",
              areas=[17, 406, 267, 331, 400], levels=(20, 30), extra=[130, 85]),
-        dict(id="campaign_horde_stv_30_37", title="Needles, Desolace, Stranglethorn, Arathi & Gnomeregan (30-37)",
-             visits=[(400, 34), (405, 36), (33, 38), (45, 39), (1, 37)],
-             levels=(30, 37), extra=[17, 267, 36, 11]),
+        dict(id="campaign_horde_stv_30_37", title="Needles, Stonetalon, Desolace, Stranglethorn, Arathi & Gnomeregan (30-37)",
+             visits=[(400, 34), (406, 35), (405, 36), (33, 38), (45, 39), (1, 37)],
+             levels=(30, 37), extra=[17, 267, 36, 11, 331]),
         dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (37-42)",
              new_zone="Riverglades", levels=(37, 42),
              entry="Take the new road east off northern Redridge, or the ship from Tanaris to Powderfuse "

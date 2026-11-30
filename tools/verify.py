@@ -147,7 +147,10 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
             area = db.map_to_area.get(s["zoneMapId"])
             near = min((math.hypot(p[0] - s["x"], p[1] - s["y"])
                         for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
-            if near is None or near > 1.0:
+            # NPCs only met inside a dungeon have no map position; the step points
+            # at the entrance and its note says so.
+            inside = " inside " in (s.get("note") or "") and any(not db.spawn_areas(k, e) for k, e in givers)
+            if (near is None or near > 1.0) and not inside:
                 problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
         if g["id"] not in branch_ids:
             done_main = done
