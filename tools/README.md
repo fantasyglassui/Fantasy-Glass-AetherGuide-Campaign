@@ -4,7 +4,7 @@ The campaign route files (`Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.l
 
 ## Data
 
-Quest, NPC, object and item data comes from [QuestieDB](https://github.com/Questie/QuestieDB)'s Forever tables (GPLv3). The routes use individual facts from it (quest IDs, NPC positions, objective locations); none of its files are copied into this repo. Fetch it next to this repo:
+Quest, NPC, object and item data comes from [QuestieDB](https://github.com/Questie/QuestieDB)'s Forever tables (GPLv3), used with the Questie team's permission (credited in `THIRD_PARTY_NOTICES.txt`). The routes use individual facts from it (quest IDs, NPC positions, objective locations); none of its files are copied into this repo. Fetch it next to this repo:
 
 ```
 git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Questie/QuestieDB
