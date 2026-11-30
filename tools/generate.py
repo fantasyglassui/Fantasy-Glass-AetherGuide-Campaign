@@ -109,9 +109,46 @@ def starter_turnins(starter_dir, faction):
     return done
 
 
+def add_requirements(db, faction, steps, new_zone_quests):
+    """Write each pickup's requirements on its ACCEPT step, so the add-on can tell
+    a quest you can still get from one you can't: pre (prerequisites) with preNeed
+    (how many; 1 = any one), excl (quests that close it off) and minLevel."""
+    for s in steps:
+        if s.get("action") != "ACCEPT" or not s.get("questId"):
+            continue
+        qid = s["questId"]
+        nz = new_zone_quests.get(qid)
+        if nz is not None:
+            pre = [p for p in (nz.get("pre") or []) if isinstance(p, int)]
+            if pre:
+                s["pre"] = pre
+                s["preNeed"] = nz.get("preNeeded") or len(pre)
+            if (nz.get("minLevel") or 0) > 1:
+                s["minLevel"] = nz["minLevel"]
+            continue
+        q = db.quest(qid)
+        if not q:
+            continue
+        group = [p for p in (q["preQuestGroup"] or []) if db.quest(p) and db.faction_ok(p, faction)]
+        single = [p for p in (q["preQuestSingle"] or []) if db.quest(p) and db.faction_ok(p, faction)]
+        if group:
+            s["pre"], s["preNeed"] = group, len(group)
+        elif single:
+            s["pre"], s["preNeed"] = single, 1
+        excl = [e for e in (q["exclusiveTo"] or []) if db.quest(e) and db.faction_ok(e, faction)]
+        if excl:
+            s["excl"] = excl
+        if (q["requiredLevel"] or 0) > 1:
+            s["minLevel"] = q["requiredLevel"]
+
+
 def db_zone_name(db, map_id):
     area = db.map_to_area.get(map_id)
     return AREA_NAMES.get(area)
+
+
+NEW_ZONE_QUESTS = {q["id"]: q for z in json.loads((pathlib.Path(__file__).parent / "data/new_zones.json").read_text())["zones"].values()
+                   for q in z["quests"]}
 
 
 def build_faction(db, faction, starter_dir, new_zones):
@@ -141,6 +178,7 @@ def build_faction(db, faction, starter_dir, new_zones):
             guide = {"id": g["id"], "title": g["title"], "category": "Complete Campaign (12-60)",
                      "faction": faction, "minLevel": g["levels"][0], "maxLevel": g["levels"][1],
                      "nextGuideId": nxt, "protected": True}
+            add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
             out.append(br.to_lua(guide, steps))
             summary.append(f"{g['id']}: {len(steps)} steps, {len(z.done) - len(new_done_before)} quests (new zone), "
                            f"ends at level {z.level}")
@@ -180,6 +218,7 @@ def build_faction(db, faction, starter_dir, new_zones):
         guide = {"id": g["id"], "title": g["title"], "category": "Complete Campaign (12-60)",
                  "faction": faction, "minLevel": g["levels"][0], "maxLevel": g["levels"][1],
                  "nextGuideId": nxt, "protected": True}
+        add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
         out.append(br.to_lua(guide, steps))
         quests = {s["questId"] for s in steps if s.get("questId")}
         summary.append(f"{g['id']}: {len(steps)} steps, {len(quests)} quests ({len(added)} class), "
