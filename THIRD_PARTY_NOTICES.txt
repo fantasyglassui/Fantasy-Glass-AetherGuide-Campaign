@@ -1,5 +1,12 @@
 AetherGuide Campaign: third-party data
 
+Thanks to the Questie team (https://github.com/Questie/Questie). Routes up to
+version 1.16.1 were planned with facts from the QuestieDB database (quest IDs,
+NPC and objective positions, quest chains). We're moving the routes over to
+AllTheThings' data, so a later version no longer relies on QuestieDB. Questie's
+name and logo are theirs; this add-on isn't made or endorsed by the Questie team.
+
+
 The Riverglades, Shen'dralas and Mount Hyjal routes use quest data (quest IDs,
 quest givers and their positions, minimum levels and quest chains) from the
 AllTheThings contributor database, https://github.com/ATTWoWAddon/AllTheThings,
