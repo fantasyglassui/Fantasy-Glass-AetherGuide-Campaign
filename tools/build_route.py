@@ -760,7 +760,7 @@ def to_lua(guide, steps):
         return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
     order = ["action", "questId", "objective", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
-             "race", "optional", "gameWaypoint", "placeholder", "note"]
+             "race", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl", "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
         if guide.get(k) is not None:
