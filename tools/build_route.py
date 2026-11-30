@@ -67,6 +67,7 @@ class Planner:
         self.dungeon_of = {}                       # qid -> dungeon name, for quests done inside one
         self.point_override = {}                   # (kind, id) -> point, for NPCs only met inside a dungeon
         self.inside = {}                           # (kind, id) -> dungeon name, for turn-in notes
+        self.objective_meta = {}                   # (qid, objective name) -> (WoW objective type, slot among that type)
         self.lead_ins = self.dungeon_lead_ins()
         self.last_trained = {}                     # class -> level at the last trainer visit
 
@@ -137,20 +138,30 @@ class Planner:
             """The objective's own wording, when it isn't a plain kill (e.g. "Heal and fortify ...")."""
             return entry[1] if isinstance(entry, list) and len(entry) > 1 and isinstance(entry[1], str) else None
 
-        for entry in objs[0] or []:                       # creatures
+        # The game lists objectives by type in the same order as these lists, so
+        # (type, place among that type) finds one without its English name.
+        def note_slot(label, kind, slot):
+            if label[1]:
+                self.objective_meta[(qid, label[1])] = (kind, slot)
+
+        for slot, entry in enumerate(objs[0] or [], 1):   # creatures
             cid = entry[0] if isinstance(entry, list) else entry
             text = own_text(entry)
             label = ("do", text) if text else ("kill", self.db.name("npc", cid))
+            note_slot(label, "monster", slot)
             if not place(label, [("npc", cid)]):
                 return None
-        for entry in objs[1] or []:                       # objects
+        for slot, entry in enumerate(objs[1] or [], 1):   # objects
             oid = entry[0] if isinstance(entry, list) else entry
             text = own_text(entry)
             label = ("do", text) if text else ("use", self.db.name("object", oid))
+            note_slot(label, "object", slot)
             if not place(label, [("object", oid)]):
                 return None
+        item_slot = 0
         for entry in objs[2] or []:                       # items
             iid = entry[0] if isinstance(entry, list) else entry
+            item_slot += 1
             item = self.db.items.get(iid) or {}
             sources = [("npc", n) for n in (item.get("npcDrops") or [])]
             sources += [("object", o) for o in (item.get("objectDrops") or [])]
@@ -160,6 +171,7 @@ class Planner:
                      if not (k == "npc" and ((self.db.npcs.get(e) or {}).get("rank") or 0) in (1, 2))
                      and self.entity_points(k, e)]
             named = plain or sources
+            note_slot(("collect", item.get("name")), "item", item_slot)
             if not place(("collect", item.get("name") or f"item {iid}",
                           [self.db.name(k, e) for k, e in named[:2]]), sources):
                 return None
@@ -616,8 +628,9 @@ class Planner:
                         for i in here:
                             label = targets[i][0]
                             if label[0] in ("kill", "collect", "do") and label[1]:
+                                okind, oslot = self.objective_meta.get((qid, label[1]), (None, None))
                                 self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
-                                          objective=label[1],
+                                          objective=label[1], objectiveType=okind, objectiveSlot=oslot,
                                           note=self.prefix(cands[qid]) + self.objective_note(qid, [targets[i]]))
                     if not left:
                         last = [targets[i] for i in here] if len(here) < len(targets) else targets
@@ -759,7 +772,7 @@ def to_lua(guide, steps):
             return "{ " + ", ".join(val(x) for x in v) + " }"
         return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
-    order = ["action", "questId", "objective", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
+    order = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
              "race", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl", "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
@@ -874,6 +887,7 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
                      **common, note=head + (note or p.objective_note(qid, [(label, pt, False)])))
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
+                s["objectiveType"], s["objectiveSlot"] = p.objective_meta.get((qid, label[1]), (None, None))
             new.append(s)
         ek, ee = c["ends"][0]
         new.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
