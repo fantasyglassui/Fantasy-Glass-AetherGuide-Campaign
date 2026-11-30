@@ -65,6 +65,9 @@ class Planner:
         self.skipped = {}                          # qid -> reason
         self.carry_in = list(carry_in)             # quests already in the log, ready to turn in
         self.dungeon_of = {}                       # qid -> dungeon name, for quests done inside one
+        self.point_override = {}                   # (kind, id) -> point, for NPCs only met inside a dungeon
+        self.inside = {}                           # (kind, id) -> dungeon name, for turn-in notes
+        self.lead_ins = self.dungeon_lead_ins()
         self.last_trained = {}                     # class -> level at the last trainer visit
 
     # -- locations -----------------------------------------------------
@@ -185,7 +188,25 @@ class Planner:
                 return None
         return out
 
+    def dungeon_turnin(self, qid, ends):
+        """Some turn-in NPCs only appear inside the dungeon (Celebras the Redeemed in
+        Maraudon) and have no map position. Point at the dungeon entrance instead."""
+        targets = self.objective_targets(qid)
+        dungeon = self.dungeon_of.get(qid)
+        if not targets or not dungeon:
+            return []
+        entrance = targets[0][1]
+        out = []
+        for k, e in ends:
+            if not self.db.spawn_areas(k, e) and self.db.friendly(k, e, self.faction):
+                self.point_override[(k, e)] = entrance
+                self.inside[(k, e)] = dungeon
+                out.append(entrance)
+        return out
+
     def npc_point(self, kind, eid, near=None):
+        if (kind, eid) in self.point_override:
+            return self.point_override[(kind, eid)]
         pts = self.entity_points(kind, eid)
         if not pts:
             return None
@@ -212,13 +233,52 @@ class Planner:
             return None
         ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
         # Dungeon quests stay worth doing a few levels longer (checked in candidates()).
+        if qid in self.lead_ins:
+            if ql < self.lo - 12 or ql > self.hi + 5 or rl >= self.hi:
+                return "level"
+            return None
         if ql < self.lo - DUNGEON_GRACE or ql > self.hi + 2 or rl >= self.hi:
             return "level"
         return None
 
+    def dungeon_lead_ins(self):
+        """Quests in a chain with a dungeon quest for this bracket: the steps leading
+        to it and the ones after it. They get the same few levels of grace as the
+        dungeon quest itself, so the chain isn't cut short on either side."""
+        dungeon_zones = set(self.db.dungeon_area)
+        follow_ups = {}
+        for qid, q in self.db.quests.items():
+            for pre in (q["preQuestSingle"] or []) + (q["preQuestGroup"] or []):
+                follow_ups.setdefault(pre, []).append(qid)
+        lead_ins = set()
+        for qid, q in self.db.quests.items():
+            if (q["zoneOrSort"] or 0) not in dungeon_zones:
+                continue
+            ql = q["questLevel"] or 0
+            # The dungeon quest itself may come in the next part of the route.
+            if ql < self.lo - DUNGEON_GRACE or ql > self.hi + 5:
+                continue
+            stack = list((q["preQuestSingle"] or []) + (q["preQuestGroup"] or []))
+            while stack:
+                pre = stack.pop()
+                if pre in lead_ins or not self.db.quest(pre):
+                    continue
+                lead_ins.add(pre)
+                pq = self.db.quest(pre)
+                stack += (pq["preQuestSingle"] or []) + (pq["preQuestGroup"] or [])
+            stack = list(follow_ups.get(qid, []))
+            while stack:
+                nxt = stack.pop()
+                if nxt in lead_ins or not self.db.quest(nxt):
+                    continue
+                lead_ins.add(nxt)
+                stack += follow_ups.get(nxt, [])
+        return lead_ins
+
     def too_low(self, qid):
-        """Below this bracket, unless it's a dungeon quest."""
-        return (self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
+        """Below this bracket, unless it's a dungeon quest or leads to one."""
+        return ((self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
+                and qid not in self.lead_ins)
 
     def candidates(self):
         found = {}
@@ -237,6 +297,8 @@ class Planner:
             spt = [p for p in spt if p]
             ept = [self.npc_point(k, e) for k, e in ends if self.db.friendly(k, e, self.faction)]
             ept = [p for p in ept if p]
+            if spt and not ept and ends:
+                ept = self.dungeon_turnin(qid, ends)
             if not spt or not ept:
                 continue
             starts_here = any(p[0] in self.areas for p in spt) or qid in self.include
@@ -463,7 +525,16 @@ class Planner:
         varea, cap = self.visits[visit_idx]
         if area not in self.areas:
             return True
-        return area == varea and (self.db.quest(qid)["questLevel"] or 0) <= cap
+        if qid in self.lead_ins and not self.objective_targets(qid):
+            return True    # a talk-to step in a chain toward a dungeon: pick it up whenever we pass
+        if qid in self.lead_ins:
+            # Other chain steps toward a dungeon: in any zone of this part, a few
+            # levels over that zone's cap, so a late turn-in doesn't strand the chain.
+            caps = [c for a, c in self.visits if a == area]
+            return (self.db.quest(qid)["questLevel"] or 0) <= max(caps) + 3
+        if area != varea:
+            return False
+        return (self.db.quest(qid)["questLevel"] or 0) <= cap
 
     def plan(self, start_point=None):
         cands = self.candidates()
@@ -499,9 +570,12 @@ class Planner:
                 for k, e in c["starts"]:
                     p = self.npc_point(k, e, near=point)
                     if p and dist(p, point) <= NEAR and self.can_start(qid, p[0], zone_idx):
+                        if (k, e) in self.inside:
+                            c["dungeon"] = c.get("dungeon") or self.inside[(k, e)]
                         self.emit("ACCEPT", p, questId=qid, **self.qfields(c),
                                   note=self.notes.get(("ACCEPT", qid)) or self.prefix(c) +
-                                  f"Accept {self.db.quest(qid)['name']} from {self.db.name(k, e)}.")
+                                  f"Accept {self.db.quest(qid)['name']} from {self.db.name(k, e)}"
+                                  + (f" inside {self.inside[(k, e)]}." if (k, e) in self.inside else "."))
                         self.active[qid] = list(range(len(c["targets"])))
                         if not c["targets"]:
                             ready.add(qid)
@@ -517,7 +591,8 @@ class Planner:
                     if p and dist(p, point) <= NEAR:
                         self.emit("TURNIN", p, questId=qid, **self.qfields(cands[qid]),
                                   note=self.notes.get(("TURNIN", qid)) or self.prefix(cands[qid]) +
-                                  f"Turn in {self.db.quest(qid)['name']} to {self.db.name(k, e)}.")
+                                  f"Turn in {self.db.quest(qid)['name']} to {self.db.name(k, e)}"
+                                  + (f" inside {self.inside[(k, e)]}." if (k, e) in self.inside else "."))
                         ready.discard(qid)
                         self.active.pop(qid, None)
                         done.add(qid)
@@ -566,13 +641,13 @@ class Planner:
                 for k, e in c["starts"]:
                     p = self.npc_point(k, e, near=pos)
                     if p and self.can_start(qid, p[0], zone_idx):
-                        options.append((p, 1))
+                        options.append((p, 1, qid))
             for qid, left in self.active.items():
                 if qid in ready:
                     for k, e in cands[qid]["ends"]:
                         p = self.npc_point(k, e, near=pos)
                         if p:
-                            options.append((p, 0))
+                            options.append((p, 0, qid))
                 else:
                     options += [(cands[qid]["targets"][i][1], 2) for i in left]
             in_zone = [o for o in options if o[0][0] == zone]
@@ -609,7 +684,12 @@ class Planner:
             if in_zone:
                 target = min(in_zone, key=cost)[0]
             else:
-                errands = [o for o in options if o[0][0] not in self.areas and o[1] in (0, 1)]
+                # Errands: pickups and turn-ins outside our zones, plus dungeon-chain
+                # steps back in a zone we've already been through this part.
+                visited = {a for a, _ in self.visits[:zone_idx + 1]}
+                errands = [o for o in options if o[1] in (0, 1)
+                           and (o[0][0] not in self.areas
+                                or (len(o) > 2 and o[2] in self.lead_ins and o[0][0] in visited))]
                 if errands:
                     target = min(errands, key=lambda o: (o[0][0], dist(o[0], pos)))[0]
                 else:
