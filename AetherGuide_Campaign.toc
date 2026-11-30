@@ -10,5 +10,6 @@
 
 ## Category: Quests & Leveling
 
+EngineCheck.lua
 Alliance_Campaign_12_60.lua
 Horde_Campaign_12_60.lua
