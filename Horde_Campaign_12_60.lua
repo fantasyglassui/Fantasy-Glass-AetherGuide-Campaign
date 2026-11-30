@@ -543,6 +543,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "campaign_horde_stv_30_37",
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1413, x = 45.9, y = 77.0, radius = 60, optional = true, note = "Head to The Barrens for this part of the route." },
         { action = "ACCEPT", questId = 843, zoneMapId = 1413, x = 45.9, y = 77.0, note = "Accept Gann's Reclamation from Gann Stonespire." },
         { action = "ACCEPT", questId = 1472, zoneMapId = 1458, x = 85.1, y = 26.0, class = "WARLOCK", note = "Warlock: accept Devourer of Souls from Carendin Halgar." },
         { action = "TURNIN", questId = 1472, zoneMapId = 1458, x = 84.8, y = 14.8, class = "WARLOCK", note = "Warlock: turn in Devourer of Souls to Godrick Farsan." },
@@ -1884,6 +1885,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "campaign_horde_hyjal_55_60",
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1444, x = 74.8, y = 45.2, radius = 60, optional = true, note = "Head to Feralas for this part of the route." },
         { action = "HEARTH", zoneMapId = 1444, x = 74.8, y = 45.2, hearth = "SET", optional = true, note = "Optional: make Innkeeper Greul your home so you can hearth back here." },
         { action = "FLY", zoneMapId = 1444, x = 75.5, y = 44.4, note = "Talk to Shyn to learn this flight path." },
         { action = "ACCEPT", questId = 2822, zoneMapId = 1444, x = 74.4, y = 42.9, note = "Accept The Mark of Quality from Jangdor Swiftstrider." },
@@ -2742,6 +2744,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1422, x = 39.5, y = 66.8, radius = 60, optional = true, note = "Head to the Western Plaguelands for this part of the route." },
         { action = "ACCEPT", questId = 4971, zoneMapId = 1422, x = 39.5, y = 66.8, note = "Accept A Matter of Time from Chromie." },
         { action = "ACCEPT", questId = 7667, zoneMapId = 1454, x = 38.7, y = 35.9, class = "SHAMAN", note = "Shaman: accept Material Assistance from Sagorne Creststrider." },
         { action = "COMPLETE", questId = 7667, objective = "Azerothian Diamond", zoneMapId = 1428, x = 80.2, y = 43.1, class = "SHAMAN", note = "Shaman: Material Assistance: Collect Azerothian Diamond from Small Thorium Vein and Ooze Covered Thorium Vein." },
