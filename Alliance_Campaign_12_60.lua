@@ -232,6 +232,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "campaign_alliance_stv_30_37",
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1431, x = 7.8, y = 34.1, radius = 60, optional = true, note = "Head to Duskwood for this part of the route." },
         { action = "ACCEPT", questId = 95, zoneMapId = 1431, x = 7.8, y = 34.1, note = "Accept Sven's Revenge from Sven Yorgen." },
         { action = "ACCEPT", questId = 1655, zoneMapId = 1432, x = 36.0, y = 44.9, class = "PALADIN", race = { "Human", "Dwarf" }, note = "Paladin: accept Bailor's Ore Shipment from Bailor Stonehand." },
         { action = "COMPLETE", questId = 1655, zoneMapId = 1432, x = 71.6, y = 21.6, class = "PALADIN", race = { "Human", "Dwarf" }, note = "Paladin: Bailor's Ore Shipment: Collect Jordan's Ore Shipment from Bailor's Ore." },
@@ -693,6 +694,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "campaign_alliance_riverglades_37_42",
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1455, x = 67.9, y = 46.1, radius = 60, optional = true, note = "Head to the first stop of this part of the route." },
         { action = "ACCEPT", questId = 2924, zoneMapId = 1455, x = 67.9, y = 46.1, optional = true, note = "Dungeon (Gnomeregan): Accept Essential Artificials from Klockmort Spannerspan." },
         { action = "ACCEPT", questId = 1798, zoneMapId = 1453, x = 39.2, y = 85.2, class = "WARLOCK", note = "Warlock: accept Seeking Strahad from Gakin the Darkbinder." },
         { action = "TURNIN", questId = 1798, zoneMapId = 1413, x = 62.6, y = 35.5, class = "WARLOCK", note = "Warlock: turn in Seeking Strahad to Strahad Farsan." },
@@ -1529,6 +1531,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "campaign_alliance_hyjal_55_60",
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1444, x = 31.0, y = 43.5, radius = 60, optional = true, note = "Head to Feralas for this part of the route." },
         { action = "HEARTH", zoneMapId = 1444, x = 31.0, y = 43.5, hearth = "SET", optional = true, note = "Optional: make Innkeeper Shyria your home so you can hearth back here." },
         { action = "FLY", zoneMapId = 1444, x = 30.2, y = 43.2, note = "Talk to Fyldren Moonfeather to learn this flight path." },
         { action = "ACCEPT", questId = 2821, zoneMapId = 1444, x = 30.6, y = 42.7, note = "Accept The Mark of Quality from Pratt McGrubben." },
@@ -2292,6 +2295,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
+        { action = "TRAVEL", zoneMapId = 1422, x = 42.9, y = 85.1, radius = 60, optional = true, note = "Head to the Western Plaguelands for this part of the route." },
         { action = "FLY", zoneMapId = 1422, x = 42.9, y = 85.1, note = "Talk to Bibilfaz Featherwhistle to learn this flight path." },
         { action = "ACCEPT", questId = 8905, zoneMapId = 1455, x = 43.5, y = 52.6, class = "DRUID", optional = true, note = "Druid: Dungeon (Stratholme): accept An Earnest Proposition from Deliana." },
         { action = "COMPLETE", questId = 8905, objective = "Winterspring Blood Sample", zoneMapId = 1452, x = 53.4, y = 14.8, class = "DRUID", optional = true, note = "Druid: Dungeon (Stratholme): An Earnest Proposition: Collect Winterspring Blood Sample from Frostsaber Cub and Frostsaber." },
