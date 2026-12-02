@@ -1,0 +1,4917 @@
+{
+ "source": "AllTheThings contributor database (MIT licence), https://github.com/ATTWoWAddon/AllTheThings",
+ "crates": {
+  "about": "Waylaid Crates drop from creatures of level 10 and above all over Azeroth. Read the label to identify the shipment, then fill it with any one of the listed bundles to make a Sealed Crate, and deliver it to your faction's trade representative for Merchant's Favor.",
+  "quests": [
+   {
+    "id": 91899,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248765,
+    "sealedCrateName": "Sealed Apprentice Crate",
+    "favor": 5,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 91900,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248766,
+    "sealedCrateName": "Sealed Journeyman Crate",
+    "favor": 10,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 91901,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248767,
+    "sealedCrateName": "Sealed Expert Crate",
+    "favor": 15,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 91904,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248770,
+    "sealedCrateName": "Sealed Apprentice Crate",
+    "favor": 10,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 91905,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248771,
+    "sealedCrateName": "Sealed Journeyman Crate",
+    "favor": 20,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 91906,
+    "name": "A Sealed Crate",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.75,
+       71.02
+      ]
+     },
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.15,
+       29.35
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>",
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": 248772,
+    "sealedCrateName": "Sealed Expert Crate",
+    "favor": 30,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": null
+   },
+   {
+    "id": 93862,
+    "name": "Crate Return",
+    "givers": {},
+    "giverNames": {},
+    "sealedCrate": 262917,
+    "sealedCrateName": "Notarized Shipping Container",
+    "favor": null,
+    "repeatable": true,
+    "minLevel": null,
+    "startItem": null,
+    "description": "Use a Forged Delivery Receipt from an Uncertified Scribe on an empty Waylaid Crate to make a Notarized Shipping Container, then return it to your faction's trade representatives."
+   },
+   {
+    "id": 98247,
+    "name": "Shipping Label",
+    "givers": {
+     "Alliance": {
+      "npc": 256390,
+      "point": [
+       1433,
+       9.6,
+       71.0
+      ]
+     }
+    },
+    "giverNames": {
+     "256390": "Marcy Baker <Inventory Intake>"
+    },
+    "sealedCrate": null,
+    "sealedCrateName": null,
+    "favor": 50,
+    "repeatable": false,
+    "minLevel": 10,
+    "startItem": 280179,
+    "description": "The shipping label appears in your inventory once you seal a waylaid crate for the first time."
+   },
+   {
+    "id": 98248,
+    "name": "Shipping Label",
+    "givers": {
+     "Horde": {
+      "npc": 256386,
+      "point": [
+       1413,
+       50.0,
+       29.2
+      ]
+     }
+    },
+    "giverNames": {
+     "256386": "Dokimi <Inventory Intake>"
+    },
+    "sealedCrate": null,
+    "sealedCrateName": null,
+    "favor": 50,
+    "repeatable": false,
+    "minLevel": 10,
+    "startItem": 280180,
+    "description": "The shipping label appears in your inventory once you seal a waylaid crate for the first time."
+   }
+  ],
+  "labels": [
+   {
+    "item": 248685,
+    "name": "Waylaid Crate: Apprentice Curiosities",
+    "kind": "Gathering",
+    "sealed": 248765,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248682,
+    "name": "Waylaid Crate: Apprentice Herbs",
+    "kind": "Gathering",
+    "sealed": 248765,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248683,
+    "name": "Waylaid Crate: Apprentice Ore",
+    "kind": "Gathering",
+    "sealed": 248765,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248684,
+    "name": "Waylaid Crate: Apprentice Textiles",
+    "kind": "Gathering",
+    "sealed": 248765,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248689,
+    "name": "Waylaid Crate: Journeyman Curiosities",
+    "kind": "Gathering",
+    "sealed": 248766,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248686,
+    "name": "Waylaid Crate: Journeyman Herbs",
+    "kind": "Gathering",
+    "sealed": 248766,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248687,
+    "name": "Waylaid Crate: Journeyman Ore",
+    "kind": "Gathering",
+    "sealed": 248766,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248688,
+    "name": "Waylaid Crate: Journeyman Textiles",
+    "kind": "Gathering",
+    "sealed": 248766,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248690,
+    "name": "Waylaid Crate: Earthly Expert Herbs",
+    "kind": "Gathering",
+    "sealed": 248767,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248694,
+    "name": "Waylaid Crate: Expert Curiosities",
+    "kind": "Gathering",
+    "sealed": 248767,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248692,
+    "name": "Waylaid Crate: Expert Ore",
+    "kind": "Gathering",
+    "sealed": 248767,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248693,
+    "name": "Waylaid Crate: Expert Textiles",
+    "kind": "Gathering",
+    "sealed": 248767,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248691,
+    "name": "Waylaid Crate: Flowering Expert Herbs",
+    "kind": "Gathering",
+    "sealed": 248767,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248699,
+    "name": "Waylaid Crate: Artisan Curiosities",
+    "kind": "Gathering",
+    "sealed": 248768,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248697,
+    "name": "Waylaid Crate: Artisan Ore",
+    "kind": "Gathering",
+    "sealed": 248768,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248698,
+    "name": "Waylaid Crate: Artisan Textiles",
+    "kind": "Gathering",
+    "sealed": 248768,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248695,
+    "name": "Waylaid Crate: Earthly Artisan Herbs",
+    "kind": "Gathering",
+    "sealed": 248768,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248696,
+    "name": "Waylaid Crate: Flowering Artisan Herbs",
+    "kind": "Gathering",
+    "sealed": 248768,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248702,
+    "name": "Waylaid Crate: Apprentice Fabrics",
+    "kind": "Crafted",
+    "sealed": 248770,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248703,
+    "name": "Waylaid Crate: Apprentice Ingots",
+    "kind": "Crafted",
+    "sealed": 248770,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248704,
+    "name": "Waylaid Crate: Apprentice Parts",
+    "kind": "Crafted",
+    "sealed": 248770,
+    "sealedName": "Sealed Apprentice Crate"
+   },
+   {
+    "item": 248705,
+    "name": "Waylaid Crate: Journeyman Fabrics",
+    "kind": "Crafted",
+    "sealed": 248771,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248706,
+    "name": "Waylaid Crate: Journeyman Ingots",
+    "kind": "Crafted",
+    "sealed": 248771,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248707,
+    "name": "Waylaid Crate: Journeyman Parts",
+    "kind": "Crafted",
+    "sealed": 248771,
+    "sealedName": "Sealed Journeyman Crate"
+   },
+   {
+    "item": 248708,
+    "name": "Waylaid Crate: Expert Fabrics",
+    "kind": "Crafted",
+    "sealed": 248772,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248709,
+    "name": "Waylaid Crate: Expert Ingots",
+    "kind": "Crafted",
+    "sealed": 248772,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248710,
+    "name": "Waylaid Crate: Expert Parts",
+    "kind": "Crafted",
+    "sealed": 248772,
+    "sealedName": "Sealed Expert Crate"
+   },
+   {
+    "item": 248711,
+    "name": "Waylaid Crate: Artisan Fabrics",
+    "kind": "Crafted",
+    "sealed": 248773,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248712,
+    "name": "Waylaid Crate: Artisan Ingots",
+    "kind": "Crafted",
+    "sealed": 248773,
+    "sealedName": "Sealed Artisan Crate"
+   },
+   {
+    "item": 248713,
+    "name": "Waylaid Crate: Artisan Parts",
+    "kind": "Crafted",
+    "sealed": 248773,
+    "sealedName": "Sealed Artisan Crate"
+   }
+  ],
+  "unknown": [
+   "TODO: de = \"\",",
+   "TODO: fr = \"\",",
+   "TODO: it = \"\",",
+   "TODO: ko = \"\",",
+   "TODO: pt = \"\",",
+   "TODO: ru = \"\",",
+   "TODO: de = \"\",",
+   "TODO: fr = \"\",",
+   "TODO: it = \"\",",
+   "TODO: ko = \"\",",
+   "TODO: pt = \"\",",
+   "TODO: ru = \"\",",
+   "TODO: The rare Sealed crates (248775-248779) and the Sealed Elite Crates (248769, 248774) have no known source or quest yet."
+  ]
+ },
+ "writs": {
+  "about": "Sealed Journeyman's, Expert's and Artisan's Writs drop all over Azeroth and contain a random Craftsman's Writ of that rank. Each writ starts a daily quest to deliver a crafted item to a customer marked on your map, rewarding reputation with the Azeroth Commerce Authority or Durotar Supply and Logistics. You don't need the profession yourself.",
+  "writs": [
+   {
+    "id": 94260,
+    "item": "Catseye Draught",
+    "itemId": 10592,
+    "count": 1,
+    "name": "Craftsman's Writ: Catseye Draught",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264060,
+    "customer": 262143,
+    "customerName": "Scout Raroul",
+    "customerObject": null,
+    "point": [
+     1444,
+     72.4,
+     52.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94324,
+    "item": "Distilled Firewater",
+    "itemId": 246948,
+    "count": 1,
+    "name": "Craftsman's Writ: Distilled Firewater",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264124,
+    "customer": 262041,
+    "customerName": "Bor'dorc",
+    "customerObject": null,
+    "point": [
+     1452,
+     64.8,
+     33.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94319,
+    "item": "Draught of Detect Demon",
+    "itemId": 9233,
+    "count": 1,
+    "name": "Craftsman's Writ: Draught of Detect Demon",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264119,
+    "customer": 257743,
+    "customerName": "Hastings <The Caretaker>",
+    "customerObject": null,
+    "point": [
+     1430,
+     47.2,
+     75.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94219,
+    "item": "Draught of Water Breathing",
+    "itemId": 5996,
+    "count": 1,
+    "name": "Craftsman's Writ: Draught of Water Breathing",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264019,
+    "customer": 8305,
+    "customerName": "Kixxle <Potions & Herbs>",
+    "customerObject": null,
+    "point": [
+     1437,
+     50.2,
+     37.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94317,
+    "item": "Dreamless Sleep Potion",
+    "itemId": 12190,
+    "count": 1,
+    "name": "Craftsman's Writ: Dreamless Sleep Potion",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264117,
+    "customer": 7363,
+    "customerName": "Kum'isha the Collector",
+    "customerObject": null,
+    "point": [
+     1419,
+     51.8,
+     35.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94266,
+    "item": "Elixir of Agility",
+    "itemId": 8949,
+    "count": 1,
+    "name": "Craftsman's Writ: Elixir of Agility",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264066,
+    "customer": 262388,
+    "customerName": "Juo",
+    "customerObject": null,
+    "point": [
+     1425,
+     80.0,
+     55.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94218,
+    "item": "Elixir of Defense",
+    "itemId": 8951,
+    "count": 1,
+    "name": "Craftsman's Writ: Elixir of Defense",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264018,
+    "customer": 4720,
+    "customerName": "Rizzle Brassbolts",
+    "customerObject": null,
+    "point": [
+     1441,
+     77.2,
+     77.4
+    ],
+    "faction": "Horde",
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94216,
+    "item": "Elixir of Lesser Agility",
+    "itemId": 3390,
+    "count": 1,
+    "name": "Craftsman's Writ: Elixir of Lesser Agility",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264016,
+    "customer": 4201,
+    "customerName": "Ziz Fizziks",
+    "customerObject": null,
+    "point": [
+     1442,
+     59.0,
+     62.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94004,
+    "item": "Elixir of Ogre Strength",
+    "itemId": 3391,
+    "count": 1,
+    "name": "Craftsman's Writ: Elixir of Ogre's Strength",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264011,
+    "customer": 257281,
+    "customerName": "Sos'mol <Crushridge Runt>",
+    "customerObject": null,
+    "point": [
+     1416,
+     38.4,
+     61.2
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94212,
+    "item": "Elixir of Wisdom",
+    "itemId": 3383,
+    "count": 1,
+    "name": "Craftsman's Writ: Elixir of Wisdom",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264012,
+    "customer": 257296,
+    "customerName": "Muggol Breezebeard <Wildhammer Clan>",
+    "customerObject": null,
+    "point": [
+     1417,
+     48.8,
+     55.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94263,
+    "item": "Fire Protection Potion",
+    "itemId": 6049,
+    "count": 1,
+    "name": "Craftsman's Writ: Fire Protection Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264063,
+    "customer": 262294,
+    "customerName": "Durganon",
+    "customerObject": null,
+    "point": [
+     1427,
+     41.0,
+     58.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94321,
+    "item": "Flask of Chromatic Resistance",
+    "itemId": 13513,
+    "count": 1,
+    "name": "Craftsman's Writ: Flask of Chromatic Resistance",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264121,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94215,
+    "item": "Free Action Potion",
+    "itemId": 5634,
+    "count": 1,
+    "name": "Craftsman's Writ: Free Action Potion",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264015,
+    "customer": 261928,
+    "customerName": "Webbed Mudsnout Gnoll",
+    "customerObject": null,
+    "point": [
+     1424,
+     62.2,
+     69.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94256,
+    "item": "Frost Protection Potion",
+    "itemId": 6050,
+    "count": 1,
+    "name": "Craftsman's Writ: Frost Protection Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264056,
+    "customer": 2921,
+    "customerName": "Lotwil Veriatus",
+    "customerObject": null,
+    "point": [
+     1418,
+     25.8,
+     45.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94320,
+    "item": "Gift of Arthas",
+    "itemId": 9088,
+    "count": 1,
+    "name": "Craftsman's Writ: Gift of Arthas",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264120,
+    "customer": 11706,
+    "customerName": "Adon",
+    "customerObject": null,
+    "point": [
+     1423,
+     50.8,
+     11.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94265,
+    "item": "Goblin Rocket Fuel",
+    "itemId": 9061,
+    "count": 1,
+    "name": "Craftsman's Writ: Goblin Rocket Fuel",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264065,
+    "customer": 5594,
+    "customerName": "Alchemist Pestlezugg",
+    "customerObject": null,
+    "point": [
+     1446,
+     50.8,
+     27.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94261,
+    "item": "Great Rage Potion",
+    "itemId": 5633,
+    "count": 1,
+    "name": "Craftsman's Writ: Great Rage Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264061,
+    "customer": 11802,
+    "customerName": "Dendrite Starblaze",
+    "customerObject": null,
+    "point": [
+     1450,
+     56.2,
+     30.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94318,
+    "item": "Greater Fire Protection Potion",
+    "itemId": 13457,
+    "count": 1,
+    "name": "Craftsman's Writ: Greater Fire Protection Potion",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264118,
+    "customer": 14437,
+    "customerName": "Gorzeeki Wildeyes",
+    "customerObject": null,
+    "point": [
+     1428,
+     12.4,
+     31.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94257,
+    "item": "Lesser Invisibility Potion",
+    "itemId": 3823,
+    "count": 1,
+    "name": "Craftsman's Writ: Lesser Invisibility Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264057,
+    "customer": 13717,
+    "customerName": "Centaur Pariah",
+    "customerObject": null,
+    "point": [
+     1443,
+     50.4,
+     86.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94213,
+    "item": "Lesser Mana Potion",
+    "itemId": 3385,
+    "count": 1,
+    "name": "Craftsman's Writ: Lesser Mana Potion",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264013,
+    "customer": 257315,
+    "customerName": "Ash'alari",
+    "customerObject": null,
+    "point": [
+     1440,
+     60.2,
+     72.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94258,
+    "item": "Lesser Stoneshield Potion",
+    "itemId": 4623,
+    "count": 1,
+    "name": "Craftsman's Writ: Lesser Stoneshield Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264058,
+    "customer": 4503,
+    "customerName": "Mudcrush Durtfeet",
+    "customerObject": null,
+    "point": [
+     1445,
+     35.0,
+     38.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94217,
+    "item": "Lesser Troll's Blood Elixir",
+    "itemId": 3388,
+    "count": 1,
+    "name": "Craftsman's Writ: Lesser Troll's Blood Elixir",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264017,
+    "customer": 14508,
+    "customerName": "Short John Mithril",
+    "customerObject": null,
+    "point": [
+     1434,
+     29.4,
+     47.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94322,
+    "item": "Limited Invulnerability Potion",
+    "itemId": 3387,
+    "count": 1,
+    "name": "Craftsman's Writ: Limited Invulnerability Potion",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264122,
+    "customer": 11805,
+    "customerName": "Jarund Stoutstrider <The Cenarion Circle>",
+    "customerObject": null,
+    "point": [
+     1451,
+     82.0,
+     18.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94323,
+    "item": "Major Rejuvenation Potion",
+    "itemId": 18253,
+    "count": 1,
+    "name": "Craftsman's Writ: Major Rejuvenation Potion",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264123,
+    "customer": 262024,
+    "customerName": "Kirala Fairgrass <The Argent Dawn>",
+    "customerObject": null,
+    "point": [
+     1422,
+     59.4,
+     53.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94262,
+    "item": "Mana Potion",
+    "itemId": 3827,
+    "count": 1,
+    "name": "Craftsman's Writ: Mana Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264062,
+    "customer": 262284,
+    "customerName": "Spek",
+    "customerObject": null,
+    "point": [
+     2548,
+     76.8,
+     54.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94259,
+    "item": "Nature Protection Potion",
+    "itemId": 6052,
+    "count": 1,
+    "name": "Craftsman's Writ: Nature Protection Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264059,
+    "customer": 10922,
+    "customerName": "Greta Mosshoof",
+    "customerObject": null,
+    "point": [
+     1448,
+     51.2,
+     82.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94316,
+    "item": "Potion of Demon Slaying",
+    "itemId": 9224,
+    "count": 1,
+    "name": "Craftsman's Writ: Potion of Demonslaying",
+    "rank": "Artisan",
+    "profession": "Alchemy",
+    "writItem": 264116,
+    "customer": 8379,
+    "customerName": "Archmage Xylem",
+    "customerObject": null,
+    "point": [
+     1447,
+     29.2,
+     40.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94264,
+    "item": "Shadow Oil",
+    "itemId": 3824,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadow Oil",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264064,
+    "customer": 262306,
+    "customerName": "Mukomonji",
+    "customerObject": null,
+    "point": [
+     1435,
+     62.2,
+     52.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94214,
+    "item": "Shadow Protection Potion",
+    "itemId": 6048,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadow Protection Potion",
+    "rank": "Journeyman",
+    "profession": "Alchemy",
+    "writItem": 264014,
+    "customer": 3134,
+    "customerName": "Kzixx <Rare Goods>",
+    "customerObject": null,
+    "point": [
+     1431,
+     81.4,
+     19.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94267,
+    "item": "Wildvine Potion",
+    "itemId": 9144,
+    "count": 1,
+    "name": "Craftsman's Writ: Wildvine Potion",
+    "rank": "Expert",
+    "profession": "Alchemy",
+    "writItem": 264067,
+    "customer": 9272,
+    "customerName": "Spark Nilminer",
+    "customerObject": null,
+    "point": [
+     1449,
+     43.6,
+     7.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94332,
+    "item": "Arcanite Skeleton Key",
+    "itemId": 15872,
+    "count": 1,
+    "name": "Craftsman's Writ: Arcanite Skeleton Key",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264132,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94227,
+    "item": "Big Bronze Knife",
+    "itemId": 3848,
+    "count": 1,
+    "name": "Craftsman's Writ: Big Bronze Knife",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264027,
+    "customer": 6626,
+    "customerName": "\"Plucky\" Johnson",
+    "customerObject": null,
+    "point": [
+     1441,
+     79.4,
+     75.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94272,
+    "item": "Blue Glittering Axe",
+    "itemId": 7942,
+    "count": 1,
+    "name": "Craftsman's Writ: Blue Glittering Axe",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264072,
+    "customer": 262143,
+    "customerName": "Scout Raroul",
+    "customerObject": null,
+    "point": [
+     1444,
+     72.4,
+     52.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94330,
+    "item": "Darkrune Gauntlets",
+    "itemId": 20549,
+    "count": 1,
+    "name": "Craftsman's Writ: Darkrune Gauntlets",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264130,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94333,
+    "item": "Ebon Shiv",
+    "itemId": 7947,
+    "count": 1,
+    "name": "Craftsman's Writ: Ebon Shiv",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264133,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94221,
+    "item": "Golden Rod",
+    "itemId": 11128,
+    "count": 1,
+    "name": "Craftsman's Writ: Golden Rod",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264021,
+    "customer": 257296,
+    "customerName": "Muggol Breezebeard <Wildhammer Clan>",
+    "customerObject": null,
+    "point": [
+     1417,
+     48.8,
+     55.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94274,
+    "item": "Golden Scale Coif",
+    "itemId": 3837,
+    "count": 1,
+    "name": "Craftsman's Writ: Golden Scale Coif",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264074,
+    "customer": 262284,
+    "customerName": "Spek",
+    "customerObject": null,
+    "point": [
+     2548,
+     76.8,
+     54.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94278,
+    "item": "Golden Scale Gauntlets",
+    "itemId": 9366,
+    "count": 1,
+    "name": "Craftsman's Writ: Golden Scale Gauntlets",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264078,
+    "customer": 7801,
+    "customerName": "Gilveradin Sunchaser",
+    "customerObject": null,
+    "point": [
+     1425,
+     26.6,
+     48.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94228,
+    "item": "Green Iron Boots",
+    "itemId": 3484,
+    "count": 1,
+    "name": "Craftsman's Writ: Green Iron Boots",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264028,
+    "customer": 8305,
+    "customerName": "Kixxle <Potions & Herbs>",
+    "customerObject": null,
+    "point": [
+     1437,
+     50.2,
+     37.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94226,
+    "item": "Green Iron Gauntlets",
+    "itemId": 3485,
+    "count": 1,
+    "name": "Craftsman's Writ: Green Iron Gauntlets",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264026,
+    "customer": 2501,
+    "customerName": "\"Sea Wolf\" MacKinley",
+    "customerObject": null,
+    "point": [
+     1434,
+     27.8,
+     77.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94224,
+    "item": "Heavy Bronze Mace",
+    "itemId": 3491,
+    "count": 1,
+    "name": "Craftsman's Writ: Heavy Bronze Mace",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264024,
+    "customer": 261932,
+    "customerName": "Gorgrash <Escaped Durnholde Prisoner>",
+    "customerObject": null,
+    "point": [
+     1424,
+     80.0,
+     48.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94279,
+    "item": "Heavy Mithril Axe",
+    "itemId": 7941,
+    "count": 1,
+    "name": "Craftsman's Writ: Heavy Mithril Axe",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264079,
+    "customer": 9619,
+    "customerName": "Torwa Pathfinder",
+    "customerObject": null,
+    "point": [
+     1449,
+     71.6,
+     76.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94331,
+    "item": "Huge Thorium Battleaxe",
+    "itemId": 12775,
+    "count": 1,
+    "name": "Craftsman's Writ: Huge Thorium Battleaxe",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264131,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94329,
+    "item": "Imperial Plate Chest",
+    "itemId": 12422,
+    "count": 1,
+    "name": "Craftsman's Writ: Imperial Plate Chest",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264129,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94269,
+    "item": "Inlaid Mithril Cylinder",
+    "itemId": 9060,
+    "count": 1,
+    "name": "Craftsman's Writ: Inlaid Mithril Cylinder",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264069,
+    "customer": 11438,
+    "customerName": "Bibbly F'utzbuckle",
+    "customerObject": null,
+    "point": [
+     1443,
+     62.2,
+     38.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94222,
+    "item": "Iridescent Hammer",
+    "itemId": 5541,
+    "count": 1,
+    "name": "Craftsman's Writ: Iridescent Hammer",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264022,
+    "customer": 257316,
+    "customerName": "Cowardly Peon <Self-Proclaimed Brave Peon>",
+    "customerObject": null,
+    "point": [
+     1440,
+     78.4,
+     68.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94328,
+    "item": "Mithril Spurs",
+    "itemId": 7969,
+    "count": 1,
+    "name": "Craftsman's Writ: Mithril Spurs",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264128,
+    "customer": 257750,
+    "customerName": "Calliard <The Nightman>",
+    "customerObject": null,
+    "point": [
+     1430,
+     48.0,
+     68.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94273,
+    "item": "Moonsteel Broadsword",
+    "itemId": 3853,
+    "count": 1,
+    "name": "Craftsman's Writ: Moonsteel Broadsword",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264073,
+    "customer": 12024,
+    "customerName": "Meliri",
+    "customerObject": null,
+    "point": [
+     1450,
+     51.2,
+     42.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94327,
+    "item": "Orcish War Leggings",
+    "itemId": 7929,
+    "count": 1,
+    "name": "Craftsman's Writ: Orcish War Leggings",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264127,
+    "customer": 257673,
+    "customerName": "Ugkragg <Humiliated Blackrock Soldier>",
+    "customerObject": null,
+    "point": [
+     1428,
+     38.2,
+     35.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94271,
+    "item": "Ornate Mithril Shoulders",
+    "itemId": 7928,
+    "count": 1,
+    "name": "Craftsman's Writ: Ornate Mithril Shoulders",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264071,
+    "customer": 10921,
+    "customerName": "Taronn Redfeather <Emerald Circle>",
+    "customerObject": null,
+    "point": [
+     1448,
+     50.8,
+     81.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94220,
+    "item": "Pearl-handled Dagger",
+    "itemId": 5540,
+    "count": 1,
+    "name": "Craftsman's Writ: Pearl-Handled Dagger",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264020,
+    "customer": 257282,
+    "customerName": "Alan Sneeks",
+    "customerObject": null,
+    "point": [
+     1416,
+     30.4,
+     61.2
+    ],
+    "faction": "Horde",
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94326,
+    "item": "Radiant Belt",
+    "itemId": 12416,
+    "count": 1,
+    "name": "Craftsman's Writ: Radiant Belt",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264126,
+    "customer": 7363,
+    "customerName": "Kum'isha the Collector",
+    "customerObject": null,
+    "point": [
+     1419,
+     51.8,
+     35.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94325,
+    "item": "Radiant Circlet",
+    "itemId": 12417,
+    "count": 1,
+    "name": "Craftsman's Writ: Radiant Circlet",
+    "rank": "Artisan",
+    "profession": "Blacksmithing",
+    "writItem": 264125,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94225,
+    "item": "Rough Bronze Leggings",
+    "itemId": 2865,
+    "count": 1,
+    "name": "Craftsman's Writ: Rough Bronze Leggings",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264025,
+    "customer": 4201,
+    "customerName": "Ziz Fizziks",
+    "customerObject": null,
+    "point": [
+     1442,
+     59.0,
+     62.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94223,
+    "item": "Silver Skeleton Key",
+    "itemId": 15869,
+    "count": 1,
+    "name": "Craftsman's Writ: Silver Skeleton Key",
+    "rank": "Journeyman",
+    "profession": "Blacksmithing",
+    "writItem": 264023,
+    "customer": null,
+    "customerName": "Battered Trunk",
+    "customerObject": 642320,
+    "point": [
+     1431,
+     26.1,
+     36.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94275,
+    "item": "Solid Sharpening Stone",
+    "itemId": 7964,
+    "count": 1,
+    "name": "Craftsman's Writ: Solid Sharpening Stone",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264075,
+    "customer": 14624,
+    "customerName": "Master Smith Burninate",
+    "customerObject": null,
+    "point": [
+     1427,
+     38.6,
+     28.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94268,
+    "item": "Steel Plate Helm",
+    "itemId": 7922,
+    "count": 1,
+    "name": "Craftsman's Writ: Steel Plate Helm",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264068,
+    "customer": 257429,
+    "customerName": "Furious Shadowforge Digger",
+    "customerObject": null,
+    "point": [
+     1418,
+     44.4,
+     11.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94270,
+    "item": "Steel Weapon Chain",
+    "itemId": 6041,
+    "count": 1,
+    "name": "Craftsman's Writ: Steel Weapon Chain",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264070,
+    "customer": 270919,
+    "customerName": "Ugbert",
+    "customerObject": null,
+    "point": [
+     1445,
+     40.8,
+     28.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94277,
+    "item": "Truesilver Rod",
+    "itemId": 11144,
+    "count": 1,
+    "name": "Craftsman's Writ: Truesilver Rod",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264077,
+    "customer": 7408,
+    "customerName": "Spigot Operator Luglunket",
+    "customerObject": null,
+    "point": [
+     1446,
+     52.4,
+     28.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94276,
+    "item": "Wicked Mithril Blade",
+    "itemId": 7943,
+    "count": 1,
+    "name": "Craftsman's Writ: Wicked Mithril Blade",
+    "rank": "Expert",
+    "profession": "Blacksmithing",
+    "writItem": 264076,
+    "customer": 262306,
+    "customerName": "Mukomonji",
+    "customerObject": null,
+    "point": [
+     1435,
+     62.2,
+     52.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94281,
+    "item": "Advanced Target Dummy",
+    "itemId": 4392,
+    "count": 1,
+    "name": "Craftsman's Writ: Advanced Target Dummy",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264081,
+    "customer": 11438,
+    "customerName": "Bibbly F'utzbuckle",
+    "customerObject": null,
+    "point": [
+     1443,
+     62.2,
+     38.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94236,
+    "item": "Big Bronze Bomb",
+    "itemId": 4380,
+    "count": 1,
+    "name": "Craftsman's Writ: Big Bronze Bomb",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264036,
+    "customer": 4706,
+    "customerName": "Razzeric",
+    "customerObject": null,
+    "point": [
+     1441,
+     80.2,
+     76.0
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94284,
+    "item": "Catseye Ultra Goggles",
+    "itemId": 10501,
+    "count": 1,
+    "name": "Craftsman's Writ: Catseye Ultra Goggles",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264084,
+    "customer": 262143,
+    "customerName": "Scout Raroul",
+    "customerObject": null,
+    "point": [
+     1444,
+     72.4,
+     52.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94237,
+    "item": "Crafted Solid Shot",
+    "itemId": 8069,
+    "count": 200,
+    "name": "Craftsman's Writ: Crafted Solid Shot",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264037,
+    "customer": 8305,
+    "customerName": "Kixxle <Potions & Herbs>",
+    "customerObject": null,
+    "point": [
+     1437,
+     50.2,
+     37.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94282,
+    "item": "Craftsman's Monocle",
+    "itemId": 4393,
+    "count": 1,
+    "name": "Craftsman's Writ: Craftsman's Monocle",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264082,
+    "customer": 262072,
+    "customerName": "The Ravenous",
+    "customerObject": null,
+    "point": [
+     1445,
+     54.0,
+     56.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94291,
+    "item": "Dark Iron Bomb",
+    "itemId": 16005,
+    "count": 1,
+    "name": "Craftsman's Writ: Dark Iron Bomb",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264091,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94230,
+    "item": "Explosive Sheep",
+    "itemId": 4384,
+    "count": 1,
+    "name": "Craftsman's Writ: Explosive Sheep",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264030,
+    "customer": 257304,
+    "customerName": "Alyce",
+    "customerObject": null,
+    "point": [
+     1417,
+     34.0,
+     23.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94339,
+    "item": "Field Repair Bot 74A",
+    "itemId": 18232,
+    "count": 1,
+    "name": "Craftsman's Writ: Field Repair Bot 74A",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264139,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94287,
+    "item": "Fire Goggles",
+    "itemId": 10500,
+    "count": 1,
+    "name": "Craftsman's Writ: Fire Goggles",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264087,
+    "customer": 262294,
+    "customerName": "Durganon",
+    "customerObject": null,
+    "point": [
+     1427,
+     41.0,
+     58.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94286,
+    "item": "Flash Bomb",
+    "itemId": 4852,
+    "count": 1,
+    "name": "Craftsman's Writ: Flash Bomb",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264086,
+    "customer": 262284,
+    "customerName": "Spek",
+    "customerObject": null,
+    "point": [
+     2548,
+     76.8,
+     54.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94337,
+    "item": "Gnomish Alarm-O-Bot",
+    "itemId": 18645,
+    "count": 1,
+    "name": "Craftsman's Writ: Gnomish Alarm-O-Bot",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264137,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94235,
+    "item": "Gnomish Universal Remote",
+    "itemId": 7506,
+    "count": 1,
+    "name": "Craftsman's Writ: Gnomish Universal Remote",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264035,
+    "customer": 7853,
+    "customerName": "Scooty <Chief Engineer>",
+    "customerObject": null,
+    "point": [
+     1434,
+     27.4,
+     77.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94338,
+    "item": "Goblin Jumper Cables XL",
+    "itemId": 18587,
+    "count": 1,
+    "name": "Craftsman's Writ: Goblin Jumper Cables XL",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264138,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94283,
+    "item": "Goblin Land Mine",
+    "itemId": 4395,
+    "count": 1,
+    "name": "Craftsman's Writ: Goblin Land Mine",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264083,
+    "customer": 11019,
+    "customerName": "Jessir Moonbow",
+    "customerObject": null,
+    "point": [
+     1448,
+     51.2,
+     82.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94335,
+    "item": "Green Lens",
+    "itemId": 10504,
+    "count": 1,
+    "name": "Craftsman's Writ: Green Lens",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264135,
+    "customer": 7363,
+    "customerName": "Kum'isha the Collector",
+    "customerObject": null,
+    "point": [
+     1419,
+     51.8,
+     35.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94289,
+    "item": "Gyromatic Micro-Adjustor",
+    "itemId": 10498,
+    "count": 1,
+    "name": "Craftsman's Writ: Gyromatic Micro-Adjuster",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264089,
+    "customer": 14743,
+    "customerName": "Jhordy Lapforge",
+    "customerObject": null,
+    "point": [
+     1446,
+     52.2,
+     26.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94336,
+    "item": "Lifelike Mechanical Toad",
+    "itemId": 15996,
+    "count": 1,
+    "name": "Craftsman's Writ: Lifelike Mechanical Toad",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264136,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94334,
+    "item": "Masterwork Target Dummy",
+    "itemId": 16023,
+    "count": 1,
+    "name": "Craftsman's Writ: Masterwork Target Dummy",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264134,
+    "customer": 11705,
+    "customerName": "Rayan Dawnrisen",
+    "customerObject": null,
+    "point": [
+     1447,
+     30.0,
+     40.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94280,
+    "item": "Mechanical Dragonling",
+    "itemId": 4396,
+    "count": 1,
+    "name": "Craftsman's Writ: Mechanical Dragonling",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264080,
+    "customer": 257437,
+    "customerName": "Garyanne Fleezlebop",
+    "customerObject": null,
+    "point": [
+     1418,
+     67.6,
+     51.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94290,
+    "item": "Mechanical Repair Kit",
+    "itemId": 11590,
+    "count": 1,
+    "name": "Craftsman's Writ: Mechanical Repair Kit",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264090,
+    "customer": 5634,
+    "customerName": "Rhapsody Shindigger",
+    "customerObject": null,
+    "point": [
+     1425,
+     26.8,
+     48.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94232,
+    "item": "Minor Recombobulator",
+    "itemId": 4381,
+    "count": 1,
+    "name": "Craftsman's Writ: Minor Recombobulator",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264032,
+    "customer": 3134,
+    "customerName": "Kzixx <Rare Goods>",
+    "customerObject": null,
+    "point": [
+     1431,
+     81.4,
+     19.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94288,
+    "item": "Mithril Frag Bomb",
+    "itemId": 10514,
+    "count": 1,
+    "name": "Craftsman's Writ: Mithril Frag Bomb",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264088,
+    "customer": 262379,
+    "customerName": "Bullets Bigblast",
+    "customerObject": null,
+    "point": [
+     1435,
+     70.0,
+     41.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94231,
+    "item": "Moonsight Rifle",
+    "itemId": 4383,
+    "count": 1,
+    "name": "Craftsman's Writ: Moonsight Rifle",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264031,
+    "customer": 257317,
+    "customerName": "Grembly",
+    "customerObject": null,
+    "point": [
+     1440,
+     82.2,
+     50.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94229,
+    "item": "Ornate Spyglass",
+    "itemId": 5507,
+    "count": 1,
+    "name": "Craftsman's Writ: Ornate Spyglass",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264029,
+    "customer": 257282,
+    "customerName": "Alan Sneeks",
+    "customerObject": null,
+    "point": [
+     1416,
+     30.4,
+     61.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94233,
+    "item": "Practice Lock",
+    "itemId": 6712,
+    "count": 1,
+    "name": "Craftsman's Writ: Practice Lock",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264033,
+    "customer": 261932,
+    "customerName": "Gorgrash <Escaped Durnholde Prisoner>",
+    "customerObject": null,
+    "point": [
+     1424,
+     80.0,
+     48.2
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94234,
+    "item": "Shadow Goggles",
+    "itemId": 4373,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadow Goggles",
+    "rank": "Journeyman",
+    "profession": "Engineering",
+    "writItem": 264034,
+    "customer": 4201,
+    "customerName": "Ziz Fizziks",
+    "customerObject": null,
+    "point": [
+     1442,
+     59.0,
+     62.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94341,
+    "item": "Sniper Scope",
+    "itemId": 10548,
+    "count": 1,
+    "name": "Craftsman's Writ: Sniper Scope",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264141,
+    "customer": 262033,
+    "customerName": "Suspicious Adventurer",
+    "customerObject": null,
+    "point": [
+     1422,
+     65.4,
+     76.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94342,
+    "item": "Tranquil Mechanical Yeti",
+    "itemId": 21277,
+    "count": 1,
+    "name": "Craftsman's Writ: Tranquil Mechanical Yeti",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264142,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94340,
+    "item": "Truesilver Transformer",
+    "itemId": 18631,
+    "count": 1,
+    "name": "Craftsman's Writ: Truesilver Transformer",
+    "rank": "Artisan",
+    "profession": "Engineering",
+    "writItem": 264140,
+    "customer": 15175,
+    "customerName": "Khur Hornstriker <Reagent Vendor>",
+    "customerObject": null,
+    "point": [
+     1451,
+     48.8,
+     37.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94285,
+    "item": "Unstable Trigger",
+    "itemId": 10560,
+    "count": 1,
+    "name": "Craftsman's Writ: Unstable Trigger",
+    "rank": "Expert",
+    "profession": "Engineering",
+    "writItem": 264085,
+    "customer": 12029,
+    "customerName": "Narianna",
+    "customerObject": null,
+    "point": [
+     1450,
+     53.2,
+     42.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94245,
+    "item": "Barbaric Gloves",
+    "itemId": 4254,
+    "count": 1,
+    "name": "Craftsman's Writ: Barbaric Gloves",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264045,
+    "customer": 4496,
+    "customerName": "Goblin Pit Boss",
+    "customerObject": null,
+    "point": [
+     1441,
+     79.8,
+     76.4
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94300,
+    "item": "Big Voodoo Mask",
+    "itemId": 8201,
+    "count": 1,
+    "name": "Craftsman's Writ: Big Voodoo Mask",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264100,
+    "customer": 262306,
+    "customerName": "Mukomonji",
+    "customerObject": null,
+    "point": [
+     1435,
+     62.2,
+     52.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94301,
+    "item": "Big Voodoo Robe",
+    "itemId": 8200,
+    "count": 1,
+    "name": "Craftsman's Writ: Big Voodoo Robe",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264101,
+    "customer": 8579,
+    "customerName": "Yeh'kinya",
+    "customerObject": null,
+    "point": [
+     1446,
+     67.0,
+     22.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94348,
+    "item": "Chimeric Vest",
+    "itemId": 15075,
+    "count": 1,
+    "name": "Craftsman's Writ: Chimeric Vest",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264148,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94292,
+    "item": "Comfortable Leather Hat",
+    "itemId": 8174,
+    "count": 1,
+    "name": "Craftsman's Writ: Comfortable Leather Hat",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264092,
+    "customer": 2888,
+    "customerName": "Garek",
+    "customerObject": null,
+    "point": [
+     1418,
+     61.8,
+     54.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94244,
+    "item": "Dark Leather Shoulders",
+    "itemId": 4252,
+    "count": 1,
+    "name": "Craftsman's Writ: Dark Leather Shoulders",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264044,
+    "customer": 2663,
+    "customerName": "Narkk <Pirate Supplies>",
+    "customerObject": null,
+    "point": [
+     1434,
+     28.2,
+     74.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94241,
+    "item": "Dark Leather Tunic",
+    "itemId": 2317,
+    "count": 1,
+    "name": "Craftsman's Writ: Dark Leather Tunic",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264041,
+    "customer": 3134,
+    "customerName": "Kzixx <Rare Goods>",
+    "customerObject": null,
+    "point": [
+     1431,
+     81.4,
+     19.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94294,
+    "item": "Dusky Bracers",
+    "itemId": 7378,
+    "count": 1,
+    "name": "Craftsman's Writ: Dusky Bracers",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264094,
+    "customer": 262072,
+    "customerName": "The Ravenous",
+    "customerObject": null,
+    "point": [
+     1445,
+     54.0,
+     56.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94239,
+    "item": "Fine Leather Pants",
+    "itemId": 5958,
+    "count": 1,
+    "name": "Craftsman's Writ: Fine Leather Pants",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264039,
+    "customer": 257304,
+    "customerName": "Alyce",
+    "customerObject": null,
+    "point": [
+     1417,
+     34.0,
+     23.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94351,
+    "item": "Frostsaber Boots",
+    "itemId": 15071,
+    "count": 1,
+    "name": "Craftsman's Writ: Frostsaber Boots",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264151,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94293,
+    "item": "Guardian Cloak",
+    "itemId": 5965,
+    "count": 1,
+    "name": "Craftsman's Writ: Guardian Cloak",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264093,
+    "customer": 11863,
+    "customerName": "Azore Aldamort",
+    "customerObject": null,
+    "point": [
+     1443,
+     38.8,
+     27.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94238,
+    "item": "Heavy Leather Ball",
+    "itemId": 18662,
+    "count": 1,
+    "name": "Craftsman's Writ: Heavy Leather Ball",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264038,
+    "customer": 257281,
+    "customerName": "Sos'mol <Crushridge Runt>",
+    "customerObject": null,
+    "point": [
+     1416,
+     38.4,
+     61.2
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94243,
+    "item": "Heavy Quiver",
+    "itemId": 7371,
+    "count": 1,
+    "name": "Craftsman's Writ: Heavy Quiver",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264043,
+    "customer": 4201,
+    "customerName": "Ziz Fizziks",
+    "customerObject": null,
+    "point": [
+     1442,
+     59.0,
+     62.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94349,
+    "item": "Heavy Scorpid Helm",
+    "itemId": 15080,
+    "count": 1,
+    "name": "Craftsman's Writ: Heavy Scorpid Helm",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264149,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94240,
+    "item": "Herbalist's Gloves",
+    "itemId": 7349,
+    "count": 1,
+    "name": "Craftsman's Writ: Herbalist's Gloves",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264040,
+    "customer": 257322,
+    "customerName": "Murache",
+    "customerObject": null,
+    "point": [
+     1440,
+     64.6,
+     80.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94299,
+    "item": "Nightscape Shoulders",
+    "itemId": 8192,
+    "count": 1,
+    "name": "Craftsman's Writ: Nightscape Shoulders",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264099,
+    "customer": 14628,
+    "customerName": "Evonice Sootsmoker",
+    "customerObject": null,
+    "point": [
+     1427,
+     38.4,
+     27.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94242,
+    "item": "Pilferer's Gloves",
+    "itemId": 7358,
+    "count": 1,
+    "name": "Craftsman's Writ: Pilferer's Gloves",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264042,
+    "customer": 3536,
+    "customerName": "Kris Legace <Freewheeling Tradeswoman>",
+    "customerObject": null,
+    "point": [
+     1424,
+     80.0,
+     39.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94297,
+    "item": "Quickdraw Quiver",
+    "itemId": 8217,
+    "count": 1,
+    "name": "Craftsman's Writ: Quickdraw Quiver",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264097,
+    "customer": 12029,
+    "customerName": "Narianna",
+    "customerObject": null,
+    "point": [
+     1450,
+     53.2,
+     42.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94246,
+    "item": "Red Whelp Gloves",
+    "itemId": 7284,
+    "count": 1,
+    "name": "Craftsman's Writ: Red Whelp Gloves",
+    "rank": "Journeyman",
+    "profession": "Leatherworking",
+    "writItem": 264046,
+    "customer": 8305,
+    "customerName": "Kixxle <Potions & Herbs>",
+    "customerObject": null,
+    "point": [
+     1437,
+     50.2,
+     37.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94350,
+    "item": "Runic Leather Bracers",
+    "itemId": 15092,
+    "count": 1,
+    "name": "Craftsman's Writ: Runic Leather Bracers",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264150,
+    "customer": 262016,
+    "customerName": "Fallen Adventurer",
+    "customerObject": null,
+    "point": [
+     1422,
+     38.0,
+     72.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94346,
+    "item": "Runic Leather Headband",
+    "itemId": 15094,
+    "count": 1,
+    "name": "Craftsman's Writ: Runic Leather Headband",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264146,
+    "customer": 257743,
+    "customerName": "Hastings <The Caretaker>",
+    "customerObject": null,
+    "point": [
+     1430,
+     47.0,
+     75.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94298,
+    "item": "Swift Boots",
+    "itemId": 7391,
+    "count": 1,
+    "name": "Craftsman's Writ: Swift Boots",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264098,
+    "customer": 262284,
+    "customerName": "Spek",
+    "customerObject": null,
+    "point": [
+     2548,
+     76.8,
+     54.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94303,
+    "item": "Thick Leather Ammo Pouch",
+    "itemId": 8218,
+    "count": 1,
+    "name": "Craftsman's Writ: Thick Leather Ammo Pouch",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264103,
+    "customer": 12959,
+    "customerName": "Nergal",
+    "customerObject": null,
+    "point": [
+     1449,
+     43.2,
+     7.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94302,
+    "item": "Turtle Scale Breastplate",
+    "itemId": 8189,
+    "count": 1,
+    "name": "Craftsman's Writ: Turtle Scale Breastplate",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264102,
+    "customer": 262388,
+    "customerName": "Juo",
+    "customerObject": null,
+    "point": [
+     1425,
+     80.0,
+     55.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94345,
+    "item": "Volcanic Breastplate",
+    "itemId": 15053,
+    "count": 1,
+    "name": "Craftsman's Writ: Volcanic Breastplate",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264145,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94347,
+    "item": "Wicked Leather Bracers",
+    "itemId": 15084,
+    "count": 1,
+    "name": "Craftsman's Writ: Wicked Leather Bracers",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264147,
+    "customer": 11536,
+    "customerName": "Quartermaster Miranda Breechlock <The Argent Dawn>",
+    "customerObject": null,
+    "point": [
+     1423,
+     81.4,
+     60.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94343,
+    "item": "Wicked Leather Pants",
+    "itemId": 15087,
+    "count": 1,
+    "name": "Craftsman's Writ: Wicked Leather Pants",
+    "rank": "Artisan",
+    "profession": "Leatherworking",
+    "writItem": 264143,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94295,
+    "item": "Wild Leather Helmet",
+    "itemId": 8214,
+    "count": 1,
+    "name": "Craftsman's Writ: Wild Leather Helmet",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264095,
+    "customer": 10924,
+    "customerName": "Ivy Leafrunner",
+    "customerObject": null,
+    "point": [
+     1448,
+     50.8,
+     81.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94296,
+    "item": "Wild Leather Shoulders",
+    "itemId": 8210,
+    "count": 1,
+    "name": "Craftsman's Writ: Wild Leather Shoulders",
+    "rank": "Expert",
+    "profession": "Leatherworking",
+    "writItem": 264096,
+    "customer": 262143,
+    "customerName": "Scout Raroul",
+    "customerObject": null,
+    "point": [
+     1444,
+     72.4,
+     52.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94249,
+    "item": "Azure Silk Hood",
+    "itemId": 7048,
+    "count": 1,
+    "name": "Craftsman's Writ: Azure Silk Hood",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264049,
+    "customer": 257316,
+    "customerName": "Cowardly Peon <Self-Proclaimed Brave Peon>",
+    "customerObject": null,
+    "point": [
+     1440,
+     78.4,
+     68.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94310,
+    "item": "Black Mageweave Vest",
+    "itemId": 9998,
+    "count": 1,
+    "name": "Craftsman's Writ: Black Mageweave Vest",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264110,
+    "customer": 262284,
+    "customerName": "Spek",
+    "customerObject": null,
+    "point": [
+     2548,
+     76.8,
+     54.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94248,
+    "item": "Blue Overalls",
+    "itemId": 6263,
+    "count": 1,
+    "name": "Craftsman's Writ: Blue Overalls",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264048,
+    "customer": 257304,
+    "customerName": "Alyce",
+    "customerObject": null,
+    "point": [
+     1417,
+     34.0,
+     23.2
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94357,
+    "item": "Cenarion Herb Bag",
+    "itemId": 22251,
+    "count": 1,
+    "name": "Craftsman's Writ: Cenarion Herb Bag",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264157,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94314,
+    "item": "Cindercloth Robe",
+    "itemId": 10042,
+    "count": 1,
+    "name": "Craftsman's Writ: Cindercloth Robe",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264114,
+    "customer": 5598,
+    "customerName": "Atal'ai Exile",
+    "customerObject": null,
+    "point": [
+     1425,
+     33.6,
+     75.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94253,
+    "item": "Colorful Kilt",
+    "itemId": 10048,
+    "count": 1,
+    "name": "Craftsman's Writ: Colorful Kilt",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264053,
+    "customer": 261961,
+    "customerName": "Hekshi <Zandalar Infiltrator>",
+    "customerObject": null,
+    "point": [
+     1434,
+     50.4,
+     19.2
+    ],
+    "faction": "Horde",
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94306,
+    "item": "Crimson Silk Robe",
+    "itemId": 7063,
+    "count": 1,
+    "name": "Craftsman's Writ: Crimson Silk Robe",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264106,
+    "customer": 6546,
+    "customerName": "Tabetha",
+    "customerObject": null,
+    "point": [
+     1445,
+     46.0,
+     57.0
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94315,
+    "item": "Earthen Silk Belt",
+    "itemId": 7061,
+    "count": 1,
+    "name": "Craftsman's Writ: Earthen Silk Belt",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264115,
+    "customer": 9273,
+    "customerName": "Petra Grossen",
+    "customerObject": null,
+    "point": [
+     1449,
+     43.6,
+     7.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94308,
+    "item": "Enchanted Mageweave Pouch",
+    "itemId": 22246,
+    "count": 1,
+    "name": "Craftsman's Writ: Enchanted Mageweave Pouch",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264108,
+    "customer": 14470,
+    "customerName": "Impsy",
+    "customerObject": null,
+    "point": [
+     1448,
+     41.4,
+     44.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94356,
+    "item": "Felcloth Boots",
+    "itemId": 14108,
+    "count": 1,
+    "name": "Craftsman's Writ: Felcloth Boots",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264156,
+    "customer": 11140,
+    "customerName": "Egan",
+    "customerObject": null,
+    "point": [
+     1423,
+     11.4,
+     26.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94359,
+    "item": "Ghostweave Vest",
+    "itemId": 14141,
+    "count": 1,
+    "name": "Craftsman's Writ: Ghostweave Vest",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264159,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94344,
+    "item": "Gordok Ogre Suit",
+    "itemId": 18258,
+    "count": 1,
+    "name": "Craftsman's Writ: Gordok Ogre Suit",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264144,
+    "customer": null,
+    "customerName": null,
+    "customerObject": null,
+    "point": null,
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94254,
+    "item": "Greater Adept's Robe",
+    "itemId": 6264,
+    "count": 1,
+    "name": "Craftsman's Writ: Greater Adept's Robe",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264054,
+    "customer": 6548,
+    "customerName": "Magus Tirth",
+    "customerObject": null,
+    "point": [
+     1441,
+     78.2,
+     75.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94247,
+    "item": "Lesser Wizard's Robe",
+    "itemId": 5766,
+    "count": 1,
+    "name": "Craftsman's Writ: Lesser Wizard's Robe",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264047,
+    "customer": 257282,
+    "customerName": "Alan Sneeks",
+    "customerObject": null,
+    "point": [
+     1416,
+     30.4,
+     61.2
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94304,
+    "item": "Mageweave Bag",
+    "itemId": 10050,
+    "count": 1,
+    "name": "Craftsman's Writ: Mageweave Bag",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264104,
+    "customer": 2817,
+    "customerName": "Rigglefuzz",
+    "customerObject": null,
+    "point": [
+     1418,
+     42.4,
+     52.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94312,
+    "item": "Orange Martial Shirt",
+    "itemId": 10052,
+    "count": 1,
+    "name": "Craftsman's Writ: Orange Martial Shirt",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264112,
+    "customer": 262379,
+    "customerName": "Bullets Bigblast",
+    "customerObject": null,
+    "point": [
+     1435,
+     70.0,
+     41.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94251,
+    "item": "Phoenix Pants",
+    "itemId": 4317,
+    "count": 1,
+    "name": "Craftsman's Writ: Phoenix Pants",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264051,
+    "customer": 6176,
+    "customerName": "Bath'rah the Windwatcher",
+    "customerObject": null,
+    "point": [
+     1416,
+     80.2,
+     62.6
+    ],
+    "faction": "Horde",
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94311,
+    "item": "Red Mageweave Pants",
+    "itemId": 10009,
+    "count": 1,
+    "name": "Craftsman's Writ: Red Mageweave Pants",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264111,
+    "customer": 14634,
+    "customerName": "Lookout Captain Lolo Longstriker",
+    "customerObject": null,
+    "point": [
+     1427,
+     37.6,
+     26.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94252,
+    "item": "Red Woolen Boots",
+    "itemId": 4313,
+    "count": 1,
+    "name": "Craftsman's Writ: Red Woolen Boots",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264052,
+    "customer": 4201,
+    "customerName": "Ziz Fizziks",
+    "customerObject": null,
+    "point": [
+     1442,
+     59.0,
+     62.4
+    ],
+    "faction": "Alliance",
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94353,
+    "item": "Runecloth Bag",
+    "itemId": 14046,
+    "count": 1,
+    "name": "Craftsman's Writ: Runecloth Bag",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264153,
+    "customer": 7363,
+    "customerName": "Kum'isha the Collector",
+    "customerObject": null,
+    "point": [
+     1419,
+     51.8,
+     35.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94354,
+    "item": "Runecloth Boots",
+    "itemId": 13864,
+    "count": 1,
+    "name": "Craftsman's Writ: Runecloth Boots",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264154,
+    "customer": 14437,
+    "customerName": "Gorzeeki Wildeyes",
+    "customerObject": null,
+    "point": [
+     1428,
+     12.4,
+     31.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94305,
+    "item": "Shadoweave Gloves",
+    "itemId": 10023,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadoweave Gloves",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264105,
+    "customer": 13656,
+    "customerName": "Willow",
+    "customerObject": null,
+    "point": [
+     1443,
+     62.2,
+     39.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94358,
+    "item": "Shadoweave Mask",
+    "itemId": 10025,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadoweave Mask",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264158,
+    "customer": 15194,
+    "customerName": "Hermit Ortell",
+    "customerObject": null,
+    "point": [
+     1451,
+     67.0,
+     69.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94307,
+    "item": "Shadoweave Robe",
+    "itemId": 10004,
+    "count": 1,
+    "name": "Craftsman's Writ: Shadoweave Robe",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264107,
+    "customer": 9116,
+    "customerName": "Eridan Bluewind",
+    "customerObject": null,
+    "point": [
+     1448,
+     51.2,
+     81.6
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94250,
+    "item": "Small Silk Pack",
+    "itemId": 4245,
+    "count": 1,
+    "name": "Craftsman's Writ: Small Silk Pack",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264050,
+    "customer": 3134,
+    "customerName": "Kzixx <Rare Goods>",
+    "customerObject": null,
+    "point": [
+     1431,
+     81.4,
+     19.8
+    ],
+    "faction": null,
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94360,
+    "item": "Soul Pouch",
+    "itemId": 21340,
+    "count": 1,
+    "name": "Craftsman's Writ: Soul Pouch",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264160,
+    "customer": 262044,
+    "customerName": "Zelizax",
+    "customerObject": null,
+    "point": [
+     1452,
+     57.6,
+     88.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94255,
+    "item": "Spider Silk Slippers",
+    "itemId": 4321,
+    "count": 1,
+    "name": "Craftsman's Writ: Spider Silk Slippers",
+    "rank": "Journeyman",
+    "profession": "Tailoring",
+    "writItem": 264055,
+    "customer": 8305,
+    "customerName": "Kixxle <Potions & Herbs>",
+    "customerObject": null,
+    "point": [
+     1437,
+     50.2,
+     37.8
+    ],
+    "faction": "Horde",
+    "coinPouch": true,
+    "daily": true
+   },
+   {
+    "id": 94309,
+    "item": "Star Belt",
+    "itemId": 4329,
+    "count": 1,
+    "name": "Craftsman's Writ: Star Belt",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264109,
+    "customer": 11795,
+    "customerName": "Mylentha Riverbend",
+    "customerObject": null,
+    "point": [
+     1450,
+     51.8,
+     32.8
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94355,
+    "item": "Tuxedo Jacket",
+    "itemId": 10036,
+    "count": 1,
+    "name": "Craftsman's Writ: Tuxedo Jacket",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264155,
+    "customer": 257743,
+    "customerName": "Hastings <The Caretaker>",
+    "customerObject": null,
+    "point": [
+     1430,
+     47.0,
+     75.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94313,
+    "item": "White Bandit Mask",
+    "itemId": 10008,
+    "count": 1,
+    "name": "Craftsman's Writ: White Bandit Mask",
+    "rank": "Expert",
+    "profession": "Tailoring",
+    "writItem": 264113,
+    "customer": 6568,
+    "customerName": "Vizzklick",
+    "customerObject": null,
+    "point": [
+     1446,
+     51.0,
+     27.4
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   },
+   {
+    "id": 94352,
+    "item": "Wizardweave Turban",
+    "itemId": 14130,
+    "count": 1,
+    "name": "Craftsman's Writ: Wizardweave Turban",
+    "rank": "Artisan",
+    "profession": "Tailoring",
+    "writItem": 264152,
+    "customer": 11707,
+    "customerName": "Joy Ar'nareth",
+    "customerObject": null,
+    "point": [
+     1447,
+     30.0,
+     40.2
+    ],
+    "faction": null,
+    "coinPouch": false,
+    "daily": true
+   }
+  ],
+  "sealedWrits": {
+   "262887": "Sealed Apprentice's Writ",
+   "262888": "Sealed Journeyman's Writ",
+   "262889": "Sealed Expert's Writ",
+   "262890": "Sealed Artisan's Writ"
+  }
+ },
+ "library": {
+  "librarians": {
+   "Alliance": {
+    "npc": 211033,
+    "name": "Garion Wendell <Librarian>",
+    "point": [
+     1453,
+     49.0,
+     86.4
+    ]
+   },
+   "Horde": {
+    "npc": 211022,
+    "name": "Owen Thadd <Librarian>",
+    "point": [
+     1458,
+     73.6,
+     33.0
+    ]
+   }
+  },
+  "milestones": [
+   {
+    "id": 78150,
+    "name": "Friend of the Library",
+    "booksNeeded": 10,
+    "minLevel": null,
+    "rewards": [
+     "Scholarly Pendant",
+     "Erudite's Amulet"
+    ]
+   },
+   {
+    "id": 79536,
+    "name": "Greater Friend of the Library (1/3)",
+    "booksNeeded": 20,
+    "minLevel": 20,
+    "rewards": [
+     "Field Researcher's Loop",
+     "Philanthropist's Ring"
+    ]
+   },
+   {
+    "id": 82208,
+    "name": "Greater Friend of the Library (2/3)",
+    "booksNeeded": 25,
+    "minLevel": 30,
+    "rewards": [
+     "Truthseeker's Bow",
+     "Crest of Elucidation",
+     "Researcher's Night Light"
+    ]
+   },
+   {
+    "id": 84394,
+    "name": "Greater Friend of the Library (3/3)",
+    "booksNeeded": 35,
+    "minLevel": 50,
+    "rewards": [
+     "Antique Bulwark",
+     "Artifact Seeker's Pendant",
+     "Museum Keeper's Chain"
+    ]
+   }
+  ],
+  "books": [
+   {
+    "id": 81955,
+    "name": "A Mind of Metal",
+    "item": 220352,
+    "faction": null,
+    "zones": [
+     1427
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441253,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/searing gorge.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1427,
+        37.8,
+        49.3
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "A Mind of Metal"
+   },
+   {
+    "id": 84398,
+    "name": "A Study of the Light",
+    "item": 228135,
+    "faction": null,
+    "zones": [
+     1423
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463207,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/eastern plaguelands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1423,
+        71.8,
+        48.3
+       ],
+       [
+        1423,
+        81.7,
+        57.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "A Study of the Light"
+   },
+   {
+    "id": 79949,
+    "name": "A Web of Lies: Debunking Myths and Legends",
+    "item": 215816,
+    "faction": null,
+    "zones": [
+     1417
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423897,
+      "name": "Scrolls",
+      "file": "zones/eastern kingdoms/arathi highlands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1417,
+        73.6,
+        65.2
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "A Web of Lies: Debunking Myths and Legends"
+   },
+   {
+    "id": 78145,
+    "name": "Arcanic Systems Manual",
+    "item": 209847,
+    "faction": null,
+    "zones": [
+     1413
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409700,
+      "name": "Manual",
+      "file": "zones/kalimdor/the barrens.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1413,
+        56.3,
+        8.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Arcanic Systems Manual"
+   },
+   {
+    "id": 79091,
+    "name": "Archmage Antonidas: The Unabridged Autobiography",
+    "item": 203754,
+    "faction": "Alliance",
+    "zones": [
+     1455
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 386691,
+      "name": "Library Book",
+      "file": "zones/eastern kingdoms/1 - ironforge.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1455,
+        75.7,
+        10.5
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "Archmage Antonidas: The Unabridged Autobiography"
+   },
+   {
+    "id": 79092,
+    "name": "Archmage Theocritus's Research Journal",
+    "item": 203755,
+    "faction": "Alliance",
+    "zones": [
+     1429
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 386759,
+      "name": "Library Book",
+      "file": "zones/eastern kingdoms/elwynn forest.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1429,
+        65.4,
+        70.1
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "Archmage Theocritus' Research Journal"
+   },
+   {
+    "id": 79096,
+    "name": "Ataeric: On Arcane Curiosities",
+    "item": 210177,
+    "faction": "Horde",
+    "zones": [
+     1421
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 410299,
+      "name": "Arcane Secrets",
+      "file": "zones/eastern kingdoms/silverpine forest.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1421,
+        43.4,
+        41.2
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "Ataeric: On Arcane Curiosities"
+   },
+   {
+    "id": 79535,
+    "name": "Basilisks: Should Petrification be Feared?",
+    "item": 213165,
+    "faction": null,
+    "zones": [
+     1434
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 421526,
+      "name": "Research Notes",
+      "file": "zones/eastern kingdoms/stranglethorn vale.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1434,
+        41.4,
+        50.9
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Basilisks: Should Petrification be Feared?"
+   },
+   {
+    "id": 79097,
+    "name": "Baxtan: On Destructive Magics",
+    "item": 208800,
+    "faction": null,
+    "zones": [
+     1413
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 407566,
+      "name": "Goblin Tome",
+      "file": "zones/kalimdor/the barrens.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1413,
+        62.7,
+        36.3
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "Baxtan: On Destructive Magics"
+   },
+   {
+    "id": 78142,
+    "name": "Bewitchments and Glamours",
+    "item": 209845,
+    "faction": null,
+    "zones": [
+     1436
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409562,
+      "name": "Spellbook",
+      "file": "zones/eastern kingdoms/westfall.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1436,
+        45.4,
+        70.4
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Bewitchments and Glamours"
+   },
+   {
+    "id": 81956,
+    "name": "Conjurer's Codex",
+    "item": 220353,
+    "faction": null,
+    "zones": [
+     1419
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441254,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/blasted lands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1419,
+        55.4,
+        32.2
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Conjurer's Codex"
+   },
+   {
+    "id": 78147,
+    "name": "Crimes Against Anatomy",
+    "item": 209849,
+    "faction": null,
+    "zones": [
+     1431
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409735,
+      "name": "Spellbook",
+      "file": "zones/eastern kingdoms/duskwood.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1431,
+        16.4,
+        28.4
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Crimes Against Anatomy"
+   },
+   {
+    "id": 79948,
+    "name": "Defensive Magics 101",
+    "item": 215815,
+    "faction": null,
+    "zones": [
+     1416
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423896,
+      "name": "Manual",
+      "file": "zones/eastern kingdoms/alterac mountains.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1416,
+        48.4,
+        57.7
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Defensive Magics 101"
+   },
+   {
+    "id": 79950,
+    "name": "Demons and You",
+    "item": 215817,
+    "faction": null,
+    "zones": [
+     1443
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423898,
+      "name": "Mysterious Book",
+      "file": "zones/kalimdor/desolace.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1443,
+        55.1,
+        26.2
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Demons and You"
+   },
+   {
+    "id": 81952,
+    "name": "Everyday Etiquette",
+    "item": 220348,
+    "faction": null,
+    "zones": [
+     1447
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441250,
+      "name": "Book",
+      "file": "zones/kalimdor/azshara.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1447,
+        20.8,
+        62.0
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Everyday Etiquette"
+   },
+   {
+    "id": 78149,
+    "name": "Fury of the Land",
+    "item": 209851,
+    "faction": null,
+    "zones": [
+     1442
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409711,
+      "name": "Scrolls",
+      "file": "zones/kalimdor/stonetalon mountains.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1442,
+        74.4,
+        85.7
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Fury of the Land"
+   },
+   {
+    "id": 79947,
+    "name": "Geomancy: The Stone-Cold Truth",
+    "item": 215683,
+    "faction": null,
+    "zones": [
+     1441
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423895,
+      "name": "Scrolls",
+      "file": "zones/kalimdor/thousand needles.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1441,
+        34.4,
+        40.1
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Geomancy: The Stone-Cold Truth"
+   },
+   {
+    "id": 78146,
+    "name": "Goaz Scrolls",
+    "item": 209848,
+    "faction": null,
+    "zones": [
+     1437
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409717,
+      "name": "Scrolls",
+      "file": "zones/eastern kingdoms/wetlands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1437,
+        33.6,
+        47.9
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Goaz Scrolls"
+   },
+   {
+    "id": 84399,
+    "name": "Ka-Boom!",
+    "item": 228136,
+    "faction": null,
+    "zones": [
+     1452
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463214,
+      "name": "Book",
+      "file": "zones/kalimdor/winterspring.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1452,
+        60.7,
+        37.7
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Ka-Boom!"
+   },
+   {
+    "id": 81949,
+    "name": "Legends of the Tidesages",
+    "item": 220346,
+    "faction": null,
+    "zones": [
+     1446
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441248,
+      "name": "Book",
+      "file": "zones/kalimdor/tanaris.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1446,
+        72.6,
+        47.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Legends of the Tidesages"
+   },
+   {
+    "id": 84396,
+    "name": "Magma or Lava?",
+    "item": 228133,
+    "faction": null,
+    "zones": [
+     1428
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463206,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/burning steppes.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1428,
+        26.2,
+        22.4
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Magma or Lava?"
+   },
+   {
+    "id": 79951,
+    "name": "Mummies: A Guide to the Unsavory Undead",
+    "item": 215820,
+    "faction": null,
+    "zones": [
+     1418
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423899,
+      "name": "Scrolls",
+      "file": "zones/eastern kingdoms/badlands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1418,
+        56.7,
+        39.9
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Mummies: A Guide to the Unsavory Undead"
+   },
+   {
+    "id": 78124,
+    "name": "Nar'thalas Almanac",
+    "item": 209843,
+    "faction": null,
+    "zones": [
+     1439
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409496,
+      "name": "Scrolls",
+      "file": "zones/kalimdor/darkshore.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1439,
+        59.6,
+        22.2
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Nar'thalas Almanac, Vol. 74"
+   },
+   {
+    "id": 84402,
+    "name": "Necromancy 101",
+    "item": 228141,
+    "faction": null,
+    "zones": [
+     1422
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463211,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/western plaguelands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1422,
+        69.2,
+        72.4
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Necromancy 101"
+   },
+   {
+    "id": 84397,
+    "name": "Northern Kalimdor - A Comprehensive Guide",
+    "item": 228134,
+    "faction": null,
+    "zones": [
+     1448
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463209,
+      "name": "Book",
+      "file": "zones/kalimdor/felwood.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1448,
+        65.2,
+        3.3
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Northern Kalimdor - A Comprehensive Guide"
+   },
+   {
+    "id": 79093,
+    "name": "Rumi of Gnomeregan: The Collected Works",
+    "item": 208860,
+    "faction": "Alliance",
+    "zones": [
+     1436,
+     1432
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 408014,
+      "name": "Gnomish Tome",
+      "file": "zones/eastern kingdoms/loch modan.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1432,
+        35.5,
+        48.3
+       ]
+      ],
+      "raw": []
+     },
+     {
+      "kind": "object",
+      "id": 408014,
+      "name": "Gnomish Tome",
+      "file": "zones/eastern kingdoms/westfall.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1436,
+        52.6,
+        53.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "Rumi of Gnomeregan: The Collected Works"
+   },
+   {
+    "id": 78148,
+    "name": "Runes of the Sorceror-Kings",
+    "item": 209850,
+    "faction": "Alliance",
+    "zones": [
+     1432
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409731,
+      "name": "Scrolls",
+      "file": "zones/eastern kingdoms/loch modan.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1432,
+        77.4,
+        14.0
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Runes of the Sorcerer-Kings"
+   },
+   {
+    "id": 79952,
+    "name": "RwlRwlRwlRwl!",
+    "item": 215822,
+    "faction": null,
+    "zones": [
+     1445
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 423900,
+      "name": "Waterlogged Book",
+      "file": "zones/kalimdor/dustwallow marsh.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1445,
+        57.2,
+        20.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "RwlRwlRwlRwl!"
+   },
+   {
+    "id": 81947,
+    "name": "Sanguine Sorcery",
+    "item": 220345,
+    "faction": null,
+    "zones": [
+     1435
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441247,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/swamp of sorrows.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1435,
+        70.3,
+        51.7
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Sanguine Sorcery"
+   },
+   {
+    "id": 84401,
+    "name": "Scourge: Undead Menace or Misunderstood?",
+    "item": 228140,
+    "faction": null,
+    "zones": [
+     1423
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463212,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/eastern plaguelands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1423,
+        31.2,
+        21.0
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Scourge: Undead Menace or Misunderstood?"
+   },
+   {
+    "id": 78143,
+    "name": "Secrets of the Dreamers",
+    "item": 209846,
+    "faction": null,
+    "zones": [],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409692,
+      "name": "Scrolls",
+      "file": "dungeons & raids/wailing caverns.lua",
+      "dungeon": "Wailing Caverns",
+      "points": [],
+      "raw": [
+       [
+        52.8,
+        54.7,
+        "KALIMDOR"
+       ]
+      ]
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "Secrets of the Dreamers"
+   },
+   {
+    "id": 81953,
+    "name": "Stonewrought Design",
+    "item": 220349,
+    "faction": null,
+    "zones": [
+     1428
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441251,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/burning steppes.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1428,
+        29.1,
+        28.9
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Stonewrought Design"
+   },
+   {
+    "id": 79095,
+    "name": "The Apothecary's Metaphysical Primer",
+    "item": 208185,
+    "faction": "Horde",
+    "zones": [
+     1420
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 405879,
+      "name": "Apothecary Society Primer",
+      "file": "zones/eastern kingdoms/tirisfal glades.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1420,
+        59.4,
+        52.3
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "The Apothecary's Metaphysical Primer"
+   },
+   {
+    "id": 78127,
+    "name": "The Dalaran Digest",
+    "item": 209844,
+    "faction": null,
+    "zones": [
+     1421
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 409501,
+      "name": "Dalaran Digest",
+      "file": "zones/eastern kingdoms/silverpine forest.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1421,
+        63.4,
+        63.1
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 25,
+    "itemName": "The Dalaran Digest, Vol. 23"
+   },
+   {
+    "id": 84400,
+    "name": "The Knight and the Lady",
+    "item": 228138,
+    "faction": null,
+    "zones": [
+     1423
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463208,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/eastern plaguelands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1423,
+        47.2,
+        42.3
+       ],
+       [
+        1423,
+        54.4,
+        51.1
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "The Knight and the Lady"
+   },
+   {
+    "id": 79094,
+    "name": "The Lessons of Ta'zo",
+    "item": 207972,
+    "faction": "Horde",
+    "zones": [
+     1454
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 405149,
+      "name": "Mural of Ta'zo",
+      "file": "zones/kalimdor/1 - orgrimmar.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1454,
+        38.7,
+        78.4
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 10,
+    "itemName": "The Lessons of Ta'zo"
+   },
+   {
+    "id": 84395,
+    "name": "Undead Potatoes",
+    "item": 228132,
+    "faction": null,
+    "zones": [
+     1422
+    ],
+    "turnin": {
+     "Alliance": {
+      "npc": 5497,
+      "name": "Jennea Cannon <Mage Trainer>",
+      "point": [
+       1453,
+       49.5,
+       85.8
+      ]
+     },
+     "Horde": {
+      "npc": 7825,
+      "name": "Oran Snakewrithe",
+      "point": [
+       1458,
+       73.3,
+       32.4
+      ]
+     }
+    },
+    "sources": [
+     {
+      "kind": "object",
+      "id": 463213,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/western plaguelands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1422,
+        38.2,
+        54.6
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 60,
+    "itemName": "Undead Potatoes"
+   },
+   {
+    "id": 81954,
+    "name": "Venomous Journeys",
+    "item": 220350,
+    "faction": null,
+    "zones": [
+     1425
+    ],
+    "turnin": null,
+    "sources": [
+     {
+      "kind": "object",
+      "id": 441252,
+      "name": "Book",
+      "file": "zones/eastern kingdoms/the hinterlands.lua",
+      "dungeon": null,
+      "points": [
+       [
+        1425,
+        36.0,
+        72.8
+       ]
+      ],
+      "raw": []
+     }
+    ],
+    "itemLevel": 50,
+    "itemName": "Venomous Journeys"
+   }
+  ]
+ }
+}
