@@ -182,9 +182,32 @@ def instance_ids(db, qdb_root):
     return out
 
 
+def norm_name(s):
+    s = re.sub(r"^\d+(\.\d+)* - ", "", s.lower())
+    return re.sub(r"[^a-z0-9]+", "", re.sub(r"^the ", "", s))
+
+
+def att_encounters(att_root):
+    """{dungeon (normalised name): {boss (normalised name): encounter ID}} from
+    AllTheThings' Forever dungeon files (read as text: `e(1519, {	-- Lucifron`).
+    The encounter ID lets the engine match a boss on non-English clients."""
+    out = {}
+    if not att_root:
+        return out
+    folder = pathlib.Path(att_root) / ".contrib" / ".db" / "forever" / "dungeons & raids"
+    for f in sorted(folder.glob("*.lua")):
+        found = {}
+        for m in re.finditer(r"\be\((\d+),\s*\{\s*--\s*([^\n]+)", f.read_text(errors="replace")):
+            found.setdefault(norm_name(m.group(2).strip()), int(m.group(1)))
+        if found:
+            out[norm_name(f.stem)] = found
+    return out
+
+
 class Dungeons:
-    def __init__(self, db, qdb_root, report):
+    def __init__(self, db, qdb_root, report, encounters=None):
         self.db, self.report = db, report
+        self.encounters = encounters or {}
         self.skip = excluded_chains(db)
         self.iids = instance_ids(db, qdb_root)
         self.world_maps = {m for a, m in db.area_to_map.items() if a not in db.dungeon_area}
@@ -303,6 +326,7 @@ class Dungeons:
             self.report.append(f"  {name}: no instance map ID in the data, skipped")
             return None
         boss_list = self.bosses(area, areas, notes["bosses"])
+        enc = self.encounters.get(norm_name(name), {})
         boss_idx = {nid: i for i, (_, _, nid) in enumerate(boss_list, 1) if nid}
         entr = [(z, x, y) for z, x, y in locs if db.area_to_map.get(z)]
         if not entr:
@@ -387,9 +411,11 @@ class Dungeons:
                      minLevel=lo, maxLevel=hi, pack=PACK_ID, kind="walkthrough", dungeon=name,
                      instanceId=self.iids.get(area), mapIds=map_ids,
                      entrance=dict(zoneMapId=db.area_to_map[z], x=round(x, 1), y=round(y, 1)), protected=True,
-                     bosses=[dict(name=n, npcId=i, where=w) for n, w, i in boss_list],
+                     bosses=[dict(name=n, npcId=i, encounterId=enc.get(norm_name(n)), where=w)
+                             for n, w, i in boss_list],
                      tips=[dict(text=t) for t in notes["tips"]])
-        self.report.append(f"  {name}: {len(boss_list)} bosses, {len(steps)} quest steps, map {inst_map}, "
+        self.report.append(f"  {name}: {len(boss_list)} bosses ({sum(1 for n, _, _ in boss_list if norm_name(n) in enc)} "
+                           f"with an encounter ID), {len(steps)} quest steps, map {inst_map}, "
                            f"instance {self.iids.get(area)}")
         # The engine suggests a guide when you enter the zone of its first step, so the first
         # step is inside (on the instance map), not the entrance outside: entering the dungeon
@@ -777,6 +803,7 @@ def main():
     ap.add_argument("--starter", help="the free starter routes (AetherGuide_Starter), for quests done before 12")
     ap.add_argument("--att-world", default=str(TOOLS / "data" / "att_world.json"),
                     help="AllTheThings import (tools/att_world.py) for Forever's new dungeons")
+    ap.add_argument("--att", help="AllTheThings checkout (read as text), for boss encounter IDs")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
@@ -785,7 +812,7 @@ def main():
     report, ids, files = [], [], []
 
     report.append("Dungeon walkthroughs:")
-    dg = Dungeons(db, args.questiedb, report)
+    dg = Dungeons(db, args.questiedb, report, att_encounters(args.att))
     chunks = []
     for area in DUNGEONS:
         r = dg.build(area)

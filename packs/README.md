@@ -20,7 +20,7 @@ bash tests/check.sh                                                  # compiles 
 cd ../Fantasy-Glass-AetherGuide && lua5.1 tests/simulate.lua ../Fantasy-Glass-AetherGuide-Campaign/packs/<AddonFolder>/*.lua
 ```
 
-PACKAGING_PLACEHOLDER
+Packaging: each pack is its own add-on zip. `.pkgmeta` leaves `packs/` out of the campaign's zip, and on a release tag `.github/workflows/release.yml` runs `tools/package_packs.sh`, which zips `packs/<AddonFolder>/` as `<AddonFolder>-v<Version>.zip` (the version from the pack's TOC, the folder at the top of the zip) and attaches it to the same release. That's the name the download service looks for. When a pack changes, bump `## Version` in its TOC and the `version` in its `RegisterPack` call together (the verifiers check they match).
 
 ## Endgame pack (`AetherGuide_Endgame`, id `endgame`)
 
@@ -63,8 +63,8 @@ It writes 39 guides in three categories:
 - **Fishing and cooking** (`FishingCooking_<faction>.lua`, `FishingContest.lua`):
   - Cooking: meat farm, every quest in the data that rewards a cooking recipe (with the quests that lead to it), the Expert Cookbook, vendor recipes for 175-225 with farm loops for their meat, and the Clamlette Surprise chain for Artisan.
   - Fishing: trainer and Fishing Pole, fishing spots by skill (where fishermen and fishing trainers stand at the water, plus fish school spawns), the fishing quests, the Expert book from Old Man Heming and Nat Pagle's Artisan quest.
-  - Stranglethorn fishing contest: Riggle Bassbait and Jang's quests, a loop through the Tastyfish school spawns, and Fishbot 5000's rare fish.
-- **Gathering routes** (`GatheringRoutes.lua`): ore and herb loops for gold and crafting, two zones per faction for each level band (10-20 up to 50-60). Up to 12 stops, ordered into a short closed loop (nearest neighbour then 2-opt) starting near the flight master. Each stop has `minSkill` set to the easiest node there, so stops you can't gather yet are passed over.
+  - Stranglethorn fishing contest (`repeatable = true`, for the next week's contest): Riggle Bassbait and Jang's quests, a loop through the Tastyfish school spawns, and Fishbot 5000's rare fish.
+- **Gathering routes** (`GatheringRoutes.lua`, `repeatable = true`, so the 2.0 engine walks the loop again from stop 1): ore and herb loops for gold and crafting, two zones per faction for each level band (10-20 up to 50-60). Up to 12 stops, ordered into a short closed loop (nearest neighbour then 2-opt) starting near the flight master. Each stop has `minSkill` set to the easiest node there, so stops you can't gather yet are passed over.
 
 Steps use the 2.0 contract fields: `profession` on everything after the "learn it" step, and `minSkill` where a skill is required (quests that need a skill, taken from the quest data, and gathering route stops). Profession leveling loops don't carry `minSkill`: the engine passes over steps that don't apply, so a skill-gated farm step would be skipped instead of waited for.
 
@@ -104,8 +104,10 @@ Generate (about five minutes):
 
 ```
 python3 tools/packs/dungeons_classes.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter \
-    --att-world tools/data/att_world.json
+    --att-world tools/data/att_world.json --att ../AllTheThings
 ```
+
+`--att` (the AllTheThings checkout, read as text) adds each boss's `encounterId` where AllTheThings' Forever dungeon files have it (85 of the classic bosses), so the engine can match bosses on non-English clients. Without it the bosses keep name and NPC ID only.
 
 Check:
 
@@ -171,8 +173,8 @@ regenerate.
 
 ### Known limits
 
-- The writ and crate guides are one pass: once finished, picking the guide
-  again resumes at its last step. Repeatable guides need an engine option to
-  start over (open question for the engine).
+- The writ and crate guides set `repeatable = true`: the 2.0 engine starts them
+  again from step 1 when you finish or pick them again ("Start over",
+  `/ag restart`). Older engines resume them at their last step.
 - Waylaid Crates and Craftsman's Writs are daily/repeatable; the guide doesn't
   know how many you hold, only which quests are in your log.

@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 60,
     pack = "forever_extras",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "COMPLETE", questId = 94214, zoneMapId = 1431, x = 81.4, y = 19.8, profession = "Alchemy", itemId = 6048, note = "Craftsman's Writ: Shadow Protection Potion (journeyman alchemy): make 1 Shadow Protection Potion." },
@@ -314,6 +315,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 60,
     pack = "forever_extras",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "COMPLETE", questId = 94215, zoneMapId = 1424, x = 62.2, y = 69.2, profession = "Alchemy", itemId = 5634, note = "Craftsman's Writ: Free Action Potion (journeyman alchemy): make 1 Free Action Potion." },

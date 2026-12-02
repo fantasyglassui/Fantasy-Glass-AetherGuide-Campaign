@@ -79,7 +79,7 @@ def lua_val(v):
 
 STEP_ORDER = ["action", "questId", "zoneMapId", "x", "y", "radius", "faction", "profession", "itemId", "item",
               "dungeon", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "note"]
-GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "protected"]
+GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "repeatable", "protected"]
 
 
 def guide_lua(guide, steps):
@@ -163,7 +163,8 @@ def crate_guides(data):
                               itemId=q["sealedCrate"],
                               note=f"Hand {npc} your {q['sealedCrateName']} ({kind}) for {q['favor']} Merchant's Favor."))
         out.append((dict(id=f"fx_crates_{faction.lower()}", title="Waylaid Crates", category=CATEGORY,
-                         faction=faction, minLevel=10, maxLevel=60, pack=PACK_ID, protected=True), steps))
+                         faction=faction, minLevel=10, maxLevel=60, pack=PACK_ID, repeatable=True,
+                         protected=True), steps))
     return out
 
 
@@ -194,7 +195,8 @@ def writ_guides(data, db):
                         key=lambda w: (w["profession"], RANK_ORDER[w["rank"]], w["item"])):
             steps += writ_steps(w)
         out.append((dict(id=f"fx_writs_{faction.lower()}", title="Craftsman's Writs", category=CATEGORY,
-                         faction=faction, minLevel=10, maxLevel=60, pack=PACK_ID, protected=True), steps))
+                         faction=faction, minLevel=10, maxLevel=60, pack=PACK_ID, repeatable=True,
+                         protected=True), steps))
     return out
 
 

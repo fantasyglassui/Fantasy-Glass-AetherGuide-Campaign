@@ -132,7 +132,7 @@ python3 tools/packs/routes.py   --questiedb ../QuestieDB --starter ../Fantasy-Gl
 python3 tools/packs/estimate.py --questiedb ../QuestieDB --detail                                                   # time to 60
 ```
 
-`tools/packs/routes.py` plans each variant exactly like `generate.py` (same zones, same planner in `build_route.py`, same new-zone router) with hooks for the rules below; its self-check confirms that, with no rules, it rebuilds the campaign files byte for byte. Run `alt.py` and `speed.py` after regenerating the campaign: they time the campaign's zones.
+`tools/packs/routes.py` plans each variant with `generate.py`'s own builder (`generate.build_parts`, through the hooks in `generate.Hooks`), so the variants get everything the campaign has: Forever's new dungeons and the key steps, the route choices, the centaur reputation sections and the shopping stops. Its self-check confirms that, with no rules, it rebuilds the campaign files byte for byte. Whole-route passes (flights and hearthstones, the hardcore level margin and warnings) run once along each path through the route choices and reputation sections (`routes.per_path`), so one option's steps never move another option's clock. Run `alt.py` and `speed.py` after regenerating the campaign: they time the campaign's zones (default path only). The Shadowforge Key chain is left out of the hardcore route (you have to die to see Franclorn) and out of the alt and speed routes (a key chain).
 
 **Time model** (`tools/packs/estimate.py`): one simple model for every route, good for comparing them, not a promise of play time. Walking between steps (map distance; faster once mounted at 40), 6 minutes for changing zone on foot, 3 for a flight, 4 per kill or collect objective, 0.3 per talk, and level-up stops at one same-level kill a minute ((5 x level + 45) XP), 1.5 times that in a dungeon plus 10 minutes to find a group. Turn-ins give QuestieDB's quest XP, doubled for the monsters killed on the way (as the planner assumes).
 
@@ -165,3 +165,31 @@ Everything in the alt route, plus:
 ## Guide packs
 
 Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).
+
+## Regenerate everything
+
+After a change to the tools or the data, regenerate every file from its generator, in this order (the alt and speed routes time the campaign's zones, and the class guides place their pickups against the campaign):
+
+```
+Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
+python3 tools/generate.py --questiedb $Q --starter $S
+python3 tools/packs/speed.py --questiedb $Q --starter $S
+python3 tools/packs/alt.py --questiedb $Q --starter $S
+python3 tools/packs/hardcore.py --questiedb $Q --starter $S
+python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
+python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/professions.py --questiedb $Q
+python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
+python3 tools/packs/forever_extras.py --questiedb $Q
+```
+
+`tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
+
+## Packaging
+
+Each product ships as its own add-on zip, attached to the same GitHub release by `.github/workflows/release.yml` when a `v*` tag is pushed:
+
+- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files).
+- `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
+
+Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s, and the tag should match it.
