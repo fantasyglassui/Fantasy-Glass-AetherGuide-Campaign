@@ -1,0 +1,4845 @@
+{
+ "about": "DEV7 adaptive profession steps (AetherGuide-2.0.0-DEV7): for each step, the fields to set (null removes one). tools/packs/professions.py applies them after building the routes and stops if a step's action or note no longer matches, so a changed route is looked at again instead of silently mislabelled.",
+ "steps": [
+  {
+   "guide": "professions_fishing_contest",
+   "step": 1,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Be in Booty Bay when Riggle Bassbait starts the Stranglethorn fishing contest (h"
+   },
+   "set": {
+    "profession": null,
+    "action": "EVENT_WAIT",
+    "eventQuests": [
+     8193,
+     8194
+    ]
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Cooking from Tomas in Elwynn Forest."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Cooking 1-50 in Elwynn Forest: collect Stringy Wolf Meat and Chunk of Boar Meat."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Prowler and Rockhide Boar here."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Gray Forest Wolf and Mangy Wolf here."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Mangy Wolf here. Go round again if you need more meat."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "action": "SKILL_TARGET",
+    "skillTarget": 50,
+    "note": "Stop 4 of 4: Mangy Wolf here. Cook until your Cooking skill reaches 50; collect more meat if needed."
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 6,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Cooking skill is 50 and you're level 10, learn Journeyman Cooking from"
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 84,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125: buy the Expert Cookbook from Shandrina in Ashenvale and use it (yo"
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_cooking_alliance",
+   "step": 108,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan Cooking here. Your cap is now 300."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Fishing from Lee Brown in Elwynn Forest. You also need a Fishing Pole (nex"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 1-75: fish in the water by Lee Brown in Elwynn Forest until your Fishing"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 75
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 12,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Fishing skill is 50 and you're level 10, learn Journeyman Fishing from"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 75-150: fish in the water by Warg Deepwater in Loch Modan until your Fis"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 150
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 16,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from {vendor}"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 150-225: fish in the water by Harold Riggs in Wetlands until your Fishin"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 225
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 29,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan Fishing from Nat Pagle. Your cap is now 300."
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_alliance",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 225-300: fish in the water by Brannock in Feralas until your Fishing ski"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 300
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Cooking from Pyall Silentstride in Mulgore."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Cooking 1-50 in Mulgore: collect Stringy Wolf Meat and Chunk of Boar Meat. Cook "
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Prairie Wolf here."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Prairie Wolf and Prairie Stalker here."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Prairie Stalker here. Go round again if you need more meat."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "action": "SKILL_TARGET",
+    "skillTarget": 50,
+    "note": "Stop 4 of 4: Prairie Stalker here. Cook until your Cooking skill reaches 50; collect more meat if needed."
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Cooking skill is 50 and you're level 10, learn Journeyman Cooking from"
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 24,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125: buy the Expert Cookbook from Wulan in Desolace and use it (your ca"
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_cooking_horde",
+   "step": 48,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan Cooking here. Your cap is now 300."
+   },
+   "set": {
+    "skillName": "Cooking",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Fishing from Clyde Kellen in Tirisfal Glades. You also need a Fishing Pole"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 1-75: fish in the water by Clyde Kellen in Tirisfal Glades until your Fi"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 75
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Fishing skill is 50 and you're level 10, learn Journeyman Fishing from"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 75-150: fish in the water by Kilxx in The Barrens until your Fishing ski"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 150
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 12,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from {vendor}"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 150-225: fish in the water by Myizz Luckycatch in Stranglethorn Vale unt"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 225
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 23,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan Fishing from Nat Pagle. Your cap is now 300."
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_fishing_horde",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Fishing 225-300: fish in the water by Katoom the Angler in The Hinterlands until"
+   },
+   "set": {
+    "skillName": "Fishing",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Mining from Gelman Stonehand in Stormwind. You also need a Mining Pick in "
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 1-65 in Westfall: follow this loop and mine every Copper Vein you pass. A"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Copper Vein spawn around here (24 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Copper Vein spawn around here (5 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Copper Vein spawn around here (3 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Copper Vein spawn around here (57 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Copper Vein spawn around here (4 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Copper Vein spawn around here (26 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Copper Vein spawn around here (4 spots). Go round the loop again fr"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 65,
+    "loopStart": 3,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 11,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 50 and you're level 10, learn Journeyman Mining from G"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 65-125 in Westfall: follow this loop and mine every Tin Vein and Silver V"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Silver Vein and Tin Vein spawn around here (24 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Silver Vein and Tin Vein spawn around here (5 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Silver Vein and Tin Vein spawn around here (3 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Silver Vein and Tin Vein spawn around here (57 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Silver Vein and Tin Vein spawn around here (4 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Silver Vein and Tin Vein spawn around here (26 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Silver Vein and Tin Vein spawn around here (4 spots). Go round the "
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 12,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 20,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 125 and you're level 20, learn Expert Mining from Gelm"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 125-175 in Arathi Highlands: follow this loop and mine every Iron Deposit"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Gold Vein and Iron Deposit spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Gold Vein and Iron Deposit spawn around here (30 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Gold Vein and Iron Deposit spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Gold Vein and Iron Deposit spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Gold Vein and Iron Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 27,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Gold Vein and Iron Deposit spawn around here (21 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Gold Vein and Iron Deposit spawn around here (10 spots). Go round t"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 175,
+    "loopStart": 21,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 175-205 in Arathi Highlands: follow this loop and mine every Mithril Depo"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Gold Vein and Mithril Deposit spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Gold Vein and Mithril Deposit spawn around here (30 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 32,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Gold Vein and Mithril Deposit spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 33,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Gold Vein and Mithril Deposit spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 34,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Gold Vein and Mithril Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 35,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Gold Vein and Mithril Deposit spawn around here (21 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 36,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Gold Vein and Mithril Deposit spawn around here (10 spots). Go roun"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 205,
+    "loopStart": 29,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 37,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 200 and you're level 35, learn Artisan Mining from Gel"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 38,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 205-250 in Burning Steppes: follow this loop and mine every Mithril Depos"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 39,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Mithril Deposit and Truesilver Deposit spawn around here (32 spots)"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 40,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Mithril Deposit and Truesilver Deposit spawn around here (9 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 41,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 42,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Mithril Deposit and Truesilver Deposit spawn around here (11 spots)"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 43,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Mithril Deposit and Truesilver Deposit spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 44,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 45,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 250,
+    "loopStart": 38,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 46,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 250-300 in Burning Steppes: follow this loop and mine every Small Thorium"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 47,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (31 spot"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 48,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (9 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 49,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Small Thorium Vein and Rich Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 50,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (11 spot"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 51,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Small Thorium Vein and Rich Thorium Vein spawn around here (8 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 52,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_alliance",
+   "step": 53,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 46,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Herbalism from Herbalist Pomeroy in Elwynn Forest."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 1-50 in Elwynn Forest: follow this loop and pick every Peacebloom, Sil"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (6 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Silverleaf and Peacebloom spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Silverleaf and Peacebloom spawn around here (5 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Silverleaf and Earthroot spawn around here (5 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Earthroot, Peacebloom and Silverleaf spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Peacebloom, Earthroot and Silverleaf spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (8 spots). G"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 50,
+    "loopStart": 2,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 10,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 50 and you're level 10, learn Journeyman Herbalism "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 11,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 50-100 in Ashenvale: follow this loop and pick every Mageroyal, Briart"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Mageroyal spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Stranglekelp, Mageroyal and Briarthorn spawn around here (13 spots)"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Stranglekelp and Briarthorn spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Mageroyal and Briarthorn spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Stranglekelp and Briarthorn spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Stranglekelp and Briarthorn spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Stranglekelp, Mageroyal and Briarthorn spawn around here (13 spots)"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 100,
+    "loopStart": 11,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 100-125 in Duskwood: follow this loop and pick every Bruiseweed, Wild "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 20,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Grave Moss, Bruiseweed and Briarthorn spawn around here (18 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Bruiseweed, Wild Steelbloom and Briarthorn spawn around here (8 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Bruiseweed and Briarthorn spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Grave Moss, Bruiseweed and Briarthorn spawn around here (18 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Grave Moss spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Grave Moss, Briarthorn and Bruiseweed spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Briarthorn and Bruiseweed spawn around here (9 spots). Go round the"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 19,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 27,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 125 and you're level 20, learn Expert Herbalism fro"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 125-170 in Arathi Highlands: follow this loop and pick every Kingsbloo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Fadeleaf, Wild Steelbloom and Kingsblood spawn around here (12 spot"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Liferoot spawn around here (18 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Wild Steelbloom spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 32,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Wild Steelbloom spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 33,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Wild Steelbloom spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 34,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Wild Steelbloom spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 35,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Wild Steelbloom and Fadeleaf spawn around here (21 spots). Go round"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 170,
+    "loopStart": 28,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 36,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 170-205 in Stranglethorn Vale: follow this loop and pick every Goldtho"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 37,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Goldthorn, Fadeleaf and Khadgar's Whisker spawn around here (24 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 38,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Goldthorn and Khadgar's Whisker spawn around here (30 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 39,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Goldthorn and Khadgar's Whisker spawn around here (40 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 40,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Goldthorn and Khadgar's Whisker spawn around here (47 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 41,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Khadgar's Whisker, Liferoot and Goldthorn spawn around here (26 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 42,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Khadgar's Whisker, Goldthorn and Liferoot spawn around here (29 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 43,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Khadgar's Whisker, Goldthorn and Liferoot spawn around here (27 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 205,
+    "loopStart": 36,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 44,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 200 and you're level 35, learn Artisan Herbalism fr"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 45,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 205-235 in Azshara: follow this loop and pick every Purple Lotus and S"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 46,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Purple Lotus and Sungrass spawn around here (17 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 47,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Sungrass spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 48,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Purple Lotus spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 49,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Purple Lotus spawn around here (23 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 50,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Purple Lotus spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 51,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Purple Lotus spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 52,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Sungrass and Purple Lotus spawn around here (11 spots). Go round th"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 235,
+    "loopStart": 45,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 53,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 235-270 in Azshara: follow this loop and pick every Sungrass and Golde"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 54,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Sungrass spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 55,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Sungrass spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 56,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Golden Sansam spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 57,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Sungrass and Golden Sansam spawn around here (9 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 58,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Golden Sansam and Sungrass spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 59,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Sungrass and Golden Sansam spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 60,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Sungrass spawn around here (9 spots). Go round the loop again from "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 270,
+    "loopStart": 53,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 61,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 270-300 in Eastern Plaguelands: follow this loop and pick every Dreamf"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 62,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Plaguebloom, Dreamfoil and Mountain Silversage spawn around here (1"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 63,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Plaguebloom, Dreamfoil and Mountain Silversage spawn around here (1"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 64,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Plaguebloom and Dreamfoil spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 65,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Dreamfoil, Golden Sansam and Plaguebloom spawn around here (11 spot"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 66,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Plaguebloom and Mountain Silversage spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 67,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Plaguebloom and Dreamfoil spawn around here (14 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_alliance",
+   "step": 68,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Dreamfoil and Plaguebloom spawn around here (11 spots). Go round th"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 61,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Skinning from Maris Granger in Stormwind. You also need a Skinning Knife ("
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 1-50 in Dun Morogh: kill and skin beasts of level 5-13 (Elder Crag Boar"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Snow Leopard and Elder Crag Boar here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Winter Wolf and Young Black Bear here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Elder Crag Boar and Snow Leopard here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Snow Leopard and Elder Crag Boar here. Go round again until your Sk"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 50,
+    "loopStart": 3,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 8,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 50 and you're level 10, learn Journeyman Skinning fr"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 50-125 in Wetlands: kill and skin beasts of level 14-24 (Young Wetlands"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Mottled Raptor and Young Wetlands Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 11,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Wetlands Crocolisk and Young Wetlands Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Young Wetlands Crocolisk and Highland Raptor here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Young Wetlands Crocolisk here. Go round again until your Skinning s"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 9,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 14,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 125 and you're level 20, learn Expert Skinning from "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 125-200 in Stranglethorn Vale: kill and skin beasts of level 25-39 (Sha"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Lashtail Raptor and Snapjaw Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Stranglethorn Raptor and Saltwater Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Young Panther and Young Stranglethorn Tiger here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Shadowmaw Panther and Snapjaw Crocolisk here. Go round again until "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 200,
+    "loopStart": 15,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 20,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 200 and you're level 35, learn Artisan Skinning from"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 200-260 in Tanaris: kill and skin beasts of level 40-51 (Blisterpaw Hye"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Glasshide Basilisk and Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Glasshide Basilisk and Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Blisterpaw Hyena and Glasshide Basilisk here. Go round again until "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 260,
+    "loopStart": 21,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 260-300 in Winterspring: kill and skin beasts of level 52-60 (Elder Sha"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 27,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Frostsaber and Elder Shardtooth here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Chillwind Ravager and Elder Shardtooth here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Ice Thistle Yeti and Ice Thistle Matriarch here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_alliance",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Winterspring Screecher and Moontouched Owlbeast here. Go round agai"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 26,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn First Aid from Shaina Fuller in Stormwind. It comes with the Linen Bandage"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 1-80: collect Linen Cloth in Westfall. Make Linen Bandages until your "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Defias Digger and Defias Pillager drop Linen Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Riverpaw Gnoll and Murloc Coastrunner drop Linen Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Defias Smuggler and Defias Trapper drop Linen Cloth here. Go round "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 50,
+    "note": "Stop 4 of 4: Defias Smuggler and Defias Trapper drop Linen Cloth here. Craft until your First Aid skill reaches 50; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 6,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your First Aid skill is 50 and you're level 10, learn Journeyman First Aid "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 80-150: collect Wool Cloth in Ashenvale. Make Wool Bandages until your"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Wildthorn Stalker and Ghostpaw Runner drop Wool Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Slime and Ashenvale Outrunner drop Wool Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Horde Peon and Horde Scout drop Wool Cloth here. Go round again unt"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 125,
+    "note": "Stop 4 of 4: Horde Peon and Horde Scout drop Wool Cloth here. Craft until your First Aid skill reaches 125; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 11,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125: buy Expert First Aid - Under Wraps from Deneb Walker in Arathi Hig"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 12,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 180: buy Manual: Heavy Silk Bandage from Deneb Walker in Arathi Highlan"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "LEARN_RECIPE"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 13,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 210: buy Manual: Mageweave Bandage from Deneb Walker in Arathi Highland"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "LEARN_RECIPE"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 150-210: collect Silk Cloth in Stranglethorn Vale. Make Silk Bandages "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Venture Co. Geologist and Jungle Thunderer drop Silk Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Kurzen Medicine Man and Kurzen Jungle Fighter drop Silk Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Bloodscalp Mystic and Bloodscalp Scout drop Silk Cloth here. Go rou"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 210,
+    "note": "Stop 4 of 4: Bloodscalp Mystic and Bloodscalp Scout drop Silk Cloth here. Craft until your First Aid skill reaches 210; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 210-240: collect Mageweave Cloth in Stranglethorn Vale. Make Mageweave"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skymane Gorilla and Jaguero Stalker drop Mageweave Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 20,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Mageweave "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Naga Explorer and Bloodsail Mage drop Mageweave Cloth here. Go roun"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 225,
+    "note": "Stop 4 of 4: Naga Explorer and Bloodsail Mage drop Mageweave Cloth here. Craft until your First Aid skill reaches 225; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 27,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan First Aid and the Heavy Mageweave, Runecloth and Heavy Runecloth B"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 240-300: collect Runecloth in Western Plaguelands. Make Heavy Mageweav"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skeletal Acolyte and Skeletal Executioner drop Runecloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Cadaver and Blighted Zombie drop Runecloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_alliance",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Hungering Wraith and Wailing Death drop Runecloth here. Go round ag"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 300,
+    "note": "Stop 4 of 4: Hungering Wraith and Wailing Death drop Runecloth here. Craft until your First Aid skill reaches 300; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Mining from Krunn in Durotar. You also need a Mining Pick in your bags (ne"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 1-65 in Durotar: follow this loop and mine every Copper Vein you pass. Al"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Copper Vein spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Copper Vein spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Copper Vein spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Copper Vein spawn around here (17 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Copper Vein spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Copper Vein spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 65
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Copper Vein spawn around here (12 spots). Go round the loop again f"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 65,
+    "loopStart": 3,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 11,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 50 and you're level 10, learn Journeyman Mining from J"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 65-125 in Silverpine Forest: follow this loop and mine every Tin Vein and"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Silver Vein and Tin Vein spawn around here (5 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Silver Vein and Tin Vein spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Silver Vein and Tin Vein spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Silver Vein and Tin Vein spawn around here (6 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Silver Vein and Tin Vein spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Silver Vein and Tin Vein spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Silver Vein and Tin Vein spawn around here (5 spots). Go round the "
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 12,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 20,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 125 and you're level 20, learn Expert Mining from Brom"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 125-175 in Arathi Highlands: follow this loop and mine every Iron Deposit"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Gold Vein and Iron Deposit spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Gold Vein and Iron Deposit spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Gold Vein and Iron Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Gold Vein and Iron Deposit spawn around here (21 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Gold Vein and Iron Deposit spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 27,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Gold Vein and Iron Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 175
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Gold Vein and Iron Deposit spawn around here (10 spots). Go round t"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 175,
+    "loopStart": 21,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 175-205 in Arathi Highlands: follow this loop and mine every Mithril Depo"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Gold Vein and Mithril Deposit spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Gold Vein and Mithril Deposit spawn around here (13 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 32,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Gold Vein and Mithril Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 33,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Gold Vein and Mithril Deposit spawn around here (21 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 34,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Gold Vein and Mithril Deposit spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 35,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Gold Vein and Mithril Deposit spawn around here (27 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 36,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Gold Vein and Mithril Deposit spawn around here (10 spots). Go roun"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 205,
+    "loopStart": 29,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 37,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Mining skill is 200 and you're level 35, learn Artisan Mining from Bro"
+   },
+   "set": {
+    "skillName": "Mining",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 38,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 205-250 in Burning Steppes: follow this loop and mine every Mithril Depos"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 39,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 40,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Mithril Deposit and Truesilver Deposit spawn around here (11 spots)"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 41,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Mithril Deposit and Truesilver Deposit spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 42,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 43,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Mithril Deposit and Truesilver Deposit spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 44,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Mithril Deposit and Truesilver Deposit spawn around here (10 spots)"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 250
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 45,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Mithril Deposit and Truesilver Deposit spawn around here (32 spots)"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 250,
+    "loopStart": 38,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 46,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Mining 250-300 in Burning Steppes: follow this loop and mine every Small Thorium"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 47,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Small Thorium Vein and Rich Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 48,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (11 spot"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 49,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Small Thorium Vein and Rich Thorium Vein spawn around here (8 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 50,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 51,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (7 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 52,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (9 spots"
+   },
+   "set": {
+    "skillName": "Mining",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_mining_horde",
+   "step": 53,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Rich Thorium Vein and Small Thorium Vein spawn around here (31 spot"
+   },
+   "set": {
+    "skillName": "Mining",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 46,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Herbalism from Jandi in Orgrimmar."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 1-50 in The Barrens: follow this loop and pick every Peacebloom, Silve"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (31 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Peacebloom, Earthroot and Silverleaf spawn around here (15 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Earthroot and Peacebloom spawn around here (17 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (35 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Earthroot and Peacebloom spawn around here (47 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Silverleaf, Peacebloom and Earthroot spawn around here (37 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (19 spots). "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 50,
+    "loopStart": 2,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 10,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 50 and you're level 10, learn Journeyman Herbalism "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 11,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 50-100 in The Barrens: follow this loop and pick every Mageroyal, Bria"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Mageroyal, Briarthorn and Earthroot spawn around here (26 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Mageroyal and Briarthorn spawn around here (29 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Earthroot, Stranglekelp and Briarthorn spawn around here (30 spots)"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Earthroot, Stranglekelp and Briarthorn spawn around here (67 spots)"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Earthroot and Mageroyal spawn around here (33 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Mageroyal, Earthroot and Briarthorn spawn around here (32 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 100
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Earthroot, Briarthorn and Mageroyal spawn around here (45 spots). G"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 100,
+    "loopStart": 11,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 100-125 in The Barrens: follow this loop and pick every Bruiseweed, Wi"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 20,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Briarthorn and Bruiseweed spawn around here (18 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Bruiseweed and Briarthorn spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Briarthorn and Bruiseweed spawn around here (14 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Briarthorn, Bruiseweed and Wild Steelbloom spawn around here (18 sp"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Bruiseweed, Wild Steelbloom and Briarthorn spawn around here (15 sp"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Bruiseweed, Wild Steelbloom and Briarthorn spawn around here (31 sp"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Bruiseweed, Briarthorn and Wild Steelbloom spawn around here (35 sp"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 19,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 27,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 125 and you're level 20, learn Expert Herbalism fro"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 125-170 in Arathi Highlands: follow this loop and pick every Kingsbloo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Wild Steelbloom spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Wild Steelbloom spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Wild Steelbloom and Fadeleaf spawn around here (21 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 32,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Wild Steelbloom and Fadeleaf spawn around here (14 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 33,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Fadeleaf, Wild Steelbloom and Kingsblood spawn around here (12 spot"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 34,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Liferoot spawn around here (18 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 170
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 35,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Wild Steelbloom spawn around here (12 spots). Go round the loop aga"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 170,
+    "loopStart": 28,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 36,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 170-205 in Stranglethorn Vale: follow this loop and pick every Goldtho"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 37,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Khadgar's Whisker, Liferoot and Goldthorn spawn around here (26 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 38,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Goldthorn and Khadgar's Whisker spawn around here (47 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 39,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Goldthorn and Khadgar's Whisker spawn around here (40 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 40,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Goldthorn and Khadgar's Whisker spawn around here (30 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 41,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Goldthorn, Fadeleaf and Khadgar's Whisker spawn around here (24 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 42,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Fadeleaf, Goldthorn and Liferoot spawn around here (22 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 205
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 43,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Khadgar's Whisker, Goldthorn and Liferoot spawn around here (27 spo"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 205,
+    "loopStart": 36,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 44,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Herbalism skill is 200 and you're level 35, learn Artisan Herbalism fr"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 45,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 205-235 in Azshara: follow this loop and pick every Purple Lotus and S"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 46,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Purple Lotus and Sungrass spawn around here (17 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 47,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Purple Lotus and Sungrass spawn around here (14 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 48,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Sungrass and Purple Lotus spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 49,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Purple Lotus spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 50,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Purple Lotus spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 51,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Purple Lotus spawn around here (23 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 235
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 52,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Purple Lotus spawn around here (13 spots). Go round the loop again "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 235,
+    "loopStart": 45,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 53,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 235-270 in Azshara: follow this loop and pick every Sungrass and Golde"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 54,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Sungrass spawn around here (8 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 55,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Golden Sansam and Sungrass spawn around here (6 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 56,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Sungrass spawn around here (9 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 57,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Sungrass and Golden Sansam spawn around here (11 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 58,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Golden Sansam and Sungrass spawn around here (7 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 59,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Sungrass and Golden Sansam spawn around here (9 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 270
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 60,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Golden Sansam spawn around here (7 spots). Go round the loop again "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 270,
+    "loopStart": 53,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 61,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Herbalism 270-300 in Eastern Plaguelands: follow this loop and pick every Dreamf"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 62,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 8: Plaguebloom and Dreamfoil spawn around here (14 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 63,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 8: Dreamfoil, Golden Sansam and Plaguebloom spawn around here (11 spot"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 64,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 8: Plaguebloom and Dreamfoil spawn around here (10 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 65,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 8: Plaguebloom, Dreamfoil and Mountain Silversage spawn around here (1"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 66,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 6 of 8: Plaguebloom and Mountain Silversage spawn around here (12 spots)."
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 67,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 7 of 8: Plaguebloom, Dreamfoil and Mountain Silversage spawn around here (1"
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_herbalism_horde",
+   "step": 68,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 8 of 8: Golden Sansam and Dreamfoil spawn around here (16 spots). Go round "
+   },
+   "set": {
+    "skillName": "Herbalism",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 61,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Skinning from Yonn Deepcut in Mulgore. You also need a Skinning Knife (nex"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 1-50 in Mulgore: kill and skin beasts of level 5-13 (Prairie Wolf, Flat"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Prairie Wolf and Adult Plainstrider here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Windfury Matriarch and Kodo Calf here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Flatland Prowler and Elder Plainstrider here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Flatland Prowler and Elder Plainstrider here. Go round again until "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 50,
+    "loopStart": 3,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 8,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 50 and you're level 10, learn Journeyman Skinning fr"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 50-125 in The Barrens: kill and skin beasts of level 14-24 (Hecklefang "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Thunderhead and Zhevra Courser here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 11,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Sunscale Scytheclaw and Ornery Plainstrider here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 12,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Hecklefang Hyena and Oasis Snapjaw here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 13,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Savannah Prowler and Hecklefang Hyena here. Go round again until yo"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 125,
+    "loopStart": 9,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 14,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 125 and you're level 20, learn Expert Skinning from "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 125-200 in Stranglethorn Vale: kill and skin beasts of level 25-39 (Sha"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Shadowmaw Panther and Snapjaw Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Shadowmaw Panther and Snapjaw Crocolisk here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Young Panther and Young Stranglethorn Tiger here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 200
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Stranglethorn Raptor and Saltwater Crocolisk here. Go round again u"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 200,
+    "loopStart": 15,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 20,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your Skinning skill is 200 and you're level 35, learn Artisan Skinning from"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 200-260 in Tanaris: kill and skin beasts of level 40-51 (Blisterpaw Hye"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 22,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Glasshide Basilisk and Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 23,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Glasshide Basilisk and Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 24,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Blisterpaw Hyena here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 260
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 25,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Blisterpaw Hyena and Glasshide Basilisk here. Go round again until "
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 260,
+    "loopStart": 21,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 26,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Skinning 260-300 in Winterspring: kill and skin beasts of level 52-60 (Elder Sha"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 27,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 5: Frostsaber and Elder Shardtooth here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 5: Chillwind Ravager and Elder Shardtooth here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 5: Ice Thistle Yeti and Ice Thistle Matriarch here."
+   },
+   "set": {
+    "skillName": "Skinning",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_skinning_horde",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 5 of 5: Winterspring Screecher and Moontouched Owlbeast here. Go round agai"
+   },
+   "set": {
+    "skillName": "Skinning",
+    "action": "GATHER_LOOP",
+    "skillTarget": 300,
+    "loopStart": 26,
+    "profession": null
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 1,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn First Aid from Vira Younghoof in Mulgore. It comes with the Linen Bandage "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "action": "LEARN_PROFESSION"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 2,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 1-80: collect Linen Cloth in Mulgore. Make Linen Bandages until your s"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 3,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Flatland Prowler and Bristleback Interloper drop Linen Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 4,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Flatland Prowler and Prairie Wolf Alpha drop Linen Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 50
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 5,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Prairie Wolf Alpha and Prairie Stalker drop Linen Cloth here. Go ro"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 50,
+    "note": "Stop 4 of 4: Prairie Wolf Alpha and Prairie Stalker drop Linen Cloth here. Craft until your First Aid skill reaches 50; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 6,
+   "was": {
+    "action": "TRAIN",
+    "note": "When your First Aid skill is 50 and you're level 10, learn Journeyman First Aid "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 150,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 7,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 80-150: collect Wool Cloth in Ashenvale. Make Wool Bandages until your"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 8,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Wildthorn Stalker and Ghostpaw Runner drop Wool Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 9,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Slime and Ashenvale Outrunner drop Wool Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 125
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 10,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Horde Peon and Horde Scout drop Wool Cloth here. Go round again unt"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 125,
+    "note": "Stop 4 of 4: Horde Peon and Horde Scout drop Wool Cloth here. Craft until your First Aid skill reaches 125; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 11,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 125: buy Expert First Aid - Under Wraps from Balai Lok'Wein in Dustwall"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 225,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 12,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 180: buy Manual: Heavy Silk Bandage from Balai Lok'Wein in Dustwallow M"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "LEARN_RECIPE"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 13,
+   "was": {
+    "action": "BUY",
+    "note": "At skill 210: buy Manual: Mageweave Bandage from Balai Lok'Wein in Dustwallow Ma"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "LEARN_RECIPE"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 14,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 150-210: collect Silk Cloth in Stranglethorn Vale. Make Silk Bandages "
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 15,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Silk Cloth"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 16,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Bloodscalp Mystic and Bloodscalp Scout drop Silk Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 210
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 17,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Kurzen Medicine Man and Kurzen Jungle Fighter drop Silk Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 210,
+    "note": "Stop 4 of 4: Kurzen Medicine Man and Kurzen Jungle Fighter drop Silk Cloth here. Craft until your First Aid skill reaches 210; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 18,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 210-240: collect Mageweave Cloth in Stranglethorn Vale. Make Mageweave"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 19,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Naga Explorer and Bloodsail Mage drop Mageweave Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 20,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Bloodsail Deckhand and Bloodsail Sea Dog drop Mageweave Cloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 225
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 21,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Skymane Gorilla and Jaguero Stalker drop Mageweave Cloth here. Go r"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 225,
+    "note": "Stop 4 of 4: Skymane Gorilla and Jaguero Stalker drop Mageweave Cloth here. Craft until your First Aid skill reaches 225; collect more cloth if needed."
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 27,
+   "was": {
+    "action": "TRAIN",
+    "note": "Learn Artisan First Aid and the Heavy Mageweave, Runecloth and Heavy Runecloth B"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "skillCap": 300,
+    "action": "TRAIN_RANK"
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 28,
+   "was": {
+    "action": "TRAVEL",
+    "note": "First Aid 240-300: collect Runecloth in Western Plaguelands. Make Heavy Mageweav"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 29,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Slavering Ghoul and Skeletal Flayer drop Runecloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 30,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Hungering Wraith and Wailing Death drop Runecloth here."
+   },
+   "set": {
+    "skillName": "First Aid",
+    "stageTarget": 300
+   }
+  },
+  {
+   "guide": "professions_firstaid_horde",
+   "step": 31,
+   "was": {
+    "action": "TRAVEL",
+    "note": "Stop 4 of 4: Rotting Cadaver and Blighted Zombie drop Runecloth here. Go round a"
+   },
+   "set": {
+    "skillName": "First Aid",
+    "profession": null,
+    "action": "SKILL_TARGET",
+    "skillTarget": 300,
+    "note": "Stop 4 of 4: Rotting Cadaver and Blighted Zombie drop Runecloth here. Craft until your First Aid skill reaches 300; collect more cloth if needed."
+   }
+  }
+ ]
+}

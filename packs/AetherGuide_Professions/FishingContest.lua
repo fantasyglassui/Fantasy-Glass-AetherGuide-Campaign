@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     repeatable = true,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1434, x = 27.35, y = 76.88, radius = 30, profession = "Fishing", note = "Be in Booty Bay when Riggle Bassbait starts the Stranglethorn fishing contest (he announces it to the zone). Bring a fishing pole and bait." },
+        { action = "EVENT_WAIT", eventQuests = { 8193, 8194 }, zoneMapId = 1434, x = 27.35, y = 76.88, radius = 30, note = "Be in Booty Bay when Riggle Bassbait starts the Stranglethorn fishing contest (he announces it to the zone). Bring a fishing pole and bait." },
         { action = "ACCEPT", questId = 8194, zoneMapId = 1434, x = 26.74, y = 76.35, profession = "Fishing", minLevel = 10, note = "Accept Apprentice Angler from Jang." },
         { action = "ACCEPT", questId = 8193, zoneMapId = 1434, x = 27.35, y = 76.88, profession = "Fishing", minLevel = 60, note = "Accept Master Angler from Riggle Bassbait." },
         { action = "TRAVEL", zoneMapId = 1434, x = 27.74, y = 84.21, radius = 30, profession = "Fishing", note = "Fish from the Tastyfish schools for Speckled Tastyfish. You need 40 to win the contest; the rare fish also turn up here. Stop 1 of 8: look for School of Tastyfish pools along this shore." },

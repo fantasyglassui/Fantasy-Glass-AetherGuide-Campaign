@@ -8,6 +8,8 @@ AetherGuide:RegisterPack({
     title = "Professions pack",
     version = "1.0.0",
     kind = "pack",
+    addon = "AetherGuide_Professions",
+    routeSchema = 2,
     guides = {
         "professions_mining_alliance",
         "professions_herbalism_alliance",
@@ -48,5 +50,11 @@ AetherGuide:RegisterPack({
         "professions_route_herb_40_47",
         "professions_route_herb_50_16",
         "professions_route_herb_50_139",
+        "professions_crafting_alchemy",
+        "professions_crafting_blacksmithing",
+        "professions_crafting_enchanting",
+        "professions_crafting_engineering",
+        "professions_crafting_leatherworking",
+        "professions_crafting_tailoring",
     },
 })

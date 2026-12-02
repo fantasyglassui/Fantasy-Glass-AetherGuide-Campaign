@@ -5,6 +5,7 @@
 ## Version: 1.0.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 20006
 ## LoadOnDemand: 1
 ## IconTexture: Interface\Icons\Trade_Mining
 
@@ -16,4 +17,5 @@ FishingCooking_Alliance.lua
 FishingCooking_Horde.lua
 FishingContest.lua
 GatheringRoutes.lua
+CraftingStarter.lua
 Pack.lua

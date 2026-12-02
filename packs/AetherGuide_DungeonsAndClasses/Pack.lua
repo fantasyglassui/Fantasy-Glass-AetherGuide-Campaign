@@ -10,6 +10,8 @@ if AetherGuide.RegisterPack then
         title = "Dungeons and classes pack",
         version = "1.0.0",
         kind = "pack",
+        addon = "AetherGuide_DungeonsAndClasses",
+        routeSchema = 2,
         author = "Jon",
         guides = {
             "pack_dc_dungeon_ragefire_chasm",

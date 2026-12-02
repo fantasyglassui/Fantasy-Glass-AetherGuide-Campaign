@@ -21,6 +21,7 @@ Skill thresholds (what skill a node or recipe needs, when ranks are trained)
 aren't in QuestieDB; they're the game's rules, written in the tables below.
 """
 import argparse
+import json
 import pathlib
 import sys
 
@@ -33,6 +34,53 @@ ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
 CAT_PROF, CAT_ROUTES, CAT_FISH = "Professions", "Gathering routes", "Fishing and cooking"
+CAT_CRAFT = "Crafting professions (starter)"
+# The engine needs 2.0 (engine 20006) for the profession step types (AdaptiveProgress.lua).
+MIN_ENGINE = 20006
+CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"]
+ADAPTIVE = C.ROOT / "tools" / "data" / "adaptive_steps.json"
+
+
+def crafting_starters():
+    """A short guide per crafting profession: learn it, then plan with /ag recipes
+    (recipes and materials come from the game's profession window, not from us)."""
+    out = []
+    for prof in CRAFTS:
+        g = dict(id=f"professions_crafting_{prof.lower()}", title=f"{prof}: live recipe planner", category=CAT_CRAFT,
+                 faction="Both", minLevel=1, maxLevel=60, pack=PACK_ID, kind="profession", autoSelect=False)
+        steps = [dict(action="LEARN_PROFESSION", skillName=prof,
+                      note=f"Learn {prof} from a trainer. Use /ag world service trainer {prof} to inspect local "
+                           f"reference candidates."),
+                 dict(action="LEARN_RECIPE", skillName=prof,
+                      note="Open your profession window and use /ag recipes to capture the recipes available in your "
+                           "client. Choose a material plan and confirm this setup step manually.")]
+        out.append((g, steps))
+    return out
+
+
+def apply_adaptive(files):
+    """The DEV7 profession step types (tools/data/adaptive_steps.json): set each
+    listed step's fields, after checking it's still the step they were made for."""
+    data = json.loads(ADAPTIVE.read_text())
+    by_id = {g["id"]: s for guides in files.values() for g, s in guides}
+    problems = []
+    for e in data["steps"]:
+        steps = by_id.get(e["guide"])
+        if steps is None or e["step"] > len(steps):
+            problems.append(f"{e['guide']} #{e['step']}: no such step")
+            continue
+        s = steps[e["step"] - 1]
+        if s["action"] != e["was"]["action"] or not (s.get("note") or "").startswith(e["was"]["note"]):
+            problems.append(f"{e['guide']} #{e['step']}: now {s['action']} {(s.get('note') or '')[:60]!r}")
+            continue
+        for k, v in e["set"].items():
+            if v is None:
+                s.pop(k, None)
+            else:
+                s[k] = v
+    if problems:
+        raise SystemExit("tools/data/adaptive_steps.json no longer matches the routes; look at these steps again:\n  "
+                         + "\n  ".join(problems))
 FACTIONS = ("Alliance", "Horde")
 LOOP_RADIUS = 30          # yards: how close counts as "at" a loop stop
 
@@ -932,7 +980,9 @@ class Pack:
             "FishingCooking_Horde.lua": fish_guides["Horde"],
             "FishingContest.lua": contest,
             "GatheringRoutes.lua": self.gathering_routes(),
+            "CraftingStarter.lua": crafting_starters(),
         }
+        apply_adaptive(self.files)
         for name, guides in self.files.items():
             for g, s in guides:
                 assert s, f"{g['id']} has no steps"
@@ -953,6 +1003,8 @@ class Pack:
                 f"    title = {C.lua_val(PACK_TITLE)},",
                 f"    version = {C.lua_val(PACK_VERSION)},",
                 '    kind = "pack",',
+                f"    addon = {C.lua_val(ADDON)},",
+                "    routeSchema = 2,",
                 "    guides = {"]
         pack += [f"        {C.lua_val(i)}," for i in ids]
         pack += ["    },", "})", ""]
@@ -966,6 +1018,7 @@ class Pack:
             f"## Version: {PACK_VERSION}",
             "## Dependencies: AetherGuide",
             "## X-Part-Of: AetherGuide",
+            f"## X-AetherGuide-MinEngine: {MIN_ENGINE}",
             "## LoadOnDemand: 1",
             "## IconTexture: Interface\\Icons\\Trade_Mining",
             "",

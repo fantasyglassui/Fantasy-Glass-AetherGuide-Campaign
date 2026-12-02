@@ -18,12 +18,13 @@
     }
   ],
   "min_levels": {
-    "about": "Quest level requirements where WoW: Forever differs from QuestieDB, from the DEV6 audit against the forever-xp quest export (Jweyant/forever-xp gamedata/quests.json). tools/questdata.py applies them, so every generated route gets them.",
+    "about": "Quest level requirements where WoW: Forever differs from QuestieDB, from the DEV6 audit against the forever-xp quest export (Jweyant/forever-xp gamedata/quests.json). tools/questdata.py applies them, so every generated route gets them. 82208 (Greater Friend of the Library 2/3) is from the DEV7 audit; tools/packs/forever_extras.py applies these to library milestones too.",
     "quests": {
       "971": 18,
       "17": 38,
       "7068": 39,
-      "7070": 39
+      "7070": 39,
+      "82208": 35
     }
   }
 }

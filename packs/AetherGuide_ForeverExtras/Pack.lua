@@ -7,6 +7,8 @@ AetherGuide:RegisterPack({
     title = "Forever extras",
     version = "1.0.0",
     kind = "pack",
+    addon = "AetherGuide_ForeverExtras",
+    routeSchema = 2,
     guides = {
         "fx_crates_alliance",
         "fx_crates_horde",

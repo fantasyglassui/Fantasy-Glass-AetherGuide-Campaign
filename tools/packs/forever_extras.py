@@ -77,9 +77,11 @@ def lua_val(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-STEP_ORDER = ["action", "questId", "zoneMapId", "x", "y", "radius", "faction", "profession", "itemId", "item",
+STEP_ORDER = ["action", "skillName", "count", "oneTime", "questId", "zoneMapId", "x", "y", "radius", "faction", "profession", "itemId", "item",
               "dungeon", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "repeatable", "protected"]
+# The engine needs 2.0 (engine 20006) for CRAFT and HANDIN steps (AdaptiveProgress.lua).
+MIN_ENGINE = 20006
 
 
 def guide_lua(guide, steps):
@@ -153,13 +155,13 @@ def crate_guides(data):
                       f"as you level. Open one, read its label, and fill it with one of the bundles the label lists to "
                       f"seal it. Then bring sealed crates to {npc} here in {where}, who pays Merchant's Favor for each "
                       f"(apprentice/journeyman/expert): {values}. Crafted crates are worth twice as much."),
-            dict(action="TURNIN", questId=lbl["id"], **at(lbl["givers"][faction]["point"]), itemId=lbl["startItem"],
+            dict(action="HANDIN", oneTime=True, questId=lbl["id"], **at(lbl["givers"][faction]["point"]), itemId=lbl["startItem"],
                  note=f"Your first sealed crate puts a Shipping Label in your bags: read it, then hand it to {npc} "
                       f"for {lbl['favor']} Merchant's Favor."),
         ]
         for q in sorted(sealed, key=lambda q: q["favor"]):
             kind = next(l["kind"] for l in labels if l.get("sealed") == q["sealedCrate"]).lower()
-            steps.append(dict(action="TURNIN", questId=q["id"], **at(q["givers"][faction]["point"]),
+            steps.append(dict(action="HANDIN", questId=q["id"], **at(q["givers"][faction]["point"]),
                               itemId=q["sealedCrate"],
                               note=f"Hand {npc} your {q['sealedCrateName']} ({kind}) for {q['favor']} Merchant's Favor."))
         out.append((dict(id=f"fx_crates_{faction.lower()}", title="Waylaid Crates", category=CATEGORY,
@@ -209,10 +211,13 @@ def writ_steps(w):
     else:
         place = {"gameWaypoint": True}
         who = "the customer marked on your world map"
-    craft = dict(action="COMPLETE", questId=w["id"], **place, profession=prof, itemId=w["itemId"],
+    # CRAFT is done when the items are in your bags; HANDIN when you turn the writ in
+    # with that step in focus (a repeatable writ's old completion doesn't count).
+    craft = dict(action="CRAFT", skillName=prof, count=w["count"], questId=w["id"], **place, profession=prof,
+                 itemId=w["itemId"],
                  note=f"{w['name']} ({w['rank'].lower()} {prof.lower()}): make {w['count']} {item}.")
     bring = f" (made by {prof.lower()}; you can also buy one)"
-    turnin = dict(action="TURNIN", questId=w["id"], **place, itemId=w["itemId"],
+    turnin = dict(action="HANDIN", skillName=prof, count=w["count"], questId=w["id"], **place, itemId=w["itemId"],
                   note=f"{w['name']}: bring {w['count']} {item}{bring} to {who}.")
     if w["faction"]:
         craft["faction"] = turnin["faction"] = w["faction"]
@@ -335,6 +340,11 @@ def main():
     args = ap.parse_args()
     data = json.loads((TOOLS / "data" / "forever_extras.json").read_text())
     apply_overrides(data, json.loads((TOOLS / "data" / "forever_extras_overrides.json").read_text()))
+    # Level requirements where Forever differs (tools/data/corrections.json, min_levels).
+    fixes = json.loads((TOOLS / "data" / "corrections.json").read_text()).get("min_levels", {}).get("quests", {})
+    for m in data["library"]["milestones"]:
+        if str(m["id"]) in fixes:
+            m["minLevel"] = int(fixes[str(m["id"])])
     db = qd.load(args.questiedb)
     FOLDER.mkdir(parents=True, exist_ok=True)
     files = [
@@ -359,6 +369,8 @@ def main():
         f"    title = {lua_val(PACK_TITLE)},",
         f"    version = {lua_val(VERSION)},",
         '    kind = "pack",',
+        '    addon = "AetherGuide_ForeverExtras",',
+        "    routeSchema = 2,",
         "    guides = {",
         *[f"        {lua_val(i)}," for i in ids],
         "    },",
@@ -374,6 +386,7 @@ def main():
         f"## Version: {VERSION}",
         "## Dependencies: AetherGuide",
         "## X-Part-Of: AetherGuide",
+        f"## X-AetherGuide-MinEngine: {MIN_ENGINE}",
         "## LoadOnDemand: 1",
         "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon",
         "",

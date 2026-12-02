@@ -162,11 +162,12 @@ def lua_val(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count",
+STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "loopStart", "eventQuests",
+              "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count",
               "zoneMapId", "x", "y", "radius", "profession", "minSkill", "faction", "race", "minLevel",
               "pre", "preNeed", "excl", "optional", "warn", "note"]
-GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "pack", "repeatable",
-               "protected"]
+GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "pack", "kind",
+               "autoSelect", "repeatable", "protected"]
 
 
 def guide_lua(guide, steps):

@@ -737,7 +737,9 @@ class ClassGuide:
             where = f"{tname} in {CITY_NAMES[tpt[0]]}" + (f" (or any {self.who} trainer, such as in "
                                                          f"{' or '.join(others)})" if others else
                                                          f" (or any {self.who} trainer)")
-            steps.append(dict(action="TRAIN", zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1),
+            # A checklist you confirm with Next: closing a trainer window doesn't
+            # show you learned these spells.
+            steps.append(dict(action="CHECKLIST", zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1),
                               **{"class": cls}, optional=True,
                               note=(f"{self.who} level {lv}: train with {where}. " + " ".join(lines)).strip()))
             for qid in by_block.get(lv, []):
@@ -855,7 +857,8 @@ def main():
     pack = ("AetherGuide.RegisterPack is new in AetherGuide 2.0; older versions still get the guides.\n"
             "if AetherGuide.RegisterPack then\n"
             f"    AetherGuide:RegisterPack({{\n        id = {lua_val(PACK_ID)},\n        title = {lua_val(PACK_TITLE)},\n"
-            f"        version = {lua_val(PACK_VERSION)},\n        kind = \"pack\",\n        author = \"Jon\",\n"
+            f"        version = {lua_val(PACK_VERSION)},\n        kind = \"pack\",\n"
+            f"        addon = \"AetherGuide_DungeonsAndClasses\",\n        routeSchema = 2,\n        author = \"Jon\",\n"
             "        guides = {\n" + "".join(f"            {lua_val(i)},\n" for i in ids) + "        },\n    })\nend\n")
     (out / "Pack.lua").write_text(file_header("Pack.lua", "Announces the pack to the pack manager.")
                                   + "-- " + pack)
@@ -863,7 +866,7 @@ def main():
     toc = (f"## Interface: 16001\n## Title: AetherGuide - {PACK_TITLE}\n"
            "## Notes: Dungeon walkthroughs and class guides (training, talents, class quests) for AetherGuide.\n"
            f"## Author: Jon\n## Version: {PACK_VERSION}\n## Dependencies: AetherGuide\n## X-Part-Of: AetherGuide\n"
-           "## LoadOnDemand: 1\n## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon\n\n"
+           "## X-AetherGuide-MinEngine: 20006\n## LoadOnDemand: 1\n## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon\n\n"
            "## Category: Quests & Leveling\n\n" + "\n".join(files) + "\n")
     (out / f"{ADDON}.toc").write_text(toc)
     print("\n".join(report))
