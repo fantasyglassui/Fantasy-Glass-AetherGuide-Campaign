@@ -8,6 +8,12 @@
 # Usage: tools/package_packs.sh [OUT]   (default: .release-packs)
 # Used by .github/workflows/release.yml; check.yml runs it too, so a pack with
 # a bad TOC fails before release day. Prints one line per zip.
+#
+# The campaign's own add-ons (AetherGuide_Campaign and its route families
+# AetherGuide_Campaign_<Family>/ at the repo root, tools/layout.py) are not
+# packs: they ship together in the one AetherGuide_Campaign zip the BigWigs
+# packager builds (.pkgmeta move-folders), which the download service finds as
+# AetherGuide_Campaign-*.zip. A pack folder must not use those names.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-.release-packs}"
@@ -17,6 +23,9 @@ fail=0
 count=0
 for dir in packs/*/; do
   name="$(basename "$dir")"
+  if [[ "$name" == AetherGuide_Campaign || "$name" == AetherGuide_Campaign_* ]]; then
+    echo "ERROR: packs/$name: AetherGuide_Campaign* names belong to the campaign zip, not a pack" >&2; fail=1; continue
+  fi
   toc="$dir$name.toc"
   if [[ ! -f "$toc" ]]; then
     echo "ERROR: $dir has no $name.toc" >&2; fail=1; continue

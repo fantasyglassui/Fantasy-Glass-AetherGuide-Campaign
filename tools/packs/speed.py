@@ -5,7 +5,7 @@ as done. Rules are in tools/README.md ("Route variants").
 
     python3 tools/packs/speed.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 
-Writes Speed_Alliance.lua and Speed_Horde.lua at the repo root.
+Writes Speed_Alliance.lua and Speed_Horde.lua in AetherGuide_Campaign_Speed/ (tools/layout.py).
 """
 import sys
 

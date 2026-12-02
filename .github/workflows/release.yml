@@ -25,8 +25,21 @@ jobs:
             echo "::warning::Tag $GITHUB_REF_NAME doesn't match AetherGuide_Campaign.toc's Version $toc"
           fi
 
-      # Builds the AetherGuide_Campaign zip and attaches it to a release in this
-      # private repo. No CurseForge or Wago upload: the TOC has no project IDs.
+      # The campaign zip must hold all six add-on folders before anything is
+      # uploaded: build it first without uploading and check it.
+      - name: Build the campaign zip (no upload yet)
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      # AetherGuide_Campaign (EngineCheck.lua and the Manifest.lua catalog) and the
+      # five load-on-demand route families, moved to the top of the zip by
+      # .pkgmeta's move-folders. The download service finds it as AetherGuide_Campaign-*.zip.
+      - name: Check the campaign zip's add-on folders
+        run: bash tools/check_campaign_zip.sh .release/AetherGuide_Campaign-*.zip
+
+      # Builds the AetherGuide_Campaign zip again and attaches it to a release in
+      # this private repo. No CurseForge or Wago upload: the TOC has no project IDs.
       # .pkgmeta leaves packs/ (and tools/, tests/) out of this zip.
       - name: Package the campaign
         uses: BigWigsMods/packager@v2

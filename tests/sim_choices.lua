@@ -5,7 +5,7 @@
 -- and reputation filters will:
 --
 --   SIM_CHOICES=darkshore,eastern SIM_REP=92:6 \
---     lua5.1 tests/simulate.lua <campaign>/tests/sim_choices.lua <campaign>/*_Campaign_12_60.lua
+--     lua5.1 tests/simulate.lua <campaign>/tests/sim_choices.lua <campaign>/AetherGuide_Campaign_Campaign/*_Campaign_12_60.lua
 --
 -- SIM_CHOICES: option ids to take (any stage not named takes its first option).
 -- SIM_REP: factionId:standing pairs the pretend character has (none by default).

@@ -29,6 +29,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import build_route as br  # noqa: E402
+import corrections  # noqa: E402
 
 TALK = 0.3
 KILL_STEP = 4.0
@@ -41,7 +42,7 @@ DUNGEON_SPEEDUP = 1.5
 DUNGEON_OVERHEAD = 10.0
 PATH_FACTOR = 1.3
 
-NEW_ZONE_QUESTS = {q["id"]: q for z in json.loads((HERE.parent / "data/new_zones.json").read_text())["zones"].values()
+NEW_ZONE_QUESTS = {q["id"]: q for z in corrections.load_new_zones()["zones"].values()
                    for q in z["quests"]}
 
 

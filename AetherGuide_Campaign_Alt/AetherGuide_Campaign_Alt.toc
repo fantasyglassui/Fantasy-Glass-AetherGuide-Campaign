@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: AetherGuide - Alt routes
+## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
+## Version: 2.0.0
+## Dependencies: AetherGuide, AetherGuide_Campaign
+## LoadOnDemand: 1
+## X-Part-Of: AetherGuide
+## X-AetherGuide-Family: alt
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+## Category: Quests & Leveling
+
+Alt_Alliance.lua
+Alt_Horde.lua

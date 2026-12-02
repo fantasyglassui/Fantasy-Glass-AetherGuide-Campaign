@@ -1,4 +1,4 @@
-"""Check the campaign route files (every route file AetherGuide_Campaign.toc loads).
+"""Check the campaign route files (the campaign, speed, alt and hardcore-safe families; tools/layout.py).
 
 Without --questiedb it checks structure only (used in CI):
   - every step has an action, a map ID and coordinates in range
@@ -8,6 +8,7 @@ Without --questiedb it checks structure only (used in CI):
     options, and each option after the first hands in every quest it picks up
   - rep and vendor fields have the right shape
   - nextGuideId links point at guides in the same file, and every guide is protected
+  - Manifest.lua and the family TOCs match the route files (tools/layout.py)
 
 With --questiedb it also checks each quest against the database:
   - the quest exists and this faction can take it
@@ -15,6 +16,7 @@ With --questiedb it also checks each quest against the database:
     along each route choice
   - new-zone quests that need a reputation carry a matching rep field
   - ACCEPT and TURNIN coordinates are where the quest giver actually stands
+  - every correction in tools/data/corrections.json still matches QuestieDB
   - quests of Forever's new dungeons (tools/data/new_dungeons.json, from
     AllTheThings) are checked the same way once att_dungeons.py adds them;
     their guessed turn-ins must carry gameWaypoint, and a pickup from an item
@@ -32,23 +34,19 @@ import sys
 
 from lupa import LuaRuntime
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import corrections  # noqa: E402
+import layout  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
 
 
 def route_files():
-    """Every 12-60 route file the campaign TOC loads (the campaign and the speed,
-    alt and hardcore-safe routes), in TOC order. The dungeon quest guides are
-    stand-alone guides, checked by tools/packs/verify_packs.py instead."""
-    out = []
-    for line in (ROOT / "AetherGuide_Campaign.toc").read_text().splitlines():
-        line = line.strip()
-        if not line.endswith(".lua"):
-            continue
-        text = (ROOT / line).read_text()
-        if "RegisterGuide" in text and 'category = "Dungeon quests"' not in text:
-            out.append(ROOT / line)
-    return out
+    """Every 12-60 route file the campaign loads (the campaign and the speed, alt
+    and hardcore-safe families; tools/layout.py), in catalog order. The dungeon
+    quest guides are stand-alone guides, checked by tools/packs/verify_packs.py instead."""
+    return layout.files(layout.ROUTE_FAMILIES)
 
 
 # The route each guide category is, so a player can tell them apart.
@@ -200,7 +198,7 @@ def load_new_zone_quests():
     path = pathlib.Path(__file__).parent / "data/new_zones.json"
     if not path.exists():
         return {}
-    data = json.loads(path.read_text())
+    data = corrections.load_new_zones(path)
     return {q["id"]: q for z in data["zones"].values() for q in z["quests"]}
 
 
@@ -358,12 +356,15 @@ def main():
         import att_dungeons
         db = qd.DB(args.questiedb)
         att_dungeons.inject(db)
+    problems += layout.check()
+    if db:
+        problems += corrections.check(db)
     seen_ids = {}
     for path in route_files():
         guides = load_guides(path)
         faction = guides[0]["faction"]
         n = sum(len(g["steps"]) for g in guides)
-        print(f"{path.name}: {len(guides)} guides, {n} steps")
+        print(f"{path.parent.name}/{path.name}: {len(guides)} guides, {n} steps")
         for g in guides:
             if g["id"] in seen_ids:
                 problems.append(f"{g['id']}: guide id used in both {seen_ids[g['id']]} and {path.name}")

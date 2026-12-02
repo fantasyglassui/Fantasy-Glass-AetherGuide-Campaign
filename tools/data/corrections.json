@@ -1,0 +1,17 @@
+{
+  "about": "Fixes to the AllTheThings imports (new_zones.json, att_world.json), applied by tools/corrections.py whenever a tool loads them, so every route built from them gets the fix. Each one is confirmed against QuestieDB (our licensed source): tools/verify.py --questiedb checks that the position is still where QuestieDB has the NPC. See tools/README.md, 'Corrections'.",
+  "giver_positions": [
+    {
+      "quest": 96676,
+      "questName": "Unsealing Blackthorne Pact",
+      "npc": 332,
+      "npcName": "Master Mathias Shaw",
+      "map": 1453,
+      "x": 78.3,
+      "y": 70.7,
+      "was": [75.8, 59.8],
+      "source": "QuestieDB foreverNpcDB: NPC 332 spawns in Stormwind City (area 1519, map 1453) at 78.31, 70.74",
+      "reported": "2.0.0-DEV5 corrections.tsv (REFERENCE_COORDINATE_REVIEW): the giver stands at 78.3, 70.7, not where AllTheThings puts the quest"
+    }
+  ]
+}

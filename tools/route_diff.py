@@ -9,7 +9,14 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import layout  # noqa: E402
 import verify  # noqa: E402
+
+
+def find(folder, name):
+    """A route file in a flat copy (refresh.sh's) or in a repo layout (its family folder)."""
+    flat = folder / name
+    return flat if flat.exists() else layout.route_path(name, folder)
 
 
 def quests(guide):
@@ -21,8 +28,8 @@ def main():
     for faction in ("Alliance", "Horde"):
         changed = False
         name = f"{faction}_Campaign_12_60.lua"
-        old = {g["id"]: g for g in verify.load_guides(old_dir / name)} if (old_dir / name).exists() else {}
-        new = {g["id"]: g for g in verify.load_guides(new_dir / name)}
+        old = {g["id"]: g for g in verify.load_guides(find(old_dir, name))} if find(old_dir, name).exists() else {}
+        new = {g["id"]: g for g in verify.load_guides(find(new_dir, name))}
         print(f"{name}:")
         for gid in list(new) + [g for g in old if g not in new]:
             a, b = old.get(gid), new.get(gid)

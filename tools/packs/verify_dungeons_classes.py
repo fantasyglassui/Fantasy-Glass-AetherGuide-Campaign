@@ -90,7 +90,7 @@ def read_toc(problems):
 
 def campaign_ids():
     ids = set()
-    for f in ROOT.glob("*_Campaign_12_60.lua"):
+    for f in ROOT.glob("AetherGuide_Campaign_Campaign/*_Campaign_12_60.lua"):
         ids |= set(re.findall(r'^\s+id = "([^"]+)"', f.read_text(), re.M))
     return ids
 
@@ -168,13 +168,15 @@ def check_facts(guides, args, problems):
     db = qd.DB(args.questiedb)
     att = {}
     if args.att_world and pathlib.Path(args.att_world).exists():
-        att = {q["id"]: q for q in json.loads(pathlib.Path(args.att_world).read_text())["quests"].values()}
+        sys.path.insert(0, str(HERE.parent))
+        import corrections
+        att = {q["id"]: q for q in corrections.load_att_world(args.att_world)["quests"].values()}
     unchecked = set()
     for g in guides:
         kind, gid = g.get("kind"), g["id"]
         known = set()
         if kind == "class":
-            texts = [(ROOT / f"{g['faction']}_Campaign_12_60.lua").read_text()]
+            texts = [(ROOT / "AetherGuide_Campaign_Campaign" / f"{g['faction']}_Campaign_12_60.lua").read_text()]
             if args.starter:
                 for f in list(pathlib.Path(args.starter).glob(f"{g['faction']}_*.lua")) + \
                         list(pathlib.Path(args.starter).glob("Skyborne_*.lua")):

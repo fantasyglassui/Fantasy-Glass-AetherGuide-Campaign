@@ -32,6 +32,7 @@ from lupa import LuaRuntime
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
+import layout  # noqa: E402
 VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
 # Campaign files whose guide ids must not clash with packs; the dungeon quest
 # files are checked like packs (but have no pack).
@@ -220,7 +221,7 @@ def main():
     taken = {}
     all_guides = []
     for f in CAMPAIGN:
-        for g in load([ROOT / f])[0]:
+        for g in load([layout.route_path(f)])[0]:
             taken[g["id"]] = f
     for toc in sorted((ROOT / "packs").glob("*/*.toc")):
         folder = toc.parent
@@ -261,8 +262,8 @@ def main():
             g["_file"] = name
         all_guides += guides
     for f in EXTRA:
-        if (ROOT / f).exists():
-            guides = load([ROOT / f])[0]
+        if layout.route_path(f).exists():
+            guides = load([layout.route_path(f)])[0]
             print(f"{f}: {len(guides)} guides, {sum(len(g['steps']) for g in guides)} steps")
             for g in guides:
                 if g["pack"]:
@@ -288,8 +289,10 @@ def main():
         if args.att:
             import packlib
             att = packlib.load_att_items(args.att)
-        att_world = json.loads(pathlib.Path(args.att_world).read_text())["quests"] if args.att_world else None
-        nz = json.loads((ROOT / "tools/data/new_zones.json").read_text())
+        import corrections
+        att_world = corrections.load_att_world(args.att_world)["quests"] if args.att_world else None
+        import corrections
+        nz = corrections.load_new_zones()
         new_zone = {q["id"]: q for z in nz["zones"].values() for q in z["quests"]}
         for g in all_guides:
             if g.get("pack") in OWN_DATA_CHECK:
