@@ -7,8 +7,13 @@ quests and objective text. It does not record turn-in NPCs or where
 objectives are, so build_new_zones.py infers turn-ins from quest chains and
 lets the game's quest waypoint guide objectives.
 
+It also imports the quests of Forever's new dungeons (Hall of Thanes, Ruins
+of Lordaeron, City of Dalaran, ...) into tools/data/new_dungeons.json, with
+the zone quests that lead to them; see att_dungeons.py.
+
 Usage:
-    python3 tools/att_import.py --att PATH/TO/AllTheThings --out tools/data/new_zones.json
+    python3 tools/att_import.py --att PATH/TO/AllTheThings --out tools/data/new_zones.json \
+        [--dungeons-out tools/data/new_dungeons.json]
 """
 import argparse
 import json
@@ -170,6 +175,8 @@ def import_zone(att_root, name, rel, const, uimap):
     # Names and objective text live in comments; keep them by line.
     names = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"q\((\d+),\s*\{\s*--\s*(.+)", text)}
     npc_names = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"(?:qg|cr) = (\d+),\s*--\s*(.+)", text)}
+    obj_names = {int(m.group(1)): m.group(2).strip()
+                 for m in re.finditer(r'provider = \{ "o", (\d+) \},\s*--\s*([^\n]+)', text)}
     raw = []
     walk(Parser(text).parse(), raw)
     quests = []
@@ -197,6 +204,9 @@ def import_zone(att_root, name, rel, const, uimap):
             "giver": t.get("qg"),
             "giverName": npc_names.get(t.get("qg")),
             "giverIsItem": bool(t.get("provider")) and not t.get("qg"),
+            "giverItem": start_item(t),
+            "giverObject": start_object(t),
+            "giverObjectName": obj_names.get(start_object(t)),
             "points": points,
             "faction": "Alliance" if races == "ALLIANCE_ONLY" else "Horde" if races == "HORDE_ONLY" else None,
             "minLevel": t.get("lvl"),
@@ -210,6 +220,178 @@ def import_zone(att_root, name, rel, const, uimap):
             "classes": t.get("classes"),
         })
     return quests, flight_points(text, const, uimap)
+
+
+def start_item(t):
+    """The item that starts a quest (qs, or an item provider), or None."""
+    if isinstance(t.get("qs"), int):
+        return t["qs"]
+    prov = t.get("provider")
+    if isinstance(prov, list) and len(prov) >= 2 and str(prov[0]).strip("\"'") == "i" and isinstance(prov[1], int):
+        return prov[1]
+    return None
+
+
+def start_object(t):
+    """The object that starts a quest (an object provider, like a wanted poster), or None."""
+    prov = t.get("provider")
+    if isinstance(prov, list) and len(prov) >= 2 and str(prov[0]).strip("\"'") == "o" and isinstance(prov[1], int):
+        return prov[1]
+    return None
+
+
+# Forever's new dungeons: ATT file under .contrib/.db/forever/"dungeons & raids",
+# and the dungeon's area ID in QuestieDB's dungeon table (which has the entrance).
+DUNGEONS = {
+    "The Hall of Thanes": ("hall of thanes.lua", 16919),
+    "Ruins of Lordaeron": ("ruins of lordaeron.lua", 16611),
+    "City of Dalaran": ("city of dalaran.lua", 16544),
+    "Excavation Site: Wetlands": ("excavation site - wetlands.lua", 16732),
+    "The Drowned City": ("the drowned city.lua", 16550),
+    "Krol'dok Stronghold": ("krol'dok stronghold.lua", 16842),
+    "Alcaz Prison": ("alcaz prison.lua", 16620),
+    "Blackmaw Hold": ("blackmaw hold.lua", 16554),
+    "The Shaper's Terrace": ("the shaper's terrace.lua", 16667),
+}
+# ATT map constants -> uiMapIDs used by WoW: Forever.
+UIMAP = {
+    "ELWYNN_FOREST": 1429, "WESTFALL": 1436, "REDRIDGE_MOUNTAINS": 1433, "DUSKWOOD": 1431, "DUN_MOROGH": 1426,
+    "LOCH_MODAN": 1432, "WETLANDS": 1437, "ARATHI_HIGHLANDS": 1417, "HILLSBRAD_FOOTHILLS": 1424,
+    "ALTERAC_MOUNTAINS": 1416, "SILVERPINE_FOREST": 1421, "TIRISFAL_GLADES": 1420, "WESTERN_PLAGUELANDS": 1422,
+    "EASTERN_PLAGUELANDS": 1423, "THE_HINTERLANDS": 1425, "BADLANDS": 1418, "SEARING_GORGE": 1427,
+    "BURNING_STEPPES": 1428, "SWAMP_OF_SORROWS": 1435, "BLASTED_LANDS": 1419, "DEADWIND_PASS": 1430,
+    "STRANGLETHORN_VALE": 1434, "STORMWIND_CITY": 1453, "IRONFORGE": 1455, "UNDERCITY": 1458,
+    "DUROTAR": 1411, "MULGORE": 1412, "THE_BARRENS": 1413, "TELDRASSIL": 1438, "DARKSHORE": 1439,
+    "ASHENVALE": 1440, "THOUSAND_NEEDLES": 1441, "STONETALON_MOUNTAINS": 1442, "DESOLACE": 1443,
+    "FERALAS": 1444, "DUSTWALLOW_MARSH": 1445, "TANARIS": 1446, "AZSHARA": 1447, "FELWOOD": 1448,
+    "UNGORO_CRATER": 1449, "MOONGLADE": 1450, "SILITHUS": 1451, "WINTERSPRING": 1452, "ORGRIMMAR": 1454,
+    "THUNDER_BLUFF": 1456, "DARNASSUS": 1457, "RIVERGLADES": 2548, "SHENDRALAS": 2652, "MOUNT_HYJAL": 2482,
+}
+
+
+def clean_name(name):
+    """ATT tells same-named quests apart with suffixes the game doesn't show:
+    "(1/2)", "(A)", "[Horde]", "[Steamwheedle]"."""
+    return re.sub(r"(\s*(\(\d+/\d+\)|\([AH]\)|\[[^\]]*\]))+$", "", name).strip()
+
+
+def comment_names(text):
+    """{("n"|"i"|"o", id): name} from the comments ATT writes after each ID."""
+    out = {}
+    for m in re.finditer(r'(?:qg|cr) = (\d+),\s*--\s*([^\n<]+)', text):
+        out[("n", int(m.group(1)))] = m.group(2).strip()
+    for m in re.finditer(r'\{ "([nio])", (\d+) \},\s*--\s*([^\n<]+)', text):
+        out[(m.group(1), int(m.group(2)))] = m.group(3).strip()
+    for m in re.finditer(r'qs = (\d+),\s*--\s*([^\n(]+)', text):
+        out[("i", int(m.group(1)))] = m.group(2).strip()
+    return out
+
+
+def dungeon_quest(t, names, qnames):
+    """One quest from ATT's tree, in the shape att_dungeons.py reads."""
+    qid = int(t["_id"])
+    groups = t.get("groups") or []
+    arr = groups.get("_array", []) if isinstance(groups, dict) else groups
+    objectives = []
+    for o in arr:
+        if not (isinstance(o, dict) and o.get("_kind") == "objective"):
+            continue
+        provs = []
+        if isinstance(o.get("provider"), list):
+            provs.append(o["provider"])
+        provs += [p for p in (o.get("providers") or []) if isinstance(p, list)]
+        entry = {"npcs": [], "items": [], "objects": [], "creatures": []}
+        for p in provs:
+            kind = {"n": "npcs", "i": "items", "o": "objects"}.get(str(p[0]).strip("\"'"))
+            if kind and len(p) > 1 and isinstance(p[1], int):
+                entry[kind].append(p[1])
+        if isinstance(o.get("cr"), int):
+            entry["creatures"].append(o["cr"])
+        entry["creatures"] += [c for c in (o.get("crs") or []) if isinstance(c, int)]
+        c = o.get("coord")
+        if isinstance(c, list) and len(c) >= 3 and UIMAP.get(c[2]):
+            entry["point"] = [UIMAP[c[2]], c[0], c[1]]
+        objectives.append(entry)
+    src = t.get("sourceQuests") or ([t["sourceQuest"]] if t.get("sourceQuest") else [])
+    if not isinstance(src, list):
+        src = [src]
+    coords = ([t["coord"]] if t.get("coord") else []) + (t.get("coords") if isinstance(t.get("coords"), list) else [])
+    points = [[UIMAP[c[2]], c[0], c[1]] for c in coords
+              if isinstance(c, list) and len(c) >= 3 and UIMAP.get(c[2])]
+    races = t.get("races")
+    timeline = [str(x) for x in (t.get("timeline") or [])]
+    qg = t.get("qg") if isinstance(t.get("qg"), int) else None
+    item = start_item(t)
+    ids = set()
+    for o in objectives:
+        ids |= {("n", n) for n in o["npcs"] + o["creatures"]} | {("i", i) for i in o["items"]}
+        ids |= {("o", x) for x in o["objects"]}
+    return {
+        "id": qid,
+        "name": clean_name(qnames.get(qid, f"Quest {qid}")),
+        "giver": qg,
+        "giverName": names.get(("n", qg)) if qg else None,
+        "startItem": item,
+        "startItemName": names.get(("i", item)) if item else None,
+        "points": points,
+        "faction": "Alliance" if races == "ALLIANCE_ONLY" else "Horde" if races == "HORDE_ONLY" else None,
+        "races": races if isinstance(races, list) else None,
+        "classes": t.get("classes"),
+        "minLevel": t.get("lvl") if isinstance(t.get("lvl"), int) else None,
+        "pre": [int(x) for x in src if isinstance(x, int)],
+        "preNeeded": t.get("sourceQuestNumRequired"),
+        "altQuests": [int(x) for x in (t.get("altQuests") if isinstance(t.get("altQuests"), list) else [])
+                      if isinstance(x, int)],
+        "repeatable": bool(t.get("repeatable") or t.get("isDaily") or t.get("isWeekly")),
+        "minReputation": t.get("minReputation"),
+        # In ATT's database but not in the game yet (CREATED without ADDED).
+        "notInGame": any("REMOVED" in x for x in timeline) or
+                     (any("CREATED" in x for x in timeline) and not any("ADDED" in x for x in timeline)),
+        "objectives": objectives,
+        "names": {f"{k}{i}": names[(k, i)] for k, i in sorted(ids) if (k, i) in names},
+    }
+
+
+def read_quests(path):
+    text = path.read_text(errors="replace")
+    qnames = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"q\((\d+),\s*\{\s*--\s*(.+)", text)}
+    names = comment_names(text)
+    raw = []
+    walk(Parser(text).parse(), raw)
+    return [dungeon_quest(t, names, qnames) for t in raw if isinstance(t.get("_id"), int)], text
+
+
+def import_dungeons(att_root):
+    """Quests of Forever's new dungeons, plus the zone quests that lead to them
+    (followed back through their prerequisites in ATT's zone files)."""
+    root = pathlib.Path(att_root) / ".contrib/.db/forever"
+    out = {"source": "AllTheThings contributor database (MIT licence), https://github.com/ATTWoWAddon/AllTheThings",
+           "dungeons": {}, "leadIns": []}
+    in_dungeons = set()
+    for name, (rel, area) in DUNGEONS.items():
+        qs, text = read_quests(root / "dungeons & raids" / rel)
+        tree = Parser(text).parse()
+        top = tree[0] if tree and isinstance(tree[0], dict) else {}
+        out["dungeons"][name] = {"areaId": area, "level": top.get("lvl"), "quests": qs}
+        in_dungeons |= {q["id"] for q in qs}
+    # Every other quest in ATT's Forever zone files, to follow prerequisites back.
+    others = {}
+    for path in sorted((root / "zones").rglob("*.lua")):
+        for q in read_quests(path)[0]:
+            if q["id"] not in in_dungeons and (q["id"] not in others or (q["points"] and not others[q["id"]]["points"])):
+                q["file"] = str(path.relative_to(root))
+                others[q["id"]] = q
+    need = [p for d in out["dungeons"].values() for q in d["quests"] for p in q["pre"]]
+    seen = set()
+    while need:
+        p = need.pop()
+        if p in seen or p in in_dungeons or p not in others:
+            continue
+        seen.add(p)
+        out["leadIns"].append(others[p])
+        need += others[p]["pre"]
+    out["leadIns"].sort(key=lambda q: q["id"])
+    return out
 
 
 def flight_points(text, const, uimap):
@@ -230,6 +412,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--att", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--dungeons-out", help="also import Forever's new dungeons into this file")
     args = ap.parse_args()
     data = {"source": "AllTheThings contributor database (MIT licence), https://github.com/ATTWoWAddon/AllTheThings",
             "zones": {}}
@@ -240,6 +423,12 @@ def main():
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1))
+    if args.dungeons_out:
+        d = import_dungeons(args.att)
+        pathlib.Path(args.dungeons_out).write_text(json.dumps(d, indent=1))
+        for name, v in d["dungeons"].items():
+            print(f"{name}: {len(v['quests'])} quests")
+        print(f"{len(d['leadIns'])} zone quests leading to them")
 
 
 if __name__ == "__main__":

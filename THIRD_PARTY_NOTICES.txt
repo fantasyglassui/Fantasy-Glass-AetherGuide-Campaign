@@ -7,7 +7,8 @@ Questie's name and logo are theirs; this add-on isn't made or endorsed by the
 Questie team.
 
 
-The Riverglades, Shen'dralas and Mount Hyjal routes use quest data (quest IDs,
+The Riverglades, Shen'dralas and Mount Hyjal routes, and the quests of Forever's new
+dungeons (Hall of Thanes, Ruins of Lordaeron, City of Dalaran and the others), use quest data (quest IDs,
 quest givers and their positions, minimum levels and quest chains) from the
 AllTheThings contributor database, https://github.com/ATTWoWAddon/AllTheThings,
 under the MIT licence below.
