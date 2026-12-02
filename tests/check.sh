@@ -31,5 +31,13 @@ while IFS= read -r f; do
   fi
 done < <(git ls-files '*.lua' | grep -v '^tests/')
 
+# Route files (the campaign and the speed, alt and hardcore-safe routes) must stop
+# quietly on an engine they don't fit, like the campaign files do.
+while IFS= read -r f; do
+  if grep -q "RegisterGuide" "$f" && ! grep -q "AetherGuide.API_VERSION ~= 1 then return end" "$f"; then
+    echo "NO GUARD: $f registers guides without checking AetherGuide.API_VERSION"; fail=1
+  fi
+done < <(git ls-files '*.lua' | grep -v '^tests/')
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail
