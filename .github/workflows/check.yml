@@ -18,3 +18,5 @@ jobs:
         run: pip install lupa && python3 tools/verify.py
       - name: Pack and dungeon quest structure check
         run: python3 tools/packs/verify_packs.py
+      - name: Pack structure check (dungeons and classes)
+        run: python3 tools/packs/verify_dungeons_classes.py

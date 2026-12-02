@@ -161,3 +161,7 @@ Everything in the alt route, plus:
 ### Checks
 
 `python3 tools/verify.py` checks every route file the campaign TOC loads: structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/Speed_*.lua ../campaign/Alt_*.lua ../campaign/Hardcore_*.lua`.
+
+## Guide packs
+
+Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).

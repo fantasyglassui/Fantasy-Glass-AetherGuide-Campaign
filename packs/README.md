@@ -15,6 +15,7 @@ Check every pack:
 python3 tools/packs/verify_packs.py                                  # every pack's structure, and the dungeon quest guides (runs in CI)
 python3 tools/packs/verify_packs.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 python3 tools/packs/verify_pack.py --questiedb ../QuestieDB packs/AetherGuide_Professions   # every step on a real spawn point
+python3 tools/packs/verify_dungeons_classes.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter --att-world tools/data/att_world.json
 bash tests/check.sh                                                  # compiles and checks every TOC, packs included
 cd ../Fantasy-Glass-AetherGuide && lua5.1 tests/simulate.lua ../Fantasy-Glass-AetherGuide-Campaign/packs/<AddonFolder>/*.lua
 ```
@@ -68,3 +69,58 @@ It writes 39 guides in three categories:
 Steps use the 2.0 contract fields: `profession` on everything after the "learn it" step, and `minSkill` where a skill is required (quests that need a skill, taken from the quest data, and gathering route stops). Profession leveling loops don't carry `minSkill`: the engine passes over steps that don't apply, so a skill-gated farm step would be skipped instead of waited for.
 
 Not in QuestieDB, so written into the generator as the game's rules: the skill each herb and ore needs, rank skill and level requirements, the skill each vendor recipe needs, and which zones' waters suit which fishing skill. Forever's new zones (Riverglades, Shen'dralas, Mount Hyjal) have no node spawns in the data yet, so they have no loops.
+
+## Dungeons and classes pack
+
+Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.0.0. Generator
+`tools/packs/dungeons_classes.py`; our own words are in `tools/packs/dungeons_classes_dungeons.py`
+(boss order, where each boss is, tips) and `tools/packs/dungeons_classes_classes.py` (abilities and
+talent builds).
+
+What's in it:
+
+- **Dungeon walkthroughs** (`Dungeons.lua`, `Dungeons_Forever.lua`): one guide per dungeon with
+  `guide.kind = "walkthrough"`. One step points at the entrance (from the data) and gives the
+  usual boss order and what to watch out for; the others are one step per quest objective that's
+  done inside, in boss order, on the dungeon's instance map. The first step is always one inside, so
+  the engine's zone suggestion offers the walkthrough when you enter the dungeon, not while you quest
+  in the zone outside. QuestieDB has no positions inside dungeons, so these
+  steps carry the map ID and `gameWaypoint` but no coordinates, and the note says where (which boss,
+  or which creatures). Quests picked up or handed in inside get ACCEPT and TURNIN steps there.
+  Each guide also lists `bosses` (name, NPC ID when the data has one, where), `tips`, `instanceId`
+  (the ID `GetInstanceInfo()` returns), `mapIds` and `entrance`, for the engine to use.
+  Forever's new dungeons come from the AllTheThings import (`tools/att_world.py`, PR #8): the data
+  has their quests and entrances but no boss lists or instance maps, so those walkthroughs only list
+  the quests, on the entrance zone's map.
+- **Class guides** (`Class_<Class>.lua`): one per class and faction (`kind = "class"`, every step has
+  `class = ...`). For every even level: a "reach level N" step, then a TRAIN step at a capital trainer
+  with the abilities worth knowing at that level and where to put talent points (a leveling build
+  written by us). Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
+  is placed by level; from level 12 on, each chain's pickup also says which campaign part it fits into
+  (`routeGuide` names that guide). Quests whose NPCs the data has no position for are left out; the
+  generator prints them.
+
+Generate (about five minutes):
+
+```
+python3 tools/packs/dungeons_classes.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter \
+    --att-world tools/data/att_world.json
+```
+
+Check:
+
+```
+python3 tools/packs/verify_dungeons_classes.py                     # structure only (runs in CI)
+python3 tools/packs/verify_dungeons_classes.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter \
+    --att-world tools/data/att_world.json
+bash tests/check.sh
+```
+
+Play it in the engine's simulator (from the engine repo). `tests/sim_as.lua` from this repo makes the
+simulator play as another class, race or faction:
+
+```
+P=../Fantasy-Glass-AetherGuide-Campaign/packs/AetherGuide_DungeonsAndClasses
+SIM_CLASS=MAGE SIM_RACE_ALLIANCE=Gnome SIM_RACE_HORDE=Troll lua5.1 tests/simulate.lua \
+    ../Fantasy-Glass-AetherGuide-Campaign/tests/sim_as.lua $P/Dungeons.lua $P/Dungeons_Forever.lua $P/Class_*.lua $P/Pack.lua
+```
