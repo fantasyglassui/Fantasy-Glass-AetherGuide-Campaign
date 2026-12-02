@@ -856,23 +856,35 @@ class Planner:
         return self.steps
 
 
-def to_lua(guide, steps):
-    def val(v):
-        if isinstance(v, bool):
-            return "true" if v else "false"
-        if isinstance(v, (int, float)):
-            return repr(v)
-        if isinstance(v, (list, tuple)):
-            return "{ " + ", ".join(val(x) for x in v) + " }"
-        return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
+def lua_value(v):
+    """A Python value as Lua source: lists become arrays, dicts become tables with
+    their keys in the order given."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return repr(v)
+    if isinstance(v, (list, tuple)):
+        return "{ " + ", ".join(lua_value(x) for x in v) + " }"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {lua_value(x)}" for k, x in v.items()) + " }"
+    return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
+
+def to_lua(guide, steps):
+    val = lua_value
     order = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
-             "race", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl", "dungeon",
-             "groupSize", "item", "itemName", "object", "objectName", "warn", "note"]
+             "race", "choice", "rep", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl",
+             "dungeon", "groupSize", "item", "itemName", "object", "objectName", "vendor", "warn", "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
         if guide.get(k) is not None:
             lines.append(f"    {k} = {val(guide[k])},")
+    # Route choices: one line per stage, so the options read easily in a diff.
+    if guide.get("choices"):
+        lines.append("    choices = {")
+        for c in guide["choices"]:
+            lines.append(f"        {val(c)},")
+        lines.append("    },")
     lines.append("    steps = {")
     for s in steps:
         parts = [f"{k} = {val(s[k])}" for k in order if k in s and s[k] is not None]

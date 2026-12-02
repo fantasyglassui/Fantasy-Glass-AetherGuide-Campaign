@@ -2,12 +2,18 @@
 
 Without --questiedb it checks structure only (used in CI):
   - every step has an action, a map ID and coordinates in range
-  - quest steps come in order: ACCEPT before COMPLETE before TURNIN
+  - quest steps come in order: ACCEPT before COMPLETE before TURNIN, along every
+    route choice (each option is checked as its own path through the guide)
+  - route choices are well formed, every step's choice is one of its guide's
+    options, and each option after the first hands in every quest it picks up
+  - rep and vendor fields have the right shape
   - nextGuideId links point at guides in the same file, and every guide is protected
 
 With --questiedb it also checks each quest against the database:
   - the quest exists and this faction can take it
-  - its prerequisites were turned in earlier in the route (or in the starter routes)
+  - its prerequisites were turned in earlier in the route (or in the starter routes),
+    along each route choice
+  - new-zone quests that need a reputation carry a matching rep field
   - ACCEPT and TURNIN coordinates are where the quest giver actually stands
   - quests of Forever's new dungeons (tools/data/new_dungeons.json, from
     AllTheThings) are checked the same way once att_dungeons.py adds them;
@@ -42,22 +48,93 @@ def load_guides(path):
     for g in lua.globals().guides.values():
         steps = [dict(s.items()) for s in g.steps.values()]
         for s in steps:
-            for k in ("race", "class"):
+            for k in ("race", "class", "pre", "excl"):
                 if s.get(k) is not None and not isinstance(s[k], str):
                     s[k] = list(s[k].values())
+            for k in ("rep", "vendor"):
+                if s.get(k) is not None and not isinstance(s[k], (str, int, float, bool)):
+                    s[k] = dict(s[k].items())
+        choices = []
+        if g.choices is not None:
+            for c in g.choices.values():
+                opts = [dict(o.items()) for o in c.options.values()] if c.options is not None else []
+                choices.append({"group": c.group, "text": c.text, "options": opts})
         out.append({k: g[k] for k in ("id", "title", "faction", "minLevel", "maxLevel", "nextGuideId", "protected")}
-                   | {"steps": steps})
+                   | {"steps": steps, "choices": choices})
     return out
+
+
+VENDOR_KINDS = {"food", "water", "ammo", "reagents"}
+
+
+def option_ids(g):
+    return [o.get("id") for c in g["choices"] for o in c["options"]]
+
+
+def paths(g):
+    """[(option id or None, [(step number, step), ...])]: one path through the guide
+    per route choice (steps without a choice are on every path), or one path."""
+    numbered = list(enumerate(g["steps"], 1))
+    ids = option_ids(g)
+    if not ids:
+        return [(None, numbered)]
+    return [(o, [(i, s) for i, s in numbered if s.get("choice") in (None, o)]) for o in ids]
+
+
+def check_choices(g, problems):
+    ids = option_ids(g)
+    for c in g["choices"]:
+        if not c.get("group") or not c.get("text"):
+            problems.append(f"{g['id']}: a route choice without group or text")
+        if len(c["options"]) < 2:
+            problems.append(f"{g['id']}: route choice {c.get('group')} has fewer than two options")
+        for o in c["options"]:
+            if not isinstance(o.get("id"), str) or not o["id"] or not o.get("text"):
+                problems.append(f"{g['id']}: route choice option without id or text: {o}")
+    if len(ids) != len(set(ids)):
+        problems.append(f"{g['id']}: route choice option ids repeat: {ids}")
+    used = {s.get("choice") for s in g["steps"]} - {None}
+    for i, s in enumerate(g["steps"], 1):
+        if s.get("choice") is not None and s["choice"] not in ids:
+            problems.append(f"{g['id']} #{i}: choice {s['choice']} isn't one of the guide's options")
+    for o in ids:
+        if o not in used:
+            problems.append(f"{g['id']}: option {o} has no steps")
+    # Every option but the first (the default, which hands open quests on to the
+    # next part like any other) must hand in every quest it picks up.
+    defaults = {c["options"][0].get("id") for c in g["choices"] if c["options"]}
+    for o in ids:
+        if o in defaults:
+            continue
+        own = [s for s in g["steps"] if s.get("choice") == o]
+        accepted = {s.get("questId") for s in own if s.get("action") == "ACCEPT"}
+        turned = {s.get("questId") for s in own if s.get("action") == "TURNIN"}
+        for q in sorted(accepted - turned):
+            problems.append(f"{g['id']}: option {o} picks up {q} but never hands it in")
+
+
+def check_fields(where, s, problems):
+    rep = s.get("rep")
+    if rep is not None:
+        if not isinstance(rep, dict) or not isinstance(rep.get("factionId"), int) \
+                or not isinstance(rep.get("standing"), int) or not 1 <= rep["standing"] <= 8:
+            problems.append(f"{where}: bad rep {rep}")
+    vendor = s.get("vendor")
+    if vendor is not None:
+        if not isinstance(vendor, dict) or not vendor or set(vendor) - VENDOR_KINDS \
+                or any(v is not True for v in vendor.values()):
+            problems.append(f"{where}: bad vendor {vendor}")
 
 
 def check_structure(name, guides, problems):
     ids = {g["id"] for g in guides}
-    accepted, completed = set(), set()
+    accepted_main = set()
     for g in guides:
         if not g["protected"]:
             problems.append(f"{g['id']}: not protected")
         if g["nextGuideId"] and g["nextGuideId"] not in ids:
             problems.append(f"{g['id']}: nextGuideId {g['nextGuideId']} isn't in {name}")
+        check_choices(g, problems)
         for i, s in enumerate(g["steps"], 1):
             where = f"{g['id']} #{i}"
             if s.get("action") not in VALID:
@@ -71,15 +148,23 @@ def check_structure(name, guides, problems):
                     problems.append(f"{where}: {c} out of range: {s.get(c)}")
             if s.get("action") == "GRIND" and not s.get("level"):
                 problems.append(f"{where}: GRIND without level")
-            q = s.get("questId")
-            if s.get("action") == "ACCEPT":
-                accepted.add(q)
-            elif s.get("action") == "COMPLETE" and q not in accepted:
-                problems.append(f"{where}: COMPLETE {q} before it was accepted")
-            elif s.get("action") == "TURNIN":
-                if q not in accepted and q not in CARRY_IN:
+            check_fields(where, s, problems)
+        # Quest order along each route choice; the next guide follows the first option.
+        after = None
+        for option, steps in paths(g):
+            accepted = set(accepted_main)
+            for i, s in steps:
+                where = f"{g['id']} #{i}" + (f" ({option})" if option else "")
+                q = s.get("questId")
+                if s.get("action") == "ACCEPT":
+                    accepted.add(q)
+                elif s.get("action") == "COMPLETE" and q not in accepted:
+                    problems.append(f"{where}: COMPLETE {q} before it was accepted")
+                elif s.get("action") == "TURNIN" and q not in accepted and q not in CARRY_IN:
                     problems.append(f"{where}: TURNIN {q} never accepted")
-                completed.add(q)
+            if after is None:
+                after = accepted
+        accepted_main = after
 
 
 CARRY_IN = {109}   # Report to Gryan Stoutmantle: accepted at the end of the Elwynn starter route
@@ -103,7 +188,12 @@ def check_new_zone(where, s, q, faction, done, problems):
         problems.append(f"{where}: not available to {faction}")
     if a == "ACCEPT":
         need = q["preNeeded"] or len(q["pre"])
-        if q["pre"] and sum(1 for p in q["pre"] if p in done) < need:
+        # Reputation quests: the chains that earn the reputation (outside this zone)
+        # aren't on the route. The step lists them in pre, so the add-on only offers
+        # the pickup to players who did them.
+        have = sum(1 for p in q["pre"] if p in done
+                   or (s.get("rep") and p not in NEW_ZONE_QUESTS and p in (s.get("pre") or [])))
+        if q["pre"] and have < need:
             problems.append(f"{where}: needs {q['pre']} turned in first")
         near = min((math.hypot(p[1] - s["x"], p[2] - s["y"]) for p in q["points"] if p[0] == s["zoneMapId"]),
                    default=None)
@@ -134,49 +224,70 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
     faction = guides[0]["faction"]
     done_main = set(starter_done)
     for g in guides:
-        done = set(starter_done) if g["id"] in branch_ids else done_main
-        for i, s in enumerate(g["steps"], 1):
-            q, a = s.get("questId"), s.get("action")
-            if a not in ("ACCEPT", "COMPLETE", "TURNIN"):
-                continue
-            where = f"{g['id']} #{i} ({a} {q})"
-            if q in NEW_ZONE_QUESTS and q not in getattr(db, "att_quests", ()):
-                check_new_zone(where, s, NEW_ZONE_QUESTS[q], faction, done, problems)
-                continue
-            quest = db.quest(q)
-            if not quest:
-                problems.append(f"{where}: quest not in the database")
-                continue
-            if not db.faction_ok(q, faction):
-                problems.append(f"{where}: not available to {faction}")
-            if a == "ACCEPT":
-                single = quest["preQuestSingle"] or []
-                group = quest["preQuestGroup"] or []
-                if single and not any(p in done for p in single):
-                    problems.append(f"{where}: needs one of {single} turned in first")
-                if group and not all(p in done for p in group):
-                    problems.append(f"{where}: needs all of {group} turned in first")
-                givers = [x for x in db.starters(q) if x[0] != "item"]
-                if s.get("item"):
-                    check_item_start(where, s, q, db, problems)
-                    continue
-            elif a == "TURNIN":
-                givers = db.enders(q)
-                done.add(q)
-                if q in getattr(db, "att_inferred_end", ()) and not s.get("gameWaypoint"):
-                    problems.append(f"{where}: guessed turn-in without gameWaypoint")
-            else:
-                continue
-            area = db.map_to_area.get(s["zoneMapId"])
-            near = min((math.hypot(p[0] - s["x"], p[1] - s["y"])
-                        for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
-            # NPCs only met inside a dungeon have no map position; the step points
-            # at the entrance and its note says so.
-            inside = " inside " in (s.get("note") or "") and any(not db.spawns(k, e) for k, e in givers)
-            if (near is None or near > 1.0) and not inside:
-                problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
+        start = set(starter_done) if g["id"] in branch_ids else done_main
+        first_done = None
+        for option, steps in paths(g):
+            done = set(start)
+            check_path_against_db(g, option, steps, db, faction, done, problems)
+            if first_done is None:
+                first_done = done
         if g["id"] not in branch_ids:
-            done_main = done
+            done_main = first_done
+
+
+REP_FACTIONS = {"FACTION_GELKIS_CLAN_CENTAUR": 92, "FACTION_MAGRAM_CLAN_CENTAUR": 93}
+STANDINGS = {"NEUTRAL": 4, "FRIENDLY": 5, "HONORED": 6, "REVERED": 7, "EXALTED": 8}
+
+
+def check_path_against_db(g, option, steps, db, faction, done, problems):
+    for i, s in steps:
+        q, a = s.get("questId"), s.get("action")
+        if a not in ("ACCEPT", "COMPLETE", "TURNIN"):
+            continue
+        where = f"{g['id']} #{i} ({a} {q})" + (f" [{option}]" if option else "")
+        if q in NEW_ZONE_QUESTS and q not in getattr(db, "att_quests", ()):
+            nq = NEW_ZONE_QUESTS[q]
+            need = nq.get("minReputation")
+            if need:
+                want = {"factionId": REP_FACTIONS.get(need[0]), "standing": STANDINGS.get(need[1])}
+                if s.get("rep") != want:
+                    problems.append(f"{where}: needs {need[0]} {need[1]} but has rep {s.get('rep')}")
+            elif s.get("rep"):
+                problems.append(f"{where}: rep {s['rep']} on a quest that needs no reputation")
+            check_new_zone(where, s, nq, faction, done, problems)
+            continue
+        quest = db.quest(q)
+        if not quest:
+            problems.append(f"{where}: quest not in the database")
+            continue
+        if not db.faction_ok(q, faction):
+            problems.append(f"{where}: not available to {faction}")
+        if a == "ACCEPT":
+            single = quest["preQuestSingle"] or []
+            group = quest["preQuestGroup"] or []
+            if single and not any(p in done for p in single):
+                problems.append(f"{where}: needs one of {single} turned in first")
+            if group and not all(p in done for p in group):
+                problems.append(f"{where}: needs all of {group} turned in first")
+            givers = [x for x in db.starters(q) if x[0] != "item"]
+            if s.get("item"):
+                check_item_start(where, s, q, db, problems)
+                continue
+        elif a == "TURNIN":
+            givers = db.enders(q)
+            done.add(q)
+            if q in getattr(db, "att_inferred_end", ()) and not s.get("gameWaypoint"):
+                problems.append(f"{where}: guessed turn-in without gameWaypoint")
+        else:
+            continue
+        area = db.map_to_area.get(s["zoneMapId"])
+        near = min((math.hypot(p[0] - s["x"], p[1] - s["y"])
+                    for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
+        # NPCs only met inside a dungeon have no map position; the step points
+        # at the entrance and its note says so.
+        inside = " inside " in (s.get("note") or "") and any(not db.spawns(k, e) for k, e in givers)
+        if (near is None or near > 1.0) and not inside:
+            problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
 
 
 def main():
