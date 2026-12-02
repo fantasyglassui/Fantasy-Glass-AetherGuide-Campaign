@@ -24,7 +24,7 @@ cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/f
 cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
 ```
 
-The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need centaur reputation (most of Shen'dralas) are left out. Re-run the import when ATT updates, then regenerate.
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate.
 
 ## Generate
 
@@ -44,6 +44,43 @@ What goes in:
 
 Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
 
+### Route choices
+
+Some parts of the route offer another way through the same levels (`choices` in `GUIDES`): Darkshore or Loch Modan instead of Westfall and Redridge at 12-20 (Alliance), Hillsbrad and Alterac instead of Stranglethorn at 30-37, and the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands instead of Kalimdor at 48-55. The guide gets `guide.choices` and each option's steps get `choice = "<id>"` (the contract in the engine's `docs/2.0-CONTRIBUTING.md`).
+
+- The first option is the route as it was: planned exactly as before, and the next part of the route follows on from it. Players who never choose see no change.
+- The other options are planned from the same starting point once the whole route is known. Each one hands in every quest it picks up, and leaves alone every quest a later part of the route does (the add-on treats a finished quest as "you've been through here", so doing one early would make it skip ahead). Quests that would break either rule are dropped and the option is planned again.
+- Chain follow-ups in later parts whose start was only in the first option are offered only to players who did it (their pickups carry `pre`).
+
+Add a choice by giving a guide `choices=dict(group=..., text=..., options=[dict(id=..., text=...), dict(id=..., text=..., visits=... or areas=..., extra=...), ...])`; an option's own keys replace the guide's for its plan.
+
+### Reputation quests
+
+Shen'dralas (`rep_quests=True`): the Gelkis and Magram clan quests need Honored with that clan. Each clan gets its own section after the main route, every step marked `rep = { factionId = 92 (Gelkis) or 93 (Magram), standing = 6 }`, so only players with that standing see it. The Desolace quests that lead into these chains aren't on the route; the pickups keep them as `pre`, so the add-on offers them only to players who did them. In AllTheThings' data the first Magram quests are Alliance-only, so Horde gets the Gelkis section only.
+
+### Shopping stops
+
+`vendors.py` marks steps where the route passes a food, water, ammo or reagent vendor: `vendor = { food = true, water = true, ammo = true, reagents = true }` (only the kinds that town sells). What each NPC sells comes from QuestieDB's item data (the everyday food and drink, arrows and shot, and class reagents). Friendly vendors standing close together make a town; the first step of each visit gets the tag, and a quick trip out and back (a few steps) is the same visit. Forever's new zones have no vendor data yet.
+
+## Keeping up with Forever
+
+When QuestieDB updates its Forever data, refresh the routes:
+
+```
+tools/refresh.sh ../QuestieDB ../Fantasy-Glass-AetherGuide/AetherGuide_Starter ../Fantasy-Glass-AetherGuide
+```
+
+It fetches the latest QuestieDB, moves the checkout to it (only the data files the generator reads), regenerates both route files, runs the full `verify.py`, `tests/check.sh` and (with the engine path) the engine's route simulator, then prints which QuestieDB data files changed and, per guide, the steps and quests that came in or went out (`route_diff.py`). Set `QDB_REF=<commit>` to use a given commit instead of the latest. Then review the diff, play the changed parts in game, and commit with the QuestieDB commit in the message. If the ATT data changed as well, re-run the import above first.
+
+The routes use QuestieDB's raw Forever tables (`data/Forever`). QuestieDB keeps many Forever fixes in separate correction and trace files (`src/corrections/Forever`) that its own build folds in; those are Lua programs, which we don't run, so fixes that only exist there don't reach the routes until they land in the raw tables.
+
+To play one path through the choices and reputations in the simulator, load `tests/sim_choices.lua` before the route files (from the engine repo):
+
+```
+SIM_CHOICES=darkshore,hillsbrad,eastern SIM_REP=92:6,93:6 \
+  lua5.1 tests/simulate.lua ../Campaign/tests/sim_choices.lua ../Campaign/Alliance_Campaign_12_60.lua ../Campaign/Horde_Campaign_12_60.lua
+```
+
 ## Starter route class quests
 
 ```
@@ -59,4 +96,4 @@ python3 tools/verify.py                                   # structure only (runs
 python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 ```
 
-The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
+Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
