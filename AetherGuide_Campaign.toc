@@ -19,3 +19,5 @@ Alt_Alliance.lua
 Alt_Horde.lua
 Hardcore_Alliance.lua
 Hardcore_Horde.lua
+Alliance_Dungeon_Quests.lua
+Horde_Dungeon_Quests.lua

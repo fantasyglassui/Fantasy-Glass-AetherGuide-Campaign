@@ -95,6 +95,14 @@ SIM_CHOICES=darkshore,hillsbrad,eastern SIM_REP=92:6,93:6 \
   lua5.1 tests/simulate.lua ../Campaign/tests/sim_choices.lua ../Campaign/Alliance_Campaign_12_60.lua ../Campaign/Horde_Campaign_12_60.lua
 ```
 
+## Dungeon quests
+
+```
+python3 tools/dungeon_quests.py --questiedb ../QuestieDB --att-world att_world.json
+```
+
+Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` (listed in the campaign TOC, category "Dungeon quests"): for each classic dungeon, a short guide that picks up every quest for it before you go in, then the objectives (pointing at the entrance) and the turn-ins after. Quick lead-ins (talk-to quests, and quests of the same dungeon) come along; a quest that needs a longer outdoor chain first keeps its pickup with `pre`, so the add-on passes it by if you haven't done that chain. `--att-world` is `tools/data/att_world.json` from the `att/world-import` branch; it fills in quest givers QuestieDB has no position for. Checked by `tools/packs/verify_packs.py` (see `packs/README.md`).
+
 ## Starter route class quests
 
 ```

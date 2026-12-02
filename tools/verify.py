@@ -37,12 +37,16 @@ VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GR
 
 
 def route_files():
-    """Every route file the campaign TOC loads (the 12-60 campaign and the speed,
-    alt and hardcore-safe routes), in TOC order."""
+    """Every 12-60 route file the campaign TOC loads (the campaign and the speed,
+    alt and hardcore-safe routes), in TOC order. The dungeon quest guides are
+    stand-alone guides, checked by tools/packs/verify_packs.py instead."""
     out = []
     for line in (ROOT / "AetherGuide_Campaign.toc").read_text().splitlines():
         line = line.strip()
-        if line.endswith(".lua") and "RegisterGuide" in (ROOT / line).read_text():
+        if not line.endswith(".lua"):
+            continue
+        text = (ROOT / line).read_text()
+        if "RegisterGuide" in text and 'category = "Dungeon quests"' not in text:
             out.append(ROOT / line)
     return out
 
