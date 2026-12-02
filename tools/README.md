@@ -60,3 +60,7 @@ python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-Aeth
 ```
 
 The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
+
+## Guide packs
+
+Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).
