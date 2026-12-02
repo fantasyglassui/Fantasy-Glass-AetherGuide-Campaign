@@ -1,4 +1,4 @@
-name: Package AetherGuide Campaign
+name: Package AetherGuide Campaign and guide packs
 
 on:
   push:
@@ -17,9 +17,31 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Builds AetherGuide_Campaign.zip and attaches it to a release in this
+      # The campaign TOC's version is written by hand: say so if the tag doesn't match it.
+      - name: Check the tag against the campaign TOC version
+        run: |
+          toc="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
+          if [[ "$GITHUB_REF_NAME" != "v$toc" ]]; then
+            echo "::warning::Tag $GITHUB_REF_NAME doesn't match AetherGuide_Campaign.toc's Version $toc"
+          fi
+
+      # Builds the AetherGuide_Campaign zip and attaches it to a release in this
       # private repo. No CurseForge or Wago upload: the TOC has no project IDs.
-      - name: Package
+      # .pkgmeta leaves packs/ (and tools/, tests/) out of this zip.
+      - name: Package the campaign
         uses: BigWigsMods/packager@v2
         env:
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+      # Each guide pack is its own add-on: packs/<AddonFolder>/ becomes
+      # <AddonFolder>-v<pack TOC Version>.zip, the name the download service
+      # looks for on the latest release.
+      - name: Package each guide pack
+        run: bash tools/package_packs.sh .release-packs
+
+      # Same release as the campaign zip (the packager made it for this tag).
+      # --clobber replaces a pack zip of the same name if the job is re-run.
+      - name: Attach the pack zips to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" .release-packs/*.zip --clobber --repo "$GITHUB_REPOSITORY"

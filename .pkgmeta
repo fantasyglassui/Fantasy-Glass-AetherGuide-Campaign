@@ -7,4 +7,5 @@ ignore:
   - README.md
   - tests
   - packs
+  - .release-packs
   - tools

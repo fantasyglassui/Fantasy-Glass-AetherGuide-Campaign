@@ -20,3 +20,7 @@ jobs:
         run: python3 tools/packs/verify_packs.py
       - name: Pack structure check (dungeons and classes)
         run: python3 tools/packs/verify_dungeons_classes.py
+      - name: Pack structure check (TOC, pack registration, contract fields)
+        run: python3 tools/packs/verify_pack.py
+      - name: Each pack zips as its own add-on
+        run: bash tools/package_packs.sh "$RUNNER_TEMP/pack-zips"
