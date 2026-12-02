@@ -198,19 +198,66 @@ STANDINGS = {"HATED": 1, "HOSTILE": 2, "UNFRIENDLY": 3, "NEUTRAL": 4, "FRIENDLY"
 STANDING_WORDS = {5: "Friendly", 6: "Honored", 7: "Revered", 8: "Exalted"}
 
 
-def plan_classic(db, faction, g, start_done, start_level, last_zone, class_done, exclude=()):
+class Hooks:
+    """What a route variant (tools/packs/routes.py: speed, alt, hardcore-safe) can
+    change about how the route is planned. These defaults are the campaign itself."""
+    category = "Complete Campaign (12-60)"
+    title_prefix = ""
+    planner_cls = br.Planner
+    zone_cls = bnz.ZoneRoute
+
+    def __init__(self, db):
+        self.db = db
+
+    def guides(self, faction):
+        """The guide list (GUIDES), with this variant's ids and zones."""
+        return GUIDES[faction]
+
+    def planner_db(self):
+        return self.db
+
+    def new_zone(self, name, data):
+        """The new-zone data the router sees."""
+        return data
+
+    def new_zone_quests(self):
+        """Quest facts written on new-zone ACCEPT steps (pre, minLevel)."""
+        return NEW_ZONE_QUESTS
+
+    def planner_kwargs(self, g):
+        return {}
+
+    def grind_note(self, level):
+        return (f"Reach level {level} before the next part: kill monsters "
+                f"near here, or run a dungeon at your level.")
+
+    def after_guide(self, faction, g, steps, planner):
+        """Change one part's (or one route choice's) steps after planning, before class quests go in."""
+        return steps
+
+    def class_quests(self, faction, steps, added):
+        """Change the steps after class quests went in."""
+        return steps
+
+    def after_route(self, faction, parts):
+        """Change the whole faction route: parts is [(guide, steps)]."""
+        return parts
+
+
+def plan_classic(db, faction, g, start_done, start_level, last_zone, class_done, exclude=(), hooks=None):
     """Plan one part (or one route choice) through classic zones.
     Returns (steps, planner, class quests added)."""
     notes = {("TRAVEL", a): f"Head to {AREA_NAMES.get(a, 'the next zone')}."
              for a in (g.get("areas") or [v[0] for v in g["visits"]])}
     areas = g.get("areas") or list(dict.fromkeys(a for a, _ in g["visits"]))
-    p = br.Planner(db, faction, areas=areas, visits=g.get("visits"), level_range=g["levels"], done=start_done,
+    hooks = hooks or Hooks(db)
+    p = hooks.planner_cls(db, faction, areas=areas, visits=g.get("visits"), level_range=g["levels"], done=start_done,
                    start_level=max(start_level or g["levels"][0], g["levels"][0]),
                    extra_areas=g.get("extra", []) + CITIES[faction],
                    carry_in=g.get("carry_in", []), include=g.get("carry_in", []) + g.get("include", []),
                    dungeon_only=g.get("dungeon_only", []),
                    exclude=set(exclude) | (db.att_quests - att_dungeons.quests_of(db.att_data, g.get("dungeons", []))),
-                   notes=notes)
+                   notes=notes, **hooks.planner_kwargs(g))
     steps = p.plan()
     p.keyed = br.add_key_steps(steps)
     # Each part starts where the last one ended; if its first step is in another
@@ -227,12 +274,13 @@ def plan_classic(db, faction, g, start_done, start_level, last_zone, class_done,
     if p.level < top and steps:
         last = steps[-1]
         steps.append({"action": "GRIND", "zoneMapId": last["zoneMapId"], "x": last["x"], "y": last["y"],
-                      "level": top, "note": f"Reach level {top} before the next part: kill monsters "
-                                            f"near here, or run a dungeon at your level."})
+                      "level": top, "_level": p.level, "note": hooks.grind_note(top)})
         p.level = top
+    steps = hooks.after_guide(faction, g, steps, p)
     # A branch (Silverpine) runs alongside its sibling, so it gets its own class quests.
     steps, added, _ = br.insert_class_quests(
         db, faction, steps, g.get("class_levels", g["levels"]), start_done, set() if g.get("branch") else class_done)
+    steps = hooks.class_quests(faction, steps, added)
     return steps, p, added
 
 
@@ -243,7 +291,7 @@ def open_quests(steps):
     return accepted - turned
 
 
-def plan_alternative(db, faction, g, opt, start_done, start_level, last_zone, class_done, later):
+def plan_alternative(db, faction, g, opt, start_done, start_level, last_zone, class_done, later, hooks=None):
     """Plan one alternative route choice. Each option has to stand on its own:
 
     - a quest it picks up is handed in within the option, so nothing is left in
@@ -259,7 +307,7 @@ def plan_alternative(db, faction, g, opt, start_done, start_level, last_zone, cl
     exclude = set(later)
     for _ in range(8):
         steps, p, added = plan_classic(db, faction, og, start_done, start_level, last_zone,
-                                       set(class_done) | set(later), exclude)
+                                       set(class_done) | set(later), exclude, hooks)
         dangling = open_quests(steps)
         if not dangling:
             return steps, p, added
@@ -267,7 +315,7 @@ def plan_alternative(db, faction, g, opt, start_done, start_level, last_zone, cl
     raise SystemExit(f"{g['id']} / {opt['id']}: quests still left open after re-planning: {sorted(dangling)}")
 
 
-def rep_sections(zone, data, faction, level, done, outside_done):
+def rep_sections(zone, data, faction, level, done, outside_done, zone_cls=bnz.ZoneRoute):
     """Extra sections for players with a clan's favour: one per reputation, every
     step marked with `rep`, after the main route through the zone. Prerequisites
     outside the zone (the Desolace chains that earn the reputation) are assumed done
@@ -285,7 +333,7 @@ def rep_sections(zone, data, faction, level, done, outside_done):
         standing = max(STANDINGS[q["minReputation"][1]] for q in quests)
         ids = {q["id"] for q in quests}
         assumed = {p for q in quests for p in q["pre"] if isinstance(p, int) and p not in inside} - set(outside_done)
-        z = bnz.ZoneRoute(zone, data, faction, level, set(done) | set(outside_done) | assumed, include_rep=True)
+        z = zone_cls(zone, data, faction, level, set(done) | set(outside_done) | assumed, include_rep=True)
         # Only this clan's quests: everything else in the zone is done or for another clan.
         z.quests = {qid: q for qid, q in z.quests.items() if qid in ids}
         z.followers = {}
@@ -303,8 +351,12 @@ def rep_sections(zone, data, faction, level, done, outside_done):
     return out
 
 
-def build_faction(db, faction, starter_dir, new_zones):
-    guides = GUIDES[faction]
+def build_parts(db, faction, starter_dir, new_zones, hooks=None):
+    """Plan one faction's route: ([(guide, steps)], summary lines). `hooks` is a
+    route variant's Hooks (the campaign's own by default)."""
+    hooks = hooks or Hooks(db)
+    db = hooks.planner_db()
+    guides = hooks.guides(faction)
     base_done = starter_turnins(starter_dir, faction)
     vendors = vd.VendorIndex(db, faction)
     out, summary = [], []
@@ -324,17 +376,17 @@ def build_faction(db, faction, starter_dir, new_zones):
             start_done, start_level = set(base_done), g["levels"][0]
         else:
             start_done, start_level = done, level
-        guide = {"id": g["id"], "title": g["title"], "category": "Complete Campaign (12-60)",
+        guide = {"id": g["id"], "title": hooks.title_prefix + g["title"], "category": hooks.category,
                  "faction": faction, "minLevel": g["levels"][0], "maxLevel": g["levels"][1],
                  "nextGuideId": nxt, "protected": True}
         if g.get("new_zone"):
-            zdata = new_zones["zones"][g["new_zone"]]
+            zdata = hooks.new_zone(g["new_zone"], new_zones["zones"][g["new_zone"]])
             extra_q = []
             for dname in g.get("dungeons", []):
                 area = att_dungeons.load()["dungeons"][dname]["areaId"]
                 z_, x_, y_ = db.dungeons[area][3][0]
                 extra_q += bnz.dungeon_quests(db.att_data, dname, (db.area_to_map[z_], x_, y_), zdata["uiMapId"])
-            z = bnz.ZoneRoute(g["new_zone"], zdata, faction,
+            z = hooks.zone_cls(g["new_zone"], zdata, faction,
                               max(start_level or g["levels"][0], g["levels"][0]), new_done,
                               dungeon_quests=extra_q)
             new_done_before = set(new_done)
@@ -342,13 +394,15 @@ def build_faction(db, faction, starter_dir, new_zones):
             new_done |= z.done
             extra = []
             if g.get("rep_quests"):
-                for clan, rsteps, rdone in rep_sections(g["new_zone"], zdata, faction, z.level, new_done, done):
+                for clan, rsteps, rdone in rep_sections(g["new_zone"], zdata, faction, z.level, new_done, done,
+                                                          hooks.zone_cls):
                     steps += rsteps
                     extra.append(f"{clan}: {len({s['questId'] for s in rsteps if s.get('questId')})}")
-            add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
+            add_requirements(db, faction, steps, hooks.new_zone_quests())
+            steps = hooks.after_guide(faction, g, steps, z)
             tagged = vd.tag_vendors(vendors, steps)
             route_quests.append((len(out), False, {s["questId"] for s in steps if s.get("questId")}))
-            out.append(br.to_lua(guide, steps))
+            out.append((guide, steps))
             nd = {s_["questId"] for s_ in steps if s_.get("dungeon") and s_.get("questId")}
             summary.append(f"{g['id']}: {len(steps)} steps, {len(z.done) - len(new_done_before)} quests (new zone), "
                            + (f"reputation quests {', '.join(extra)}, " if extra else "")
@@ -358,7 +412,7 @@ def build_faction(db, faction, starter_dir, new_zones):
             main_steps = [s for s in steps if not s.get("rep")]
             last_zone = main_steps[-1]["zoneMapId"] if main_steps else last_zone
             continue
-        steps, p, added = plan_classic(db, faction, g, start_done, start_level, last_zone, class_done)
+        steps, p, added = plan_classic(db, faction, g, start_done, start_level, last_zone, class_done, hooks=hooks)
         if g.get("choices"):
             c = g["choices"]
             for s in steps:
@@ -372,12 +426,12 @@ def build_faction(db, faction, starter_dir, new_zones):
                                 summary_at=len(summary) + 1))
         if not g.get("branch"):
             class_done |= added
-        add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
+        add_requirements(db, faction, steps, hooks.new_zone_quests())
         default_id = g["choices"]["options"][0]["id"] if g.get("choices") else None
         main_steps = [s for s in steps if s.get("choice") in (None, default_id)]
         tagged = vd.tag_vendors(vendors, main_steps)
         route_quests.append((len(out), bool(g.get("branch")), {s["questId"] for s in steps if s.get("questId")}))
-        out.append(br.to_lua(guide, steps))
+        out.append((guide, steps))
         quests = {s["questId"] for s in main_steps if s.get("questId")}
         summary.append(f"{g['id']}: {len(main_steps)} steps, {len(quests)} quests ({len(added)} class), "
                        f"{sum(1 for s in main_steps if s['action'] == 'GRIND')} level-up stops, "
@@ -395,7 +449,7 @@ def build_faction(db, faction, starter_dir, new_zones):
         lines = []
         for opt in g["choices"]["options"][1:]:
             osteps, op, oadded = plan_alternative(db, faction, g, opt, pend["start_done"], pend["start_level"],
-                                                  pend["from_zone"], pend["class_done"], later)
+                                                  pend["from_zone"], pend["class_done"], later, hooks)
             for s in osteps:
                 s["choice"] = opt["id"]
             quests = {s["questId"] for s in osteps if s.get("questId")}
@@ -403,13 +457,18 @@ def build_faction(db, faction, starter_dir, new_zones):
                          f"{sum(1 for s in osteps if s['action'] == 'GRIND')} level-up stops, "
                          f"{vd.tag_vendors(vendors, osteps)} shopping stops, ends at level {op.level}")
             steps = steps + osteps
-        add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
-        out[pend["index"]] = br.to_lua(pend["guide"], steps)
+        add_requirements(db, faction, steps, hooks.new_zone_quests())
+        out[pend["index"]] = (pend["guide"], steps)
         summary[pend["summary_at"]:pend["summary_at"]] = lines
+    return hooks.after_route(faction, out), summary
+
+
+def build_faction(db, faction, starter_dir, new_zones):
+    parts, summary = build_parts(db, faction, starter_dir, new_zones)
     header = (f"-- AetherGuide_Campaign/{faction}_Campaign_12_60.lua\n"
               "-- Generated by tools/generate.py from QuestieDB's Forever data. Edit the generator, not this file.\n"
               "if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end\n\n")
-    return header + "\n\n".join(out) + "\n", summary
+    return header + "\n\n".join(br.to_lua(m, st) for m, st in parts) + "\n", summary
 
 
 def main():
