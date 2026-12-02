@@ -11,6 +11,7 @@ import sys
 
 import routes as rt
 from routes import bnz, br, estimate, qd, universal
+import drop_notes as dn  # noqa: E402
 
 ELITE_RANKS = {1, 2, 3}          # QuestieDB NPC rank: 1 elite, 2 rare elite, 3 boss
 RARE_RANK = 4
@@ -183,6 +184,25 @@ class Hardcore(rt.Variant):
                     bad.add(qid)
                     changed = True
         return [s for s in steps if s.get("questId") not in bad]
+
+    def drop_note_ok(self, qid, level):
+        """Rare-drop notes (drop_notes.py) only for quests the hardcore rules would take: no
+        escorts or quests that need you to die, no objective that only elites give, no monsters
+        well over the quest's level, and the level margin."""
+        q = self.db.quest(qid)
+        if qid in DEATH_QUESTS or (q["questFlags"] or 0) & ESCORT_FLAG or risky(self.db, qid):
+            return False
+        if (q["questLevel"] or 0) - LEVEL_MARGIN > level:
+            return False
+        for _, mobs in dn.objective_entries(self.db, qid):
+            known = [n for n in mobs if n in self.db.npcs]
+            if known and all(rank(self.db, n) in ELITE_RANKS for n in known):
+                return False                            # a group objective
+        plain = [n for n in mob_sources(self.db, qid) if rank(self.db, n) not in ELITE_RANKS]
+        lows = [(self.db.npcs[n].get("minLevel") or 0) for n in plain]
+        if lows and min(lows) > (q["questLevel"] or 0) + MOB_GAP:
+            return False
+        return True
 
     def quest_level(self, qid):
         nz = rt.gen.NEW_ZONE_QUESTS.get(qid)

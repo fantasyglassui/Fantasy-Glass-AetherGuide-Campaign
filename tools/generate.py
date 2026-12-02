@@ -18,6 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import att_dungeons  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
+import drop_notes as dn  # noqa: E402
 import questdata as qd  # noqa: E402
 import vendors as vd  # noqa: E402
 
@@ -46,6 +47,10 @@ FINISH_EXTRA = [51, 46, 16, 4, 1377, 493, 8]
 # of the route at their level, listed per guide as `dungeons`; `include` forces
 # QuestieDB quests in (the Shadowforge Key chain, whose giver has no position).
 SHADOWFORGE_KEY = [3801, 3802]
+# The 30-37 Hillsbrad alternatives have far fewer quests than the default
+# (Alliance 35 against 70, Horde 55 against 81, not counting class quests) and
+# leave more levels to grind; the path picker says so.
+THIN = " (fewer quests, more grinding)"
 GUIDES = {
     "Alliance": [
         dict(id="campaign_alliance_westfall_12_20", title="Westfall & Redridge (12-20)",
@@ -65,7 +70,7 @@ GUIDES = {
              dungeons=["City of Dalaran", "The Drowned City"],
              choices=dict(group="30-37", text="Where to level from 30 to 37", options=[
                  dict(id="stranglethorn", text="Gnomeregan, Desolace, Stranglethorn and Arathi"),
-                 dict(id="hillsbrad", text="Thousand Needles, Hillsbrad, Alterac and Arathi",
+                 dict(id="hillsbrad", text="Thousand Needles, Hillsbrad, Alterac and Arathi" + THIN,
                       visits=[(400, 34), (267, 35), (36, 37), (45, 39)]),
              ])),
         dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (37-42)",
@@ -102,7 +107,7 @@ GUIDES = {
              dungeons=["City of Dalaran", "The Drowned City", "Excavation Site: Wetlands"],
              choices=dict(group="30-37", text="Where to level from 30 to 37", options=[
                  dict(id="stranglethorn", text="Needles, Stonetalon, Desolace, Stranglethorn and Arathi"),
-                 dict(id="hillsbrad", text="Hillsbrad, Alterac, Arathi and Dustwallow",
+                 dict(id="hillsbrad", text="Hillsbrad, Alterac, Arathi and Dustwallow" + THIN,
                       visits=[(267, 34), (36, 36), (45, 38), (15, 39)]),
              ])),
         dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (37-42)",
@@ -242,6 +247,11 @@ class Hooks:
     def after_route(self, faction, parts):
         """Change the whole faction route: parts is [(guide, steps)]."""
         return parts
+
+    def drop_note_ok(self, qid, level):
+        """Whether a quest that starts from a rare drop is worth a note (drop_notes.py) for a
+        character of this level. drop_notes.py has already checked faction, level and prerequisites."""
+        return True
 
 
 def plan_classic(db, faction, g, start_done, start_level, last_zone, class_done, exclude=(), hooks=None):
@@ -460,7 +470,11 @@ def build_parts(db, faction, starter_dir, new_zones, hooks=None):
         add_requirements(db, faction, steps, hooks.new_zone_quests())
         out[pend["index"]] = (pend["guide"], steps)
         summary[pend["summary_at"]:pend["summary_at"]] = lines
-    return hooks.after_route(faction, out), summary
+    parts = hooks.after_route(faction, out)
+    parts, notes = dn.add_drop_notes(db, faction, parts, base_done, hooks.drop_note_ok)
+    summary.append(f"rare-drop notes: {len(notes)} ({len({(n[1], n[2]) for n in notes})} quests)")
+    hooks.drop_notes = notes
+    return parts, summary
 
 
 def build_faction(db, faction, starter_dir, new_zones):
