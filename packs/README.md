@@ -124,3 +124,55 @@ P=../Fantasy-Glass-AetherGuide-Campaign/packs/AetherGuide_DungeonsAndClasses
 SIM_CLASS=MAGE SIM_RACE_ALLIANCE=Gnome SIM_RACE_HORDE=Troll lua5.1 tests/simulate.lua \
     ../Fantasy-Glass-AetherGuide-Campaign/tests/sim_as.lua $P/Dungeons.lua $P/Dungeons_Forever.lua $P/Class_*.lua $P/Pack.lua
 ```
+
+## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
+
+Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
+faction each, in the "Forever extras" category:
+
+| Guide | What it does | How complete |
+|---|---|---|
+| Waylaid Crates | Explains where crates come from, what each sealed crate pays in Merchant's Favor, and takes you to your faction's Inventory Intake NPC (Marcy Baker, Redridge / Dokimi, the Barrens) to hand them in. Turn-in steps only show for crates you're carrying. | Partial. Crates drop from any creature level 10+, so there are no spots to route to. Missing: the bundles each label asks for, any turn-in for artisan crates, and the rare and elite sealed crates. |
+| Craftsman's Writs | Every writ delivery, zone by zone through the world, nearest first. Steps only show for writs you've started; a "make it" step shows for writs your professions can craft (needs the 2.0 professions filter). | 129 of 150 writs have a customer position (one is a Battered Trunk in Duskwood). 20 artisan writs and 1 expert writ (Dark Iron Bomb) have no known customer: they're at the end of the guide and point at the customer the game marks on your map. Apprentice writs aren't known at all, and 6 writs are known for one faction only. |
+| Library books | All books in level bands (10-20, 20-30, 30-40, 40-50, 50-60), zone by zone, then back to the librarian (Garion Wendell, Stormwind / Owen Thadd, Undercity) to hand them in, with the Friend of the Library rewards as soon as you have enough books. | All 38 books have a position. Alliance can reach 35 books, Horde 34: the last reward (Greater Friend of the Library 3/3) needs 35, so Horde never gets it. Probably a Horde book is missing from the data. |
+
+Data: AllTheThings' contributor database (MIT; notice in the pack folder),
+imported to `tools/data/forever_extras.json`. QuestieDB gives the Wailing
+Caverns entrance and cross-checks writ customers it also knows (two disagree:
+Quartermaster Miranda Breechlock and Bath'rah the Windwatcher; the guide uses
+AllTheThings' positions).
+
+Regenerate:
+
+```
+python3 -I tools/packs/forever_extras_import.py --att ../AllTheThings --out tools/data/forever_extras.json
+python3 -I tools/packs/forever_extras.py --questiedb ../QuestieDB
+```
+
+The generator prints every gap it knows about.
+
+### Filling the gaps in game
+
+Facts recorded in game go in `tools/data/forever_extras_overrides.json`, then
+regenerate.
+
+- **Writ customers.** Start a writ that has no customer, open the map to find
+  them, then `/ag rec start writs` and hand in the writ. The recorder writes a
+  TURNIN step with the quest ID, map and position; `/ag rec stop`, `/ag export`
+  and add `"<questId>": { "point": [map, x, y], "name": "<customer>" }` under
+  `writCustomers`.
+- **Waylaid Crates.** Read each label (`Waylaid Crate: Apprentice Herbs` and so
+  on) and write down the bundles it lists. Hand in an artisan crate with the
+  recorder running to catch its quest ID. Note which crate tier drops at which
+  level.
+- **Library books.** Check that a book's tooltip says it begins a quest (the
+  guide assumes so and gives a use button). As Horde, look for a 35th book:
+  record its pickup with `/ag rec mark <book name>` at the spot.
+
+### Known limits
+
+- The writ and crate guides are one pass: once finished, picking the guide
+  again resumes at its last step. Repeatable guides need an engine option to
+  start over (open question for the engine).
+- Waylaid Crates and Craftsman's Writs are daily/repeatable; the guide doesn't
+  know how many you hold, only which quests are in your log.

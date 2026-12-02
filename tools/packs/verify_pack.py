@@ -72,6 +72,24 @@ def load_pack(folder):
     return toc, files, guides, packs
 
 
+# Guides for quests you already have, picked up outside the guide: dungeon
+# walkthroughs (quests taken before going in) and the Forever extras writ and
+# crate guides (writs and crates start from items; their steps show only while
+# the quest is in your log). COMPLETE and TURNIN may come without an ACCEPT.
+IN_LOG_PACKS = {"forever_extras"}
+
+
+def in_log_guide(g):
+    return g.get("kind") == "walkthrough" or g.get("pack") in IN_LOG_PACKS
+
+
+def waypoint_only(g, s):
+    """Steps the game's own quest marker guides (gameWaypoint) may have no map or
+    coordinates: objectives and turn-ins, and anything inside a dungeon in a walkthrough."""
+    return bool(s.get("gameWaypoint")) and (s.get("action") in ("COMPLETE", "TURNIN")
+                                            or g.get("kind") == "walkthrough")
+
+
 # Packs built on spawn points from the data, which --questiedb checks step by step.
 SPAWN_PACKS = {"AetherGuide_Professions"}
 
@@ -129,11 +147,11 @@ def check_structure(folder, guides, packs, seen_ids, problems):
             if a not in VALID:
                 problems.append(f"{where}: bad action {a}")
             if not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0:
-                problems.append(f"{where}: missing map ID")
+                if not waypoint_only(g, s):
+                    problems.append(f"{where}: missing map ID")
             for c in ("x", "y"):
                 if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
-                    # The game's own marker guides these (inside dungeons, in walkthroughs).
-                    if not (s.get("gameWaypoint") and (a == "COMPLETE" or g.get("kind") == "walkthrough")):
+                    if not waypoint_only(g, s):
                         problems.append(f"{where}: {c} out of range: {s.get(c)}")
             if a == "BUY" and not s.get("itemId"):
                 problems.append(f"{where}: BUY without itemId")
@@ -152,8 +170,7 @@ def check_structure(folder, guides, packs, seen_ids, problems):
             q = s.get("questId")
             if a == "ACCEPT":
                 accepted.add(q)
-            elif a in ("COMPLETE", "TURNIN") and q not in accepted and g.get("kind") != "walkthrough":
-                # A dungeon walkthrough covers quests you picked up before going in.
+            elif a in ("COMPLETE", "TURNIN") and q not in accepted and not in_log_guide(g):
                 problems.append(f"{where}: {a} {q} before it was accepted")
 
 
