@@ -44,6 +44,14 @@ What goes in:
 
 Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
 
+## Dungeon quests
+
+```
+python3 tools/dungeon_quests.py --questiedb ../QuestieDB --att-world att_world.json
+```
+
+Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` (listed in the campaign TOC, category "Dungeon quests"): for each classic dungeon, a short guide that picks up every quest for it before you go in, then the objectives (pointing at the entrance) and the turn-ins after. Quick lead-ins (talk-to quests, and quests of the same dungeon) come along; a quest that needs a longer outdoor chain first keeps its pickup with `pre`, so the add-on passes it by if you haven't done that chain. `--att-world` is `tools/data/att_world.json` from the `att/world-import` branch; it fills in quest givers QuestieDB has no position for. Checked by `tools/packs/verify_packs.py` (see `packs/README.md`).
+
 ## Starter route class quests
 
 ```

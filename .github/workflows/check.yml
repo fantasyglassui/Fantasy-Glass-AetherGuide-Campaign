@@ -16,3 +16,5 @@ jobs:
         run: bash tests/check.sh luac5.1
       - name: Route structure check
         run: pip install lupa && python3 tools/verify.py
+      - name: Pack and dungeon quest structure check
+        run: python3 tools/packs/verify_packs.py

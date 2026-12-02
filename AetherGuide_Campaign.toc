@@ -13,3 +13,5 @@
 EngineCheck.lua
 Alliance_Campaign_12_60.lua
 Horde_Campaign_12_60.lua
+Alliance_Dungeon_Quests.lua
+Horde_Dungeon_Quests.lua
