@@ -11,13 +11,4 @@
 ## Category: Quests & Leveling
 
 EngineCheck.lua
-Alliance_Campaign_12_60.lua
-Horde_Campaign_12_60.lua
-Speed_Alliance.lua
-Speed_Horde.lua
-Alt_Alliance.lua
-Alt_Horde.lua
-Hardcore_Alliance.lua
-Hardcore_Horde.lua
-Alliance_Dungeon_Quests.lua
-Horde_Dungeon_Quests.lua
+Manifest.lua

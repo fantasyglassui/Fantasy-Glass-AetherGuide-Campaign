@@ -6,7 +6,7 @@ and keeps to the campaign's quickest zones. Rules are in tools/README.md
     python3 tools/packs/alt.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 
 Reads the campaign files (Alliance/Horde_Campaign_12_60.lua) to time each zone,
-and writes Alt_Alliance.lua and Alt_Horde.lua at the repo root.
+and writes Alt_Alliance.lua and Alt_Horde.lua in AetherGuide_Campaign_Alt/ (tools/layout.py).
 """
 import collections
 import sys
@@ -78,7 +78,7 @@ def zone_rates(db, faction):
     """{campaign guide id: {zone map id: (XP a minute, turn-ins)}} and {guide id: XP a minute}
     from the campaign file, with the estimate.py model."""
     import verify
-    guides = verify.load_guides(rt.ROOT / f"{faction}_Campaign_12_60.lua")
+    guides = verify.load_guides(rt.layout.route_path(f"{faction}_Campaign_12_60.lua"))
     race = "Human" if faction == "Alliance" else "Orc"
     per_zone, per_guide = {}, {}
     for g in guides:

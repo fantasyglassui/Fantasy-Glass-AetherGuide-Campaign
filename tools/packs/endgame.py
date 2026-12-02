@@ -27,6 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import packlib as pl  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
+import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
 PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.0.0", "kind": "pack", "author": "Fantasy Glass UI"}
@@ -234,7 +235,7 @@ def parse_hyjal(att_root):
 
 
 def hyjal_guide(db, att, att_root, faction, report):
-    data = json.loads((pl.TOOLS / "data/new_zones.json").read_text())["zones"]["Mount Hyjal"]
+    data = corrections.load_new_zones()["zones"]["Mount Hyjal"]
     rewards, vendors = parse_hyjal(att_root)
     z = bnz.ZoneRoute("Mount Hyjal", data, faction, 60, set(), include_rep=True)
     steps = z.plan("Mount Hyjal at 60: from Winterspring, go through Darkwhisper Gorge up to Mount Hyjal. "
@@ -402,7 +403,7 @@ def main():
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
     att = pl.load_att_items(args.att)
-    att_world = json.loads(pathlib.Path(args.att_world).read_text())["quests"]
+    att_world = corrections.load_att_world(args.att_world)["quests"]
     report = []
     files = []
     for faction in ("Alliance", "Horde"):

@@ -96,7 +96,7 @@ SPAWN_PACKS = {"AetherGuide_Professions"}
 
 def campaign_ids():
     ids = set()
-    for f in ROOT.glob("*.lua"):
+    for f in list(ROOT.glob("*.lua")) + list(ROOT.glob("AetherGuide_Campaign_*/*.lua")):
         ids |= set(re.findall(r'^\s*id = "([^"]+)"', f.read_text(), re.M))
     return ids
 

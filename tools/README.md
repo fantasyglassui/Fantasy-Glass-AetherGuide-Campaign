@@ -1,6 +1,33 @@
 # Route tools
 
-The campaign route files (`Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.lua`) are generated. Don't edit them by hand: change `generate.py` (zones, itineraries, level ranges) or `build_route.py` (how routes are planned), then regenerate.
+The campaign route files (`AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua`, `.../Horde_Campaign_12_60.lua`) are generated. Don't edit them by hand: change `generate.py` (zones, itineraries, level ranges) or `build_route.py` (how routes are planned), then regenerate.
+
+## Layout: one catalog add-on and five route families
+
+The campaign ships as six add-on folders in one zip (`tools/layout.py` says which file goes where):
+
+| Folder | What's in it | Loads |
+| --- | --- | --- |
+| `AetherGuide_Campaign/` (the repo root) | `EngineCheck.lua`, `Manifest.lua` | with AetherGuide |
+| `AetherGuide_Campaign_Campaign/` | `Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.lua` | on demand (family `campaign`) |
+| `AetherGuide_Campaign_Speed/` | `Speed_Alliance.lua`, `Speed_Horde.lua` | on demand (`speed`) |
+| `AetherGuide_Campaign_Alt/` | `Alt_Alliance.lua`, `Alt_Horde.lua` | on demand (`alt`) |
+| `AetherGuide_Campaign_Hardcore/` | `Hardcore_Alliance.lua`, `Hardcore_Horde.lua` | on demand (`hardcore`) |
+| `AetherGuide_Campaign_Dungeon/` | `Alliance_Dungeon_Quests.lua`, `Horde_Dungeon_Quests.lua` | on demand (`dungeon`) |
+
+`Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families`, `minimumEngine` and `routeSchema`. AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
+
+Every generator writes its route files into the family folder and then rewrites `Manifest.lua` and the five family TOCs from the guides in the route files (`layout.write_catalog`; `python3 tools/layout.py` does the same on its own). Don't edit them by hand. `python3 tools/layout.py --check`, `tools/verify.py` and `tests/check.sh` fail when they're out of date. The family TOCs take their version from `AetherGuide_Campaign.toc`.
+
+## Corrections
+
+`tools/data/corrections.json` fixes quest givers the AllTheThings imports put in the wrong spot. `tools/corrections.py` applies it whenever a tool loads `new_zones.json` or `att_world.json`, so the campaign, the speed, alt and hardcore-safe routes, the dungeon quest guides and the packs all get the fix. Only add a correction QuestieDB confirms (the NPC is the quest's giver in the import and QuestieDB has it within 1% of the map of the new position, on that map); `tools/verify.py --questiedb` checks each one is still true. Level and position fixes for QuestieDB's own quests don't go here: those come from QuestieDB.
+
+Reviewed so far (the 21 proposed in the 2.0.0-DEV5 test build, checked against QuestieDB only):
+
+- Applied: Unsealing Blackthorne Pact (96676), Master Mathias Shaw (NPC 332) in Stormwind at 78.3, 70.7 (AllTheThings had 75.8, 59.8; QuestieDB has him at 78.31, 70.74). This also moves the A Shaw Deal (96529) turn-in, which goes to him. In the campaign, speed, alt and hardcore-safe Alliance routes and the Endgame pack.
+- Not applied: the seven minimum level raises (Uldaman Reagent Run 17 to 38, Knowledge in the Deeps 971 to 18, Shadowshard Fragments 7068 and 7070 to 39). QuestieDB's required levels are 36, 10 and 38, which is what the routes already use.
+- The ten giver and turn-in moves in the free starter routes (Elwynn, Dun Morogh, Tirisfal, Mulgore) match QuestieDB; those files are in the public repo's `AetherGuide_Starter/`, so they're fixed there, not here.
 
 ## Data
 
@@ -96,7 +123,7 @@ To play one path through the choices and reputations in the simulator, load `tes
 
 ```
 SIM_CHOICES=darkshore,hillsbrad,eastern SIM_REP=92:6,93:6 \
-  lua5.1 tests/simulate.lua ../Campaign/tests/sim_choices.lua ../Campaign/Alliance_Campaign_12_60.lua ../Campaign/Horde_Campaign_12_60.lua
+  lua5.1 tests/simulate.lua ../Campaign/tests/sim_choices.lua ../Campaign/AetherGuide_Campaign_Campaign/*_Campaign_12_60.lua
 ```
 
 ## Dungeon quests
@@ -105,7 +132,7 @@ SIM_CHOICES=darkshore,hillsbrad,eastern SIM_REP=92:6,93:6 \
 python3 tools/dungeon_quests.py --questiedb ../QuestieDB --att-world att_world.json
 ```
 
-Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` (listed in the campaign TOC, category "Dungeon quests"): for each classic dungeon, a short guide that picks up every quest for it before you go in, then the objectives (pointing at the entrance) and the turn-ins after. Quick lead-ins (talk-to quests, and quests of the same dungeon) come along; a quest that needs a longer outdoor chain first keeps its pickup with `pre`, so the add-on passes it by if you haven't done that chain. `--att-world` is `tools/data/att_world.json` from the `att/world-import` branch; it fills in quest givers QuestieDB has no position for. Checked by `tools/packs/verify_packs.py` (see `packs/README.md`).
+Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` in `AetherGuide_Campaign_Dungeon/` (the `dungeon` family, category "Dungeon quests"): for each classic dungeon, a short guide that picks up every quest for it before you go in, then the objectives (pointing at the entrance) and the turn-ins after. Quick lead-ins (talk-to quests, and quests of the same dungeon) come along; a quest that needs a longer outdoor chain first keeps its pickup with `pre`, so the add-on passes it by if you haven't done that chain. `--att-world` is `tools/data/att_world.json` from the `att/world-import` branch; it fills in quest givers QuestieDB has no position for. Checked by `tools/packs/verify_packs.py` (see `packs/README.md`).
 
 ## Starter route class quests
 
@@ -126,7 +153,7 @@ Both check each route choice as its own path through its guide, that every alter
 
 ## Route variants: speed, alt and hardcore-safe
 
-The campaign add-on also carries three other ways through 12-60, each in its own category so players can pick one: **Speed route (12-60)** (`Speed_Alliance.lua`, `Speed_Horde.lua`), **Alt route (12-60)** (`Alt_*.lua`) and **Hardcore-safe route (12-60)** (`Hardcore_*.lua`). Their guide ids start with `speed_`, `alt_` and `hardcore_`. Like the campaign files they're generated, so don't edit them by hand:
+The campaign also carries three other ways through 12-60, each in its own category so players can pick one, and each its own route family add-on: **Speed route (12-60)** (`AetherGuide_Campaign_Speed/Speed_*.lua`), **Alt route (12-60)** (`AetherGuide_Campaign_Alt/Alt_*.lua`) and **Hardcore-safe route (12-60)** (`AetherGuide_Campaign_Hardcore/Hardcore_*.lua`). Their guide ids start with `speed_`, `alt_` and `hardcore_`. Like the campaign files they're generated, so don't edit them by hand:
 
 ```
 python3 tools/packs/speed.py    --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
@@ -164,7 +191,7 @@ Everything in the alt route, plus:
 
 ### Checks
 
-`python3 tools/verify.py` checks every route file the campaign TOC loads: structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/Speed_*.lua ../campaign/Alt_*.lua ../campaign/Hardcore_*.lua`.
+`python3 tools/verify.py` checks every 12-60 route file (the campaign, speed, alt and hardcore families): that `Manifest.lua` and the family TOCs are up to date, structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/AetherGuide_Campaign_*/*.lua`.
 
 ## Guide packs
 
@@ -193,7 +220,7 @@ python3 tools/packs/forever_extras.py --questiedb $Q
 
 Each product ships as its own add-on zip, attached to the same GitHub release by `.github/workflows/release.yml` when a `v*` tag is pushed:
 
-- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files).
+- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files), with `.pkgmeta`'s `move-folders` lifting the five `AetherGuide_Campaign_<Family>/` folders to the top of the zip beside `AetherGuide_Campaign/`. `tools/check_campaign_zip.sh` checks the zip holds exactly those six folders, each with its TOC (the release and check workflows run it). The download service matches `AetherGuide_Campaign-*.zip`, so players get all six from the one download.
 - `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
 
-Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s, and the tag should match it.
+Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.

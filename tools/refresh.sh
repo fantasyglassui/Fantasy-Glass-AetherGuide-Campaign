@@ -42,7 +42,7 @@ fi
 
 old="$(mktemp -d)"
 trap 'rm -rf "$old"' EXIT
-cp Alliance_Campaign_12_60.lua Horde_Campaign_12_60.lua "$old/"
+cp AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua "$old/"
 
 echo
 echo "Regenerating the routes..."
@@ -53,7 +53,7 @@ echo "Checking them..."
 python3 tools/verify.py --questiedb "$QDB" --starter "$STARTER"
 bash tests/check.sh
 if [[ -n "$ENGINE" ]]; then
-  ( cd "$ENGINE" && lua5.1 tests/simulate.lua "$ROOT/Alliance_Campaign_12_60.lua" "$ROOT/Horde_Campaign_12_60.lua" | tail -n 2 )
+  ( cd "$ENGINE" && lua5.1 tests/simulate.lua "$ROOT/AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua" "$ROOT/AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua" | tail -n 2 )
 fi
 
 echo

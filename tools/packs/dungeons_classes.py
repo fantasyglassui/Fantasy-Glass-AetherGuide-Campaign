@@ -31,6 +31,8 @@ ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(HERE))
 import build_route as br  # noqa: E402
+import corrections  # noqa: E402
+import layout  # noqa: E402
 import questdata as qd  # noqa: E402
 import verify as campaign_verify  # noqa: E402
 from dungeons_classes_classes import CLASSES, TRAIN_LINE  # noqa: E402
@@ -49,7 +51,7 @@ FACTIONS = ("Alliance", "Horde")
 RACES = {"Alliance": ["Human", "Dwarf", "NightElf", "Gnome"], "Horde": ["Orc", "Scourge", "Tauren", "Troll"]}
 ATT_RACES = {"HUMAN": "Human", "DWARF": "Dwarf", "NIGHTELF": "NightElf", "GNOME": "Gnome", "ORC": "Orc",
              "UNDEAD": "Scourge", "TAUREN": "Tauren", "TROLL": "Troll"}
-CAMPAIGN_FILES = {"Alliance": ROOT / "Alliance_Campaign_12_60.lua", "Horde": ROOT / "Horde_Campaign_12_60.lua"}
+CAMPAIGN_FILES = {f: layout.route_path(f"{f}_Campaign_12_60.lua") for f in ("Alliance", "Horde")}
 
 
 def ordinal(n):
@@ -826,7 +828,7 @@ def main():
     att_path = pathlib.Path(args.att_world)
     if att_path.exists():
         chunks = []
-        for g, s in forever_dungeons(db, json.loads(att_path.read_text()), report):
+        for g, s in forever_dungeons(db, corrections.load_att_world(att_path), report):
             ids.append(g["id"])
             chunks.append(guide_lua(g, s))
         if chunks:
