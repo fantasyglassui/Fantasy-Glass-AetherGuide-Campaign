@@ -38,6 +38,10 @@ VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GR
 CAMPAIGN = ["Alliance_Campaign_12_60.lua", "Horde_Campaign_12_60.lua", "Speed_Alliance.lua", "Speed_Horde.lua",
             "Alt_Alliance.lua", "Alt_Horde.lua", "Hardcore_Alliance.lua", "Hardcore_Horde.lua"]
 EXTRA = ["Alliance_Dungeon_Quests.lua", "Horde_Dungeon_Quests.lua"]
+# Packs whose quests are checked against the data by their own verifier only: the
+# Dungeons and classes pack's walkthrough steps have no coordinates (the data has
+# no positions inside dungeons).
+OWN_DATA_CHECK = {"dungeons_classes": "tools/packs/verify_dungeons_classes.py --questiedb"}
 
 
 def lua_list(v):
@@ -65,7 +69,7 @@ def load(files):
             if isinstance(d.get("rep"), list):
                 d["rep"] = dict(s["rep"].items())
             steps.append(d)
-        meta = {k: gd[k] for k in ("id", "title", "category", "pack", "faction", "minLevel", "maxLevel",
+        meta = {k: gd[k] for k in ("id", "title", "category", "pack", "kind", "faction", "minLevel", "maxLevel",
                                      "nextGuideId", "protected")}
         guides.append(meta | {"steps": steps})
     packs = [{"id": p.id, "title": p.title, "version": p.version, "kind": p.kind,
@@ -96,7 +100,8 @@ def check_steps(g, problems):
             problems.append(f"{where}: missing map ID")
         for c in ("x", "y"):
             if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
-                if not (s.get("gameWaypoint") and a == "COMPLETE"):
+                # The game's own marker guides these (inside dungeons, in walkthroughs).
+                if not (s.get("gameWaypoint") and (a == "COMPLETE" or g.get("kind") == "walkthrough")):
                     problems.append(f"{where}: {c} out of range: {s.get(c)}")
         if not s.get("note"):
             problems.append(f"{where}: no note")
@@ -105,7 +110,8 @@ def check_steps(g, problems):
             problems.append(f"{where}: {a} without a questId")
         if a == "ACCEPT":
             accepted.add(q)
-        elif a in ("COMPLETE", "TURNIN") and q not in accepted:
+        elif a in ("COMPLETE", "TURNIN") and q not in accepted and g.get("kind") != "walkthrough":
+            # A dungeon walkthrough covers quests you picked up before going in.
             problems.append(f"{where}: {a} {q} before it was accepted")
         if a == "BUY" and not (isinstance(s.get("itemId"), int) and s.get("count")):
             problems.append(f"{where}: BUY needs itemId and count")
@@ -265,7 +271,11 @@ def main():
         nz = json.loads((ROOT / "tools/data/new_zones.json").read_text())
         new_zone = {q["id"]: q for z in nz["zones"].values() for q in z["quests"]}
         for g in all_guides:
+            if g.get("pack") in OWN_DATA_CHECK:
+                continue
             check_db(g, db, att, att_world, new_zone, problems)
+        for pid, tool in OWN_DATA_CHECK.items():
+            print(f"(pack {pid}: data checked by {tool})")
     for p in problems:
         print("FAIL " + p)
     print(f"{len(problems)} problems")

@@ -64,12 +64,16 @@ def load_pack(folder):
             d = {k: lua_list(v) for k, v in s.items()}
             steps.append(d)
         guides.append({k: gd[k] for k in ("id", "title", "category", "faction", "minLevel", "maxLevel", "pack",
-                                          "nextGuideId")} | {"steps": steps})
+                                          "kind", "nextGuideId")} | {"steps": steps})
     packs = []
     for p in g.packs.values():
         packs.append({"id": p.id, "title": p.title, "version": p.version, "kind": p.kind,
                       "guides": lua_list(p.guides) or []})
     return toc, files, guides, packs
+
+
+# Packs built on spawn points from the data, which --questiedb checks step by step.
+SPAWN_PACKS = {"AetherGuide_Professions"}
 
 
 def campaign_ids():
@@ -128,7 +132,9 @@ def check_structure(folder, guides, packs, seen_ids, problems):
                 problems.append(f"{where}: missing map ID")
             for c in ("x", "y"):
                 if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
-                    problems.append(f"{where}: {c} out of range: {s.get(c)}")
+                    # The game's own marker guides these (inside dungeons, in walkthroughs).
+                    if not (s.get("gameWaypoint") and (a == "COMPLETE" or g.get("kind") == "walkthrough")):
+                        problems.append(f"{where}: {c} out of range: {s.get(c)}")
             if a == "BUY" and not s.get("itemId"):
                 problems.append(f"{where}: BUY without itemId")
             if a == "GRIND" and not s.get("level"):
@@ -146,7 +152,8 @@ def check_structure(folder, guides, packs, seen_ids, problems):
             q = s.get("questId")
             if a == "ACCEPT":
                 accepted.add(q)
-            elif a in ("COMPLETE", "TURNIN") and q not in accepted:
+            elif a in ("COMPLETE", "TURNIN") and q not in accepted and g.get("kind") != "walkthrough":
+                # A dungeon walkthrough covers quests you picked up before going in.
                 problems.append(f"{where}: {a} {q} before it was accepted")
 
 
@@ -231,8 +238,10 @@ def main():
         print(f"{folder.name}: {len(guides)} guides, {n} steps")
         check_toc(folder, toc, files, problems)
         check_structure(folder, guides, packs, seen, problems)
-        if db:
+        if db and folder.name in SPAWN_PACKS:
             check_data(guides, db, problems)
+        elif db:
+            print(f"  (not built on spawn points: data checked by verify_packs.py or its own verifier)")
     for p in problems:
         print("FAIL " + p)
     print(f"{len(problems)} problems")
