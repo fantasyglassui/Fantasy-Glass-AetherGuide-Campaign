@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: AetherGuide - Professions pack
+## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing), herb and ore gathering loops, and the Stranglethorn fishing contest.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## LoadOnDemand: 1
+## IconTexture: Interface\Icons\Trade_Mining
+
+## Category: Quests & Leveling
+
+Professions_Alliance.lua
+Professions_Horde.lua
+FishingCooking_Alliance.lua
+FishingCooking_Horde.lua
+FishingContest.lua
+GatheringRoutes.lua
+Pack.lua

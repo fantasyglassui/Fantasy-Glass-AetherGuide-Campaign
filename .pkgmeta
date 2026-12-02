@@ -6,4 +6,5 @@ ignore:
   - .pkgmeta
   - README.md
   - tests
+  - packs
   - tools
