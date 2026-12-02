@@ -9,6 +9,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 60,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1434, x = 27.35, y = 76.88, radius = 30, profession = "Fishing", note = "Be in Booty Bay when Riggle Bassbait starts the Stranglethorn fishing contest (he announces it to the zone). Bring a fishing pole and bait." },

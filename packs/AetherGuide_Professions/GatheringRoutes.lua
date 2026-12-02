@@ -9,6 +9,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1413, x = 58.88, y = 27.74, radius = 30, profession = "Mining", note = "The Barrens ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 9: Copper Vein and Tin Vein (7 spots)." },
@@ -31,6 +32,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1432, x = 26.29, y = 47.3, radius = 30, profession = "Mining", note = "Loch Modan ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Silver Vein, Tin Vein and Copper Vein (4 spots)." },
@@ -56,6 +58,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1436, x = 31.86, y = 60.64, radius = 30, profession = "Mining", note = "Westfall ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 10: Silver Vein, Tin Vein and Copper Vein (4 spots)." },
@@ -79,6 +82,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1421, x = 48.5, y = 42.5, radius = 30, profession = "Mining", note = "Silverpine Forest ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Silver Vein, Tin Vein and Copper Vein (3 spots)." },
@@ -104,6 +108,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1442, x = 35.96, y = 61.19, radius = 30, profession = "Mining", note = "Stonetalon Mountains ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 11: Copper Vein, Gold Vein and Iron Deposit (9 spots)." },
@@ -128,6 +133,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1440, x = 29.91, y = 41.29, radius = 30, profession = "Mining", note = "Ashenvale ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Copper Vein and Tin Vein (6 spots)." },
@@ -153,6 +159,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1437, x = 32.57, y = 47.36, radius = 30, profession = "Mining", note = "Wetlands ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Gold Vein, Iron Deposit and Silver Vein (8 spots)." },
@@ -178,6 +185,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 40,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1441, x = 35.77, y = 53.77, radius = 30, profession = "Mining", note = "Thousand Needles ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Iron Deposit, Gold Vein and Tin Vein (12 spots)." },
@@ -203,6 +211,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 40,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1417, x = 33.06, y = 44.48, radius = 30, profession = "Mining", minSkill = 65, note = "Arathi Highlands ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Truesilver Deposit, Mithril Deposit and Gold Vein (27 spots)." },
@@ -228,6 +237,7 @@ AetherGuide:RegisterGuide({
     minLevel = 40,
     maxLevel = 50,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1418, x = 15.51, y = 35.51, radius = 30, profession = "Mining", minSkill = 75, note = "Badlands ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Truesilver Deposit, Mithril Deposit and Gold Vein (6 spots)." },
@@ -253,6 +263,7 @@ AetherGuide:RegisterGuide({
     minLevel = 40,
     maxLevel = 50,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1446, x = 57.15, y = 26.28, radius = 30, profession = "Mining", minSkill = 155, note = "Tanaris ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Mithril Deposit, Truesilver Deposit and Gold Vein (6 spots)." },
@@ -278,6 +289,7 @@ AetherGuide:RegisterGuide({
     minLevel = 50,
     maxLevel = 60,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1419, x = 65.11, y = 31.58, radius = 30, profession = "Mining", minSkill = 155, note = "Blasted Lands ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Small Thorium Vein, Truesilver Deposit and Mithril Deposit (11 spots)." },
@@ -303,6 +315,7 @@ AetherGuide:RegisterGuide({
     minLevel = 50,
     maxLevel = 60,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1428, x = 81.78, y = 48.5, radius = 30, profession = "Mining", minSkill = 125, note = "Burning Steppes ore loop: mine everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Dark Iron Deposit, Mithril Deposit and Gold Vein (10 spots)." },
@@ -328,6 +341,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1413, x = 51.37, y = 25.99, radius = 30, profession = "Herbalism", note = "The Barrens herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Silverleaf, Peacebloom and Mageroyal (35 spots)." },
@@ -353,6 +367,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1436, x = 36.96, y = 56.44, radius = 30, profession = "Herbalism", minSkill = 70, note = "Westfall herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Bruiseweed and Briarthorn (10 spots)." },
@@ -378,6 +393,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1421, x = 53.71, y = 36.98, radius = 30, profession = "Herbalism", note = "Silverpine Forest herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Mageroyal, Briarthorn and Silverleaf (7 spots)." },
@@ -403,6 +419,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 20,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1439, x = 39.31, y = 49.47, radius = 30, profession = "Herbalism", note = "Darkshore herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Silverleaf, Mageroyal and Briarthorn (14 spots)." },
@@ -428,6 +445,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1442, x = 36.92, y = 66.2, radius = 30, profession = "Herbalism", minSkill = 100, note = "Stonetalon Mountains herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Bruiseweed, Kingsblood and Wild Steelbloom (11 spots)." },
@@ -453,6 +471,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1440, x = 20.44, y = 42.47, radius = 30, profession = "Herbalism", minSkill = 50, note = "Ashenvale herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Stranglekelp, Mageroyal and Purple Lotus (17 spots)." },
@@ -478,6 +497,7 @@ AetherGuide:RegisterGuide({
     minLevel = 20,
     maxLevel = 30,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1437, x = 11.83, y = 65.26, radius = 30, profession = "Herbalism", minSkill = 85, note = "Wetlands herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Stranglekelp and Bruiseweed (17 spots)." },
@@ -503,6 +523,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 40,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1434, x = 36.64, y = 27.01, radius = 30, profession = "Herbalism", minSkill = 115, note = "Stranglethorn Vale herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Liferoot, Khadgar's Whisker and Goldthorn (23 spots)." },
@@ -528,6 +549,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 40,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1417, x = 51.81, y = 35.28, radius = 30, profession = "Herbalism", minSkill = 100, note = "Arathi Highlands herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Khadgar's Whisker, Goldthorn and Wild Steelbloom (30 spots)." },
@@ -553,6 +575,7 @@ AetherGuide:RegisterGuide({
     minLevel = 40,
     maxLevel = 50,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1435, x = 55.28, y = 53.31, radius = 30, profession = "Herbalism", minSkill = 185, note = "Swamp of Sorrows herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Blindweed and Khadgar's Whisker (10 spots)." },
@@ -578,6 +601,7 @@ AetherGuide:RegisterGuide({
     minLevel = 40,
     maxLevel = 50,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1425, x = 65.78, y = 68.1, radius = 30, profession = "Herbalism", minSkill = 210, note = "The Hinterlands herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Purple Lotus (14 spots)." },
@@ -603,6 +627,7 @@ AetherGuide:RegisterGuide({
     minLevel = 50,
     maxLevel = 60,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1447, x = 17.55, y = 51.92, radius = 30, profession = "Herbalism", minSkill = 185, note = "Azshara herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Sungrass, Dreamfoil and Khadgar's Whisker (16 spots)." },
@@ -628,6 +653,7 @@ AetherGuide:RegisterGuide({
     minLevel = 50,
     maxLevel = 60,
     pack = "professions",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1423, x = 53.64, y = 59.02, radius = 30, profession = "Herbalism", minSkill = 230, note = "Eastern Plaguelands herb loop: pick everything along the way. Stops you can't gather yet are skipped. Stop 1 of 12: Golden Sansam, Plaguebloom and Black Lotus (13 spots)." },

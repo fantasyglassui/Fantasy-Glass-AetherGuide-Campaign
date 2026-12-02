@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 60,
     pack = "forever_extras",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1433, x = 9.8, y = 71.0, radius = 15, note = "Waylaid Crates drop from creatures level 10 and up anywhere in the world, so you'll pick them up as you level. Open one, read its label, and fill it with one of the bundles the label lists to seal it. Then bring sealed crates to Marcy Baker here in Redridge Mountains, who pays Merchant's Favor for each (apprentice/journeyman/expert): gathering crates (curiosities, herbs, ore, textiles) 5/10/15; crafted crates (fabrics, ingots, parts) 10/20/30. Crafted crates are worth twice as much." },
@@ -32,6 +33,7 @@ AetherGuide:RegisterGuide({
     minLevel = 10,
     maxLevel = 60,
     pack = "forever_extras",
+    repeatable = true,
     protected = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1413, x = 50.1, y = 29.4, radius = 15, note = "Waylaid Crates drop from creatures level 10 and up anywhere in the world, so you'll pick them up as you level. Open one, read its label, and fill it with one of the bundles the label lists to seal it. Then bring sealed crates to Dokimi here in The Barrens, who pays Merchant's Favor for each (apprentice/journeyman/expert): gathering crates (curiosities, herbs, ore, textiles) 5/10/15; crafted crates (fabrics, ingots, parts) 10/20/30. Crafted crates are worth twice as much." },

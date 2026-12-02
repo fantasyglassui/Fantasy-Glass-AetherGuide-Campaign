@@ -457,7 +457,7 @@ class Pack:
                      f"{C.name_list(names)} you pass.{also}")
 
             def stop_note(i, n, kinds, total, verb=verb):
-                top = [k for k, _ in sorted(kinds.items(), key=lambda kv: -kv[1])][:3]
+                top = [k for k, _ in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))][:3]
                 return f"Stop {i} of {n}: {C.name_list(top)} spawn around here ({total} spots)."
             last = f"Go round the loop again from stop 1 until your {prof} skill is {b['hi']}."
             steps += self.loop_steps(pts, area, faction, prof, 4.0, 8, 3, first, stop_note, last)
@@ -503,7 +503,7 @@ class Pack:
             pts = self.npc_points(mobs, area)
             cap = b["lo"] // 10 + 10 if b["lo"] < 100 else b["lo"] // 5
             names = sorted({self.db.npcs[p[2]]["name"] for p in pts},
-                           key=lambda nm: -sum(1 for p in pts if self.db.npcs[p[2]]["name"] == nm))[:3]
+                           key=lambda nm: (-sum(1 for p in pts if self.db.npcs[p[2]]["name"] == nm), nm))[:3]
             also = f" Also good: {C.zone_name(zs[1])}." if len(zs) > 1 else ""
             first = (f"Skinning {b['lo']}-{b['hi']} in {C.zone_name(area)}: kill and skin beasts of level "
                      f"{b['mobs'][0]}-{b['mobs'][1]} ({C.name_list(names)}). At skill {b['lo']} you can skin "
@@ -898,7 +898,7 @@ class Pack:
                         continue
                     title = f"{zn} {noun} loop ({band[0]}-{band[1]})"
                     guides.append((dict(id=gid, title=title, category=CAT_ROUTES, faction=gf, minLevel=band[0],
-                                        maxLevel=band[1], pack=PACK_ID, protected=True), steps))
+                                        maxLevel=band[1], pack=PACK_ID, repeatable=True, protected=True), steps))
         return guides
 
     # ------------------------------------------------------------------
@@ -922,7 +922,8 @@ class Pack:
                                                   faction=faction, minLevel=1, maxLevel=60, pack=PACK_ID,
                                                   protected=True), steps))
         contest = [(dict(id="professions_fishing_contest", title="Stranglethorn fishing contest",
-                         category=CAT_FISH, faction="Both", minLevel=10, maxLevel=60, pack=PACK_ID, protected=True),
+                         category=CAT_FISH, faction="Both", minLevel=10, maxLevel=60, pack=PACK_ID,
+                         repeatable=True, protected=True),
                     self.contest_guide())]
         self.files = {
             "Professions_Alliance.lua": prof_guides["Alliance"],
