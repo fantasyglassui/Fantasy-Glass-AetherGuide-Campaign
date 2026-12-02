@@ -38,10 +38,11 @@ FAMILY_OF = {name: fam for fam, _, files in FAMILIES for name in files}
 ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore")
 
 # The pack's catalog entry, as the engine reads it (AetherGuide.CampaignCatalog,
-# RegisterPack). routeSchema is the step-field contract version the routes use.
+# RegisterPack). routeSchema is the step-field contract version the routes use. No
+# minimumEngine: the engine's version number doesn't say whether it loads families
+# on demand, so EngineCheck.lua tests for the functions instead.
 PACK_ID = "campaign"
 PACK_TITLE = "Complete Campaign (12-60)"
-MINIMUM_ENGINE = 20001
 ROUTE_SCHEMA = 1
 
 
@@ -137,7 +138,7 @@ def manifest(ids_by_family, ver):
         f"E.CampaignCatalog={{families=families,byId=byId,addons=addons,order={{{order}}}}}\n"
         "if E.RegisterPack then\n"
         f"    E:RegisterPack({{id=\"{PACK_ID}\",addon=\"{ADDON}\",title=\"{PACK_TITLE}\",kind=\"campaign\","
-        f"version=\"{ver}\",guides=ids,families=families,minimumEngine={MINIMUM_ENGINE},routeSchema={ROUTE_SCHEMA}}})\n"
+        f"version=\"{ver}\",guides=ids,families=families,routeSchema={ROUTE_SCHEMA}}})\n"
         "end\n")
 
 
