@@ -66,7 +66,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 27,
     protected = true,
     steps = {
-        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, minLevel = 10, note = "Accept Knowledge in the Deeps from Gerrig Bonegrip." },
+        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, minLevel = 18, note = "Accept Knowledge in the Deeps from Gerrig Bonegrip." },
         { action = "ACCEPT", questId = 3765, zoneMapId = 1453, x = 36.2, y = 67.6, minLevel = 18, note = "Accept The Corruption Abroad from Argos Nightwhisper." },
         { action = "ACCEPT", questId = 1198, zoneMapId = 1457, x = 55.4, y = 25.0, dungeon = "Blackfathom Deeps", optional = true, minLevel = 18, note = "Dungeon (Blackfathom Deeps): Accept In Search of Thaelrid from Dawnwatcher Shaedlass." },
         { action = "ACCEPT", questId = 1199, zoneMapId = 1457, x = 55.2, y = 24.0, dungeon = "Blackfathom Deeps", optional = true, minLevel = 20, note = "Dungeon (Blackfathom Deeps): Accept Twilight Falls from Argent Guard Manados." },
@@ -264,7 +264,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 47,
     protected = true,
     steps = {
-        { action = "ACCEPT", questId = 17, zoneMapId = 1432, x = 37.1, y = 49.4, minLevel = 36, pre = { 2500 }, preNeed = 1, note = "Accept Uldaman Reagent Run from Ghak Healtouch." },
+        { action = "ACCEPT", questId = 17, zoneMapId = 1432, x = 37.1, y = 49.4, minLevel = 38, pre = { 2500 }, preNeed = 1, note = "Accept Uldaman Reagent Run from Ghak Healtouch." },
         { action = "ACCEPT", questId = 704, zoneMapId = 1432, x = 65.9, y = 65.6, minLevel = 30, pre = { 739 }, preNeed = 1, note = "Accept Agmond's Fate from Prospector Ironband." },
         { action = "COMPLETE", questId = 704, zoneMapId = 1432, x = 38.7, y = 92.4, note = "Agmond's Fate: Collect Carved Stone Urn from Carved Stone Urn." },
         { action = "ACCEPT", questId = 2198, item = 7666, zoneMapId = 1432, x = 38.7, y = 92.4, minLevel = 37, note = "Loot Shattered Necklace from Shadowforge Surveyor, then right-click it to start The Shattered Necklace." },
@@ -382,7 +382,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, minLevel = 39, note = "Accept The Pariah's Instructions from Centaur Pariah." },
         { action = "COMPLETE", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, note = "The Pariah's Instructions: Collect Amulet of Union." },
         { action = "TURNIN", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, note = "Turn in The Pariah's Instructions to Centaur Pariah." },
-        { action = "ACCEPT", questId = 7070, zoneMapId = 1445, x = 66.4, y = 49.3, groupSize = 5, optional = true, minLevel = 38, note = "Group quest: Accept Shadowshard Fragments from Archmage Tervosh." },
+        { action = "ACCEPT", questId = 7070, zoneMapId = 1445, x = 66.4, y = 49.3, groupSize = 5, optional = true, minLevel = 39, note = "Group quest: Accept Shadowshard Fragments from Archmage Tervosh." },
         { action = "TURNIN", questId = 7065, zoneMapId = 1443, x = 63.8, y = 10.7, dungeon = "Maraudon", optional = true, note = "Dungeon (Maraudon): Turn in Corruption of Earth and Seed to Keeper Marandis." },
         { action = "COMPLETE", questId = 7070, zoneMapId = 1443, x = 27.8, y = 56.0, groupSize = 5, optional = true, note = "Group quest: Shadowshard Fragments: Collect Shadowshard Fragment from Shadowshard Rumbler and Shadowshard Smasher." },
         { action = "COMPLETE", questId = 7028, zoneMapId = 1443, x = 30.4, y = 60.2, note = "Twisted Evils: Collect Theradric Crystal Carving from Cursed Centaur." },
