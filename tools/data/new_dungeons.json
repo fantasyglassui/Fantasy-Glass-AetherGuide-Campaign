@@ -1,0 +1,5299 @@
+{
+ "source": "AllTheThings contributor database (MIT licence), https://github.com/ATTWoWAddon/AllTheThings",
+ "dungeons": {
+  "The Hall of Thanes": {
+   "areaId": 16919,
+   "level": 13,
+   "quests": [
+    {
+     "id": 96395,
+     "name": "An Ancient Grudge",
+     "giver": 265002,
+     "giverName": "Ghostly Attendant",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 10,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        261306
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n261306": "Faldrim Anvilmar"
+     }
+    },
+    {
+     "id": 96403,
+     "name": "Important Heirlooms",
+     "giver": 265003,
+     "giverName": "Thom Filch",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1455,
+       32.4,
+       44.8
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 10,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274289
+       ],
+       "objects": [
+        457387
+       ],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i274289": "Dwarven Heirloom",
+      "o457387": "Dwarven Heirloom"
+     }
+    },
+    {
+     "id": 96393,
+     "name": "Old Ironforge Incursion",
+     "giver": 264936,
+     "giverName": "Earthseer Farsen",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1426,
+       64.8,
+       58.4
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 9,
+     "pre": [
+      96391
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274286
+       ],
+       "objects": [],
+       "creatures": [
+        261319
+       ]
+      }
+     ],
+     "names": {
+      "i274286": "Durgen Dirgehammer's Head",
+      "n261319": "Durgen Dirgehammer"
+     }
+    },
+    {
+     "id": 96394,
+     "name": "The Restless Dead",
+     "giver": 264943,
+     "giverName": "Afadra Dunwall",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1455,
+       33.2,
+       47.8
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 10,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        263389
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        263390
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n263389": "Enraged Apparition",
+      "n263390": "Tormented Soul"
+     }
+    },
+    {
+     "id": 98423,
+     "name": "The Treaty of Understanding",
+     "giver": null,
+     "giverName": null,
+     "startItem": 281030,
+     "startItemName": "Treaty of Understanding",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 9,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        2784
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": [],
+       "point": [
+        1455,
+        39.3,
+        56.0
+       ]
+      }
+     ],
+     "names": {
+      "n2784": "King Magni Bronzebeard"
+     }
+    }
+   ]
+  },
+  "Ruins of Lordaeron": {
+   "areaId": 16611,
+   "level": 15,
+   "quests": [
+    {
+     "id": 92401,
+     "name": "A Frightened Request",
+     "giver": 250686,
+     "giverName": "Tabitha Heartweaver",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1421,
+       44.4,
+       43.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95250,
+     "name": "Abominable Creatures",
+     "giver": 265701,
+     "giverName": "Captain Truman",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        268518
+       ],
+       "objects": [],
+       "creatures": [
+        250660
+       ]
+      }
+     ],
+     "names": {
+      "i268518": "Head of the Baron",
+      "n250660": "The Baron"
+     }
+    },
+    {
+     "id": 95195,
+     "name": "Bloodied Insignia",
+     "giver": null,
+     "giverName": null,
+     "startItem": 268535,
+     "startItemName": "Bloodied Insignia",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        268540
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i268540": "Bloodied Insignia"
+     }
+    },
+    {
+     "id": 95189,
+     "name": "Crest of Lordaeron",
+     "giver": null,
+     "giverName": null,
+     "startItem": 268579,
+     "startItemName": "Crest of Lordaeron",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95204,
+     "name": "Crest of Lordaeron",
+     "giver": null,
+     "giverName": null,
+     "startItem": 275521,
+     "startItemName": "Crest of Lordaeron",
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 92421,
+     "name": "Light's Justice",
+     "giver": 266484,
+     "giverName": "Morbin Lightbane",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       57.8,
+       89.8
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        268580
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i268580": "Intact Limbs"
+     }
+    },
+    {
+     "id": 92415,
+     "name": "Remember That I Love You",
+     "giver": null,
+     "giverName": null,
+     "startItem": 251522,
+     "startItemName": "Blood-Stained Letter",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95161,
+     "name": "Remember That I Love You",
+     "giver": 14450,
+     "giverName": "Orphan Matron Nightingale",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1453,
+       56.2,
+       54.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [
+      92415
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95216,
+     "name": "The New Plague",
+     "giver": 11835,
+     "giverName": "Theodore Griffs",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       46.6,
+       72.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [
+      451
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        275443
+       ],
+       "objects": [],
+       "creatures": [
+        250483
+       ]
+      }
+     ],
+     "names": {
+      "i275443": "Highly Toxic Strain",
+      "n250483": "Witherfang"
+     }
+    },
+    {
+     "id": 92422,
+     "name": "The Wrath of Rath'mael",
+     "giver": 251001,
+     "giverName": "Deathguard Kristof",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1420,
+       65.2,
+       60.2
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 15,
+     "pre": [
+      99156
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        250657
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n250657": "Rath'mael"
+     }
+    },
+    {
+     "id": 97288,
+     "name": "Unending Torment",
+     "giver": null,
+     "giverName": null,
+     "startItem": 280438,
+     "startItemName": "Abominable Head",
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 97289,
+     "name": "Unending Torment",
+     "giver": 2055,
+     "giverName": "Master Apothecary Faranell",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       48.4,
+       69.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [
+      97288
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 97290,
+     "name": "Unending Torment",
+     "giver": 271613,
+     "giverName": "Unfinished Abomination",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       46.2,
+       63.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [
+      97289
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 97291,
+     "name": "Unending Torment",
+     "giver": 2055,
+     "giverName": "Master Apothecary Faranell",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       48.4,
+       69.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [
+      97290
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        281246
+       ],
+       "objects": [],
+       "creatures": [
+        4554
+       ]
+      },
+      {
+       "npcs": [],
+       "items": [
+        281300
+       ],
+       "objects": [
+        673933
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        8923
+       ],
+       "objects": [],
+       "creatures": [
+        4585
+       ],
+       "point": [
+        1458,
+        75.6,
+        51.6
+       ]
+      }
+     ],
+     "names": {
+      "i8923": "Essence of Agony",
+      "i281246": "Toxic Skullcap",
+      "i281300": "Blisterweed",
+      "n4554": "Tawny Grisette",
+      "n4585": "Ezekiel Graves",
+      "o673933": "Blisterweed"
+     }
+    },
+    {
+     "id": 97292,
+     "name": "Unending Torment",
+     "giver": 2055,
+     "giverName": "Master Apothecary Faranell",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       48.4,
+       69.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 16,
+     "pre": [
+      97291
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        281327
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i281327": "Hissing Serum"
+     }
+    }
+   ]
+  },
+  "City of Dalaran": {
+   "areaId": 16544,
+   "level": null,
+   "quests": [
+    {
+     "id": 92456,
+     "name": "A Green Sample",
+     "giver": 5502,
+     "giverName": "Shylamiir",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1453,
+       31.4,
+       63.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        251983
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i251983": "Fel Infused Blossom"
+     }
+    },
+    {
+     "id": 92432,
+     "name": "An Alarming Request",
+     "giver": 247264,
+     "giverName": "Emissary Jacques",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       48.3,
+       60.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 92434,
+     "name": "Blood in the Streets",
+     "giver": 2410,
+     "giverName": "Magus Wordeen Voidglare",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       61.6,
+       20.85
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [
+      545,
+      93680
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 92459,
+     "name": "Friend of the Kirin Tor",
+     "giver": 269127,
+     "giverName": "Image of Archmage Modera",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1421,
+       68.6,
+       45.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      92458
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 93689,
+     "name": "Friend of the Kirin Tor",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": true,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 92458,
+     "name": "Heart of Disruption",
+     "giver": 269127,
+     "giverName": "Image of Archmage Modera",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1421,
+       68.6,
+       45.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      92432
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        251961
+       ],
+       "objects": [],
+       "creatures": [
+        246020
+       ]
+      }
+     ],
+     "names": {
+      "i251961": "Arcane Mote",
+      "n246020": "Shade of the Archmage"
+     }
+    },
+    {
+     "id": 96984,
+     "name": "Heart of Disruption",
+     "giver": 269127,
+     "giverName": "Image of Archmage Modera",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1421,
+       68.6,
+       45.2
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      92434
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        251961
+       ],
+       "objects": [],
+       "creatures": [
+        246020
+       ]
+      }
+     ],
+     "names": {
+      "i251961": "Arcane Mote",
+      "n246020": "Shade of the Archmage"
+     }
+    },
+    {
+     "id": 93680,
+     "name": "Key to the City",
+     "giver": 2410,
+     "giverName": "Magus Wordeen Voidglare",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       61.6,
+       20.85
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        279469
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i279469": "Grimy Key"
+     }
+    },
+    {
+     "id": 96987,
+     "name": "Opportunistic Education",
+     "giver": 268743,
+     "giverName": "Rexxie Copperclutch",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        275996
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i275996": "The Founding of Dalaran"
+     }
+    },
+    {
+     "id": 92489,
+     "name": "Power Overwhelming",
+     "giver": 5694,
+     "giverName": "High Sorcerer Andromath",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1453,
+       48.7,
+       87.6
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        246016
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n246016": "Mana Elemental"
+     }
+    },
+    {
+     "id": 97287,
+     "name": "Shrewd Negotiations",
+     "giver": 2410,
+     "giverName": "Magus Wordeen Voidglare",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       61.6,
+       20.85
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      96984
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 96988,
+     "name": "Source of Power",
+     "giver": 11044,
+     "giverName": "Doctor Martin Felben",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       46.6,
+       74.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        275997
+       ],
+       "objects": [],
+       "creatures": [
+        246664
+       ]
+      }
+     ],
+     "names": {
+      "i275997": "Cracked Sentry Core",
+      "n246664": "Fragmented Sentry"
+     }
+    },
+    {
+     "id": 92457,
+     "name": "Starving Arcane",
+     "giver": 269127,
+     "giverName": "Image of Archmage Modera",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1421,
+       68.6,
+       45.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      92432
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        247003
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        247001
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        246600
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n246600": "Mana Echo",
+      "n247001": "Saturated Remnant",
+      "n247003": "Seeking Remnant"
+     }
+    },
+    {
+     "id": 96986,
+     "name": "The Grave Knight",
+     "giver": 2278,
+     "giverName": "Melisara",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       62.6,
+       20.6
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        247126
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n247126": "Atrexis the Grave Knight"
+     }
+    }
+   ]
+  },
+  "Excavation Site: Wetlands": {
+   "areaId": 16732,
+   "level": 23,
+   "quests": [
+    {
+     "id": 95697,
+     "name": "Changing Tastes",
+     "giver": 3368,
+     "giverName": "Borstan",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1454,
+       57.4,
+       53.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        271100
+       ],
+       "objects": [],
+       "creatures": [
+        260800,
+        260801,
+        271732,
+        260325
+       ]
+      }
+     ],
+     "names": {
+      "i271100": "Thicket Raptor Meat"
+     }
+    },
+    {
+     "id": 95663,
+     "name": "Dragonmaw Rumors",
+     "giver": 2787,
+     "giverName": "Zaruk",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1417,
+       74.4,
+       35.6
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 98823,
+     "name": "Earthen Echo",
+     "giver": 9087,
+     "giverName": "Bashana Runetotem",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1456,
+       70.8,
+       33.8
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      95664
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95664,
+     "name": "Elder Knowledge",
+     "giver": null,
+     "giverName": null,
+     "startItem": 270866,
+     "startItemName": "Titan Relic",
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95795,
+     "name": "Fallen in the Fen",
+     "giver": 262465,
+     "giverName": "Daewyn Songblade",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      95772
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95809,
+     "name": "Heartwoven",
+     "giver": 262681,
+     "giverName": "Ardin Grassman",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      95647
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 98815,
+     "name": "Highland Hides",
+     "giver": 2094,
+     "giverName": "James Halloran",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1437,
+       8.6,
+       55.6
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      484
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        284845
+       ],
+       "objects": [],
+       "creatures": [
+        260800,
+        260801,
+        271732,
+        260325
+       ]
+      }
+     ],
+     "names": {
+      "i284845": "Thicket Raptor Hide"
+     }
+    },
+    {
+     "id": 95646,
+     "name": "Horrors in the Highland",
+     "giver": 1244,
+     "giverName": "Rethiel the Greenwarden",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1437,
+       56.2,
+       40.5
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        270180
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i270180": "Horrible Rootcore"
+     }
+    },
+    {
+     "id": 95647,
+     "name": "Lost in the Thicket Things",
+     "giver": 1480,
+     "giverName": "Caitlin Grassman",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1437,
+       11.8,
+       58.6
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95810,
+     "name": "Lost Relic Carry",
+     "giver": null,
+     "giverName": null,
+     "startItem": 270865,
+     "startItemName": "Titan Relic",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95682,
+     "name": "Open the Maw",
+     "giver": 13155,
+     "giverName": "Deathstalker Agent",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1437,
+       51.4,
+       59.2
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      95663
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        275045
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        275044
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        284844
+       ],
+       "objects": [],
+       "creatures": [
+        275046
+       ]
+      }
+     ],
+     "names": {
+      "i284844": "Dragonmaw Dispatch",
+      "n275044": "Dragonmaw Warder",
+      "n275045": "Dragonmaw Saboteur",
+      "n275046": "Dragonmaw Thaumaturgist"
+     }
+    },
+    {
+     "id": 98824,
+     "name": "Prehistoric Prism",
+     "giver": 1077,
+     "giverName": "Prospector Whelgar",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1437,
+       38.8,
+       52.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [
+      95810
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95772,
+     "name": "Songblade Search",
+     "giver": 956,
+     "giverName": "Dorin Songblade",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1433,
+       25.8,
+       46.5
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 24,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    }
+   ]
+  },
+  "The Drowned City": {
+   "areaId": 16550,
+   "level": 35,
+   "quests": [
+    {
+     "id": 96078,
+     "name": "A Tale Spun Around the Fire",
+     "giver": 2519,
+     "giverName": "Kin'weelay",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       32.2,
+       27.8
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [
+      95775
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 96774,
+     "name": "Ancient Gurubashi Idol",
+     "giver": 264074,
+     "giverName": "Mazu'kon",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1412,
+       32.4,
+       20.6
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276894
+       ],
+       "objects": [],
+       "creatures": [
+        260202,
+        269586,
+        273738
+       ]
+      }
+     ],
+     "names": {
+      "i276894": "Ancient Gurubashi Idol"
+     }
+    },
+    {
+     "id": 97130,
+     "name": "Ancient Gurubashi Secrets",
+     "giver": 31439,
+     "giverName": "Archmage Timear",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1416,
+       15.4,
+       74.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 34,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276894
+       ],
+       "objects": [],
+       "creatures": [
+        260202,
+        269586,
+        273738
+       ]
+      }
+     ],
+     "names": {
+      "i276894": "Ancient Gurubashi Idol"
+     }
+    },
+    {
+     "id": 95799,
+     "name": "Findings for the Explorer's League",
+     "giver": 2277,
+     "giverName": "Loremaster Dibbs",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       50.6,
+       57.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95788,
+     "name": "Magics of the Drowned City",
+     "giver": 2277,
+     "giverName": "Loremaster Dibbs",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       50.6,
+       57.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [
+      95786
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        270343
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i270343": "I'lalai Fetish"
+     }
+    },
+    {
+     "id": 95789,
+     "name": "Shady Saltseers",
+     "giver": 773,
+     "giverName": "Krazek",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       27.0,
+       77.2
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 34,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        270333
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i270333": "Voodoo-Infused Artifact"
+     }
+    },
+    {
+     "id": 95787,
+     "name": "Take Two With Water",
+     "giver": 2277,
+     "giverName": "Loremaster Dibbs",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       50.6,
+       57.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [
+      95786
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        270308
+       ],
+       "objects": [
+        642943
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270309
+       ],
+       "objects": [
+        642944
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270310
+       ],
+       "objects": [
+        642945
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270311
+       ],
+       "objects": [
+        642946
+       ],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i270308": "The First Tablet of I'lalai",
+      "i270309": "The Second Tablet of I'lalai",
+      "i270310": "The Third Tablet of I'lalai",
+      "i270311": "The Fourth Tablet of I'lalai",
+      "o642943": "The First Tablet of I'lalai",
+      "o642944": "The Second Tablet of I'lalai",
+      "o642945": "The Third Tablet of I'lalai",
+      "o642946": "The Fourth Tablet of I'lalai"
+     }
+    },
+    {
+     "id": 95775,
+     "name": "The Drowned City",
+     "giver": 2519,
+     "giverName": "Kin'weelay",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       32.2,
+       27.8
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [
+      95770
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        270308
+       ],
+       "objects": [
+        642943
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270309
+       ],
+       "objects": [
+        642944
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270310
+       ],
+       "objects": [
+        642945
+       ],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        270311
+       ],
+       "objects": [
+        642946
+       ],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i270308": "The First Tablet of I'lalai",
+      "i270309": "The Second Tablet of I'lalai",
+      "i270310": "The Third Tablet of I'lalai",
+      "i270311": "The Fourth Tablet of I'lalai",
+      "o642943": "The First Tablet of I'lalai",
+      "o642944": "The Second Tablet of I'lalai",
+      "o642945": "The Third Tablet of I'lalai",
+      "o642946": "The Fourth Tablet of I'lalai"
+     }
+    },
+    {
+     "id": 95776,
+     "name": "The Only Good Brinescale...",
+     "giver": 2464,
+     "giverName": "Commander Aggro'gosh",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       32.2,
+       28.8
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        258924
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n258924": "Var'Taka"
+     }
+    },
+    {
+     "id": 95791,
+     "name": "The Saltseer Captain",
+     "giver": 773,
+     "giverName": "Krazek",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       27.0,
+       77.2
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 34,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        260353
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        260042
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n260042": "Captain Dreadrise",
+      "n260353": "Saltseer Coroner"
+     }
+    },
+    {
+     "id": 95798,
+     "name": "The Web of Magic",
+     "giver": 2277,
+     "giverName": "Loremaster Dibbs",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1424,
+       50.6,
+       57.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 30,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    }
+   ]
+  },
+  "Krol'dok Stronghold": {
+   "areaId": 16842,
+   "level": 40,
+   "quests": [
+    {
+     "id": 94975,
+     "name": "A Token of Vengeance",
+     "giver": 258570,
+     "giverName": "Da'grosh",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       33.4,
+       38.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267091
+       ],
+       "objects": [],
+       "creatures": [
+        258042,
+        258100,
+        258102,
+        258104,
+        258972,
+        268423
+       ]
+      }
+     ],
+     "names": {
+      "i267091": "Cultist Ear",
+      "n268423": "Zalfan Moonshadow"
+     }
+    },
+    {
+     "id": 94998,
+     "name": "Curios of Curiosity",
+     "giver": 257591,
+     "giverName": "Ashe Amberhall",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       66.6,
+       81.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [
+      94997
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 94982,
+     "name": "Eye of Mugg",
+     "giver": 257558,
+     "giverName": "Demar Brant",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       66.6,
+       81.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 40,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267086
+       ],
+       "objects": [],
+       "creatures": [
+        258968
+       ]
+      }
+     ],
+     "names": {
+      "i267086": "Eye of Mugg",
+      "n258968": "Overlord Mugg"
+     }
+    },
+    {
+     "id": 94968,
+     "name": "Eye of Mugg",
+     "giver": 256418,
+     "giverName": "Krom'rosh",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       59.4,
+       45.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 40,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267086
+       ],
+       "objects": [],
+       "creatures": [
+        258968
+       ]
+      }
+     ],
+     "names": {
+      "i267086": "Eye of Mugg",
+      "n258968": "Overlord Mugg"
+     }
+    },
+    {
+     "id": 94981,
+     "name": "Key Ingredients",
+     "giver": 259250,
+     "giverName": "Alphonse Dumas",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       64.4,
+       82.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [
+      94980
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        4304
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        3575
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i3575": "Iron Bar",
+      "i4304": "Thick Leather"
+     }
+    },
+    {
+     "id": 94974,
+     "name": "Key Ingredients",
+     "giver": 256657,
+     "giverName": "Kreza Darkthorn",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       59.8,
+       46.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [
+      94973
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        4304
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        3575
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i3575": "Iron Bar",
+      "i4304": "Thick Leather"
+     }
+    },
+    {
+     "id": 94980,
+     "name": "Krol'dok Moulding",
+     "giver": null,
+     "giverName": null,
+     "startItem": 267138,
+     "startItemName": "Krol'dok Moulding",
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 94973,
+     "name": "Krol'dok Moulding",
+     "giver": null,
+     "giverName": null,
+     "startItem": 267137,
+     "startItemName": "Krol'dok Moulding",
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 94969,
+     "name": "Krol'dok No More!",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 40,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": true,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95056,
+     "name": "Krol'dok No More!",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 40,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": true,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 94997,
+     "name": "Lingering Essence",
+     "giver": 258023,
+     "giverName": "Sergeant Riftan",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       30.7,
+       49.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [
+      94983
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 94984,
+     "name": "Tome of Twilight",
+     "giver": 257591,
+     "giverName": "Ashe Amberhall",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       66.6,
+       81.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 39,
+     "pre": [
+      94907
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267104
+       ],
+       "objects": [],
+       "creatures": [
+        258964
+       ]
+      }
+     ],
+     "names": {
+      "i267104": "Tome of Twilight",
+      "n258964": "Nar'gurk"
+     }
+    },
+    {
+     "id": 94972,
+     "name": "Tome of Twilight",
+     "giver": 256710,
+     "giverName": "Tran'gul",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       59.4,
+       44.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 39,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267104
+       ],
+       "objects": [],
+       "creatures": [
+        258964
+       ]
+      }
+     ],
+     "names": {
+      "i267104": "Tome of Twilight",
+      "n258964": "Nar'gurk"
+     }
+    },
+    {
+     "id": 94983,
+     "name": "Twilight Mementos",
+     "giver": 258023,
+     "giverName": "Sergeant Riftan",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       2548,
+       30.7,
+       49.1
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 38,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        267234
+       ],
+       "objects": [],
+       "creatures": [
+        258042,
+        258100,
+        258102,
+        258104,
+        258972,
+        268423
+       ]
+      }
+     ],
+     "names": {
+      "i267234": "Twilight Bangle",
+      "n268423": "Zalfan Moonshadow"
+     }
+    },
+    {
+     "id": 96771,
+     "name": "Vengeance of the Highborne",
+     "giver": 268425,
+     "giverName": "Ranath Nightstride",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1416,
+       17.9,
+       66.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 37,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        268423
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n268423": "Zalfan Moonshadow"
+     }
+    }
+   ]
+  },
+  "Alcaz Prison": {
+   "areaId": 16620,
+   "level": 48,
+   "quests": [
+    {
+     "id": 96381,
+     "name": "A Bit of Wet Work",
+     "giver": 260271,
+     "giverName": "Sully McCleary",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       63.4,
+       42.4
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95198
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": [
+        255995
+       ]
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": [
+        255373
+       ]
+      },
+      {
+       "npcs": [],
+       "items": [
+        273883
+       ],
+       "objects": [],
+       "creatures": [
+        255997
+       ]
+      }
+     ],
+     "names": {
+      "i273883": "Ca'zass's Head",
+      "n255373": "Strashaz Enchantress",
+      "n255995": "Strashaz Soldier",
+      "n255997": "Tidemistress Ca'zass"
+     }
+    },
+    {
+     "id": 96332,
+     "name": "A Little Payback",
+     "giver": 260383,
+     "giverName": "Sergeant Ulka",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       70.3,
+       19.1
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        255995
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        255373
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        273883
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i273883": "Ca'zass's Head",
+      "n255373": "Strashaz Enchantress",
+      "n255995": "Strashaz Soldier"
+     }
+    },
+    {
+     "id": 96369,
+     "name": "Bad News for Folkar",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95454
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 96334,
+     "name": "Blood Red Bandanas",
+     "giver": 260383,
+     "giverName": "Sergeant Ulka",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       70.3,
+       19.1
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274028
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i274028": "Blood Red Bandana"
+     }
+    },
+    {
+     "id": 96337,
+     "name": "More Valuable Than Gold",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      96335
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [
+        653847
+       ],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "o653847": "Loose Floorboard"
+     }
+    },
+    {
+     "id": 95309,
+     "name": "No Orc Left Behind",
+     "giver": 260383,
+     "giverName": "Sergeant Ulka",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       70.3,
+       19.1
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95285
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {}
+    },
+    {
+     "id": 95194,
+     "name": "Our Man in Theramore",
+     "giver": 332,
+     "giverName": "Master Mathias Shaw",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1453,
+       78.4,
+       70.6
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95264,
+     "name": "Shaw Needs To Know",
+     "giver": 260271,
+     "giverName": "Sully McCleary",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       63.4,
+       42.4
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95263
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95263,
+     "name": "Somber News",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95262
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 96377,
+     "name": "State Secrets",
+     "giver": 6946,
+     "giverName": "Renzik \"The Shiv\"",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1453,
+       78.4,
+       71.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      96337
+     ],
+     "preNeeded": null,
+     "altQuests": [
+      96376,
+      96379
+     ],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274041
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i274041": "Document Box"
+     }
+    },
+    {
+     "id": 96376,
+     "name": "State Secrets",
+     "giver": 3230,
+     "giverName": "Nazgrel",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1454,
+       32.4,
+       36.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      96337
+     ],
+     "preNeeded": null,
+     "altQuests": [
+      96377,
+      96379
+     ],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274041
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i274041": "Document Box"
+     }
+    },
+    {
+     "id": 96379,
+     "name": "State Secrets",
+     "giver": 214954,
+     "giverName": "Rix Xizzix",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1434,
+       28.4,
+       75.8
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      96337
+     ],
+     "preNeeded": null,
+     "altQuests": [
+      96377,
+      96376
+     ],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274041
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i274041": "Document Box"
+     }
+    },
+    {
+     "id": 96772,
+     "name": "The Dragon's Journal",
+     "giver": 20735,
+     "giverName": "Archmage Lan'dalock",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1416,
+       15.4,
+       73.8
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 46,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276890
+       ],
+       "objects": [],
+       "creatures": [
+        255702
+       ]
+      }
+     ],
+     "names": {
+      "i276890": "Zarla's Journal",
+      "n255702": "Blazeroar"
+     }
+    },
+    {
+     "id": 95454,
+     "name": "The Honor of the Kor'kron",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {}
+    },
+    {
+     "id": 96335,
+     "name": "The Man in the Iron Chains",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        274029
+       ],
+       "objects": [],
+       "creatures": [
+        256236
+       ]
+      }
+     ],
+     "names": {
+      "i274029": "Ornate Shackle Key",
+      "n256236": "The Questioner"
+     }
+    },
+    {
+     "id": 95198,
+     "name": "The Return of the King?",
+     "giver": 260271,
+     "giverName": "Sully McCleary",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       63.4,
+       42.4
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95196
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95262,
+     "name": "The Secret Prison",
+     "giver": 260271,
+     "giverName": "Sully McCleary",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       63.4,
+       42.4
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95198
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95483,
+     "name": "Thrall Needs to Know",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      96369
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 95196,
+     "name": "Watch Yer Back",
+     "giver": 260146,
+     "giverName": "Sully McCleary",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1445,
+       66.2,
+       45.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 48,
+     "pre": [
+      95194
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    }
+   ]
+  },
+  "Blackmaw Hold": {
+   "areaId": 16554,
+   "level": 55,
+   "quests": [
+    {
+     "id": 92070,
+     "name": "A Lost Memento",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 47,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        249698
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i249698": "Feathered Charm Necklace"
+     }
+    },
+    {
+     "id": 92345,
+     "name": "Beneath Nordrassil",
+     "giver": 239822,
+     "giverName": "Commander Truesong",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       11.8,
+       78.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 45,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [],
+     "names": {}
+    },
+    {
+     "id": 97173,
+     "name": "Blackmaw Magic",
+     "giver": 31439,
+     "giverName": "Archmage Timear",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1416,
+       15.4,
+       73.8
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 52,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276893
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i276893": "Blackmaw Ritual Totem"
+     }
+    },
+    {
+     "id": 97198,
+     "name": "Blackmaw Magic",
+     "giver": 259118,
+     "giverName": "Muln Earthfury",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1412,
+       33.4,
+       22.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 52,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276893
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i276893": "Blackmaw Ritual Totem"
+     }
+    },
+    {
+     "id": 97327,
+     "name": "Blackmaw Pouches",
+     "giver": 235903,
+     "giverName": "Ekkal",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       42.0,
+       38.8
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        273050
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i273050": "Blackmaw Pouch"
+     }
+    },
+    {
+     "id": 96246,
+     "name": "Blackmaw Pouches (Repeatable)",
+     "giver": 235903,
+     "giverName": "Ekkal",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       42.0,
+       38.8
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": true,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        273050
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i273050": "Blackmaw Pouch"
+     }
+    },
+    {
+     "id": 92065,
+     "name": "Blackmaw Reclamation",
+     "giver": 236573,
+     "giverName": "Gatekeeper Rageroar",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       42.4,
+       20.2
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 47,
+     "pre": [
+      86814
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        249692
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i249692": "Head of Varrox Bleakhoof"
+     }
+    },
+    {
+     "id": 92069,
+     "name": "Claws That Rend, Tusks that Gore",
+     "giver": 8405,
+     "giverName": "Ogtinc",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       42.4,
+       42.6
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 45,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        249697
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        249696
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i249696": "Tusks of the Unbroken",
+      "i249697": "Claws of the Great Bear"
+     }
+    },
+    {
+     "id": 92067,
+     "name": "Feeding Time!",
+     "giver": 249717,
+     "giverName": "Flesh-Eating Lasher",
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 45,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": true,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        249695
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i249695": "Fel-Tainted Flesh"
+     }
+    },
+    {
+     "id": 92344,
+     "name": "Get to the Roots of It",
+     "giver": 4217,
+     "giverName": "Mathrengyl Bearwalker",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1457,
+       35.2,
+       8.0
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 45,
+     "pre": [
+      92345
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        250773
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i250773": "Nordrassil Root Cap"
+     }
+    },
+    {
+     "id": 92343,
+     "name": "Get to the Roots of It",
+     "giver": 5770,
+     "giverName": "Nara Wildmane",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1456,
+       75.6,
+       31.2
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 45,
+     "pre": [
+      92346
+     ],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        250773
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i250773": "Nordrassil Root Cap"
+     }
+    },
+    {
+     "id": 92066,
+     "name": "The Twin Bears",
+     "giver": 249853,
+     "giverName": "Lorekeeper Nok",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1447,
+       41.4,
+       20.0
+      ]
+     ],
+     "faction": null,
+     "races": null,
+     "classes": null,
+     "minLevel": 47,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        249694
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        249693
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i249693": "Totem of Ursol",
+      "i249694": "Totem of Ursoc"
+     }
+    }
+   ]
+  },
+  "The Shaper's Terrace": {
+   "areaId": 16667,
+   "level": 58,
+   "quests": [
+    {
+     "id": 95928,
+     "name": "Crystalline Elements",
+     "giver": 263445,
+     "giverName": "Mayena Earthseeker",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1412,
+       34.8,
+       22.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        271894
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        271898
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        271902
+       ],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [
+        271912
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i271894": "Fiery Crystal",
+      "i271898": "Charged Crystal",
+      "i271902": "Noxious Crystal",
+      "i271912": "Moist Crystal"
+     }
+    },
+    {
+     "id": 95790,
+     "name": "Digestible Research",
+     "giver": null,
+     "giverName": null,
+     "startItem": null,
+     "startItemName": null,
+     "points": [],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        271972
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i271972": "Partially Digested Journal Page"
+     }
+    },
+    {
+     "id": 97049,
+     "name": "Essence of Seeping Slimes",
+     "giver": 10136,
+     "giverName": "Chemist Fuely",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       47.6,
+       73.0
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        276235
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i276235": "Seeping Slime Essence"
+     }
+    },
+    {
+     "id": 95925,
+     "name": "Mapping the Way Forward",
+     "giver": 8256,
+     "giverName": "Curator Thorius",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1455,
+       71.4,
+       16.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {}
+    },
+    {
+     "id": 95924,
+     "name": "Panic at the Digsite",
+     "giver": 8256,
+     "giverName": "Curator Thorius",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1455,
+       71.4,
+       16.2
+      ]
+     ],
+     "faction": "Alliance",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [
+        261813
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        253215
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      },
+      {
+       "npcs": [
+        261786
+       ],
+       "items": [],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "n253215": "Ravasaur Matriarch",
+      "n261786": "Ironhide Ravasaur",
+      "n261813": "Venomridge"
+     }
+    },
+    {
+     "id": 95926,
+     "name": "The Dark Crystal",
+     "giver": 2055,
+     "giverName": "Master Apothecary Faranell",
+     "startItem": null,
+     "startItemName": null,
+     "points": [
+      [
+       1458,
+       48.4,
+       69.4
+      ]
+     ],
+     "faction": "Horde",
+     "races": null,
+     "classes": null,
+     "minLevel": 55,
+     "pre": [],
+     "preNeeded": null,
+     "altQuests": [],
+     "repeatable": false,
+     "minReputation": null,
+     "notInGame": false,
+     "objectives": [
+      {
+       "npcs": [],
+       "items": [
+        271771
+       ],
+       "objects": [],
+       "creatures": []
+      }
+     ],
+     "names": {
+      "i271771": "Drained Crystal Fragment"
+     }
+    }
+   ]
+  }
+ },
+ "leadIns": [
+  {
+   "id": 205,
+   "name": "Troll Witchery",
+   "giver": 739,
+   "giverName": "Brother Nimetz",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     37.8,
+     3.6
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [
+    207
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      2466
+     ],
+     "objects": [],
+     "creatures": [
+      780,
+      670
+     ]
+    }
+   ],
+   "names": {
+    "i2466": "Skullsplitter Fetish",
+    "n780": "Skullsplitter Mystic"
+   },
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 207,
+   "name": "Kurzen's Mystery",
+   "giver": 739,
+   "giverName": "Brother Nimetz",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     37.8,
+     3.6
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      2005
+     ],
+     "objects": [
+      57
+     ],
+     "creatures": [],
+     "point": [
+      1434,
+      29.5,
+      19.2
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      2006
+     ],
+     "objects": [
+      58
+     ],
+     "creatures": []
+    },
+    {
+     "npcs": [],
+     "items": [
+      2007
+     ],
+     "objects": [
+      52
+     ],
+     "creatures": [],
+     "point": [
+      1434,
+      23.0,
+      12.0
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      2008
+     ],
+     "objects": [
+      54
+     ],
+     "creatures": [],
+     "point": [
+      1434,
+      23.7,
+      9.0
+     ]
+    }
+   ],
+   "names": {
+    "i2005": "The First Troll Legend",
+    "i2006": "The Second Troll Legend",
+    "i2007": "The Third Troll Legend",
+    "i2008": "The Fourth Troll Legend",
+    "o52": "Fall of Gurubashi",
+    "o54": "The Emperor's Tomb",
+    "o57": "Moon Over the Vale",
+    "o58": "Gri'lek the Wanderer"
+   },
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 356,
+   "name": "Rear Guard Patrol",
+   "giver": 1495,
+   "giverName": "Deathguard Linnea",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1420,
+     65.4,
+     60.2
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 6,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [
+      1529
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    },
+    {
+     "npcs": [
+      1532
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "n1529": "Bleeding Horror",
+    "n1532": "Wandering Spirit"
+   },
+   "file": "zones/eastern kingdoms/tirisfal glades.lua"
+  },
+  {
+   "id": 447,
+   "name": "A Recipe For Death",
+   "giver": 1937,
+   "giverName": "Apothecary Renferrel",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1421,
+     43.4,
+     40.8
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 9,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      3253
+     ],
+     "objects": [],
+     "creatures": [
+      1778,
+      1797,
+      12432
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3254
+     ],
+     "objects": [],
+     "creatures": [
+      12433,
+      1781,
+      1780
+     ]
+    }
+   ],
+   "names": {
+    "i3253": "Grizzled Bear Heart",
+    "i3254": "Skittering Blood"
+   },
+   "file": "zones/eastern kingdoms/silverpine forest.lua"
+  },
+  {
+   "id": 450,
+   "name": "A Recipe For Death",
+   "giver": 2055,
+   "giverName": "Master Apothecary Faranell",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1458,
+     48.6,
+     69.4
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 9,
+   "pre": [
+    447
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      3255
+     ],
+     "objects": [
+      1594
+     ],
+     "creatures": [],
+     "point": [
+      1421,
+      43.0,
+      73.3
+     ]
+    }
+   ],
+   "names": {
+    "i3255": "Berard's Journal",
+    "o1594": "Berard's Bookshelf"
+   },
+   "file": "zones/eastern kingdoms/silverpine forest.lua"
+  },
+  {
+   "id": 451,
+   "name": "A Recipe For Death",
+   "giver": 1937,
+   "giverName": "Apothecary Renferrel",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1421,
+     43.4,
+     40.8
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 9,
+   "pre": [
+    450
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      3256
+     ],
+     "objects": [],
+     "creatures": [
+      1954,
+      1953
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3257
+     ],
+     "objects": [],
+     "creatures": [
+      1956,
+      1955
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3258
+     ],
+     "objects": [],
+     "creatures": [
+      1909,
+      1908,
+      1957,
+      1767,
+      1958,
+      1768
+     ]
+    }
+   ],
+   "names": {
+    "i3256": "Lake Skulker Moss",
+    "i3257": "Lake Creeper Moss",
+    "i3258": "Hardened Tumor"
+   },
+   "file": "zones/eastern kingdoms/silverpine forest.lua"
+  },
+  {
+   "id": 469,
+   "name": "Daily Delivery",
+   "giver": 2093,
+   "giverName": "Einar Stonegrip",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1437,
+     49.8,
+     39.4
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 18,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/eastern kingdoms/wetlands.lua"
+  },
+  {
+   "id": 484,
+   "name": "Young Crocolisk Skins",
+   "giver": 2094,
+   "giverName": "James Halloran",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1437,
+     8.5,
+     55.7
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 18,
+   "pre": [
+    469
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      3397
+     ],
+     "objects": [],
+     "creatures": [
+      1417
+     ]
+    }
+   ],
+   "names": {
+    "i3397": "Young Crocolisk Skin",
+    "n1417": "Young Wetlands Crocolisk"
+   },
+   "file": "zones/eastern kingdoms/wetlands.lua"
+  },
+  {
+   "id": 544,
+   "name": "Prison Break In",
+   "giver": 2410,
+   "giverName": "Magus Wordeen Voidglare",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1424,
+     61.6,
+     20.85
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      3691
+     ],
+     "objects": [],
+     "creatures": [
+      2413
+     ],
+     "point": [
+      1416,
+      19.4,
+      86.0
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3689
+     ],
+     "objects": [],
+     "creatures": [
+      2411
+     ],
+     "point": [
+      1416,
+      20.8,
+      84.6
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3690
+     ],
+     "objects": [],
+     "creatures": [
+      2412
+     ],
+     "point": [
+      1416,
+      20.4,
+      86.0
+     ]
+    },
+    {
+     "npcs": [],
+     "items": [
+      3688
+     ],
+     "objects": [],
+     "creatures": [
+      2414
+     ],
+     "point": [
+      1416,
+      18.0,
+      83.6
+     ]
+    }
+   ],
+   "names": {
+    "i3688": "Bloodstone Oval",
+    "i3689": "Bloodstone Marble",
+    "i3690": "Bloodstone Shard",
+    "i3691": "Bloodstone Wedge",
+    "n2411": "Ricter",
+    "n2412": "Alina",
+    "n2413": "Dermot",
+    "n2414": "Kegan Darkmar"
+   },
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua"
+  },
+  {
+   "id": 545,
+   "name": "Dalaran Patrols",
+   "giver": 2410,
+   "giverName": "Magus Wordeen Voidglare",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1424,
+     61.6,
+     20.85
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [
+    544
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [
+      2358
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    },
+    {
+     "npcs": [
+      2359
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "n2358": "Dalaran Summoner",
+    "n2359": "Elemental Slave"
+   },
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua"
+  },
+  {
+   "id": 629,
+   "name": "The Vile Reef",
+   "giver": 2519,
+   "giverName": "Kin'weelay",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     32.2,
+     27.8
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      4094
+     ],
+     "objects": [
+      58
+     ],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "i4094": "Tablet Shard",
+    "o58": "Gri'lek the Wanderer"
+   },
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 86777,
+   "name": "Master Feardred",
+   "giver": 236770,
+   "giverName": "Korsa",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1447,
+     62.8,
+     21.6
+    ]
+   ],
+   "faction": null,
+   "races": null,
+   "classes": null,
+   "minLevel": 47,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      235334
+     ],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "i235334": "Feardred's Amulet"
+   },
+   "file": "zones/kalimdor/azshara.lua"
+  },
+  {
+   "id": 86797,
+   "name": "Return to Rageroar",
+   "giver": 236770,
+   "giverName": "Korsa",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1447,
+     62.8,
+     21.6
+    ]
+   ],
+   "faction": null,
+   "races": null,
+   "classes": null,
+   "minLevel": 47,
+   "pre": [
+    86777
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/kalimdor/azshara.lua"
+  },
+  {
+   "id": 86798,
+   "name": "Timbermaw Reinforcements",
+   "giver": 236573,
+   "giverName": "Gatekeeper Rageroar",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1447,
+     42.4,
+     20.2
+    ]
+   ],
+   "faction": null,
+   "races": null,
+   "classes": null,
+   "minLevel": 47,
+   "pre": [
+    86797
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/kalimdor/azshara.lua"
+  },
+  {
+   "id": 86814,
+   "name": "Blackmaw Counter-Offensive",
+   "giver": 11555,
+   "giverName": "Gorn One Eye",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1448,
+     65.2,
+     2.6
+    ]
+   ],
+   "faction": null,
+   "races": null,
+   "classes": null,
+   "minLevel": 47,
+   "pre": [
+    87346
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [
+      235892
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "n235892": "Prince Halanox"
+   },
+   "file": "zones/kalimdor/felwood.lua"
+  },
+  {
+   "id": 87346,
+   "name": "Chieftain Bloodmaw",
+   "giver": 11555,
+   "giverName": "Gorn One Eye",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1448,
+     65.2,
+     2.6
+    ]
+   ],
+   "faction": null,
+   "races": null,
+   "classes": null,
+   "minLevel": 47,
+   "pre": [
+    86798
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      236631
+     ],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "i236631": "Bloodmaw's Basher"
+   },
+   "file": "zones/kalimdor/felwood.lua"
+  },
+  {
+   "id": 92346,
+   "name": "Beneath Nordrassil",
+   "giver": 8587,
+   "giverName": "Jediga",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1447,
+     22.4,
+     51.4
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 45,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/kalimdor/azshara.lua"
+  },
+  {
+   "id": 94907,
+   "name": "A Small Favor",
+   "giver": 257591,
+   "giverName": "Ashe Amberhall",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     2548,
+     66.6,
+     81.0
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 36,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [
+      258652
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "n258652": "Twilight Thrall"
+   },
+   "file": "zones/eastern kingdoms/riverglades.lua"
+  },
+  {
+   "id": 95283,
+   "name": "The Missing Kor'kron",
+   "giver": 3144,
+   "giverName": "Eitrigg",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1454,
+     34.2,
+     39.0
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 48,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/kalimdor/1 - orgrimmar.lua"
+  },
+  {
+   "id": 95284,
+   "name": "The Elite of the Elite",
+   "giver": 4791,
+   "giverName": "Nazeer Bloodpike",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1445,
+     35.2,
+     30.6
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 48,
+   "pre": [
+    95283
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/kalimdor/dustwallow marsh.lua"
+  },
+  {
+   "id": 95285,
+   "name": "Right Place, Wrong Time",
+   "giver": 260383,
+   "giverName": "Sergeant Ulka",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1445,
+     70.3,
+     19.1
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 48,
+   "pre": [
+    95284
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [
+      260383
+     ],
+     "items": [],
+     "objects": [],
+     "creatures": [],
+     "point": [
+      1445,
+      70.2,
+      19.0
+     ]
+    }
+   ],
+   "names": {
+    "n260383": "Sergeant Ulka"
+   },
+   "file": "zones/kalimdor/dustwallow marsh.lua"
+  },
+  {
+   "id": 95748,
+   "name": "The Gurubashi Legends of Old",
+   "giver": 2519,
+   "giverName": "Kin'weelay",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     32.2,
+     27.8
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [
+    629
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      2007
+     ],
+     "objects": [
+      52
+     ],
+     "creatures": [],
+     "point": [
+      1434,
+      23.0,
+      12.0
+     ]
+    }
+   ],
+   "names": {
+    "i2007": "The Third Troll Legend",
+    "o52": "Fall of Gurubashi"
+   },
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 95770,
+   "name": "Locating the Lost City",
+   "giver": 2519,
+   "giverName": "Kin'weelay",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     32.2,
+     27.8
+    ]
+   ],
+   "faction": "Horde",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [
+    95748
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 95786,
+   "name": "An Acquaintance in Southshore",
+   "giver": 739,
+   "giverName": "Brother Nimetz",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1434,
+     37.8,
+     3.6
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 30,
+   "pre": [
+    205
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      270340
+     ],
+     "objects": [],
+     "creatures": []
+    }
+   ],
+   "names": {
+    "i270340": "Savage Coast Report Bundle"
+   },
+   "file": "zones/eastern kingdoms/stranglethorn vale.lua"
+  },
+  {
+   "id": 96391,
+   "name": "Underground Map",
+   "giver": null,
+   "giverName": null,
+   "startItem": 274268,
+   "startItemName": "Dark Iron Map",
+   "points": [
+    [
+     1426,
+     77.4,
+     61.4
+    ]
+   ],
+   "faction": "Alliance",
+   "races": null,
+   "classes": null,
+   "minLevel": 9,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [],
+   "names": {},
+   "file": "zones/eastern kingdoms/dun morogh.lua"
+  },
+  {
+   "id": 99156,
+   "name": "Rear Guard Patrol",
+   "giver": 1495,
+   "giverName": "Deathguard Linnea",
+   "startItem": null,
+   "startItemName": null,
+   "points": [
+    [
+     1420,
+     65.4,
+     60.2
+    ]
+   ],
+   "faction": null,
+   "races": [
+    "ORC",
+    "UNDEAD"
+   ],
+   "classes": null,
+   "minLevel": 6,
+   "pre": [
+    356
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "repeatable": false,
+   "minReputation": null,
+   "notInGame": false,
+   "objectives": [
+    {
+     "npcs": [],
+     "items": [
+      286326
+     ],
+     "objects": [],
+     "creatures": [
+      276020
+     ],
+     "point": [
+      1420,
+      83.9,
+      44.0
+     ]
+    }
+   ],
+   "names": {
+    "i286326": "Riptear's Heart (QI!)",
+    "n276020": "Riptear"
+   },
+   "file": "zones/eastern kingdoms/tirisfal glades.lua"
+  }
+ ]
+}

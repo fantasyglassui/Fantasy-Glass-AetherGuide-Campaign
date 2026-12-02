@@ -46,13 +46,15 @@ def densest(points, radius=CLUSTER_RADIUS):
 
 class Planner:
     def __init__(self, db, faction, areas, level_range, done=(), start_level=None, extra_areas=(),
-                 include=(), exclude=(), notes=None, skip_flight=(), carry_in=(), visits=None):
+                 include=(), exclude=(), notes=None, skip_flight=(), carry_in=(), visits=None, dungeon_only=()):
         self.db, self.faction = db, faction
         # visits: ordered [(area, max quest level to start there), ...]. Without
         # it, each area is one visit with no cap.
         self.visits = list(visits) if visits else [(a, 99) for a in areas]
         self.areas = list(dict.fromkeys(a for a, _ in self.visits))
-        self.allowed = set(areas) | set(extra_areas)
+        self.allowed = set(areas) | set(extra_areas) | set(dungeon_only)
+        # Zones added only for a dungeon's entrance or its givers: no other quests there.
+        self.dungeon_only = set(dungeon_only)
         self.lo, self.hi = level_range
         self.done = set(done)
         self.include, self.exclude = set(include), set(exclude)
@@ -67,9 +69,69 @@ class Planner:
         self.dungeon_of = {}                       # qid -> dungeon name, for quests done inside one
         self.point_override = {}                   # (kind, id) -> point, for NPCs only met inside a dungeon
         self.inside = {}                           # (kind, id) -> dungeon name, for turn-in notes
+        self.inside_dungeon = {}                   # (kind, id) -> dungeon, where inside names a place instead
         self.objective_meta = {}                   # (qid, objective name) -> (WoW objective type, slot among that type)
         self.lead_ins = self.dungeon_lead_ins()
         self.last_trained = {}                     # class -> level at the last trainer visit
+        # Forever's new dungeons (att_dungeons.py): givers met inside one, and
+        # quest-start items that drop inside one, point at its entrance.
+        for (kind, eid), area in (getattr(db, "att_inside", None) or {}).items():
+            spot = self.entrance(area)
+            if spot:
+                self.point_override[(kind, eid)] = spot
+                self.inside[(kind, eid)] = self.db.dungeons[area][0]
+        for iid, area in (getattr(db, "item_dungeon", None) or {}).items():
+            spot = self.entrance(area)
+            if spot:
+                self.point_override[("item", iid)] = spot
+                self.inside[("item", iid)] = self.db.dungeons[area][0]
+        # NPCs QuestieDB has no position for, who stand by a dungeon's entrance.
+        for (kind, eid), area in NEAR_ENTRANCE.items():
+            spot = self.entrance(area)
+            if spot:
+                self.point_override[(kind, eid)] = spot
+                self.inside[(kind, eid)] = NEAR_ENTRANCE_PLACE.get(area, self.db.dungeons[area][0])
+                self.inside_dungeon[(kind, eid)] = self.db.dungeons[area][0]
+
+    def entrance(self, area):
+        """The dungeon's entrance in one of our zones, as (area, x, y), or None."""
+        d = self.db.dungeons.get(self.db.dungeon_area.get(area, area))
+        for z, x, y in (d[3] if d else []):
+            if z in self.allowed:
+                return (z, x, y)
+        return None
+
+    def new_dungeon_related(self, qid):
+        """A quest of Forever's new dungeons (or leading to one) whose pickup, turn-in
+        or chain is tied to the dungeon, though its objectives aren't inside."""
+        if qid not in (getattr(self.db, "att_quests", None) or ()):
+            return False
+        ends = [e for e in self.db.enders(qid) if e in self.inside]
+        return qid in self.lead_ins or bool(ends) or any(s in self.inside for s in self.start_entities(qid))
+
+    def outside_dungeon_only(self, qid, points, targets):
+        """True if the quest touches a dungeon-only zone without being a dungeon quest."""
+        if not self.dungeon_only or self.dungeon_of.get(qid) or self.new_dungeon_related(qid) \
+                or qid in (getattr(self.db, "att_quests", None) or ()) or qid in self.include:
+            return False
+        spots = list(points) + [t[1] for t in (targets or [])]
+        return any(p[0] in self.dungeon_only for p in spots)
+
+    def inside_end(self, qid):
+        """The dungeon a new-dungeon quest belongs to: handed in inside it, or filed under it."""
+        if qid not in (getattr(self.db, "att_quests", None) or ()):
+            return None
+        for e in self.db.enders(qid):
+            if e in self.inside:
+                return self.inside_dungeon.get(e, self.inside[e])
+        # Filed under the dungeon by AllTheThings (a talk-to step of its chain).
+        d = self.db.dungeons.get(self.db.quest(qid)["zoneOrSort"] or 0)
+        return d[0] if d else None
+
+    def start_entities(self, qid):
+        """Who starts the quest: NPCs and objects, plus quest-start items that drop
+        inside a dungeon we can point at (Forever's new dungeons)."""
+        return [s for s in self.db.starters(qid) if s[0] != "item" or s in self.point_override]
 
     # -- locations -----------------------------------------------------
     def entity_points(self, kind, eid):
@@ -105,7 +167,7 @@ class Planner:
                 for kind, eid in sources:
                     for area in self.db.spawn_areas(kind, eid):
                         d = self.db.dungeon_area.get(area)
-                        if not d:
+                        if not d or d in BATTLEGROUNDS:
                             continue
                         name, _, _, locs = self.db.dungeons[d]
                         for z, x, y in locs:
@@ -210,7 +272,9 @@ class Planner:
         entrance = targets[0][1]
         out = []
         for k, e in ends:
-            if not self.db.spawn_areas(k, e) and self.db.friendly(k, e, self.faction):
+            areas = self.db.spawn_areas(k, e)
+            in_dungeon = all(a in self.db.dungeon_area for a in areas) and not self.db.spawns(k, e)
+            if (not areas or in_dungeon) and self.db.friendly(k, e, self.faction):
                 self.point_override[(k, e)] = entrance
                 self.inside[(k, e)] = dungeon
                 out.append(entrance)
@@ -290,7 +354,7 @@ class Planner:
     def too_low(self, qid):
         """Below this bracket, unless it's a dungeon quest or leads to one."""
         return ((self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
-                and qid not in self.lead_ins)
+                and qid not in self.lead_ins and not self.new_dungeon_related(qid))
 
     def candidates(self):
         found = {}
@@ -301,7 +365,7 @@ class Planner:
             why = self.eligible(qid)
             if why:
                 continue
-            starts = [s for s in self.db.starters(qid) if s[0] != "item"]
+            starts = self.start_entities(qid)
             ends = self.db.enders(qid)
             if not starts or not ends:
                 continue
@@ -318,16 +382,17 @@ class Planner:
             if not starts_here:
                 # Outside our zones: only dungeon quests, and follow-ups of chains we're on
                 # (checked once everything else is known, below).
+                new_lead_in = self.new_dungeon_related(qid)
                 if targets is not None and (self.dungeon_of.get(qid) or self.db.quest(qid)["preQuestSingle"]
-                                            or self.db.quest(qid)["preQuestGroup"]):
+                                            or self.db.quest(qid)["preQuestGroup"] or new_lead_in):
                     later.append(qid)
                 continue
             if targets is None:
                 self.skipped[qid] = "objective outside these zones"
                 continue
-            if self.too_low(qid):
+            if self.too_low(qid) or self.outside_dungeon_only(qid, spt + ept, targets):
                 continue
-            dungeon = self.dungeon_of.get(qid)
+            dungeon = self.dungeon_of.get(qid) or self.inside_end(qid)
             group = any(t[2] for t in targets) and not dungeon
             races = self.race_filter(qid)
             if races == []:
@@ -335,6 +400,7 @@ class Planner:
                 continue
             classes = [n for b, n in qd.CLASS_BITS.items() if (self.db.quest(qid)["requiredClasses"] or 0) & b]
             found[qid] = {"races": races, "classes": classes or None, "group": group, "dungeon": dungeon,
+                          "warn": QUEST_WARN.get(qid),
                           "starts": [(k, e) for k, e in starts if self.db.friendly(k, e, self.faction)],
                           "ends": [(k, e) for k, e in ends if self.db.friendly(k, e, self.faction)],
                           "targets": targets}
@@ -346,17 +412,21 @@ class Planner:
             for qid in list(later):
                 q = self.db.quest(qid)
                 pre = (q["preQuestSingle"] or []) + (q["preQuestGroup"] or [])
-                if not self.dungeon_of.get(qid) and not any(x in found or x in self.done for x in pre):
+                new_lead_in = self.new_dungeon_related(qid)
+                if not self.dungeon_of.get(qid) and not new_lead_in and \
+                        not any(x in found or x in self.done for x in pre):
                     continue
                 later.remove(qid)
-                starts = [s for s in self.db.starters(qid) if s[0] != "item" and self.db.friendly(*s, self.faction)]
+                starts = [s for s in self.start_entities(qid) if self.db.friendly(*s, self.faction)]
                 ends = [e for e in self.db.enders(qid) if self.db.friendly(*e, self.faction)]
                 targets = self.objective_targets(qid)
                 races = self.race_filter(qid)
-                if races == [] or targets is None or self.too_low(qid):
+                spots = [self.npc_point(*x) for x in starts + ends]
+                if races == [] or targets is None or self.too_low(qid) or \
+                        self.outside_dungeon_only(qid, [x for x in spots if x], targets):
                     continue
-                dungeon = self.dungeon_of.get(qid)
-                found[qid] = {"races": races, "classes": None, "dungeon": dungeon,
+                dungeon = self.dungeon_of.get(qid) or self.inside_end(qid)
+                found[qid] = {"races": races, "classes": None, "dungeon": dungeon, "warn": QUEST_WARN.get(qid),
                               "group": any(t[2] for t in targets) and not dungeon,
                               "starts": starts, "ends": ends, "targets": targets}
                 added = True
@@ -399,7 +469,30 @@ class Planner:
             f["class"] = c["classes"][0] if len(c["classes"]) == 1 else c["classes"]
         if c.get("group") or c.get("dungeon"):
             f["optional"] = True
+        if c.get("dungeon"):
+            f["dungeon"] = c["dungeon"]
+        if c.get("group"):
+            f["warn"] = "Elite enemies: bring a group."
+        if c.get("warn"):
+            f["warn"] = c["warn"]
         return f
+
+    def start_fields(self, qid, kind, eid):
+        """item/object on a pickup that starts from an item or an object."""
+        if kind == "item":
+            return {"item": eid, "itemName": (self.db.items.get(eid) or {}).get("name")}
+        if kind == "object":
+            return {"object": eid, "objectName": self.db.name("object", eid)}
+        return {}
+
+    def giver_text(self, qid, kind, eid):
+        name = self.db.quest(qid)["name"]
+        if kind == "item":
+            item = (self.db.items.get(eid) or {}).get("name") or "the item"
+            where = f" inside {self.inside[(kind, eid)]}" if (kind, eid) in self.inside else ""
+            return f"Loot {item}{where} and use it to start {name}."
+        return (f"Accept {name} from {self.db.name(kind, eid)}"
+                + (f" inside {self.inside[(kind, eid)]}." if (kind, eid) in self.inside else "."))
 
     def prefix(self, c):
         if c.get("dungeon"):
@@ -583,11 +676,10 @@ class Planner:
                     p = self.npc_point(k, e, near=point)
                     if p and dist(p, point) <= NEAR and self.can_start(qid, p[0], zone_idx):
                         if (k, e) in self.inside:
-                            c["dungeon"] = c.get("dungeon") or self.inside[(k, e)]
-                        self.emit("ACCEPT", p, questId=qid, **self.qfields(c),
+                            c["dungeon"] = c.get("dungeon") or self.inside_dungeon.get((k, e), self.inside[(k, e)])
+                        self.emit("ACCEPT", p, questId=qid, **self.qfields(c), **self.start_fields(qid, k, e),
                                   note=self.notes.get(("ACCEPT", qid)) or self.prefix(c) +
-                                  f"Accept {self.db.quest(qid)['name']} from {self.db.name(k, e)}"
-                                  + (f" inside {self.inside[(k, e)]}." if (k, e) in self.inside else "."))
+                                  self.giver_text(qid, k, e))
                         self.active[qid] = list(range(len(c["targets"])))
                         if not c["targets"]:
                             ready.add(qid)
@@ -601,7 +693,9 @@ class Planner:
                 for k, e in cands[qid]["ends"]:
                     p = self.npc_point(k, e, near=point)
                     if p and dist(p, point) <= NEAR:
+                        guessed = qid in (getattr(self.db, "att_inferred_end", None) or ())
                         self.emit("TURNIN", p, questId=qid, **self.qfields(cands[qid]),
+                                  **({"gameWaypoint": True} if guessed else {}),
                                   note=self.notes.get(("TURNIN", qid)) or self.prefix(cands[qid]) +
                                   f"Turn in {self.db.quest(qid)['name']} to {self.db.name(k, e)}"
                                   + (f" inside {self.inside[(k, e)]}." if (k, e) in self.inside else "."))
@@ -773,7 +867,8 @@ def to_lua(guide, steps):
         return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
     order = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
-             "race", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl", "note"]
+             "race", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl", "dungeon",
+             "groupSize", "item", "itemName", "object", "objectName", "warn", "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
         if guide.get(k) is not None:
@@ -785,6 +880,50 @@ def to_lua(guide, steps):
     lines.append("    },")
     lines.append("})")
     return "\n".join(lines)
+
+
+# PvP battlegrounds QuestieDB files with the dungeons: not dungeon quests.
+BATTLEGROUNDS = {2597, 3277, 3358}
+# NPCs with no position in QuestieDB who stand by a dungeon's entrance: (kind, id) -> dungeon area.
+NEAR_ENTRANCE = {("npc", 8888): 1584}           # Franclorn Forgewright, Blackrock Mountain (Shadowforge Key)
+NEAR_ENTRANCE_PLACE = {1584: "Blackrock Mountain"}
+QUEST_WARN = {
+    3801: "Franclorn is a spirit: you can only see and talk to him while you're dead.",
+    3802: "Franclorn is a spirit: you can only see and talk to him while you're dead.",
+}
+
+# Dungeon keys picked up when the route reaches the dungeon (#68): an optional
+# step at the entrance, just before the first step there, once the character is
+# level enough for the part of the dungeon the key comes from. The Shadowforge
+# Key is a quest (Dark Iron Legacy, 3801/3802), so it's routed as one; KEY_QUESTS
+# marks its steps with the key's item.
+KEYS = [
+    dict(dungeon="Scarlet Monastery", item=7146, name="The Scarlet Key", level=33,
+         note="Scarlet Monastery key: The Scarlet Key drops from the monks, diviners and chaplains in the "
+              "Library wing (and Doan's Strongbox). Keep it: it opens the Armory and the Cathedral."),
+    dict(dungeon="Gnomeregan", item=6893, name="Workshop Key", level=29,
+         note="Gnomeregan key: the Electrocutioner 6000 drops the Workshop Key. It opens the side doors "
+              "to the workshop and the Clean Room, so keep it."),
+]
+KEY_QUESTS = {3801: (11000, "Shadowforge Key"), 3802: (11000, "Shadowforge Key")}
+
+
+def add_key_steps(steps):
+    """Insert the dungeon key steps (see KEYS) into a planned route; returns the dungeons keyed."""
+    keyed = []
+    for key in KEYS:
+        for i, s in enumerate(steps):
+            if s.get("dungeon") == key["dungeon"] and s.get("action") == "COMPLETE" \
+                    and (s.get("_level") or 60) >= key["level"]:
+                steps.insert(i, {"action": "TRAVEL", "zoneMapId": s["zoneMapId"], "x": s["x"], "y": s["y"],
+                                 "radius": 30, "optional": True, "dungeon": key["dungeon"], "item": key["item"],
+                                 "itemName": key["name"], "_level": s.get("_level"), "note": key["note"]})
+                keyed.append(key["dungeon"])
+                break
+    for s in steps:
+        if s.get("questId") in KEY_QUESTS and s["questId"] != 3801 and s.get("action") != "ACCEPT":
+            s["item"], s["itemName"] = KEY_QUESTS[s["questId"]]
+    return keyed
 
 
 HOLIDAY_SORTS = {-22, -284, -364, -366, -369, -370, -376, -1001, -1002, -1003, -1005}
@@ -878,6 +1017,7 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
             common["race"] = c["races"]
         if c["dungeon"]:
             common["optional"] = True
+            common["dungeon"] = c["dungeon"]
         k, e = c["starts"][0]
         new = [dict(action="ACCEPT", zoneMapId=gmap, x=round(c["start"][1], 1), y=round(c["start"][2], 1),
                     **common, note=f"{head}accept {q['name']} from {db.name(k, e)}.")]

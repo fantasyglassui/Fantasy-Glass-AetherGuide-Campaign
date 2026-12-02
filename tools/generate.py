@@ -15,6 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import att_dungeons  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
 import questdata as qd  # noqa: E402
@@ -33,17 +34,23 @@ CITIES = {"Alliance": [1519, 1537, 1657], "Horde": [1637, 1638, 1497]}
 ENDGAME_PART1 = [(357, 50), (405, 51), (440, 51), (47, 53), (490, 54), (361, 55), (8, 55), (618, 56)]
 FINISH = [(28, 60), (139, 60), (361, 60), (618, 60), (440, 60), (357, 60)]
 FINISH_EXTRA = [51, 46, 16, 4, 1377, 493, 8]
+# Forever's new dungeons (AllTheThings' data, see att_dungeons.py) go in the part
+# of the route at their level, listed per guide as `dungeons`; `include` forces
+# QuestieDB quests in (the Shadowforge Key chain, whose giver has no position).
+SHADOWFORGE_KEY = [3801, 3802]
 GUIDES = {
     "Alliance": [
         dict(id="campaign_alliance_westfall_12_20", title="Westfall & Redridge (12-20)",
-             areas=[40, 44], levels=(12, 20), extra=[12], carry_in=[109]),
+             areas=[40, 44], levels=(12, 20), extra=[12], carry_in=[109], dungeons=["The Hall of Thanes"]),
         dict(id="campaign_alliance_duskwood_20_30", title="Duskwood, Wetlands & Ashenvale (20-30)",
-             areas=[10, 11, 331], levels=(20, 30), extra=[44, 40, 12, 38, 148]),
+             areas=[10, 11, 331], levels=(20, 30), extra=[44, 40, 12, 38, 148],
+             dungeons=["Excavation Site: Wetlands"]),
         dict(id="campaign_alliance_stv_30_37", title="Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",
              visits=[(1, 34), (405, 36), (33, 38), (45, 39)],
-             levels=(30, 37), extra=[400, 267, 36, 11, 38]),
+             levels=(30, 37), extra=[400, 267, 36, 11, 38], dungeon_only=[130],
+             dungeons=["City of Dalaran", "The Drowned City"]),
         dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (37-42)",
-             new_zone="Riverglades", levels=(37, 42),
+             new_zone="Riverglades", levels=(37, 42), dungeons=["Krol'dok Stronghold"],
              entry="Ride north through Redridge and take the new fork east before the Burning Steppes "
                    "into the Riverglades."),
         dict(id="campaign_alliance_scarlet_42_48", title="Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",
@@ -53,25 +60,28 @@ GUIDES = {
              new_zone="Shen'dralas", levels=(48, 49),
              entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_alliance_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
-             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4]),
+             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
+             dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY),
         dict(id="campaign_alliance_hyjal_55_60", title="Mount Hyjal (55-60)",
              new_zone="Mount Hyjal", levels=(55, 60),
              entry="From Winterspring, go through Darkwhisper Gorge up to Mount Hyjal."),
         dict(id="campaign_alliance_finish_60", title="Plaguelands, Dire Maul & Silithus (60)",
-             visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA),
+             visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA, dungeon_only=[490],
+             dungeons=["The Shaper's Terrace", "Blackmaw Hold"]),
     ],
     "Horde": [
         dict(id="campaign_horde_barrens_12_20", title="The Barrens (12-20)",
              areas=[17], levels=(12, 20), extra=[14, 215]),
         dict(id="campaign_horde_silverpine_12_20", title="Silverpine Forest (12-20)",
-             areas=[130], levels=(12, 20), extra=[85], branch=True),
+             areas=[130], levels=(12, 20), extra=[85], branch=True, dungeons=["Ruins of Lordaeron"]),
         dict(id="campaign_horde_stonetalon_20_30", title="Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)",
-             areas=[17, 406, 267, 331, 400], levels=(20, 30), extra=[130, 85]),
+             areas=[17, 406, 267, 331, 400], levels=(20, 30), extra=[130, 85], dungeon_only=[36]),
         dict(id="campaign_horde_stv_30_37", title="Needles, Stonetalon, Desolace, Stranglethorn, Arathi & Gnomeregan (30-37)",
              visits=[(400, 34), (406, 35), (405, 36), (33, 38), (45, 39), (1, 37)],
-             levels=(30, 37), extra=[17, 267, 36, 11, 331]),
+             levels=(30, 37), extra=[17, 267, 36, 11, 331], dungeon_only=[130],
+             dungeons=["City of Dalaran", "The Drowned City", "Excavation Site: Wetlands"]),
         dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (37-42)",
-             new_zone="Riverglades", levels=(37, 42),
+             new_zone="Riverglades", levels=(37, 42), dungeons=["Krol'dok Stronghold"],
              entry="Take the new road east off northern Redridge, or the ship from Tanaris to Powderfuse "
                    "Port, into the Riverglades."),
         dict(id="campaign_horde_scarlet_42_48", title="Scarlet Monastery, Badlands, Swamp, Stranglethorn & Dustwallow (42-48)",
@@ -81,12 +91,14 @@ GUIDES = {
              new_zone="Shen'dralas", levels=(48, 49),
              entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_horde_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
-             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4]),
+             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 215],
+             dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY),
         dict(id="campaign_horde_hyjal_55_60", title="Mount Hyjal (55-60)",
              new_zone="Mount Hyjal", levels=(55, 60),
              entry="From Winterspring, go through Darkwhisper Gorge up to Mount Hyjal."),
         dict(id="campaign_horde_finish_60", title="Plaguelands, Dire Maul & Silithus (60)",
-             visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA),
+             visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA, dungeon_only=[490, 215],
+             dungeons=["The Shaper's Terrace", "Blackmaw Hold"]),
     ],
 }
 
@@ -170,8 +182,15 @@ def build_faction(db, faction, starter_dir, new_zones):
         else:
             start_done, start_level = done, level
         if g.get("new_zone"):
+            extra_q = []
+            for dname in g.get("dungeons", []):
+                area = att_dungeons.load()["dungeons"][dname]["areaId"]
+                z_, x_, y_ = db.dungeons[area][3][0]
+                extra_q += bnz.dungeon_quests(db.att_data, dname, (db.area_to_map[z_], x_, y_),
+                                              new_zones["zones"][g["new_zone"]]["uiMapId"])
             z = bnz.ZoneRoute(g["new_zone"], new_zones["zones"][g["new_zone"]], faction,
-                              max(start_level or g["levels"][0], g["levels"][0]), new_done)
+                              max(start_level or g["levels"][0], g["levels"][0]), new_done,
+                              dungeon_quests=extra_q)
             new_done_before = set(new_done)
             steps = z.plan(g["entry"])
             new_done |= z.done
@@ -180,8 +199,9 @@ def build_faction(db, faction, starter_dir, new_zones):
                      "nextGuideId": nxt, "protected": True}
             add_requirements(db, faction, steps, NEW_ZONE_QUESTS)
             out.append(br.to_lua(guide, steps))
+            nd = {s_["questId"] for s_ in steps if s_.get("dungeon") and s_.get("questId")}
             summary.append(f"{g['id']}: {len(steps)} steps, {len(z.done) - len(new_done_before)} quests (new zone), "
-                           f"ends at level {z.level}")
+                           f"ends at level {z.level}" + (f", {len(nd)} new-dungeon quests" if nd else ""))
             level = z.level
             last_zone = steps[-1]["zoneMapId"] if steps else last_zone
             continue
@@ -191,8 +211,12 @@ def build_faction(db, faction, starter_dir, new_zones):
         p = br.Planner(db, faction, areas=areas, visits=g.get("visits"), level_range=g["levels"], done=start_done,
                        start_level=max(start_level or g["levels"][0], g["levels"][0]),
                        extra_areas=g.get("extra", []) + CITIES[faction],
-                       carry_in=g.get("carry_in", []), include=g.get("carry_in", []), notes=notes)
+                       carry_in=g.get("carry_in", []), include=g.get("carry_in", []) + g.get("include", []),
+                       dungeon_only=g.get("dungeon_only", []),
+                       exclude=db.att_quests - att_dungeons.quests_of(db.att_data, g.get("dungeons", [])),
+                       notes=notes)
         steps = p.plan()
+        keyed = br.add_key_steps(steps)
         # Each part starts where the last one ended; if its first step is in another
         # zone, open with a travel step so the guide says where to go.
         if steps and last_zone and not g.get("branch") and steps[0]["zoneMapId"] != last_zone:
@@ -223,7 +247,9 @@ def build_faction(db, faction, starter_dir, new_zones):
         quests = {s["questId"] for s in steps if s.get("questId")}
         summary.append(f"{g['id']}: {len(steps)} steps, {len(quests)} quests ({len(added)} class), "
                        f"{sum(1 for s in steps if s['action'] == 'GRIND')} level-up stops, "
-                       f"ends at level {p.level}")
+                       f"ends at level {p.level}"
+                       + (f", {len(quests & db.att_quests)} new-dungeon quests" if quests & db.att_quests else "")
+                       + (f", keys: {', '.join(keyed)}" if keyed else ""))
         if not g.get("branch"):
             done, level = p.done_after, p.level
             last_zone = steps[-1]["zoneMapId"] if steps else last_zone
@@ -240,6 +266,8 @@ def main():
     ap.add_argument("--out", default=str(pathlib.Path(__file__).resolve().parent.parent))
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
+    db.att_data = att_dungeons.load()
+    att_dungeons.inject(db, db.att_data)
     new_zones = json.loads((pathlib.Path(__file__).parent / "data/new_zones.json").read_text())
     for faction in ("Alliance", "Horde"):
         text, summary = build_faction(db, faction, args.starter, new_zones)
