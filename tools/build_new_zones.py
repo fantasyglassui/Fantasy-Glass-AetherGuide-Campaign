@@ -33,15 +33,16 @@ def dist(a, b):
 
 
 class ZoneRoute:
-    def __init__(self, zone, data, faction, level, done, xp=0, include_rep=False):
+    def __init__(self, zone, data, faction, level, done, xp=0, include_rep=False, dungeon_quests=()):
         self.zone, self.faction = zone, faction
         self.map = data["uiMapId"]
         self.level, self.xp = level, xp
         self.done = set(done)
         self.steps = []
-        allq = {q["id"]: q for q in data["quests"]}
+        quests = list(data["quests"]) + [q for q in dungeon_quests if not q.get("notInGame")]
+        allq = {q["id"]: q for q in quests}
         self.quests = {}
-        for q in data["quests"]:
+        for q in quests:
             if q["faction"] not in (None, faction) or q["repeatable"] or q["classes"]:
                 continue
             if q["minReputation"] and not include_rep:
@@ -70,6 +71,8 @@ class ZoneRoute:
 
     def turnin(self, q):
         """(point, npc name or None, inferred from a follow-up?)"""
+        if q.get("turninTo"):
+            return q["turninTo"][0], q["turninTo"][1], True
         nxt = [f for f in self.followers.get(q["id"], []) if f["giver"] and not f["giverIsItem"]]
         if nxt:
             f = nxt[0]
@@ -114,12 +117,25 @@ class ZoneRoute:
         self.steps.append(s)
 
     def flags(self, q):
+        if q.get("dungeon"):
+            return {"optional": True, "dungeon": q["dungeon"]}
         if q["name"] in ELITE:
-            return {"optional": True}
+            return {"optional": True, "warn": "Elite enemies: bring a group."}
         return {}
 
     def label(self, q):
+        if q.get("dungeon"):
+            return f"Dungeon ({q['dungeon']}): "
         return ("Group quest (skip if you're solo): " if q["name"] in ELITE else "")
+
+    @staticmethod
+    def start_fields(q):
+        """item/object on a pickup that starts from an item or an object."""
+        if q.get("giverItem"):
+            return {"item": q["giverItem"], "itemName": q.get("giverItemName")}
+        if q.get("giverObject"):
+            return {"object": q["giverObject"], "objectName": q.get("giverObjectName")}
+        return {}
 
     def plan(self, entry_note):
         active, ready = {}, set()
@@ -193,10 +209,16 @@ class ZoneRoute:
                         continue
                     if q["giver"] and not q["giverIsItem"]:
                         how = f"from {q['giverName']}" if q.get("giverName") else "here"
-                        note = f"Accept {q['name']} {how}."
+                        note = f"Accept {q['name']} {how}" + (f" inside {q['dungeon']}." if q.get("giverInside") else ".")
+                    elif q.get("giverItem") and q.get("dungeon"):
+                        note = (f"Loot {q.get('giverItemName') or 'the item'} inside {q['dungeon']} "
+                                f"and use it to start {q['name']}.")
+                    elif q.get("giverObject"):
+                        note = f"Accept {q['name']} from the {q.get('giverObjectName') or 'object'} here."
                     else:
                         note = f"Accept {q['name']}: it starts from an item or object here."
-                    self.emit("ACCEPT", gp, questId=q["id"], **self.flags(q), note=self.label(q) + note)
+                    self.emit("ACCEPT", gp, questId=q["id"], **self.flags(q), **self.start_fields(q),
+                              note=self.label(q) + note)
                     active[q["id"]] = True
                     if not q["objectives"]:
                         ready.add(q["id"])        # talk-to and delivery quests: go straight to the turn-in
@@ -209,8 +231,50 @@ class ZoneRoute:
             # WoW: Forever doesn't give add-ons quest objective markers, so point at
             # where the quest was given: objectives in these zones are close by.
             # gameWaypoint stays on in case a later client adds the markers.
+            if q.get("dungeon"):
+                self.emit("COMPLETE", q["entrance"], questId=qid, **self.flags(q),
+                          note=self.label(q) + f"{q['name']}: do the objectives in your quest log "
+                                               f"inside {q['dungeon']}.")
+                ready.add(qid)
+                continue
             spot = self.giver_point(q) if q["points"] else None
             self.emit("COMPLETE", spot, questId=qid, gameWaypoint=True, **self.flags(q),
                       note=self.label(q) + f"{q['name']}: do the objectives in your quest log. "
                                            f"They're in the area around where you got the quest.")
             ready.add(qid)
+
+
+def dungeon_quests(data, name, entrance, zone_map):
+    """Quests of one of Forever's new dungeons (att_import.py's new_dungeons.json),
+    in this module's quest shape, for a dungeon inside a new zone (Krol'dok
+    Stronghold in the Riverglades). Objectives point at the entrance; a giver
+    with no position is met inside; a quest that starts from an item drops
+    inside. Quests whose giver stands outside this zone are left out."""
+    out = []
+    for q in data["dungeons"][name]["quests"]:
+        if q.get("notInGame") or q["repeatable"] or q.get("minReputation"):
+            continue
+        points = [p for p in q["points"] if p[0] == zone_map]
+        if q["points"] and not points:
+            continue
+        inside = not points
+        if inside and not q["giver"] and not q.get("startItem"):
+            continue
+        out.append({
+            "id": q["id"], "name": q["name"], "zone": name, "giver": q["giver"], "giverName": q["giverName"],
+            "giverIsItem": not q["giver"], "giverItem": q.get("startItem"),
+            "giverItemName": q.get("startItemName"), "giverObject": None, "giverInside": bool(inside and q["giver"]),
+            "points": points or [list(entrance)], "faction": q["faction"], "minLevel": q["minLevel"],
+            "pre": q["pre"], "preNeeded": q["preNeeded"], "repeatable": False, "breadcrumb": False,
+            "altQuests": q["altQuests"], "minReputation": None, "objectives": len(q["objectives"]),
+            "classes": q["classes"], "dungeon": name, "entrance": list(entrance),
+        })
+    # Turn-in: the next quest's giver (worked out before talk-to quests are dropped,
+    # so it matches att_dungeons.py), else back to the giver.
+    for q in out:
+        nxt = [f for f in out if q["id"] in f["pre"] and f["giver"]]
+        if nxt:
+            q["turninTo"] = (nxt[0]["points"][0], nxt[0]["giverName"])
+    # A talk-to quest with no follow-up: ATT doesn't say who takes it, so leave it out.
+    led = {p for q in out for p in q["pre"]}
+    return [q for q in out if q["objectives"] or q["id"] in led]

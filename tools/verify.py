@@ -9,6 +9,10 @@ With --questiedb it also checks each quest against the database:
   - the quest exists and this faction can take it
   - its prerequisites were turned in earlier in the route (or in the starter routes)
   - ACCEPT and TURNIN coordinates are where the quest giver actually stands
+  - quests of Forever's new dungeons (tools/data/new_dungeons.json, from
+    AllTheThings) are checked the same way once att_dungeons.py adds them;
+    their guessed turn-ins must carry gameWaypoint, and a pickup from an item
+    (item = <id>) must be at the entrance of the dungeon the item drops in
 
 Usage: python3 tools/verify.py [--questiedb PATH] [--starter PATH]
 Exits non-zero if anything fails.
@@ -111,6 +115,20 @@ def check_new_zone(where, s, q, faction, done, problems):
         done.add(s["questId"])
 
 
+def check_item_start(where, s, q, db, problems):
+    """A pickup from a quest-start item: the item starts the quest, and the step is at
+    the entrance of the dungeon the item drops in."""
+    if ("item", s["item"]) not in db.starters(q):
+        problems.append(f"{where}: item {s['item']} doesn't start this quest")
+        return
+    area = getattr(db, "item_dungeon", {}).get(s["item"])
+    d = db.dungeons.get(area)
+    ok = d and any(db.area_to_map.get(z) == s["zoneMapId"] and math.hypot(x - s["x"], y - s["y"]) <= 1.0
+                   for z, x, y in d[3])
+    if not ok:
+        problems.append(f"{where}: item {s['item']} pickup isn't at its dungeon's entrance")
+
+
 def check_against_db(name, guides, db, starter_done, problems, branch_ids):
     import questdata as qd  # noqa: F401
     faction = guides[0]["faction"]
@@ -122,7 +140,7 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
             if a not in ("ACCEPT", "COMPLETE", "TURNIN"):
                 continue
             where = f"{g['id']} #{i} ({a} {q})"
-            if q in NEW_ZONE_QUESTS:
+            if q in NEW_ZONE_QUESTS and q not in getattr(db, "att_quests", ()):
                 check_new_zone(where, s, NEW_ZONE_QUESTS[q], faction, done, problems)
                 continue
             quest = db.quest(q)
@@ -139,9 +157,14 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
                 if group and not all(p in done for p in group):
                     problems.append(f"{where}: needs all of {group} turned in first")
                 givers = [x for x in db.starters(q) if x[0] != "item"]
+                if s.get("item"):
+                    check_item_start(where, s, q, db, problems)
+                    continue
             elif a == "TURNIN":
                 givers = db.enders(q)
                 done.add(q)
+                if q in getattr(db, "att_inferred_end", ()) and not s.get("gameWaypoint"):
+                    problems.append(f"{where}: guessed turn-in without gameWaypoint")
             else:
                 continue
             area = db.map_to_area.get(s["zoneMapId"])
@@ -149,7 +172,7 @@ def check_against_db(name, guides, db, starter_done, problems, branch_ids):
                         for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
             # NPCs only met inside a dungeon have no map position; the step points
             # at the entrance and its note says so.
-            inside = " inside " in (s.get("note") or "") and any(not db.spawn_areas(k, e) for k, e in givers)
+            inside = " inside " in (s.get("note") or "") and any(not db.spawns(k, e) for k, e in givers)
             if (near is None or near > 1.0) and not inside:
                 problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
         if g["id"] not in branch_ids:
@@ -166,7 +189,9 @@ def main():
     if args.questiedb:
         sys.path.insert(0, str(pathlib.Path(__file__).parent))
         import questdata as qd
+        import att_dungeons
         db = qd.DB(args.questiedb)
+        att_dungeons.inject(db)
     for faction in ("Alliance", "Horde"):
         path = ROOT / f"{faction}_Campaign_12_60.lua"
         guides = load_guides(path)
