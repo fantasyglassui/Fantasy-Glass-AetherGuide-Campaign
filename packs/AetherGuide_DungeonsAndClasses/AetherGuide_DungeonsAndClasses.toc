@@ -5,6 +5,7 @@
 ## Version: 1.0.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 20006
 ## LoadOnDemand: 1
 ## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
 
