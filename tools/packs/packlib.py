@@ -481,11 +481,11 @@ class Router:
 
 
 # -- Lua output ------------------------------------------------------------------
-STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count", "item",
+STEP_ORDER = ["action", "factionId", "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count", "item",
               "itemName", "object", "objectName",
               "zoneMapId", "x", "y", "level", "hearth", "radius", "class", "race", "faction", "rep", "dungeon",
               "groupSize", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "excl", "warn", "note"]
-GUIDE_ORDER = ["id", "title", "category", "pack", "kind", "faction", "minLevel", "maxLevel", "nextGuideId",
+GUIDE_ORDER = ["id", "title", "category", "pack", "kind", "purpose", "reputationFactionId", "autoSelect", "faction", "minLevel", "maxLevel", "nextGuideId",
                "protected"]
 
 
@@ -526,7 +526,7 @@ def file_header(path_label, generator):
 def pack_lua(meta, guide_ids):
     m = dict(meta, guides=list(guide_ids))
     lines = ["AetherGuide:RegisterPack({"]
-    for k in ("id", "title", "version", "kind", "author", "guides"):
+    for k in ("id", "title", "version", "kind", "addon", "routeSchema", "author", "guides"):
         if m.get(k) is not None:
             lines.append(f"    {k} = {val(m[k])},")
     lines.append("})")

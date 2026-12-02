@@ -902,7 +902,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 270, zoneMapId = 1453, x = 49.9, y = 46.0, minLevel = 20, pre = { 269 }, preNeed = 1, note = "Accept The Doomed Fleet from Bishop Farthing." },
         { action = "FLY", zoneMapId = 1453, x = 71.0, y = 72.5, note = "Fly to the Redridge Mountains (Ariena Stormfeather)." },
         { action = "ACCEPT", questId = 95772, zoneMapId = 1433, x = 25.8, y = 46.4, optional = true, minLevel = 24, dungeon = "Excavation Site: Wetlands", note = "Dungeon (Excavation Site: Wetlands): Accept Songblade Search from Dorin Songblade." },
-        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, optional = true, minLevel = 10, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Knowledge in the Deeps from Gerrig Bonegrip." },
+        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, optional = true, minLevel = 18, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Knowledge in the Deeps from Gerrig Bonegrip." },
         { action = "ACCEPT", questId = 1199, zoneMapId = 1457, x = 55.2, y = 24.0, optional = true, minLevel = 20, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Twilight Falls from Argent Guard Manados." },
         { action = "TRAIN", zoneMapId = 1457, x = 35.4, y = 8.4, class = "DRUID", optional = true, vendor = { water = true, reagents = true }, note = "Druid: you have new spells. Visit Mathrengyl Bearwalker to train when it suits you (optional detour)." },
         { action = "TRAIN", zoneMapId = 1457, x = 42.2, y = 7.3, class = "HUNTER", optional = true, note = "Hunter: you have new spells. Visit Dorion to train when it suits you (optional detour)." },

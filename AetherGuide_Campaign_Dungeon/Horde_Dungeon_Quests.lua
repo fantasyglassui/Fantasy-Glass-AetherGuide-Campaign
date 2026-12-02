@@ -352,7 +352,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, minLevel = 39, note = "Accept The Pariah's Instructions from Centaur Pariah." },
         { action = "COMPLETE", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, note = "The Pariah's Instructions: Collect Amulet of Union." },
         { action = "TURNIN", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, note = "Turn in The Pariah's Instructions to Centaur Pariah." },
-        { action = "ACCEPT", questId = 7068, zoneMapId = 1454, x = 39.2, y = 86.3, groupSize = 5, optional = true, minLevel = 38, note = "Group quest: Accept Shadowshard Fragments from Uthel'nay." },
+        { action = "ACCEPT", questId = 7068, zoneMapId = 1454, x = 39.2, y = 86.3, groupSize = 5, optional = true, minLevel = 39, note = "Group quest: Accept Shadowshard Fragments from Uthel'nay." },
         { action = "TURNIN", questId = 7066, zoneMapId = 1450, x = 36.2, y = 41.8, dungeon = "Maraudon", optional = true, note = "Dungeon (Maraudon): Turn in Seed of Life to Keeper Remulos." },
         { action = "COMPLETE", questId = 7028, zoneMapId = 1443, x = 30.4, y = 60.2, note = "Twisted Evils: Collect Theradric Crystal Carving from Cursed Centaur." },
         { action = "COMPLETE", questId = 7064, zoneMapId = 1443, x = 30.4, y = 60.2, dungeon = "Maraudon", optional = true, note = "Dungeon (Maraudon): Corruption of Earth and Seed: Kill Princess Theradras." },

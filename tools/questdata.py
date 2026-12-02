@@ -3,6 +3,7 @@
 Reads the data files from a QuestieDB checkout (GPLv3, https://github.com/Questie/QuestieDB);
 nothing from it is copied into the route files except individual facts (IDs, coordinates).
 """
+import json
 import functools
 import pathlib
 from lupa import LuaRuntime
@@ -132,6 +133,12 @@ class DB:
         for area, (name, alts, parent, locs) in self.dungeons.items():
             for a in [area] + alts:
                 self.dungeon_area[a] = area
+        # Level requirements where Forever differs (tools/data/corrections.json).
+        corr = pathlib.Path(__file__).resolve().parent / "data" / "corrections.json"
+        if corr.exists():
+            for qid, lvl in json.loads(corr.read_text()).get("min_levels", {}).get("quests", {}).items():
+                if int(qid) in self.quests:
+                    self.quests[int(qid)]["requiredLevel"] = int(lvl)
         xp = g.QuestieLoader.modules["QuestXP"].db
         self.xp = {int(k): _py(v) for k, v in (xp.items() if xp else [])}
 

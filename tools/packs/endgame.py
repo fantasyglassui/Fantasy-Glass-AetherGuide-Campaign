@@ -30,7 +30,8 @@ import build_route as br  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.0.0", "kind": "pack", "author": "Fantasy Glass UI"}
+PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.0.0", "kind": "pack", "addon": "AetherGuide_Endgame",
+        "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Endgame"
 CATEGORY = "Endgame pack"
 OUT = pl.ROOT / "packs" / FOLDER
@@ -366,6 +367,38 @@ def raid_prep_guide(db, att, faction, att_world, report):
             "pack": PACK["id"], "faction": faction, "minLevel": 58, "maxLevel": 60, "protected": True}, steps
 
 
+# -- endgame progression (DEV6) ------------------------------------------------------------
+# The 2.0 engine's endgame dashboard (EndgameProgress.lua) reads what each guide is for and
+# has its own step types: CHECKLIST (an overview or repeatable hand-in you confirm with Next),
+# ACQUIRE (raid supplies to have in your bags), ENCHANT (confirm by hand) and REPUTATION (a
+# final step that's done when you reach the standing you set with /ag endgame).
+PURPOSES = [("_rep_", "reputation"), ("_hyjal_60", "zone_progression"), ("_raid_prep", "raid_preparation"),
+            ("_gear", "gearing"), ("", "attunement")]
+REP_FACTIONS = {"argent_dawn": 529, "timbermaw_hold": 576, "cenarion_circle": 609, "thorium_brotherhood": 59}
+REP_TARGET_NOTE = ("Reach your selected reputation standing. Use /ag endgame to set a target; "
+                   "repeat the listed hand-ins as needed.")
+
+
+def progression(guide, steps):
+    gid = guide["id"]
+    guide["kind"] = "endgame"
+    guide["purpose"] = next(p for key, p in PURPOSES if key in gid)
+    guide["autoSelect"] = False
+    raid_prep = guide["purpose"] == "raid_preparation"
+    for s in steps:
+        if s.get("action") == "TRAVEL":
+            s["action"] = "ENCHANT" if (s.get("note") or "").startswith("Enchants:") else "CHECKLIST"
+        elif s.get("action") == "BUY" and raid_prep:
+            s["action"] = "ACQUIRE"
+    if guide["purpose"] == "reputation":
+        fid = REP_FACTIONS[gid.split("_rep_", 1)[1]]
+        guide["reputationFactionId"] = fid
+        last = steps[-1]
+        steps.append({"action": "REPUTATION", "factionId": fid, "zoneMapId": last["zoneMapId"],
+                      "x": last["x"], "y": last["y"], "note": REP_TARGET_NOTE})
+    return guide, steps
+
+
 # -- output ------------------------------------------------------------------------------
 def write_pack(guides_by_file):
     OUT.mkdir(parents=True, exist_ok=True)
@@ -391,7 +424,7 @@ def write_pack(guides_by_file):
         "",
         "## Category: Quests & Leveling",
         "",
-    ] + files + ["Pack.lua"]
+    ] + files + ["RewardCandidates.lua", "Pack.lua"]
     (OUT / f"{FOLDER}.toc").write_text("\n".join(toc) + "\n")
 
 
@@ -413,7 +446,7 @@ def main():
         guides += rep_guides(db, faction, att_world, report)
         guides.append(hyjal_guide(db, att, args.att, faction, report))
         guides.append(raid_prep_guide(db, att, faction, att_world, report))
-        files.append((f"{faction}_Endgame.lua", guides))
+        files.append((f"{faction}_Endgame.lua", [progression(g, s) for g, s in guides]))
     write_pack(files)
     for line in report:
         print(line)

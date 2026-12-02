@@ -813,7 +813,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 388, zoneMapId = 1453, x = 73.8, y = 54.6, optional = true, minLevel = 24, dungeon = "The Stockade", vendor = { water = true }, note = "Dungeon (The Stockade): Accept The Color of Blood from Nikova Raskol." },
         { action = "TURNIN", questId = 269, zoneMapId = 1453, x = 49.9, y = 46.0, vendor = { reagents = true }, note = "Turn in Seeking Wisdom to Bishop Farthing." },
         { action = "ACCEPT", questId = 270, zoneMapId = 1453, x = 49.9, y = 46.0, minLevel = 27, pre = { 269 }, preNeed = 1, note = "Accept The Doomed Fleet from Bishop Farthing." },
-        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, optional = true, minLevel = 21, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Knowledge in the Deeps from Gerrig Bonegrip." },
+        { action = "ACCEPT", questId = 971, zoneMapId = 1455, x = 50.8, y = 5.6, optional = true, minLevel = 18, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Knowledge in the Deeps from Gerrig Bonegrip." },
         { action = "ACCEPT", questId = 1199, zoneMapId = 1457, x = 55.2, y = 24.0, optional = true, minLevel = 23, dungeon = "Blackfathom Deeps", note = "Dungeon (Blackfathom Deeps): Accept Twilight Falls from Argent Guard Manados." },
         { action = "TRAVEL", zoneMapId = 1437, x = 10.6, y = 60.6, radius = 60, optional = true, note = "Head to the Wetlands." },
         { action = "HEARTH", zoneMapId = 1437, x = 10.7, y = 61.0, hearth = "SET", optional = true, vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Optional: make Innkeeper Helbrek your home so you can hearth back here." },
