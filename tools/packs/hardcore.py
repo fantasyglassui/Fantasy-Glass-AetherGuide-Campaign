@@ -1,0 +1,220 @@
+"""Hardcore-safe route (12-60): the campaign without risky elites and deadly
+quests, a level of margin on every quest, and a warning (`warn`) on steps that
+lead to a danger spot. Rules are in tools/README.md ("Route variants").
+
+    python3 tools/packs/hardcore.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+
+Writes Hardcore_Alliance.lua and Hardcore_Horde.lua at the repo root.
+"""
+import math
+import sys
+
+import routes as rt
+from routes import bnz, br, estimate, qd, universal
+
+ELITE_RANKS = {1, 2, 3}          # QuestieDB NPC rank: 1 elite, 2 rare elite, 3 boss
+RARE_RANK = 4
+ESCORT_FLAG = 2                  # questFlags: party accept, which QuestieDB sets on escort quests
+LEVEL_MARGIN = 2                 # take a quest only at its level minus this, or higher
+MOB_GAP = 2                      # objective monsters more than this over the quest's level: quest left out
+WARN_OVER = 2                    # warn when objective monsters reach your level plus this
+DANGER_RADIUS = 5.0              # map units around a step checked for elites and rares
+ELITE_WARN_UNDER = 3             # elites this many levels under you, or higher, get a warning
+
+
+def mob_sources(db, qid):
+    """NPC ids behind a quest's kill and collect objectives."""
+    q = db.quest(qid)
+    objs = q["objectives"] or []
+    objs = qd._seq(objs, 6) if objs else [None] * 6
+    out = []
+    for entry in objs[0] or []:
+        out.append(entry[0] if isinstance(entry, list) else entry)
+    for entry in objs[2] or []:
+        iid = entry[0] if isinstance(entry, list) else entry
+        out += (db.items.get(iid) or {}).get("npcDrops") or []
+    for entry in objs[4] or []:
+        if isinstance(entry, list) and isinstance(entry[0], list):
+            out += entry[0]
+    return [n for n in out if n in db.npcs]
+
+
+def rank(db, nid):
+    return (db.npcs.get(nid) or {}).get("rank") or 0
+
+
+def risky(db, qid):
+    """Why a quest is left out of the hardcore route, or None."""
+    q = db.quest(qid)
+    if (q["questFlags"] or 0) & ESCORT_FLAG:
+        return "escort"
+    mobs = mob_sources(db, qid)
+    if mobs and all(rank(db, n) in ELITE_RANKS for n in mobs):
+        return "elite objectives"
+    return None
+
+
+class HardcorePlanner(br.Planner):
+    def eligible(self, qid):
+        if (self.db.quest(qid)["questFlags"] or 0) & ESCORT_FLAG:
+            return "escort"
+        return super().eligible(qid)
+
+    def candidates(self):
+        found = super().candidates()
+        drop = set()
+        for qid, c in found.items():
+            if c.get("dungeon"):
+                continue                                # optional, with a warning
+            if c.get("group") or any(t[2] for t in c["targets"]) or risky(self.db, qid):
+                drop.add(qid)                           # elite objectives
+                continue
+            plain = [n for n in mob_sources(self.db, qid) if rank(self.db, n) not in ELITE_RANKS]
+            lows = [(self.db.npcs[n].get("minLevel") or 0) for n in plain]
+            ql = self.db.quest(qid)["questLevel"] or 0
+            if lows and min(lows) > ql + MOB_GAP:
+                drop.add(qid)                           # monsters well over the quest's level
+        self.dropped = drop
+        return {q: c for q, c in found.items() if q not in drop}
+
+
+class Hardcore(rt.Variant):
+    key, stem, category = "hardcore", "Hardcore", "Hardcore-safe route (12-60)"
+    title_prefix = "Hardcore-safe: "
+    planner_cls = HardcorePlanner
+
+    def __init__(self, db):
+        super().__init__(db)
+        self.left_out = {}           # faction -> class quests left out
+        self.danger = {}             # area -> [(x, y, name, max level, rank)] hostile elites and rares
+        self.warned = 0
+
+    def grind_note(self, level):
+        return (f"Reach level {level} before the next part: kill monsters at or below your level near here, "
+                f"one at a time.")
+
+    # -- Forever's new zones (AllTheThings data: no monster data) ----------------
+    def new_zone(self, name, data):
+        data = dict(data)
+        data["quests"] = [q for q in data["quests"] if q["name"] not in bnz.ELITE]
+        return data
+
+    # -- warnings ----------------------------------------------------------------
+    def danger_spots(self, faction):
+        if faction in self.danger:
+            return self.danger[faction]
+        side = "A" if faction == "Alliance" else "H"
+        out = {}
+        for nid, n in self.db.npcs.items():
+            r = n.get("rank") or 0
+            if r not in ELITE_RANKS and r != RARE_RANK:
+                continue
+            if side in (n.get("friendlyToFaction") or ""):
+                continue
+            if n.get("npcFlags"):
+                continue          # flight masters, vendors and the like in neutral towns don't come after you
+            for area, pts in qd.area_dict(n.get("spawns")).items():
+                for p in pts:
+                    out.setdefault(area, []).append((p[0], p[1], n["name"], n.get("maxLevel") or 0, r))
+        self.danger[faction] = out
+        return out
+
+    def warn_for(self, faction, s, level):
+        """The danger warning for a step, or None."""
+        notes = []
+        if s.get("action") == "COMPLETE" and "Dungeon (" in (s.get("note") or ""):
+            notes.append("Dungeon: go in only with a full group at the right level, and leave if it goes wrong.")
+        area = self.db.map_to_area.get(s.get("zoneMapId"))
+        if s.get("x") is not None and area is not None:
+            near = [d for d in self.danger_spots(faction).get(area, [])
+                    if math.hypot(d[0] - s["x"], d[1] - s["y"]) <= DANGER_RADIUS]
+            elites = sorted({(d[3], d[2]) for d in near if d[4] in ELITE_RANKS and d[3] >= level - ELITE_WARN_UNDER},
+                            reverse=True)
+            rares = sorted({(d[3], d[2]) for d in near if d[4] == RARE_RANK and d[3] >= level}, reverse=True)
+            if elites:
+                lvl, name = elites[0]
+                more = f" and {len(elites) - 1} more" if len(elites) > 1 else ""
+                notes.append(f"Elites near here ({name}, level {lvl}{more}): give them a wide berth.")
+            if rares:
+                lvl, name = rares[0]
+                notes.append(f"A rare monster can roam here ({name}, level {lvl}).")
+        q = s.get("questId")
+        if s.get("action") == "COMPLETE" and q and self.db.quest(q):
+            plain = [n for n in mob_sources(self.db, q) if rank(self.db, n) not in ELITE_RANKS]
+            top = max(((self.db.npcs[n].get("maxLevel") or 0) for n in plain), default=0)
+            if top >= level + WARN_OVER:
+                notes.append(f"Monsters here go up to level {top}: pull one at a time and keep a way out.")
+        return " ".join(notes) or None
+
+    def after_guide(self, faction, g, steps, planner):
+        if g.get("new_zone") and steps:
+            steps[0]["warn"] = ("This zone's monster data isn't available yet, so its steps have no danger "
+                                "warnings: check monster levels before you pull, and skip group quests.")
+        return steps
+
+    def class_quests(self, faction, steps, added):
+        # Class quests that are escorts or have elite objectives (and what follows them) are left out.
+        p = br.Planner(self.db, faction, areas=[], visits=[(0, 99)], level_range=(1, 60),
+                       extra_areas=set(self.db.area_to_map))
+        bad = self.left_out.setdefault(faction, set())     # carried across parts, so chains stay cut
+        for qid in added:
+            t = p.objective_targets(qid)
+            if p.dungeon_of.get(qid):
+                continue
+            if (t and any(x[2] for x in t)) or risky(self.db, qid):
+                bad.add(qid)
+        changed = True
+        while changed:
+            changed = False
+            for qid in added:
+                if qid not in bad and any(x in bad for x in rt.prereqs(self.db, qid)):
+                    bad.add(qid)
+                    changed = True
+        return [s for s in steps if s.get("questId") not in bad]
+
+    def quest_level(self, qid):
+        nz = rt.gen.NEW_ZONE_QUESTS.get(qid)
+        if nz is not None:
+            return (nz["minLevel"] or 1) + 2          # as build_new_zones.py: quests sit ~2 over their minimum
+        q = self.db.quest(qid)
+        return (q["questLevel"] or 0) if q else 0
+
+    def after_route(self, faction, parts):
+        """Level margin and warnings, following the model character's level (estimate.py)."""
+        race = "Human" if faction == "Alliance" else "Orc"
+        pointed = {m["nextGuideId"] for m, _ in parts}
+        out, main = [], None
+        for gi, (meta, steps) in enumerate(parts):
+            if main is None:
+                main = estimate.Clock(self.db, level=meta["minLevel"])
+            side = gi > 0 and meta["id"] not in pointed     # a side branch (Silverpine) starts fresh
+            clock = estimate.Clock(self.db, level=meta["minLevel"]) if side else main
+            new, last_warn = [], None
+            for s in steps:
+                mine = estimate.applies(s, race=race)
+                if s["action"] == "ACCEPT" and s.get("questId"):
+                    need = self.quest_level(s["questId"]) - LEVEL_MARGIN
+                    if need > (s.get("minLevel") or 0):
+                        s["minLevel"] = need
+                    if mine and universal(s) and need > clock.level:
+                        g = {"action": "GRIND", "zoneMapId": s["zoneMapId"], "x": s["x"], "y": s["y"], "level": need,
+                             "note": f"Reach level {need} before taking the next quest: kill monsters at or below "
+                                     f"your level around here, one at a time."}
+                        new.append(g)
+                        clock.step(g)
+                w = self.warn_for(faction, s, clock.level)
+                shown = w if w != last_warn else None      # same as the step before: once is enough
+                last_warn = w
+                if shown:
+                    s["warn"] = (s["warn"] + " " + shown) if s.get("warn") else shown
+                    self.warned += 1
+                new.append(s)
+                if mine:
+                    clock.step(s)
+            out.append((meta, new))
+        return out
+
+
+if __name__ == "__main__":
+    hc, _ = rt.write(Hardcore, sys.argv[1:])
+    print(f"{hc.warned} steps carry a danger warning")
