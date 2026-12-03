@@ -1,0 +1,4 @@
+AetherGuide Explorer and achievements pack: third-party data
+
+The exploration areas of each zone and their positions come from
+AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
