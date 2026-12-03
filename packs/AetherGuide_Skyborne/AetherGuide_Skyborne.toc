@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: AetherGuide - Skyborne journey
+## Notes: The Skyborne story after Zephras Isle: arriving in Azeroth, the class and Skyborne quests.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 30000
+## LoadOnDemand: 1
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+
+## Category: Quests & Leveling
+
+Skyborne_Alliance.lua
+Skyborne_Horde.lua
+Pack.lua
