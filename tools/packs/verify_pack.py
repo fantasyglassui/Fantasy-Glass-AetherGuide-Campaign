@@ -62,9 +62,12 @@ def load_pack(folder):
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute("""
         guides, packs = {}, {}
-        AetherGuide = { API_VERSION = 1, ENGINE_VERSION = 20000 }
+        AetherGuide = { API_VERSION = 1, ENGINE_VERSION = 30000 }
         function AetherGuide:RegisterGuide(g) table.insert(guides, g) end
         function AetherGuide:RegisterPack(p) table.insert(packs, p) end
+        -- Packs with code (Short sessions) also add settings, commands and note
+        -- lines: anything else the engine offers is a no-op here.
+        setmetatable(AetherGuide, { __index = function() return function() end end })
     """)
     toc = folder / f"{folder.name}.toc"
     files = [ln.strip() for ln in toc.read_text().splitlines() if ln.strip() and not ln.startswith("#")]
@@ -92,10 +95,15 @@ def load_pack(folder):
 # crate guides (writs and crates start from items; their steps show only while
 # the quest is in your log). COMPLETE and TURNIN may come without an ACCEPT.
 IN_LOG_PACKS = {"forever_extras"}
+# Route packs that start where the free starter routes end, like the campaign:
+# their first part hands in quests the starter took (Report to Gryan
+# Stoutmantle). tools/verify.py checks them against the starter routes.
+FROM_STARTER_PACKS = {"group_duo"}
 
 
 def in_log_guide(g):
-    return g.get("kind") == "walkthrough" or g.get("pack") in IN_LOG_PACKS
+    return (g.get("kind") == "walkthrough" or g.get("pack") in IN_LOG_PACKS
+            or (g.get("pack") in FROM_STARTER_PACKS and g.get("minLevel") == 12))
 
 
 def waypoint_only(g, s):
