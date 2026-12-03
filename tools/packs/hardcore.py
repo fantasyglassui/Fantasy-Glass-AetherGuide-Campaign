@@ -212,7 +212,10 @@ class Hardcore(rt.Variant):
         return (q["questLevel"] or 0) if q else 0
 
     def after_route(self, faction, parts):
-        """Level margin and warnings, along each path through the route choices."""
+        """Shorter walks (route_polish.py), then the level margin and warnings, along
+        each path through the route choices."""
+        import route_polish
+        parts, _ = route_polish.polish(self.db, parts)
         return rt.per_path(parts, lambda sub: self.margin_and_warnings(faction, sub))
 
     def margin_and_warnings(self, faction, parts):

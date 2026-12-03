@@ -24,6 +24,7 @@ LOG_LIMIT = 20
 DUNGEON_GRACE = 8    # dungeon quests can be this many levels under a bracket
 NEAR = 4.0          # map units (percent) that count as "the same spot"
 CLUSTER_RADIUS = 7.0
+TOO_LOW = 5          # quests this many levels under a bracket still give full XP
 
 
 def dist(a, b):
@@ -353,7 +354,7 @@ class Planner:
 
     def too_low(self, qid):
         """Below this bracket, unless it's a dungeon quest or leads to one."""
-        return ((self.db.quest(qid)["questLevel"] or 0) < self.lo - 3 and not self.dungeon_of.get(qid)
+        return ((self.db.quest(qid)["questLevel"] or 0) < self.lo - TOO_LOW and not self.dungeon_of.get(qid)
                 and qid not in self.lead_ins and not self.new_dungeon_related(qid))
 
     def candidates(self):
