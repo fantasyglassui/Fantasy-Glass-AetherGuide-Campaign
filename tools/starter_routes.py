@@ -43,9 +43,114 @@ HOME = {12: (["Human"], {1429, 1453}), 1: (["Dwarf", "Gnome"], {1426, 1455}), 14
         14: (["Orc", "Troll"], {1411, 1454}), 215: (["Tauren"], {1412, 1456}), 85: (["Scourge"], {1420, 1458})}
 
 
-def own_class_quests(steps, area, before):
+def home_spots(db, steps, maps):
+    """A quest NPC can stand in two starting zones (Minor Manifestation of Earth is in
+    Durotar and Mulgore): move a class quest's step to the spawn in this zone."""
+    area_of = {m: a for m, a in db.map_to_area.items()}
+    home_areas = {area_of[m]: m for m in maps if m in area_of}
+    for s in steps:
+        if not (s.get("class") and s.get("questId")) or s["zoneMapId"] in maps:
+            continue
+        if s["action"] == "ACCEPT":
+            who = db.starters(s["questId"])
+        elif s["action"] == "TURNIN":
+            who = db.enders(s["questId"])
+        else:
+            continue
+        for kind, eid in who:
+            if kind == "item":
+                continue
+            spots = [(a, pt) for a, pts in db.spawns(kind, eid).items() if a in home_areas for pt in pts]
+            if spots:
+                a, (x, y) = spots[0]
+                s.update(zoneMapId=home_areas[a], x=round(x, 1), y=round(y, 1))
+                break
+
+
+def inherit_races(db, steps):
+    """A follow-up open to everyone whose only way in is a race's quest (The Mindless
+    Ones after the Undead-only Rude Awakening) is for that race too."""
+    races = {}
+    for s in steps:
+        if s.get("questId") and s.get("race"):
+            races.setdefault(s["questId"], set()).update(s["race"] if isinstance(s["race"], list) else [s["race"]])
+    changed = True
+    while changed:
+        changed = False
+        for s in steps:
+            q = s.get("questId")
+            if not q or s.get("race") or q in races:
+                continue
+            info = db.quest(q) or {}
+            pre = (info.get("preQuestSingle") or []) + (info.get("preQuestGroup") or [])
+            if pre and all(p in races for p in pre):
+                races[q] = set().union(*(races[p] for p in pre))
+                changed = True
+    for s in steps:
+        q = s.get("questId")
+        if q in races and not s.get("race"):
+            s["race"] = sorted(races[q])
+    return steps
+
+
+def after_class_gates(db, steps):
+    """A quest unlocked by a class quest (Burning Blade Medallion after either Vile
+    Familiars) is planned as if that were done already: its pickup moves to just
+    after the last hand-in of those class quests."""
+    turnin_at = {}
+    for i, s in enumerate(steps):
+        if s["action"] == "TURNIN" and s.get("class") and s.get("questId"):
+            turnin_at[s["questId"]] = i
+    moved = True
+    while moved:
+        moved = False
+        for i, s in enumerate(steps):
+            if s["action"] != "ACCEPT" or s.get("class") or not s.get("questId"):
+                continue
+            q = db.quest(s["questId"]) or {}
+            pre = [p for p in (q.get("preQuestSingle") or []) + (q.get("preQuestGroup") or []) if p in turnin_at]
+            if not pre:
+                continue
+            last = max(turnin_at[p] for p in pre)
+            if i < last:
+                steps.insert(last, steps.pop(i))
+                turnin_at = {s2["questId"]: j for j, s2 in enumerate(steps)
+                             if s2["action"] == "TURNIN" and s2.get("class") and s2.get("questId")}
+                moved = True
+                break
+    return steps
+
+
+def one_variant_per_group(db, steps, maps):
+    """Class quests that come in variants, one per city (Hex of Weakness from any
+    priest trainer): keep the variant that starts close to home and drop the rest,
+    with whatever follows only from them."""
+    in_steps = {s["questId"] for s in steps if s.get("class") and s.get("questId")}
+    starts_home = {s["questId"] for s in steps if s.get("class") and s["action"] == "ACCEPT"
+                   and s["zoneMapId"] in maps}
+    drop = set()
+    for q in in_steps:
+        group = {q} | set((db.quest(q) or {}).get("exclusiveTo") or [])
+        home = (group & starts_home) & in_steps
+        if home and q not in home:
+            drop.add(q)
+    # Follow-ups whose only way in was a dropped variant go too.
+    while True:
+        more = {q for q in in_steps - drop
+                if (pre := ((db.quest(q) or {}).get("preQuestSingle") or []) + ((db.quest(q) or {}).get("preQuestGroup") or []))
+                and all(p in drop for p in pre)}
+        if not more:
+            break
+        drop |= more
+    return [s for s in steps if not (s.get("class") and s.get("questId") in drop)]
+
+
+def own_class_quests(steps, area, before, db=None):
     """Keep only the class quests for the zone's own races, close to home."""
     races, maps = HOME[area]
+    if db is not None:
+        home_spots(db, steps, maps)
+        steps = one_variant_per_group(db, steps, maps)
     by_quest = {}
     for s in steps:
         if s.get("class") and s.get("questId") and s["questId"] not in before:
@@ -64,13 +169,18 @@ def own_class_quests(steps, area, before):
 
 def plan(db, faction, area):
     g = {"id": "starter", "title": "", "levels": LEVELS, "areas": [area]}
-    steps, p, _ = gen.plan_classic(db, faction, g, set(), 1, None, set())
+    # Class quests are added after planning, so treat them as done while planning:
+    # otherwise quests they unlock (Burning Blade Medallion) never come up.
+    class_done = {q for q, v in db.quests.items() if v["requiredClasses"] and (v["questLevel"] or 0) <= LEVELS[1] + 1}
+    steps, p, _ = gen.plan_classic(db, faction, g, class_done, 1, None, set())
     # The campaign leaves class quests up to 12 to the starter routes: add them here.
     before = {s.get("questId") for s in steps if s.get("questId")}
     # Up to 13: class quests that need level 12 (Tome of Divinity) are left out by
     # the campaign too, so the starter takes them.
     steps, added, _ = br.insert_class_quests(db, faction, steps, (1, 13), set(), set(), min_quest_level=0)
-    steps, dropped = own_class_quests(steps, area, before)
+    steps, dropped = own_class_quests(steps, area, before, db)
+    steps = after_class_gates(db, steps)
+    steps = inherit_races(db, steps)
     # Follow-ups of dropped quests can't be done either.
     while True:
         orphans = {s["questId"] for s in steps if s.get("class") and s.get("questId") and s["action"] == "ACCEPT"
