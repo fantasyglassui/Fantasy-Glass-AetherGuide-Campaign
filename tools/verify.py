@@ -46,11 +46,17 @@ def route_files():
     """Every 12-60 route file the campaign loads (the campaign and the speed, alt
     and hardcore-safe families; tools/layout.py), in catalog order. The dungeon
     quest guides are stand-alone guides, checked by tools/packs/verify_packs.py instead."""
-    return layout.files(layout.ROUTE_FAMILIES)
+    return layout.files(layout.ROUTE_FAMILIES) + ROUTE_PACK_FILES
+
+
+# 12-60 routes sold as guide packs (route variants planned like the campaign):
+# checked here the same way as the campaign files.
+ROUTE_PACK_FILES = sorted(pathlib.Path(__file__).resolve().parent.parent.glob("packs/AetherGuide_GroupDuo/GroupDuo_*.lua"))
 
 
 # The route each guide category is, so a player can tell them apart.
-CATEGORIES = {"Complete Campaign (12-60)", "Speed route (12-60)", "Alt route (12-60)", "Hardcore-safe route (12-60)"}
+CATEGORIES = {"Complete Campaign (12-60)", "Speed route (12-60)", "Alt route (12-60)", "Hardcore-safe route (12-60)",
+              "Group and duo (12-60)"}
 
 
 def load_guides(path):

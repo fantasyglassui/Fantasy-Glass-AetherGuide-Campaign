@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: AetherGuide - Explorer and achievements
+## Notes: Every area of every zone in short loops, for the exploration achievements.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 30000
+## LoadOnDemand: 1
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+
+## Category: Quests & Leveling
+
+Explorer_Alliance.lua
+Explorer_Horde.lua
+Pack.lua

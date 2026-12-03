@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: AetherGuide - Mounts and pets
+## Notes: Your first and epic mount quests, class mounts, and companion pets.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 30000
+## LoadOnDemand: 1
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+
+## Category: Quests & Leveling
+
+MountsPets_Alliance.lua
+MountsPets_Horde.lua
+Pack.lua

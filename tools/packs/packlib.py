@@ -437,6 +437,13 @@ class Router:
                                 emit("COMPLETE", point, questId=qid, objective=label[1], objectiveType=okind,
                                      objectiveSlot=oslot, **self.fields(c),
                                      note=self.prefix(c) + self.p.objective_note(qid, [tg[i]]))
+                            elif label[0] == "use" and label[1]:
+                                # Objects to use (Midsummer's flames): one step per place,
+                                # done when that objective is.
+                                slot = 1 + sum(1 for j in range(i) if tg[j][0][0] == "use")
+                                emit("COMPLETE", point, questId=qid, objective=label[1], objectiveType="object",
+                                     objectiveSlot=slot, **self.fields(c),
+                                     note=self.prefix(c) + self.p.objective_note(qid, [tg[i]]))
                     else:
                         last = [tg[i] for i in at] if len(at) < len(tg) else tg
                         emit("COMPLETE", point, questId=qid, **self.fields(c),
