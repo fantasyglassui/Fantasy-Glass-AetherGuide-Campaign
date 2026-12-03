@@ -1,7 +1,7 @@
 """Build AetherGuide_Content: the campaign and every guide pack as one add-on folder.
 
 Players used to install the campaign as seven folders and each pack as one
-more. From AetherGuide 3.1 everything they buy is one folder,
+more. From AetherGuide 3.2 everything they buy is one folder,
 AetherGuide_Content, holding one module per former folder (the engine's
 Modules.lua): AetherGuide_Campaign and its route families, and each pack.
 A module's files stay as text until the engine needs them.
@@ -33,7 +33,7 @@ import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDER = "AetherGuide_Content"
-MIN_ENGINE = 30100            # AetherGuide 3.1: Modules.lua
+MIN_ENGINE = 30200            # AetherGuide 3.2: Modules.lua
 KEEP_META = ("Version", "X-Part-Of", "X-AetherGuide-Family", "X-AetherGuide-MinEngine", "X-AetherGuide-Data")
 TOC_HEADER = [
     "## Interface: 16001",
@@ -46,12 +46,12 @@ TOC_HEADER = [
     "## Category: Quests & Leveling",
     "Check.lua",
 ]
-CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide 3.1 or newer (modules).
+CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide 3.2 or newer (modules).
 local E = AetherGuide
 if not E then return end
 if not E.RegisterModule then
     local function say()
-        print("|cff66d9ffAetherGuide:|r your campaign and packs need a newer AetherGuide. Update the free AetherGuide add-on (3.1 or newer).")
+        print("|cff66d9ffAetherGuide:|r your campaign and packs need a newer AetherGuide. Update the free AetherGuide add-on (3.2 or newer).")
     end
     if C_Timer and C_Timer.After then C_Timer.After(5, say) else say() end
 end
