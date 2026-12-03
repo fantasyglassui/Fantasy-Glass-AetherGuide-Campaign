@@ -63,7 +63,7 @@ def zone_areas(att_root, uimap):
             re.search(r"explorationHeader\(\{(.*?)\}\)", text, re.S)
         if not head:
             continue
-        areas = [(int(a), n.strip()) for a, n in re.findall(r"exploration\((\d+)\),?\s*--\s*([^\n]+)", head.group(1))]
+        areas = [(int(a), C.att_name(n.strip())) for a, n in re.findall(r"exploration\((\d+)\),?\s*--\s*([^\n]+)", head.group(1))]
         if areas:
             name = re.sub(r"^\d+ - ", "", f.stem).title().replace("'S", "'s")
             out.append((uimap[m.group(1)], name, areas))
