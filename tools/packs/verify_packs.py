@@ -77,6 +77,12 @@ def load(files):
         AetherGuide = { API_VERSION = 1 }
         function AetherGuide:RegisterGuide(g) table.insert(guides, g) end
         function AetherGuide:RegisterPack(p) table.insert(packs, p) end
+        -- Packs with code of their own (Short sessions) also call the engine's
+        -- other extension points at load; those do nothing here.
+        local noop = function() end
+        setmetatable(AetherGuide, { __index = function(_, k)
+            if type(k) == "string" and k:match("^Register") then return noop end
+        end })
     """)
     for f in files:
         lua.execute(pathlib.Path(f).read_text())
