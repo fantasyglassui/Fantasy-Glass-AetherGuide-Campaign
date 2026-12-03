@@ -190,3 +190,21 @@ python3 tools/packs/group_duo.py --questiedb ../QuestieDB --starter ../Fantasy-G
 ```
 
 The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. tools/verify.py checks its files like the campaign's.
+
+## The other 3.0 packs
+
+Each has its generator in `tools/packs/` (see the docstring at the top for what it builds and from which data):
+
+| Pack | Folder | Generate |
+|---|---|---|
+| Gold maker | `AetherGuide_Gold` | `python3 tools/packs/gold.py --questiedb ../QuestieDB` |
+| Battlegrounds | `AetherGuide_Battlegrounds` | `python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+| Mounts and pets | `AetherGuide_MountsPets` | `python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+| Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings` |
+| Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings` |
+| World events | `AetherGuide_WorldEvents` | `python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+| Skyborne journey | `AetherGuide_Skyborne` | `python3 tools/packs/skyborne.py --att ../AllTheThings --att-world tools/data/att_world.json` |
+
+All need engine 3.0 (`X-AetherGuide-MinEngine: 30000`). Known gaps, from the data: the Dreadsteed and Charger chains end inside dungeons with no turn-in position; Midsummer, Hallow's End, Children's Week, Harvest Festival and the Horde Scourge Invasion can't be planned through to their turn-ins yet; the Skyborne race token on mount steps (`Skyborne`) still needs checking in game.
+
+The free Zephras Isle starter route (in the engine repo) is generated here too: `python3 tools/starter_zephras.py --att ../AllTheThings --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/Skyborne_ZephrasIsle.lua`.
