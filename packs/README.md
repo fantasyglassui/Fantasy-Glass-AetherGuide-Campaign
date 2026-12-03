@@ -178,3 +178,15 @@ regenerate.
   `/ag restart`). Older engines resume them at their last step.
 - Waylaid Crates and Craftsman's Writs are daily/repeatable; the guide doesn't
   know how many you hold, only which quests are in your log.
+
+## Short sessions pack (`AetherGuide_ShortSessions`, id `short_sessions`)
+
+Code only, no guides: `ShortSessions.lua` plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Needs engine 3.0 (30000). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
+
+## Group and duo pack (`AetherGuide_GroupDuo`, id `group_duo`)
+
+```
+python3 tools/packs/group_duo.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+```
+
+The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. tools/verify.py checks its files like the campaign's.
