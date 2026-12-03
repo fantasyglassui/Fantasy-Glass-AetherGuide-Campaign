@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: AetherGuide - Treasure and rare hunter
+## Notes: Rare monsters and treasures in a loop for each zone, with what they drop.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 30000
+## LoadOnDemand: 1
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+
+## Category: Quests & Leveling
+
+Treasure_Alliance.lua
+Treasure_Horde.lua
+Pack.lua

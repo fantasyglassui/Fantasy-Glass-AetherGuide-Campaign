@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: AetherGuide - Battlegrounds
+## Notes: Battleground quests for each bracket, and the best quest rewards to wear at 19, 29 and 39.
+## Author: Jon
+## Version: 1.0.0
+## Dependencies: AetherGuide
+## X-Part-Of: AetherGuide
+## X-AetherGuide-MinEngine: 30000
+## LoadOnDemand: 1
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+
+## Category: Quests & Leveling
+
+Battlegrounds_Alliance.lua
+Battlegrounds_Horde.lua
+Pack.lua

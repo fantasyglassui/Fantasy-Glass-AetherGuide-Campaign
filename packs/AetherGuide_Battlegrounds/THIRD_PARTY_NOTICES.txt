@@ -1,0 +1,9 @@
+AetherGuide Battlegrounds pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The guides are
+built from facts in the QuestieDB database (quest IDs, givers and positions,
+quest rewards), used with the Questie team's permission. Questie's name and
+logo are theirs; this add-on isn't made or endorsed by the Questie team.
+
+Item slots, armour types, quality and item levels come from AllTheThings'
+item export (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).

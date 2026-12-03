@@ -6,6 +6,7 @@ farm spots pick real spawn points: the one closest to the middle of each
 busy group of spawns.
 """
 import math
+import re
 import pathlib
 import sys
 
@@ -40,6 +41,14 @@ KALIMDOR = {14, 215, 141, 148, 17, 406, 331, 400, 405, 15, 357, 440, 16, 490, 36
 # The capital to send each faction to on each continent, in order of preference.
 HOME_CITIES = {("Alliance", "EK"): [1519, 1537, 1657], ("Alliance", "K"): [1657, 1519, 1537],
                ("Horde", "EK"): [1497, 1637, 1638], ("Horde", "K"): [1637, 1638, 1497]}
+
+
+def att_name(name):
+    """A name from an AllTheThings comment, as WoW: Forever shows it. ATT lists later
+    expansions' names beside the classic one ("Old / New [CATA+]"): keep the classic one."""
+    parts = [p.strip() for p in name.split(" / ")]
+    keep = [p for p in parts if not re.search(r"\[[A-Z]+\+\]", p)]
+    return " / ".join(keep) if keep else re.sub(r"\s*\[[A-Z]+\+\]", "", parts[0])
 
 
 def zone_name(area):

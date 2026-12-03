@@ -178,3 +178,32 @@ regenerate.
   `/ag restart`). Older engines resume them at their last step.
 - Waylaid Crates and Craftsman's Writs are daily/repeatable; the guide doesn't
   know how many you hold, only which quests are in your log.
+
+## Short sessions pack (`AetherGuide_ShortSessions`, id `short_sessions`)
+
+Code only, no guides: `ShortSessions.lua` plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Needs engine 3.0 (30000). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
+
+## Group and duo pack (`AetherGuide_GroupDuo`, id `group_duo`)
+
+```
+python3 tools/packs/group_duo.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+```
+
+The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. tools/verify.py checks its files like the campaign's.
+
+## The other 3.0 packs
+
+Each has its generator in `tools/packs/` (see the docstring at the top for what it builds and from which data):
+
+| Pack | Folder | Generate |
+|---|---|---|
+| Gold maker | `AetherGuide_Gold` | `python3 tools/packs/gold.py --questiedb ../QuestieDB` |
+| Battlegrounds | `AetherGuide_Battlegrounds` | `python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+| Mounts and pets | `AetherGuide_MountsPets` | `python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+| Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings` |
+| Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings` |
+| World events | `AetherGuide_WorldEvents` | `python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+
+All need engine 3.0 (`X-AetherGuide-MinEngine: 30000`). Known gaps, from the data: the Dreadsteed and Charger chains end inside dungeons with no turn-in position; Children's Week only covers adopting the orphan (the orphan's outings need the whistle and aren't routed), and Hallow's End leaves out the tricks and the quests the data can't place. Events drop only the quests they can't take to a hand-in, not the whole event. The engine matches the `Skyborne` race token against any race file starting with it, so it works whatever WoW: Forever calls the race; `/ag bug` shows the race file.
+
+The free Skyborne routes in the engine repo are generated here too: the Skyborne journey after the island with `python3 tools/packs/skyborne.py --att ../AllTheThings --att-world tools/data/att_world.json --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter`, and Zephras Isle itself with `python3 tools/starter_zephras.py --att ../AllTheThings --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/Skyborne_ZephrasIsle.lua`.

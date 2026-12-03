@@ -948,12 +948,13 @@ TASK_NOTES = {
 }
 
 
-def insert_class_quests(db, faction, steps, level_range, done_before, class_done):
+def insert_class_quests(db, faction, steps, level_range, done_before, class_done, min_quest_level=12):
     """Fit class quest chains into a planned route.
 
     Each chain goes where the route reaches the chain's level, next to the route
     step nearest the quest giver. Class quests can be anywhere in the world, since
     only that class follows them. Returns (new steps, quest ids added, skipped notes).
+    Quests at or below min_quest_level are left to the starter routes (which pass 0).
     """
     lo, hi = level_range
     every_area = set(db.area_to_map)
@@ -964,7 +965,7 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
         if not q["requiredClasses"] or qid in done_before or qid in class_done:
             continue
         ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
-        if ql <= 12 or ql < lo - 2 or ql > hi + 2 or rl >= hi:
+        if ql <= min_quest_level or ql < lo - 2 or ql > hi + 2 or rl >= hi:
             continue
         if not db.faction_ok(qid, faction) or q["requiredSkill"] or (q["specialFlags"] or 0) & 1:
             continue
