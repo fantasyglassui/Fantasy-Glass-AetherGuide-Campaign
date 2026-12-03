@@ -182,10 +182,11 @@ function SS:Line()
     return (L["Short session: %s in. Stop after \"%s\" at %s, in about %s."]):format(T(self:Elapsed()), desc, InnPlace(p.inn), T(p.minutes))
 end
 
-Engine:RegisterNoteLine("shortSession", function()
+SS.noteFn = function()
     local line = SS:Line()
     return line and AetherGuide:ThemeText("|cff8899aa" .. line .. "|r") or nil
-end, 95)
+end
+Engine:RegisterNoteLine("shortSession", SS.noteFn, 95)
 
 Engine:RegisterSetting({
     key = SS.KEY, section = "quests", default = false,
@@ -194,8 +195,30 @@ Engine:RegisterSetting({
     onChange = function() SS.plan, SS.done = nil, false; SS:Refresh() end,
 })
 
+-- The 3.0 Short sessions pack (AetherGuide_ShortSessions) may still be installed.
+-- It loads after the campaign and would add a second, always-on tracker line:
+-- turn it off for next login and keep only this one.
+local OLD_PACK = "AetherGuide_ShortSessions"
+function SS:RetireOldPack()
+    local mine = SS.noteFn
+    if Engine.noteProviders then
+        for i = #Engine.noteProviders, 1, -1 do
+            local p = Engine.noteProviders[i]
+            if p.id == "shortSession" and p.fn ~= mine then table.remove(Engine.noteProviders, i) end
+        end
+    end
+    Engine.ShortSessions = SS
+    if Engine.slashCommands and SS.slash then Engine.slashCommands.short = SS.slash end
+    local loaded = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(OLD_PACK)
+    if loaded and C_AddOns.DisableAddOn then
+        pcall(C_AddOns.DisableAddOn, OLD_PACK)
+        Say(L["Short sessions are part of the campaign now. The old Short sessions pack is turned off; you can delete its AetherGuide_ShortSessions folder."])
+    end
+    return loaded and true or false
+end
+
 Engine:RegisterCallback("STEP_CHANGED", function() SS:Refresh() end)
-Engine:RegisterCallback("ENGINE_READY", function() SS:NewSession(); SS:Refresh() end)
+Engine:RegisterCallback("ENGINE_READY", function() SS:RetireOldPack(); SS:NewSession(); SS:Refresh() end)
 
 Engine:RegisterSlash("short", function(rest)
     rest = (rest or ""):lower():match("^%s*(.-)%s*$")
@@ -220,3 +243,4 @@ Engine:RegisterSlash("short", function(rest)
         Say(line or L["no inn stop found ahead on this route yet. Keep going and check again."])
     end
 end, "short sessions: where this one stops; /ag short <minutes>, new, off, on")
+SS.slash = Engine.slashCommands and Engine.slashCommands.short
