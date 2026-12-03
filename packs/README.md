@@ -179,9 +179,9 @@ regenerate.
 - Waylaid Crates and Craftsman's Writs are daily/repeatable; the guide doesn't
   know how many you hold, only which quests are in your log.
 
-## Short sessions pack (`AetherGuide_ShortSessions`, id `short_sessions`)
+## Short sessions (part of the campaign since 3.2)
 
-Code only, no guides: `ShortSessions.lua` plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Needs engine 3.0 (30000). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
+Code only, no guides: `ShortSessions.lua` in the campaign's root add-on plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Off until the player turns on "Short sessions" in settings (Quests) or types `/ag short on`. In 3.0 this was the paid Short sessions pack (`AetherGuide_ShortSessions`). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
 
 ## Group routes (part of the campaign since 3.1)
 

@@ -1,6 +1,8 @@
--- AetherGuide_ShortSessions/ShortSessions.lua
--- Short sessions pack: plays any route in pieces of about an hour (or the
--- length you pick), each ending at an inn so you log out rested.
+-- AetherGuide_Campaign/ShortSessions.lua
+-- Short sessions (part of the campaign since 3.2; in 3.0 it was its own pack):
+-- plays any route in pieces of about an hour (or the length you pick), each
+-- ending at an inn so you log out rested. Off until you turn it on in settings
+-- (Quests) or with /ag short on.
 --
 -- It doesn't copy the routes. While you play, it looks at the steps ahead on
 -- your route (only the ones for your class, race and route choices), works
@@ -11,8 +13,8 @@
 --   /ag short            where this session stops
 --   /ag short 45         sessions of 45 minutes (20-180)
 --   /ag short new        start a new session now (the timer starts at login)
---   /ag short off|on     turn it off or on
-if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
+--   /ag short on|off     turn it on or off
+if not AetherGuide or AetherGuide.API_VERSION ~= 1 or not AetherGuide.RegisterSetting then return end
 local Engine = AetherGuide
 local L = Engine.L or setmetatable({}, { __index = function(_, k) return k end })
 
@@ -65,7 +67,8 @@ function SS:Minutes()
     return m and math.max(20, math.min(180, m)) or self.DEFAULT_MINUTES
 end
 
-function SS:On() return not (AetherGuideDB and AetherGuideDB.shortSessionsOff) end
+SS.KEY = "shortSessions"
+function SS:On() return Engine:GetSetting(SS.KEY) and true or false end
 
 -- Session clock: since login, or since /ag short new.
 local startedAt
@@ -184,6 +187,13 @@ Engine:RegisterNoteLine("shortSession", function()
     return line and AetherGuide:ThemeText("|cff8899aa" .. line .. "|r") or nil
 end, 95)
 
+Engine:RegisterSetting({
+    key = SS.KEY, section = "quests", default = false,
+    label = "Short sessions",
+    tooltip = "Play in pieces of about an hour, each ending near an inn so you log out rested. The tracker says where this session stops. /ag short 45 changes the length.",
+    onChange = function() SS.plan, SS.done = nil, false; SS:Refresh() end,
+})
+
 Engine:RegisterCallback("STEP_CHANGED", function() SS:Refresh() end)
 Engine:RegisterCallback("ENGINE_READY", function() SS:NewSession(); SS:Refresh() end)
 
@@ -199,11 +209,13 @@ Engine:RegisterSlash("short", function(rest)
         SS:NewSession(); SS.done = false; SS:Refresh()
         Say(L["new session started."])
     elseif rest == "off" or rest == "on" then
-        AetherGuideDB.shortSessionsOff = rest == "off" or nil
+        Engine:SetSetting(SS.KEY, rest == "on")
         SS.done = false; SS:Refresh()
         Say(rest == "off" and L["short sessions are off."] or L["short sessions are on."])
     end
-    if rest == "" or n or rest == "new" or rest == "on" then
+    if not SS:On() and rest ~= "off" then
+        Say(L["short sessions are off. /ag short on turns them on."])
+    elseif rest == "" or n or rest == "new" or rest == "on" then
         local line = SS:Line()
         Say(line or L["no inn stop found ahead on this route yet. Keep going and check again."])
     end
