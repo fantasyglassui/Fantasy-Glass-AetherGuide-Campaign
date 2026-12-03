@@ -1,12 +1,12 @@
 """Where the campaign's route files live, and the catalog that ties them together.
 
-The campaign ships as six add-on folders in one zip:
+The campaign ships as seven add-on folders in one zip:
 
 - AetherGuide_Campaign/ (the repo root): EngineCheck.lua and Manifest.lua only,
   so loading it costs next to nothing. Manifest.lua is the catalog: every guide
   id, which family it belongs to and which add-on holds it.
 - AetherGuide_Campaign_<Family>/ for each family (campaign, speed, alt,
-  hardcore, dungeon): that family's route files, load on demand. AetherGuide
+  hardcore, group, dungeon): that family's route files, load on demand. AetherGuide
   2.0 loads a family when a player picks or resumes one of its guides
   (AetherGuide:EnsureGuideLoaded, AetherGuide:LoadCampaignCatalog); older
   versions load every AetherGuide add-on at login, so the routes still work.
@@ -31,16 +31,21 @@ FAMILIES = [
     ("speed", "Speed routes", ["Speed_Alliance.lua", "Speed_Horde.lua"]),
     ("alt", "Alt routes", ["Alt_Alliance.lua", "Alt_Horde.lua"]),
     ("hardcore", "Hardcore routes", ["Hardcore_Alliance.lua", "Hardcore_Horde.lua"]),
+    ("group", "Group routes", ["Group_Alliance.lua", "Group_Horde.lua"]),
     ("dungeon", "Dungeon routes", ["Alliance_Dungeon_Quests.lua", "Horde_Dungeon_Quests.lua"]),
 ]
 FAMILY_OF = {name: fam for fam, _, files in FAMILIES for name in files}
 # The 12-60 routes (every family but the stand-alone dungeon quest guides).
-ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore")
+ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore", "group")
 
 # The pack's catalog entry, as the engine reads it (AetherGuide.CampaignCatalog,
 # RegisterPack). routeSchema is the step-field contract version the routes use. No
 # minimumEngine: the engine's version number doesn't say whether it loads families
 # on demand, so EngineCheck.lua tests for the functions instead.
+# What the campaign's own add-on (the repo root) loads: the engine check, the
+# catalog, and the "Leveling with friends" setting for the group routes.
+ROOT_FILES = ["EngineCheck.lua", "Manifest.lua", "Group.lua"]
+
 PACK_ID = "campaign"
 PACK_TITLE = "Complete Campaign (12-60)"
 ROUTE_SCHEMA = 1
@@ -228,8 +233,8 @@ def check(root=ROOT):
             problems.append(f"{path.relative_to(root)} is out of date (run python3 tools/layout.py)")
     toc = (root / f"{ADDON}.toc").read_text()
     listed = [l.strip() for l in toc.splitlines() if l.strip() and not l.startswith("#")]
-    if listed != ["EngineCheck.lua", "Manifest.lua"]:
-        problems.append(f"{ADDON}.toc should load EngineCheck.lua and Manifest.lua only (found {listed})")
+    if listed != ROOT_FILES:
+        problems.append(f"{ADDON}.toc should load {', '.join(ROOT_FILES)} only (found {listed})")
     return problems
 
 

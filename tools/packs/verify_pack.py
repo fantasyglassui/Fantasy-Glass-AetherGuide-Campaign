@@ -98,7 +98,7 @@ IN_LOG_PACKS = {"forever_extras"}
 # Route packs that start where the free starter routes end, like the campaign:
 # their first part hands in quests the starter took (Report to Gryan
 # Stoutmantle). tools/verify.py checks them against the starter routes.
-FROM_STARTER_PACKS = {"group_duo"}
+FROM_STARTER_PACKS = set()  # none since the group routes moved into the campaign (3.1)
 
 
 def in_log_guide(g):

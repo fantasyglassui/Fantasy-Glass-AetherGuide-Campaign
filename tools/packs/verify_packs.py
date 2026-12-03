@@ -123,8 +123,9 @@ IN_LOG_PACKS = {"forever_extras"}
 
 
 # 12-60 route packs: tools/verify.py checks their quest order along each route
-# choice (and against the starter routes), as for the campaign.
-ROUTE_PACKS = {"group_duo"}
+# choice (and against the starter routes), as for the campaign. (None since the
+# group routes moved into the campaign in 3.1.)
+ROUTE_PACKS = set()
 
 
 def in_log_guide(g):
