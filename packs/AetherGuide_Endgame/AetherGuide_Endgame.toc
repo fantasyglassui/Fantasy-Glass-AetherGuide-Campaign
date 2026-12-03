@@ -12,5 +12,4 @@
 
 Alliance_Endgame.lua
 Horde_Endgame.lua
-RewardCandidates.lua
 Pack.lua
