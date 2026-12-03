@@ -31,7 +31,22 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 
-VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
+# Every step type the 2.0 engine knows (Core.lua ValidateAllGuides): the 1.x ones,
+# the endgame ones (EndgameProgress.lua) and the profession, item and hand-in ones
+# (AdaptiveProgress.lua).
+VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY",
+         "CHECKLIST", "ACQUIRE", "EQUIP", "REPUTATION", "ATTUNE", "INSTANCE", "BOSS", "ENCHANT",
+         "LEARN_PROFESSION", "TRAIN_RANK", "SKILL_TARGET", "GATHER_LOOP", "GATHER", "CRAFT", "LEARN_RECIPE",
+         "EVENT_WAIT", "HANDIN"}
+# Steps that may have no map position (RouteCodec.lua ValidateWaypoint): they finish
+# from your skill, bags or a hand-in, not from where you stand.
+NO_POSITION = {"LEARN_PROFESSION", "TRAIN_RANK", "SKILL_TARGET", "GATHER_LOOP", "GATHER", "CRAFT", "LEARN_RECIPE",
+               "EVENT_WAIT", "HANDIN"}
+
+
+def no_position(s):
+    return s.get("action") in NO_POSITION and s.get("zoneMapId") is None and s.get("x") is None \
+        and s.get("y") is None and not s.get("gameWaypoint")
 PROFESSIONS = {"Mining", "Herbalism", "Skinning", "First Aid", "Cooking", "Fishing", "Alchemy", "Blacksmithing",
                "Enchanting", "Engineering", "Leatherworking", "Tailoring"}
 SKILL_IDS = {186: "Mining", 182: "Herbalism", 393: "Skinning", 129: "First Aid", 185: "Cooking", 356: "Fishing"}
@@ -86,7 +101,7 @@ def in_log_guide(g):
 def waypoint_only(g, s):
     """Steps the game's own quest marker guides (gameWaypoint) may have no map or
     coordinates: objectives and turn-ins, and anything inside a dungeon in a walkthrough."""
-    return bool(s.get("gameWaypoint")) and (s.get("action") in ("COMPLETE", "TURNIN")
+    return bool(s.get("gameWaypoint")) and (s.get("action") in ("COMPLETE", "TURNIN", "CRAFT", "HANDIN")
                                             or g.get("kind") == "walkthrough")
 
 
@@ -146,11 +161,11 @@ def check_structure(folder, guides, packs, seen_ids, problems):
             a = s.get("action")
             if a not in VALID:
                 problems.append(f"{where}: bad action {a}")
-            if not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0:
+            if (not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0) and not no_position(s):
                 if not waypoint_only(g, s):
                     problems.append(f"{where}: missing map ID")
             for c in ("x", "y"):
-                if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
+                if (not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100) and not no_position(s):
                     if not waypoint_only(g, s):
                         problems.append(f"{where}: {c} out of range: {s.get(c)}")
             if a == "BUY" and not s.get("itemId"):

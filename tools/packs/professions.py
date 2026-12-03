@@ -47,7 +47,8 @@ def crafting_starters():
     out = []
     for prof in CRAFTS:
         g = dict(id=f"professions_crafting_{prof.lower()}", title=f"{prof}: live recipe planner", category=CAT_CRAFT,
-                 faction="Both", minLevel=1, maxLevel=60, pack=PACK_ID, kind="profession", autoSelect=False)
+                 faction="Both", minLevel=1, maxLevel=60, pack=PACK_ID, kind="profession", autoSelect=False,
+                 protected=True)
         steps = [dict(action="LEARN_PROFESSION", skillName=prof,
                       note=f"Learn {prof} from a trainer. Use /ag world service trainer {prof} to inspect local "
                            f"reference candidates."),

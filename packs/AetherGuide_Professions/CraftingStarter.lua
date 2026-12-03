@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Alchemy", note = "Learn Alchemy from a trainer. Use /ag world service trainer Alchemy to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Alchemy", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
@@ -27,6 +28,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Blacksmithing", note = "Learn Blacksmithing from a trainer. Use /ag world service trainer Blacksmithing to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Blacksmithing", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
@@ -43,6 +45,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Enchanting", note = "Learn Enchanting from a trainer. Use /ag world service trainer Enchanting to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Enchanting", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
@@ -59,6 +62,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Engineering", note = "Learn Engineering from a trainer. Use /ag world service trainer Engineering to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Engineering", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
@@ -75,6 +79,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Leatherworking", note = "Learn Leatherworking from a trainer. Use /ag world service trainer Leatherworking to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Leatherworking", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
@@ -91,6 +96,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     kind = "profession",
     autoSelect = false,
+    protected = true,
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Tailoring", note = "Learn Tailoring from a trainer. Use /ag world service trainer Tailoring to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Tailoring", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
