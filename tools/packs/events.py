@@ -58,12 +58,40 @@ def routed(db, faction, aw, quest_ids, gid, title, intro, report, lo=1):
     if not targets:
         report.append(f"{faction} {title}: no quests we can place")
         return None
-    order = r.closure(targets)
-    steps = r.route(order)
+    # Quests the route can't take to their hand-in (flames inside dungeons, items
+    # looted in enemy cities) come out, with whatever needs them, and the rest is
+    # planned again: one unreachable objective shouldn't sink the whole event.
+    dropped = set()
+    for _ in range(20):
+        r = pl.Router(db, faction, att_world=aw)
+        order = r.closure([q for q in targets if q not in dropped])
+        steps = r.route(order)
+        handed = {st.get("questId") for st in steps if st["action"] == "TURNIN"}
+        open_ = {q for q in order if q not in handed}
+        if not open_:
+            break
+        # The route stops at the first objective it can't reach: drop that quest and
+        # try again; only when there's no such quest drop everything left open.
+        last = steps[-1] if steps else {}
+        stuck = {last.get("questId")} & open_ if last.get("action") != "TURNIN" else set()
+        dropped |= stuck or open_
+    steps = [st for st in steps if st.get("questId") is None or st["questId"] in handed]
+    for st in steps:
+        # Midsummer's stolen flames come from the bonfire in an enemy capital, not from monsters.
+        q = db.quest(st.get("questId") or 0) or {}
+        if st["action"] == "ACCEPT" and st.get("item") and q.get("name", "").startswith("Stealing "):
+            flame = pl.item_name(db, None, st["item"])
+            st["note"] = (f"Click the bonfire in the enemy capital to take {flame}, then right-click it to start "
+                          f"{q['name']}. City guards will attack you.")
+            st["optional"] = True
+            st["warn"] = "Enemy capital: city guards will attack you."
     turnins = sum(1 for st in steps if st["action"] == "TURNIN")
-    report.append(f"{faction} {title}: {len(order)} quests, {turnins} turn-ins, {len(steps)} steps; left out {len(r.skipped)}")
-    # Only events the data covers well: most quests planned through to their turn-in.
-    if not steps or turnins < max(2, 0.6 * len(order)):
+    report.append(f"{faction} {title}: {len(order)} quests, {turnins} turn-ins, {len(steps)} steps; "
+                  f"left out {len(r.skipped) + len(dropped)}")
+    # Only events the data covers well: a few quests planned through to their turn-in,
+    # or every quest of a small event.
+    whole = len(targets) <= 2 and turnins == len(targets)
+    if not steps or (turnins < 3 and not whole):
         report.append(f"  {title} left out: too few of its quests can be planned to the end yet")
         return None
     pl.add_requirements(db, faction, steps)
