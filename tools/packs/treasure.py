@@ -46,7 +46,7 @@ def entries(body, kind):
         while depth and i < len(body):
             depth += {"{": 1, "}": -1}.get(body[i], 0)
             i += 1
-        out.append((int(m.group(1)), m.group(2).strip(), body[m.end():i - 1]))
+        out.append((int(m.group(1)), C.att_name(m.group(2).strip()), body[m.end():i - 1]))
     return out
 
 
@@ -111,7 +111,7 @@ def build(db, att, att_root):
                         lvl = f", level {s[4]}" if s[4] else ""
                         more = f" It has {s[5]} spawn points around {zname}; this is one." if s[5] > 1 else ""
                         note = f"Rare: {s[2]}{lvl}" + (f", drops {what}" if what else "") + "." + more
-                        if s[6]:
+                        if s[6] and not s[6].startswith("This item"):
                             note += " " + s[6].replace('\\"', '"')
                     if i == 0:
                         note = f"{zname}: {len(order)} stops. " + note
