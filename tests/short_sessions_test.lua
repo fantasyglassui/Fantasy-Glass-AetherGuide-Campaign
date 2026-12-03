@@ -107,4 +107,26 @@ test("finishing the stop step points at the inn once", function()
     eq(#said, 1, "said once")
 end)
 
+test("an old Short sessions pack is turned off, with one tracker line left", function()
+    -- The 3.0 pack loading after the campaign: its own line and command.
+    Engine:RegisterNoteLine("shortSession", function() return "old pack line" end, 95)
+    Engine.ShortSessions = {}
+    Engine.slashCommands.short = { fn = function() end }
+    local disabled
+    C_AddOns = { IsAddOnLoaded = function(n) return n == "AetherGuide_ShortSessions" end,
+                 DisableAddOn = function(n) disabled = n end }
+    local said = {}
+    local real = print; print = function(s) said[#said + 1] = s end
+    eq(SS:RetireOldPack(), true, "found it")
+    print = real
+    eq(disabled, "AetherGuide_ShortSessions", "turned off for next login")
+    eq(#said, 1, "told once")
+    local n = 0
+    for _, p in ipairs(Engine.noteProviders) do if p.id == "shortSession" then n = n + 1; eq(p.fn, SS.noteFn, "ours") end end
+    eq(n, 1, "one tracker line")
+    eq(Engine.ShortSessions, SS, "ours again")
+    eq(Engine.slashCommands.short, SS.slash, "our /ag short")
+    C_AddOns = nil
+end)
+
 H.done()
