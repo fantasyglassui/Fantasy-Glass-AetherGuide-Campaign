@@ -1,0 +1,2889 @@
+{
+ "by_name": {
+  "An Earnest Proposition": {
+   "accept": "This is the dungeon set upgrade (your class's level 60 dungeon set to its improved version). It needs the whole dungeon set from Stratholme, Scholomance and Blackrock Spire, a few gold and samples from monsters. The set pieces aren't used up until the last step.",
+   "do": "Dungeon: the bracers of your dungeon set drop from monsters in Stratholme and Upper Blackrock Spire. Bring them along.",
+   "do:Silithus Venom Sample": "Kill Stonelash scorpids in Silithus (level 54-58) for 15 Silithus Venom Samples.",
+   "do:Winterspring Blood Sample": "Kill frostsabers in Winterspring (level 55-60) for 15 Winterspring Blood Samples."
+  },
+  "Anthion's Parting Words": {
+   "do": "Dungeon: bring the boots, legs and shoulders of your dungeon set. They drop from bosses in Stratholme, Scholomance and Blackrock Spire; your quest log says which."
+  },
+  "Just Compensation": {
+   "do": "Dungeon: the belt and gloves of your dungeon set drop in Blackrock Spire and Stratholme. Bring both."
+  },
+  "Saving the Best for Last": {
+   "do": "Dungeon: the helm of your dungeon set drops from Darkmaster Gandling in Scholomance and the chest from General Drakkisath in Upper Blackrock Spire (a 10-player dungeon)."
+  }
+ },
+ "by_quest": {
+  "1442": {
+   "do": "Kill Blackfathom naga (elite, level 20-24) at Zoram Strand on the Ashenvale coast, or inside Blackfathom Deeps, until one drops a Corrupted Kor Gem. Then Thundris Windweaver in Auberdine cleans it."
+  },
+  "1470": {
+   "accept": "This is the quest for your Imp, your first demon.",
+   "at": {
+    "map": 1420,
+    "npc": "Rattlecage Skeleton",
+    "x": 32.9,
+    "y": 61.6
+   },
+   "do": "Kill Rattlecage Skeletons (level 2-3) around the abandoned smithy near Deathknell for 3 Rattlecage Skulls."
+  },
+  "1471": {
+   "do": "Use the Runes of Summoning at the summoning circle in the Undercity (ask Carendin Halgar). A Summoned Voidwalker (level 10) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. The voidwalker hits hard for its level: Fear it if you need a breather.",
+   "turnin": "You learn Summon Voidwalker."
+  },
+  "1472": {
+   "accept": "This starts the quests for your Succubus at level 20."
+  },
+  "1473": {
+   "at": {
+    "map": 1420,
+    "object": "Perrine's Chest",
+    "x": 51.1,
+    "y": 67.6
+   },
+   "do": "Egalin's Grimoire is in Perrine's Chest at the Scarlet Crusade camp south of Brill. The Scarlet Crusaders there are level 10-12: pull them one at a time."
+  },
+  "1474": {
+   "do": "Use the Pure Hearts at the summoning circle in the Undercity (ask Carendin Halgar). A Summoned Succubus (level 20) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. Let your voidwalker hold her.",
+   "turnin": "You learn Summon Succubus."
+  },
+  "1476": {
+   "at": {
+    "map": 1421,
+    "npc": "Dalin Forgewright",
+    "x": 47.6,
+    "y": 85.7
+   },
+   "do": "Kill Dalin Forgewright (level 20) on the road in the south of Silverpine Forest and Comar Villard (level 22) in the north of the Wetlands, for their hearts."
+  },
+  "1478": {
+   "accept": "This starts the quests for your Voidwalker at level 10."
+  },
+  "1485": {
+   "accept": "This is the quest for your Imp, your first demon.",
+   "at": {
+    "map": 1411,
+    "npc": "Vile Familiar",
+    "x": 44.2,
+    "y": 55.3
+   },
+   "do": "Kill Vile Familiars (level 3-4, little fire imps) in the cave north-east of the Valley of Trials for 6 Vile Familiar Heads."
+  },
+  "1498": {
+   "at": {
+    "map": 1411,
+    "npc": "Thunder Lizard",
+    "x": 39.1,
+    "y": 29.3
+   },
+   "do": "Kill Thunder Lizards and Lightning Hides (level 9-11) in the north-west of Durotar, near the Barrens border, for 5 Singed Scales."
+  },
+  "1499": {
+   "turnin": "You can now summon your Imp: Summon Imp is in your spellbook."
+  },
+  "1501": {
+   "at": {
+    "map": 1411,
+    "object": "Burning Blade Stash",
+    "x": 51.6,
+    "y": 9.8
+   },
+   "do": "The Tablet of Verga is in the Burning Blade Stash in the Burning Blade's lair at Skull Rock, in the north of Durotar. Cultists (level 10-12) guard it: go in at full health."
+  },
+  "1503": {
+   "at": {
+    "map": 1413,
+    "object": "Stolen Iron Chest",
+    "x": 55.0,
+    "y": 26.6
+   },
+   "do": "The Forged Steel Bars are in the Stolen Iron Chest at the Razormane camp north-east of the Crossroads. Quilboar (level 10-14) guard it; pull them one at a time."
+  },
+  "1504": {
+   "do": "Use the Glyphs of Summoning at the summoning circle in Neeru's tent in the Cleft of Shadow, Orgrimmar. A Summoned Voidwalker (level 10) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. The voidwalker hits hard for its level: Fear it if you need a breather.",
+   "turnin": "You learn Summon Voidwalker."
+  },
+  "1505": {
+   "accept": "This starts the level 10 warrior quests. They teach you Defensive Stance and Taunt, and give a weapon or armor reward."
+  },
+  "1506": {
+   "accept": "This starts the quests for your Voidwalker at level 10."
+  },
+  "1507": {
+   "accept": "This starts the quests for your Succubus at level 20."
+  },
+  "1510": {
+   "turnin": "Ken'zigla is at Malaka'jin, the troll camp in the south of the Stonetalon Mountains."
+  },
+  "1513": {
+   "do": "Use the Dogran's Pendant at the summoning circle in Neeru's tent in the Cleft of Shadow, Orgrimmar. A Summoned Succubus (level 20) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. Let your voidwalker hold her.",
+   "turnin": "You learn Summon Succubus."
+  },
+  "1515": {
+   "turnin": "Grunt Dogran is held in the quilboar camp north of Camp Taurajo in the Barrens: get to him, give him the draught and talk to him."
+  },
+  "1516": {
+   "accept": "This starts Call of Earth, the quests for your Earth totem (Stoneskin Totem) at level 4.",
+   "at": {
+    "map": 1411,
+    "npc": "Felstalker",
+    "x": 44.3,
+    "y": 54.2
+   },
+   "do": "Kill Felstalkers (level 3-4, red demon dogs) in the Burning Blade cave north of the Valley of Trials for 2 Felstalker Hooves."
+  },
+  "1517": {
+   "turnin": "Take the hidden path that starts at about 44, 76 up to the Spirit Rock in the south of the Valley of Trials. Drink the Earth Sapta (from your bags) by the rock: an Earth Elemental appears. Talk to it."
+  },
+  "1518": {
+   "turnin": "You get your Earth Totem, and can learn Stoneskin Totem."
+  },
+  "1519": {
+   "accept": "This starts Call of Earth, the quests for your Earth totem (Stoneskin Totem) at level 4.",
+   "at": {
+    "map": 1412,
+    "npc": "Bristleback Shaman",
+    "x": 60.1,
+    "y": 76.8
+   },
+   "do": "Kill Bristleback quilboar in Brambleblade Ravine, south-east of Camp Narache, for 2 Ritual Salves."
+  },
+  "1520": {
+   "turnin": "Go to Kodo Rock, at about 52, 80 south-east of Camp Narache. Drink the Earth Sapta (from your bags) by the Spirit Rock there: an Earth Elemental appears. Talk to it."
+  },
+  "1521": {
+   "turnin": "You get your Earth Totem, and can learn Stoneskin Totem."
+  },
+  "1522": {
+   "accept": "This starts Call of Fire, the quests for your Fire totem at level 10. Kranal Fiss is in the north of the Barrens, by the road north of the Crossroads."
+  },
+  "1523": {
+   "accept": "This starts Call of Fire, the quests for your Fire totem at level 10. Kranal Fiss is in the north of the Barrens, by the road north of the Crossroads."
+  },
+  "1524": {
+   "turnin": "Telf Joolam is up a hidden path in the south-west of Durotar; the path starts at about 36, 56."
+  },
+  "1525": {
+   "at": {
+    "map": 1411,
+    "npc": "Burning Blade Cultist",
+    "x": 52.7,
+    "y": 25.4
+   },
+   "at:Fire Tar": {
+    "map": 1413,
+    "npc": "Razormane Water Seeker",
+    "x": 54.4,
+    "y": 25.9
+   },
+   "do": "Kill Burning Blade Cultists (level 10-11) north of Razor Hill for a Reagent Pouch.",
+   "do:Fire Tar": "Kill Razormane Thornweavers in the north of the Barrens (level 10-11) until one drops Fire Tar."
+  },
+  "1526": {
+   "at": {
+    "map": 1411,
+    "npc": "Minor Manifestation of Fire",
+    "x": 38.7,
+    "y": 58.3
+   },
+   "do": "Telf gives you a Fire Sapta: drink it by the Spirit Rock just above him. The Minor Manifestation of Fire (level 12) appears: kill it, loot its Glowing Ember and put it in the brazier at the top."
+  },
+  "1527": {
+   "turnin": "You get your Fire Totem, and can learn Searing Totem."
+  },
+  "1528": {
+   "accept": "This starts Call of Water, the quests for your Water totem at level 20. Islen Waterseer is on the coast in the east of the Barrens, south of Ratchet."
+  },
+  "1529": {
+   "accept": "This starts Call of Water, the quests for your Water totem at level 20. Islen Waterseer is on the coast in the east of the Barrens, south of Ratchet."
+  },
+  "1530": {
+   "turnin": "Brine lives in a hut in the south of the Barrens, west of the road."
+  },
+  "1531": {
+   "accept": "Call of Air is short: it gives you your Air totem and unlocks The Tempest's Weapons, a level 30 weapon chain that's hard at 30 (its zones are around 35-40). Prate Cloudseer is in Thousand Needles."
+  },
+  "1532": {
+   "accept": "Call of Air is short: it gives you your Air totem and unlocks The Tempest's Weapons, a level 30 weapon chain that's hard at 30 (its zones are around 35-40). Prate Cloudseer is in Thousand Needles."
+  },
+  "1534": {
+   "at": {
+    "map": 1440,
+    "object": "Ruins of Stardust Fountain",
+    "x": 33.5,
+    "y": 67.5
+   },
+   "do": "Fill the Empty Blue Waterskin at the fountain in the Ruins of Stardust, in the south-west of Ashenvale."
+  },
+  "1535": {
+   "do": "Fill the Empty Brown Waterskin at the watering hole just below Brine's hut."
+  },
+  "1536": {
+   "at": {
+    "map": 1424,
+    "x": 62.0,
+    "y": 20.0
+   },
+   "do": "Fill the Empty Red Waterskin at the well in the middle of Tarren Mill, in the north of Hillsbrad Foothills."
+  },
+  "1598": {
+   "accept": "This is the quest for your Imp, your first demon.",
+   "at": {
+    "map": 1429,
+    "object": "Stolen Books",
+    "x": 56.7,
+    "y": 44.0
+   },
+   "do": "The Stolen Books are in a Defias tent in the vineyards east of Northshire Abbey. Defias guard it: pull them one at a time, take the books and go back."
+  },
+  "1599": {
+   "accept": "This is the quest for your Imp, your first demon.",
+   "at": {
+    "map": 1426,
+    "npc": "Frostmane Novice",
+    "x": 30.5,
+    "y": 79.5
+   },
+   "do": "Kill Frostmane Novices (level 3-4) in the troll cave south-west of Anvilmar for 3 Feather Charms."
+  },
+  "1638": {
+   "accept": "This starts the level 10 warrior quests. They teach you Defensive Stance and Taunt, and give a weapon or armor reward."
+  },
+  "1640": {
+   "do": "Bartleby (level 10) fights you when you talk to him. Beat him until he gives up (he won't die), then talk to him again. Go in at full health."
+  },
+  "1641": {
+   "accept": "This starts the Tome of Divinity quests at level 12, which teach you Redemption (bringing other players back to life)."
+  },
+  "1643": {
+   "do": "Stephanie Turner walks around the Trade District of Stormwind: look along the canal and the shops until you find her."
+  },
+  "1644": {
+   "do": "Bring 10 Linen Cloth: it drops from humanoids, or buy it at the Auction House. The Turners give it to the poor."
+  },
+  "1645": {
+   "accept": "This starts the Tome of Divinity quests at level 12, which teach you Redemption (bringing other players back to life)."
+  },
+  "1647": {
+   "do": "John Turner walks the outer ring of Ironforge: keep going around the Great Forge's outer road until you meet him."
+  },
+  "1648": {
+   "do": "Bring 10 Linen Cloth: it drops from humanoids, or buy it at the Auction House. The Turners give it to the poor."
+  },
+  "1649": {
+   "accept": "This starts the Tome of Valor at 20: defend Daphne Stilwell in Westfall, then the Test of Righteousness for Verigan's Fist, a two-handed mace."
+  },
+  "1650": {
+   "do": "Daphne Stilwell lives in a house in the far south of Westfall, by the coast."
+  },
+  "1651": {
+   "at": {
+    "map": 1436,
+    "npc": "Daphne Stilwell",
+    "x": 41.7,
+    "y": 89.2
+   },
+   "do": "Talk to Daphne to start. Three waves of Defias attack her house (level 18-20): stay close to her and keep her alive; heal her if she drops low. Don't release your spirit if you die. When they're all dead, talk to her again."
+  },
+  "1654": {
+   "accept": "Read Jordan's Weapon Notes for the list. You need: Whitestone Oak Lumber from the Deadmines, Jordan's Smithing Hammer from Shadowfang Keep, Bailor's ore from Loch Modan and a Kor Gem from Blackfathom Deeps' naga.",
+   "do": "Bring everything back to Jordan Stilwell, outside the gates of Ironforge.",
+   "do:Jordan's Smithing Hammer": "Dungeon: Jordan's Smithing Hammer lies inside Shadowfang Keep (Silverpine Forest). You need a group.",
+   "do:Whitestone Oak Lumber": "Dungeon: Whitestone Oak Lumber drops from the Goblin Woodcarvers in the Deadmines (Westfall). You need a group."
+  },
+  "1655": {
+   "at": {
+    "map": 1432,
+    "object": "Bailor's Ore",
+    "x": 71.6,
+    "y": 21.6
+   },
+   "do": "Bailor's ore cart was lost near the Mo'grosh ogres in the north-east of Loch Modan: look for Bailor's Ore on the ground there. The ogres are elite (level 18-20): sneak in and grab it."
+  },
+  "1665": {
+   "turnin": "Pick your reward."
+  },
+  "1667": {
+   "at": {
+    "map": 1429,
+    "object": "Dead-tooth's Strongbox",
+    "x": 89.3,
+    "y": 78.9
+   },
+   "do": "Dead-tooth Jack's camp is in the far south-east of Elwynn Forest, by the river. Gnolls (level 9-11) guard it. Open Dead-tooth's Strongbox for Marshal Haggard's Badge."
+  },
+  "1678": {
+   "at": {
+    "map": 1426,
+    "npc": "Vejrek",
+    "x": 27.8,
+    "y": 58.0
+   },
+   "do": "Vejrek (level 11) is at a troll camp in the west of Dun Morogh. Frostmane trolls are around him: pull them first, then kill Vejrek for his head."
+  },
+  "1679": {
+   "accept": "This starts the level 10 warrior quests. They teach you Defensive Stance and Taunt, and give a weapon or armor reward."
+  },
+  "1681": {
+   "at": {
+    "map": 1426,
+    "object": "Ironband's Strongbox",
+    "x": 78.0,
+    "y": 62.2
+   },
+   "do": "Ironband's Compound is in the east of Dun Morogh, near the Loch Modan gate. Dark Iron dwarves (level 9-11) guard it. Open Ironband's Strongbox for the Umbral Ore."
+  },
+  "1682": {
+   "turnin": "Pick your reward."
+  },
+  "1683": {
+   "at": {
+    "map": 1438,
+    "npc": "Vorlus Vilehoof",
+    "x": 47.2,
+    "y": 63.6
+   },
+   "do": "Vorlus Vilehoof (level 10) is with the Gnarlpine furbolgs in the south-west of Teldrassil. Kill him for his horn."
+  },
+  "1684": {
+   "accept": "This starts the level 10 warrior quests. They teach you Defensive Stance and Taunt, and give a weapon or armor reward."
+  },
+  "1685": {
+   "accept": "This starts the quests for your Voidwalker at level 10."
+  },
+  "1686": {
+   "at": {
+    "map": 1439,
+    "npc": "Shade of Elura",
+    "x": 31.6,
+    "y": 44.9
+   },
+   "at:Elunite Ore": {
+    "map": 1439,
+    "object": "Crate of Elunite",
+    "x": 32.2,
+    "y": 44.4
+   },
+   "do": "The Shade of Elura (level 11) is at the same shipwreck, under water. Kill her for Elura's Medallion; watch your breath.",
+   "do:Elunite Ore": "The Crates of Elunite are under water, at the shipwreck just west of Auberdine in Darkshore. Swim down and open them for 8 loads of Elunite Ore; come up for air when your breath bar runs low."
+  },
+  "1688": {
+   "accept": "This starts the quests for your Voidwalker at level 10.",
+   "at": {
+    "map": 1429,
+    "npc": "Surena Caledon",
+    "x": 71.0,
+    "y": 80.8
+   },
+   "do": "Surena Caledon (level 9) is at the Brackwell Pumpkin Patch in the south-east of Elwynn Forest, with Defias around her. Kill her for her choker."
+  },
+  "1689": {
+   "do": "Use the Bloodstone Choker at the summoning circle in the crypt below the Slaughtered Lamb, Stormwind. A Summoned Voidwalker (level 10) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. The voidwalker hits hard for its level: Fear it if you need a breather.",
+   "turnin": "You learn Summon Voidwalker."
+  },
+  "1693": {
+   "turnin": "Pick your reward."
+  },
+  "1698": {
+   "accept": "This starts the level 20 warrior quests for a set of armor (a helm, gauntlets, legs or a chest)."
+  },
+  "1699": {
+   "at": {
+    "map": 1433,
+    "x": 14.1,
+    "y": 24.7
+   },
+   "do": "Talk to Yorus to start the timer. Run into the Rethban Caverns in the north-west of the Redridge Mountains, reach the first fork inside and get back to Yorus before time runs out. Don't stop to fight; don't release your spirit if you die."
+  },
+  "1700": {
+   "accept": "This picks the armor piece you'll make: Grimand Elmore (Stormwind), Mathiel (Darnassus) or Klockmort Spannerspan (Ironforge) each make a different one."
+  },
+  "1701": {
+   "accept": "Read Furen's Instructions for the list.",
+   "at:Charred Horn": {
+    "map": 1442,
+    "npc": "Young Chimaera",
+    "x": 29.0,
+    "y": 65.5
+   },
+   "at:Galvanized Horn": {
+    "map": 1442,
+    "npc": "Chimaera Matriarch",
+    "x": 33.6,
+    "y": 74.7
+   },
+   "at:Scorched Spider Fang": {
+    "map": 1437,
+    "npc": "Leech Stalker",
+    "x": 52.4,
+    "y": 62.8
+   },
+   "do": "Dungeon: the Vial of Phlogiston drops from Roogug in Razorfen Kraul (the Barrens). You need a group.",
+   "do:Charred Horn": "Kill young chimaeras (level 23-27) in the south of the Stonetalon Mountains for a Charred Horn.",
+   "do:Galvanized Horn": "Kill the Chimaera Matriarch (level 28) in the south of the Stonetalon Mountains for the Galvanized Horn.",
+   "do:Scorched Spider Fang": "Kill Leech Stalkers and Cave Stalkers (spiders, level 21-22) in the south of the Wetlands for a Scorched Spider Fang."
+  },
+  "1702": {
+   "turnin": "Furen Longbeard is in the Dwarven District of Stormwind."
+  },
+  "1703": {
+   "accept": "This picks the armor piece you'll make: Grimand Elmore (Stormwind), Mathiel (Darnassus) or Klockmort Spannerspan (Ironforge) each make a different one."
+  },
+  "1704": {
+   "accept": "This picks the armor piece you'll make: Grimand Elmore (Stormwind), Mathiel (Darnassus) or Klockmort Spannerspan (Ironforge) each make a different one."
+  },
+  "1705": {
+   "at": {
+    "map": 1431,
+    "npc": "Nightbane Dark Runner",
+    "x": 64.8,
+    "y": 66.0
+   },
+   "do": "Kill Nightbane worgen in the east of Duskwood (level 27-30) for 20 vials of Burning Blood, and Gutspill (level 32), who wanders the south-east of Duskwood, for the Burning Rock."
+  },
+  "1706": {
+   "turnin": "You get your armor piece."
+  },
+  "1708": {
+   "at": {
+    "map": 1437,
+    "object": "Iron Coral",
+    "x": 9.3,
+    "y": 68.3
+   },
+   "do": "Pick 20 loads of Searing Coral from the Iron Coral on the sea floor off the west coast of the Wetlands. Watch your breath."
+  },
+  "1709": {
+   "turnin": "You get your armor piece."
+  },
+  "1710": {
+   "at": {
+    "map": 1441,
+    "object": "Sunscorched Shell",
+    "x": 11.8,
+    "y": 37.1
+   },
+   "do": "Pick up 20 Sunscorched Shells along the western edge of Thousand Needles (the arrow shows them)."
+  },
+  "1711": {
+   "turnin": "You get your armor piece."
+  },
+  "1712": {
+   "accept": "Read Bath'rah's Parchment for the list.",
+   "at": {
+    "map": 1417,
+    "npc": "Thundering Exile",
+    "x": 52.0,
+    "y": 50.4
+   },
+   "at:Bloodscalp Tusk": {
+    "map": 1434,
+    "npc": "Bloodscalp Warrior",
+    "x": 34.0,
+    "y": 16.8
+   },
+   "do": "Essence of the Exile drops from the elemental exiles in the Arathi Highlands (level 38-39).",
+   "do:Bloodscalp Tusk": "Kill Bloodscalp trolls in the north-west of Stranglethorn Vale (level 33-35) for Bloodscalp Tusks.",
+   "do:Liferoot": "Liferoot is a herb (Herbalism) and drops from Nightbane worgen and Bloodscalp trolls; it sells at the Auction House."
+  },
+  "1713": {
+   "do": "Bath'rah summons the Cyclonian, an elite level 40 air elemental, when you hand him the parchment. It's very hard alone at 30: bring a group, kill it and take the Whirlwind Heart."
+  },
+  "1715": {
+   "accept": "This starts the quests for your Voidwalker at level 10."
+  },
+  "1716": {
+   "accept": "This starts the quests for your Succubus at level 20."
+  },
+  "1717": {
+   "accept": "This starts the quests for your Succubus at level 20."
+  },
+  "1718": {
+   "accept": "This starts the Whirlwind weapon quests at 30: The Affray on Fray Island, then the Cyclonian (an elite level 40 elemental) for a choice of Whirlwind Axe, Sword or Warhammer."
+  },
+  "1719": {
+   "at": {
+    "map": 1413,
+    "npc": "Klannoc Macleod",
+    "x": 68.6,
+    "y": 49.2
+   },
+   "do": "Fray Island is off the east coast of the Barrens, south of Ratchet. Step on the grate in the middle to start: challengers come one after another, then Big Will (level 33). Beat them all, then talk to Klannoc Macleod."
+  },
+  "1738": {
+   "at": {
+    "map": 1440,
+    "object": "Heartswood",
+    "x": 31.5,
+    "y": 31.5
+   },
+   "do": "The Heartswood is a tree in the ruins of Ordil'Aran in the north-west of Ashenvale. Dark Strand cultists (level 19-21) are around it."
+  },
+  "1739": {
+   "do": "Use the Heartswood Core at the summoning circle in the crypt below the Slaughtered Lamb, Stormwind. A Summoned Succubus (level 20) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. Let your voidwalker hold her.",
+   "turnin": "You learn Summon Succubus."
+  },
+  "1740": {
+   "do": "Dungeon: the three Soran'ruk Fragments drop from Twilight Acolytes in Blackfathom Deeps, and the Large Soran'ruk Fragment from Shadowfang Darksouls in Shadowfang Keep. You need a group for both. Doan Karhan is near Camp Taurajo in the Barrens.",
+   "turnin": "Pick the Orb of Soran'ruk or the Staff of Soran'ruk."
+  },
+  "1779": {
+   "accept": "You get the Symbol of Life, which you use to bring someone back to life later in the chain."
+  },
+  "1781": {
+   "accept": "You get the Symbol of Life, which you use to bring someone back to life later in the chain."
+  },
+  "1782": {
+   "turnin": "You get your armor piece."
+  },
+  "1783": {
+   "at": {
+    "map": 1426,
+    "npc": "Narm Faulk",
+    "x": 78.3,
+    "y": 58.1
+   },
+   "do": "Narm Faulk lies dead in the east of Dun Morogh, near Helm's Bed Lake (the arrow shows where). Target him and use the Symbol of Life on him, then talk to him."
+  },
+  "1784": {
+   "at": {
+    "map": 1426,
+    "npc": "Dark Iron Spy",
+    "x": 77.4,
+    "y": 61.3
+   },
+   "do": "Kill Dark Iron Spies (level 9-10) around Helm's Bed Lake in the east of Dun Morogh until one drops the Dark Iron Script."
+  },
+  "1785": {
+   "turnin": "You learn Redemption."
+  },
+  "1786": {
+   "at": {
+    "map": 1429,
+    "npc": "Henze Faulk",
+    "x": 72.6,
+    "y": 51.4
+   },
+   "do": "Henze Faulk lies dead in the east of Elwynn Forest (the arrow shows where). Target him and use the Symbol of Life on him, then talk to him."
+  },
+  "1787": {
+   "at": {
+    "map": 1429,
+    "npc": "Defias Rogue Wizard",
+    "x": 71.7,
+    "y": 52.0
+   },
+   "do": "Kill Defias Rogue Wizards (level 9-10) around the farms in the east of Elwynn until one drops the Defias Script."
+  },
+  "1788": {
+   "turnin": "You learn Redemption."
+  },
+  "1791": {
+   "turnin": "Bath'rah the Windwatcher is on a hill in the south-east of the Alterac Mountains, above Hillsbrad."
+  },
+  "1792": {
+   "turnin": "Pick your Whirlwind weapon."
+  },
+  "1793": {
+   "accept": "This starts the Tome of Valor at 20: defend Daphne Stilwell in Westfall, then the Test of Righteousness for Verigan's Fist, a two-handed mace."
+  },
+  "1794": {
+   "accept": "This starts the Tome of Valor at 20: defend Daphne Stilwell in Westfall, then the Test of Righteousness for Verigan's Fist, a two-handed mace."
+  },
+  "1795": {
+   "do": "Use the Tome of the Cabal at the summoning circle Strahad Farsan shows you, in Ratchet. A Summoned Felhunter (level 30) appears and attacks: beat it until it gives up, then talk to your trainer. Start at full health and mana, put your dots on it and let your current demon tank. It eats your spells, so let your voidwalker hold it and use your wand.",
+   "turnin": "You learn Summon Felhunter and get the Box of Souls, a 16-slot soul shard bag."
+  },
+  "1796": {
+   "do": "Robes of Arcana are made by tailors: buy a set at the Auction House or ask a tailor."
+  },
+  "1798": {
+   "accept": "This starts the quests for your Felhunter at level 30. Strahad Farsan is in Ratchet."
+  },
+  "1799": {
+   "at": {
+    "map": 1443,
+    "npc": "Burning Blade Summoner",
+    "x": 79.5,
+    "y": 81.3
+   },
+   "do": "Talk to Menara's acolytes in the tower and pick one path. Then kill Burning Blade Summoners (level 38-39) at Mannoroc Coven in the south of Desolace until one drops an Infernal Orb, and take it to Tabetha in Dustwallow Marsh."
+  },
+  "1802": {
+   "at": {
+    "map": 1424,
+    "object": "Tome of the Cabal",
+    "x": 27.8,
+    "y": 72.8
+   },
+   "do": "The Moldy Tome is on the coast west of Southshore in Hillsbrad Foothills; the Tattered Manuscript is in a Damaged Chest in the centaur lands of Thousand Needles. Hand both in before you go for the Rods of Channeling."
+  },
+  "1803": {
+   "at": {
+    "map": 1424,
+    "object": "Tome of the Cabal",
+    "x": 27.8,
+    "y": 72.8
+   },
+   "do": "The Moldy Tome is on the coast west of Southshore in Hillsbrad Foothills; the Tattered Manuscript is in a Damaged Chest in the centaur lands of Thousand Needles. Hand both in before you go for the Rods of Channeling."
+  },
+  "1804": {
+   "at": {
+    "map": 1437,
+    "npc": "Dragonmaw Shadowwarder",
+    "x": 53.1,
+    "y": 53.2
+   },
+   "do": "Kill Dragonmaw Shadowwarders and Bonewarders (orc casters, level 27-29) in the middle of the Wetlands for 3 Rods of Channeling."
+  },
+  "1805": {
+   "at": {
+    "map": 1437,
+    "npc": "Dragonmaw Shadowwarder",
+    "x": 53.1,
+    "y": 53.2
+   },
+   "do": "Kill Dragonmaw Shadowwarders and Bonewarders (orc casters, level 27-29) in the middle of the Wetlands for 3 Rods of Channeling."
+  },
+  "1806": {
+   "do": "Wait next to Jordan while he forges your weapon; it takes a minute.",
+   "turnin": "Pick your weapon: Verigan's Fist is the usual choice."
+  },
+  "1818": {
+   "accept": "This starts the level 10 warrior quests. They teach you Defensive Stance and Taunt, and give a weapon or armor reward."
+  },
+  "1819": {
+   "at": {
+    "map": 1420,
+    "object": "Mausoleum Trigger",
+    "x": 59.2,
+    "y": 48.5
+   },
+   "do": "Ulag the Cleaver (level 11) is shut in the mausoleum in the graveyard just north of Brill. Use the Mausoleum Trigger by the door to open it; Ulag comes out and attacks. Go in at full health."
+  },
+  "1821": {
+   "at": {
+    "map": 1420,
+    "object": "Agamand Weapon Rack",
+    "x": 52.7,
+    "y": 25.9
+   },
+   "do": "The four Agamand family weapons are on weapon racks inside the Agamand Family Crypt, at the north end of Agamand Mills (north-west of Brill). Each rack is in a different room, guarded by undead (level 9-12): pull them one or two at a time."
+  },
+  "1822": {
+   "turnin": "Pick your reward."
+  },
+  "1823": {
+   "accept": "This starts the level 20 warrior quests for a set of armor (a helm, gauntlets, legs or a chest)."
+  },
+  "1824": {
+   "at": {
+    "map": 1413,
+    "npc": "Silithid Creeper",
+    "x": 45.2,
+    "y": 70.2
+   },
+   "do": "Kill silithids at the Field of Giants in the south of the Barrens (level 20-22) for 5 Twitching Antennae. Not every one drops one."
+  },
+  "1825": {
+   "accept": "Thun'grim Firegaze is on the hill east of the Crossroads."
+  },
+  "1838": {
+   "at": {
+    "map": 1442,
+    "npc": "Windshear Digger",
+    "x": 72.7,
+    "y": 60.8
+   },
+   "do": "Smoky Iron Ingots drop from Windshear kobolds in the east of the Stonetalon Mountains; Powdered Azurite from Hillsbrad Miners in Azurelode Mine (Hillsbrad); Iron Bars from mining or the Auction House. Dungeon: the Vial of Phlogiston drops from Roogug in Razorfen Kraul."
+  },
+  "1839": {
+   "accept": "This picks the armor piece you'll make: gauntlets (Ula'elek, Sen'jin Village), a helm (Orm Stonehoof, Thunder Bluff) or legs (Velora Nitely, Undercity)."
+  },
+  "1840": {
+   "accept": "This picks the armor piece you'll make: gauntlets (Ula'elek, Sen'jin Village), a helm (Orm Stonehoof, Thunder Bluff) or legs (Velora Nitely, Undercity)."
+  },
+  "1841": {
+   "accept": "This picks the armor piece you'll make: gauntlets (Ula'elek, Sen'jin Village), a helm (Orm Stonehoof, Thunder Bluff) or legs (Velora Nitely, Undercity)."
+  },
+  "1842": {
+   "at": {
+    "map": 1440,
+    "npc": "Xavian Rogue",
+    "x": 78.4,
+    "y": 45.1
+   },
+   "do": "Kill Xavian satyrs in the east of Ashenvale (level 28-30) for 7 Uncloven Satyr Hooves."
+  },
+  "1843": {
+   "turnin": "You get your armor piece."
+  },
+  "1844": {
+   "at": {
+    "map": 1442,
+    "npc": "Chimaera Matriarch",
+    "x": 33.6,
+    "y": 74.7
+   },
+   "do": "Kill the Chimaera Matriarch (level 28) in the south of the Stonetalon Mountains for the Galvanized Horn."
+  },
+  "1845": {
+   "turnin": "You get your armor piece."
+  },
+  "1846": {
+   "do": "Kill Dragonmaw orcs in the Wetlands (level 25-30) for 8 Sturdy Dragonmaw Shinbones."
+  },
+  "1847": {
+   "turnin": "You get your armor piece."
+  },
+  "1848": {
+   "turnin": "You get your armor piece."
+  },
+  "1858": {
+   "at": {
+    "map": 1454,
+    "npc": "Gamon",
+    "x": 54.0,
+    "y": 68.0
+   },
+   "do": "Pick Pocket Gamon, a tauren at the inn in the Valley of Strength in Orgrimmar, for Tazan's Key (stay in Stealth). Use the key on Tazan's Satchel in your bags, then take the logbook to Therzok in the Cleft of Shadow."
+  },
+  "1860": {
+   "accept": "This starts the level 10 mage quest for a staff or a bag reward."
+  },
+  "1861": {
+   "at": {
+    "map": 1429,
+    "object": "Mirror Lake Waterwall",
+    "x": 28.6,
+    "y": 61.4
+   },
+   "do": "Go to Mirror Lake in the west of Elwynn Forest (by the waterfall on its west side) and use Jennea's Flask at the waterfall to fill it. Then back to Jennea in the Wizard's Sanctum, Stormwind."
+  },
+  "1879": {
+   "accept": "This starts the level 10 mage quest for a staff or a bag reward."
+  },
+  "1880": {
+   "at": {
+    "map": 1426,
+    "object": "Bink's Toolbox",
+    "x": 27.7,
+    "y": 36.4
+   },
+   "do": "Bink's Toolbox is a small chest in a hut north of Gnomeregan, in the north-west of Dun Morogh. Leper gnomes patrol around it: Polymorph one if you get caught while looting."
+  },
+  "1881": {
+   "accept": "This starts the level 10 mage quest for a staff or a bag reward."
+  },
+  "1882": {
+   "at": {
+    "map": 1420,
+    "object": "Balnir Snapdragons",
+    "x": 77.6,
+    "y": 62.0
+   },
+   "do": "Pick Balnir Snapdragons, the flowers in the graveyard east of the Undercity's gate in Tirisfal Glades. Then back to Anastasia in the Magic Quarter of the Undercity."
+  },
+  "1883": {
+   "accept": "This starts the level 10 mage quest for a staff or a bag reward."
+  },
+  "1884": {
+   "at": {
+    "map": 1411,
+    "object": "Ju-Ju Heap",
+    "x": 68.5,
+    "y": 84.2
+   },
+   "do": "Swim east from Sen'jin Village to Zalazane's island in the Echo Isles and destroy 4 Ju-Ju Heaps by the huts (click them). The trolls there are level 10-12."
+  },
+  "1886": {
+   "at": {
+    "map": 1421,
+    "npc": "Astor Hadren",
+    "x": 49.7,
+    "y": 32.2
+   },
+   "do": "Astor Hadren walks the roads between Brill and the Sepulcher. Talk to him and go through his dialog until he turns hostile, then kill him for his letter."
+  },
+  "1899": {
+   "at": {
+    "map": 1458,
+    "object": "Andron's Bookshelf",
+    "x": 55.4,
+    "y": 77.0
+   },
+   "do": "Andron's Ledger is on his bookshelf, right next to Andron Gant in the Undercity (the Apothecarium side). Take it."
+  },
+  "1919": {
+   "accept": "This starts the level 15 mage quest for a robe."
+  },
+  "1920": {
+   "at": {
+    "map": 1453,
+    "npc": "Rift Spawn",
+    "x": 51.6,
+    "y": 94.5
+   },
+   "do": "Take the Cantation of Manifestation and the Chest of Containment Coffers from behind Jennea. Then go to the Blue Recluse inn in the Mage Quarter, where the Rift Spawns are: use the Cantation to make one visible, beat it until it stops fighting, then use a Containment Coffer on it. Do it three times."
+  },
+  "1921": {
+   "at": {
+    "map": 1432,
+    "object": "Miners' League Crates",
+    "x": 35.3,
+    "y": 24.4
+   },
+   "do": "Open Miners' League Crates in the north of Loch Modan, by the Silver Stream Mine, for 6 Charged Rift Gems.",
+   "do:Linen Cloth": "Collect 10 Linen Cloth from humanoids (it drops a lot), or buy it at the Auction House."
+  },
+  "1938": {
+   "at": {
+    "map": 1433,
+    "object": "Ur's Treatise on Shadow Magic",
+    "x": 73.8,
+    "y": 47.6
+   },
+   "do": "Ur's Treatise on Shadow Magic is at the top of the tower in the east of the Redridge Mountains. Gnoll casters and dogs that cast Mana Burn guard the stairs: Polymorph the gnolls and kill the dogs first (Counterspell them). You don't need to fight the elite on the top floor."
+  },
+  "1939": {
+   "accept": "This starts the level 26 mage quest for a robe."
+  },
+  "1940": {
+   "at": {
+    "map": 1431,
+    "npc": "Carrion Recluse",
+    "x": 18.9,
+    "y": 42.1
+   },
+   "do": "Kill Carrion Recluses in the west of Duskwood (spiders by the Raven Hill cemetery, level 25-26) and Black Widow Hatchlings all over Duskwood for 8 Pristine Spider Silk."
+  },
+  "1941": {
+   "turnin": "Pick your robe."
+  },
+  "1942": {
+   "turnin": "Pick your robe."
+  },
+  "1943": {
+   "accept": "This starts the level 26 mage quest for a robe."
+  },
+  "1944": {
+   "at": {
+    "map": 1440,
+    "object": "Xavian Waterfall",
+    "x": 76.3,
+    "y": 41.5
+   },
+   "do": "From Splintertree Post follow the road north to the bridge, then swim north up the river to the waterfalls. Swim under the northern of the two falls to the rock wall and use Deino's Flask there."
+  },
+  "1945": {
+   "at": {
+    "map": 1440,
+    "npc": "Laughing Sister",
+    "x": 59.8,
+    "y": 54.7
+   },
+   "do": "Kill Laughing Sisters (dryads, level 24-25) around Raynewood Retreat in central Ashenvale for 12 Laughing Sister's Hairs. They resist elemental spells, so Arcane works better. Stay away from the tower to the north-east."
+  },
+  "1946": {
+   "turnin": "Pick your robe."
+  },
+  "1947": {
+   "accept": "This starts the mage quests with Tabetha in Dustwallow Marsh (a wand at 30, then Celestial Power at 35). Horde fly to Brackenwall Village, Alliance to Theramore; come at her hut from the west."
+  },
+  "1948": {
+   "at": {
+    "map": 1417,
+    "x": 52.0,
+    "y": 50.0
+   },
+   "do": "For the Bolt Charged Bramble, kill Witherbark trolls in the east of the Arathi Highlands for 10 Witherbark Totem Sticks. Then go to the Circle of Outer Binding in the middle of Arathi, kill the elementals there one at a time, stand on the center stone and use the sticks. After about 10 seconds lightning strikes and the Bramble appears on the stone.",
+   "do:Jade": "Jade is a gem from mining (tin, silver and iron veins) and from the Auction House. You need one."
+  },
+  "1950": {
+   "at": {
+    "map": 1441,
+    "x": 79.0,
+    "y": 75.0
+   },
+   "do": "Tirth's assistant knows the phrase, but Tirth turned him into a chicken: find \"Plucky\" Johnson near the ramp of the tower by the race track. Target him and type /beckon to turn him back, talk to him, then go back to Tirth."
+  },
+  "1951": {
+   "do": "Dungeon: the book Rituals of Power is on the left bookshelf in the long hall before Arcanist Doan, in the Library of the Scarlet Monastery (Tirisfal Glades). You need a group."
+  },
+  "1952": {
+   "turnin": "Pick your wand."
+  },
+  "1953": {
+   "accept": "This starts the mage quests with Tabetha in Dustwallow Marsh (a wand at 30, then Celestial Power at 35). Horde fly to Brackenwall Village, Alliance to Theramore; come at her hut from the west."
+  },
+  "1954": {
+   "at": {
+    "map": 1443,
+    "npc": "Burning Blade Summoner",
+    "x": 79.5,
+    "y": 81.3
+   },
+   "do": "Kill Burning Blade Summoners (level 38-39) in the south of Desolace, around Mannoroc Coven, until one drops an Infernal Orb."
+  },
+  "1955": {
+   "do": "Tabetha summons the Demon of the Orb in her garden: an elite level 40 demon that only hits in melee but hits hard, and you have 3 minutes. Buff up, keep your distance with Frostbolt, Frost Nova, Cone of Cold and Blink, and use Evocation if you run low. Abandon and retake the quest if it goes badly."
+  },
+  "1956": {
+   "do": "Dungeon: the Obsidian Power Source drops from the Obsidian Sentinel (elite, level 42), behind the first door in Uldaman (the Badlands). It and its shards reflect targeted spells: use Cone of Cold, Arcane Explosion or your wand. A group is strongly recommended."
+  },
+  "1957": {
+   "do": "Tabetha opens a rift outside her hut: you have 10 minutes to kill 12 Mana Surges (level 40, not elite). Cast Dampen Magic first and pull them one at a time with Fireball."
+  },
+  "1959": {
+   "accept": "This starts the level 15 mage quest for a robe."
+  },
+  "1960": {
+   "at": {
+    "map": 1458,
+    "npc": "Rift Spawn",
+    "x": 53.3,
+    "y": 74.6
+   },
+   "do": "Take the Cantation of Manifestation and the Chest of Containment Coffers from behind Anastasia. Then go to Algernon's alchemist shop in the Apothecarium, where the Rift Spawns are: use the Cantation to make one visible, beat it until it stops fighting, then use a Containment Coffer on it. Do it three times."
+  },
+  "1961": {
+   "at": {
+    "map": 1421,
+    "npc": "Dalaran Apprentice",
+    "x": 51.6,
+    "y": 64.3
+   },
+   "do": "Kill the Dalaran mages around Ambermill in Silverpine Forest (level 13-20) for 6 Dalaran Mana Gems.",
+   "do:Linen Cloth": "Collect 10 Linen Cloth from humanoids (it drops a lot), or buy it at the Auction House."
+  },
+  "1962": {
+   "turnin": "Pick your robe."
+  },
+  "1963": {
+   "at": {
+    "map": 1413,
+    "npc": "Tazan",
+    "x": 63.1,
+    "y": 44.3
+   },
+   "do": "Kill Tazan (level 13) on the coast at the pirate camp between Ratchet and Northwatch Hold in the Barrens, and loot his satchel. Pirates are packed close: pull carefully, or wait until 11-12."
+  },
+  "1998": {
+   "at": {
+    "map": 1421,
+    "npc": "Fenwick Thatros",
+    "x": 59.6,
+    "y": 33.9
+   },
+   "do": "Fenwick Thatros (level 16) is in the east of Silverpine Forest. Kill him and take his head back to Mennet Carkad in the Rogues' Quarter of the Undercity."
+  },
+  "1999": {
+   "at": {
+    "map": 1421,
+    "object": "Ambermill Strongbox",
+    "x": 63.7,
+    "y": 65.2
+   },
+   "do": "The Dalaran Status Report is in the Ambermill Strongbox at Ambermill in Silverpine Forest. Dalaran mages (level 18-20) are all over the town: use Stealth, get to the strongbox and pick its lock."
+  },
+  "220": {
+   "turnin": "Islen Waterseer is on the coast in the east of the Barrens."
+  },
+  "2205": {
+   "accept": "This leads to the level 10 rogue quest in Elwynn Forest."
+  },
+  "2206": {
+   "at": {
+    "map": 1429,
+    "npc": "Defias Dockmaster",
+    "x": 48.1,
+    "y": 87.0
+   },
+   "do": "Pick Pocket the Shipping Schedule from the Defias Dockmaster on a pier on the south coast of Elwynn, south of Goldshire. Killing him doesn't give it: use Stealth. Keep clear of the campfire on his path; it burns you and breaks Stealth."
+  },
+  "2238": {
+   "at": {
+    "map": 1426,
+    "npc": "Onin MacHammar",
+    "x": 25.2,
+    "y": 44.5
+   },
+   "do": "Onin MacHammar stands on top of a pillar with a ramp around it, just outside Gnomeregan in the north-west of Dun Morogh. Talk to him."
+  },
+  "2242": {
+   "at": {
+    "map": 1438,
+    "npc": "Sethir the Ancient",
+    "x": 37.1,
+    "y": 22.8
+   },
+   "do": "Pick Pocket Sethir's Journal from Sethir the Ancient (level 12) in the north-west of Teldrassil; killing him doesn't give it. The area is packed with monsters, so use Stealth or wait until 11-12."
+  },
+  "2259": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2260": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2281": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2282": {
+   "at": {
+    "map": 1433,
+    "object": "Lucius's Lockbox",
+    "x": 47.0,
+    "y": 44.7
+   },
+   "do": "Use Thieves' Tools to pick Lucius's Lockbox at Alther's Mill, in the middle of the Redridge Mountains. Practice Pick Lock on low-level lockboxes first if it's too hard. Take the Token of Thievery back to Lucius in Lakeshire."
+  },
+  "2298": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2299": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2300": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2358": {
+   "do": "The Horns of Nez'ra drop from the Blackrock orcs in the north of the Redridge Mountains, at Stonewatch Keep and the orc camps (level 21-26; some are elite). Take them back to Arantir's Shadow in Lakeshire."
+  },
+  "2359": {
+   "at": {
+    "map": 1436,
+    "npc": "Malformed Defias Drone",
+    "x": 69.5,
+    "y": 74.0
+   },
+   "do": "Pick Pocket the Defias Tower Key from a Malformed Defias Drone by Klaven's Tower in the south-east of Westfall. Klaven Mortwake (level 23) is on the top floor: Sap him, then pick the lock of the small chest (it needs 75 Lockpicking) for his journal. Reading it gives you the Touch of Zanzil."
+  },
+  "2360": {
+   "accept": "This starts the Alliance rogue poison quests at 20. Train Pick Pocket and Pick Lock to at least 75 first. Agent Kearnen hides in Stealth beside a big tree in the south-east of Westfall, just south of the road to Duskwood."
+  },
+  "2378": {
+   "accept": "Shenthul in the Cleft of Shadow, Orgrimmar, gives the Horde rogue quests from here on, including the poison quests at 20."
+  },
+  "2381": {
+   "at": {
+    "map": 1413,
+    "object": "The Jewel of the Southsea",
+    "x": 65.0,
+    "y": 45.4
+   },
+   "do": "Grab the E.C.A.C. and Thieves' Tools from Wrenix's Gizmotronic Apparatus first. Then go to the Southsea pirate camp on the coast north of Ratchet and pick the lock on the treasure. If a parrot attacks you, use the E.C.A.C."
+  },
+  "2382": {
+   "accept": "This leads to the level 16 rogue quest that teaches Lockpicking (and gives you Thieves' Tools)."
+  },
+  "2383": {
+   "accept": "Take it to Frang, the warrior trainer just outside the Den in the Valley of Trials.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "2458": {
+   "at": {
+    "map": 1413,
+    "npc": "Taskmaster Fizzule",
+    "x": 55.4,
+    "y": 5.6
+   },
+   "do": "Go to the Venture Co. tower north of the Sludge Fen in the north of the Barrens. When the tower is in sight, use the Flare Gun twice. Then walk up to Taskmaster Fizzule and do /salute. In that order, or he attacks you."
+  },
+  "2460": {
+   "do": "Target Shenthul in the Cleft of Shadow and type /salute. If it doesn't count, abandon the quest and try again."
+  },
+  "2478": {
+   "at": {
+    "map": 1413,
+    "npc": "Foreman Silixiz",
+    "x": 54.8,
+    "y": 6.0
+   },
+   "do": "First Pick Pocket Silixiz's Tower Key from Foreman Silixiz outside the tower. Then kill two each of the Mutated Venture Co. Drones, Venture Co. Lookouts and Venture Co. Patrollers in the tower just west of Fizzule. At the top, Grand Foreman Puzik Gallywix (elite, level 23) guards his head and the lockbox: bring potions, kill him and pick the lock (75 Lockpicking)."
+  },
+  "2479": {
+   "turnin": "Serge Hinott is in Tarren Mill, Hillsbrad Foothills. Take the zeppelin to the Undercity and follow the road south."
+  },
+  "2480": {
+   "do": "Wait next to Serge Hinott while he makes the cure.",
+   "turnin": "You get Hinott's Oil and learn Poisons."
+  },
+  "26": {
+   "accept": "This starts the quests for Aquatic Form. Cast Teleport: Moonglade to get to Dendrite."
+  },
+  "2608": {
+   "do": "Lie down in front of Doc Mixilpixil (type /lay) so he can look at you, then talk to him."
+  },
+  "2609": {
+   "at": {
+    "map": 1453,
+    "object": "Spool of Light Chartreuse Silk Thread",
+    "x": 50.8,
+    "y": 60.4
+   },
+   "do": "Buy Simple Wildflowers from Bernard Gump, the flower seller in Stormwind; pick up the Spool of Light Chartreuse Silk Thread from the floor of The Finest Thread tailor shop; and get a Bronze Tube and a Leaded Vial (vendors or the Auction House). A druid, shaman or paladin can also just cure the Touch of Zanzil for you."
+  },
+  "27": {
+   "accept": "This starts the quests for Aquatic Form. Cast Teleport: Moonglade to get to Dendrite."
+  },
+  "272": {
+   "at": {
+    "map": 1439,
+    "object": "Strange Lockbox",
+    "x": 48.9,
+    "y": 11.3
+   },
+   "do": "The two halves are in Strange Lockboxes under water. Half Pendant of Aquatic Agility: in the water in the north of Darkshore, by a pair of big rocks, at 48.9, 11.3. Half Pendant of Aquatic Endurance: off the west coast of Westfall, west of a broken ship, at 17.9, 33.2 (murlocs nearby). Swim down and open each box (watch your breath). Then go back to the Shrine of Remulos in Moonglade and combine the halves into the Pendant of the Sea Lion."
+  },
+  "28": {
+   "at": {
+    "map": 1450,
+    "object": "Bauble Container",
+    "x": 54.1,
+    "y": 50.2
+   },
+   "do": "Search the bottom of Lake Elune'ara in the middle of Moonglade for a Bauble Container (small shells) and take the Shrine Bauble out. Then go to the Shrine of Remulos in the north-west, use the bauble there and talk to Tajarri."
+  },
+  "29": {
+   "at": {
+    "map": 1450,
+    "object": "Bauble Container",
+    "x": 54.1,
+    "y": 50.2
+   },
+   "do": "Search the bottom of Lake Elune'ara in the middle of Moonglade for a Bauble Container (small shells) and take the Shrine Bauble out. Then go to the Shrine of Remulos in the north-west, use the bauble there and talk to Tajarri."
+  },
+  "2983": {
+   "accept": "This starts Call of Fire, the quests for your Fire totem at level 10. Kranal Fiss is in the north of the Barrens, by the road north of the Crossroads."
+  },
+  "2984": {
+   "accept": "This starts Call of Fire, the quests for your Fire totem at level 10. Kranal Fiss is in the north of the Barrens, by the road north of the Crossroads."
+  },
+  "2985": {
+   "accept": "This starts Call of Water, the quests for your Water totem at level 20. Islen Waterseer is on the coast in the east of the Barrens, south of Ratchet."
+  },
+  "2986": {
+   "accept": "This starts Call of Water, the quests for your Water totem at level 20. Islen Waterseer is on the coast in the east of the Barrens, south of Ratchet."
+  },
+  "2996": {
+   "accept": "This starts the quests for your Felhunter at level 30. Strahad Farsan is in Ratchet."
+  },
+  "30": {
+   "at": {
+    "map": 1413,
+    "object": "Strange Lockbox",
+    "x": 56.7,
+    "y": 8.3
+   },
+   "do": "The two halves are in Strange Lockboxes under water. Half Pendant of Aquatic Agility: in the pond at the Sludge Fen in the north of the Barrens, at 56.7, 8.3. Half Pendant of Aquatic Endurance: far out in the sea west of Silverpine Forest, at 29.6, 29.2. Swim down and open each box (watch your breath). Then go back to the Shrine of Remulos in Moonglade and combine the halves into the Pendant of the Sea Lion."
+  },
+  "3001": {
+   "accept": "This starts the quests for your Felhunter at level 30. Strahad Farsan is in Ratchet."
+  },
+  "3065": {
+   "accept": "Take it to Frang, the warrior trainer just outside the Den in the Valley of Trials.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3082": {
+   "accept": "Take it to Jen'shan, the hunter trainer just outside the den in the Valley of Trials.",
+   "turnin": "She trains your hunter spells from now on."
+  },
+  "3085": {
+   "accept": "Take it to Ken'jai, the priest trainer inside the Den in the Valley of Trials.",
+   "turnin": "He trains your priest spells from now on."
+  },
+  "3086": {
+   "accept": "Take it to Mai'ah, the mage trainer by the entrance of the Den in the Valley of Trials.",
+   "turnin": "She trains your mage spells from now on."
+  },
+  "3087": {
+   "accept": "Take it to Jen'shan, the hunter trainer just outside the den in the Valley of Trials.",
+   "turnin": "She trains your hunter spells from now on."
+  },
+  "3090": {
+   "accept": "Take it to Nartok, the warlock trainer inside the Den in the Valley of Trials.",
+   "turnin": "He trains your warlock spells from now on."
+  },
+  "3091": {
+   "accept": "Take it to Harutt Thunderhorn, the warrior trainer in Camp Narache.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3092": {
+   "accept": "Take it to Lanka Farshot, the hunter trainer next to the big tent in Camp Narache.",
+   "turnin": "She trains your hunter spells from now on."
+  },
+  "3094": {
+   "accept": "Read the note, then take it to Gart Mistrunner, the druid trainer a few steps away in Camp Narache.",
+   "turnin": "He trains your druid spells from now on."
+  },
+  "3095": {
+   "accept": "Take it to Dannal Stern, the warrior trainer in Deathknell.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3097": {
+   "accept": "Take it to Dark Cleric Duesten, the priest trainer in the church in Deathknell.",
+   "turnin": "He trains your priest spells from now on."
+  },
+  "3098": {
+   "accept": "Take it to Isabella, the mage trainer in the church in Deathknell.",
+   "turnin": "She trains your mage spells from now on."
+  },
+  "3099": {
+   "accept": "Take it to Maximillion, the warlock trainer in the crypt in Deathknell.",
+   "turnin": "He trains your warlock spells from now on."
+  },
+  "31": {
+   "turnin": "You learn Aquatic Form: travel form for water, with breathing underwater."
+  },
+  "3100": {
+   "accept": "Take it to Llane Beshere, the warrior trainer inside Northshire Abbey.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3101": {
+   "accept": "Take it to Brother Sammuel, the paladin trainer inside Northshire Abbey.",
+   "turnin": "He trains your paladin spells from now on."
+  },
+  "3103": {
+   "accept": "Take it to Priestess Anetta, the priest trainer inside Northshire Abbey.",
+   "turnin": "She trains your priest spells from now on."
+  },
+  "3104": {
+   "accept": "Take it to Khelden Bremen, the mage trainer inside Northshire Abbey.",
+   "turnin": "He trains your mage spells from now on."
+  },
+  "3105": {
+   "accept": "Take it to Drusilla La Salle, the warlock trainer inside Northshire Abbey.",
+   "turnin": "She trains your warlock spells from now on."
+  },
+  "3106": {
+   "accept": "Take it to Thran Khorman, the warrior trainer inside Anvilmar.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3107": {
+   "accept": "Take it to Bromos Grummner, the paladin trainer inside Anvilmar.",
+   "turnin": "He trains your paladin spells from now on."
+  },
+  "3108": {
+   "accept": "Take it to Thorgas Grimson, the hunter trainer in Anvilmar.",
+   "turnin": "He trains your hunter spells from now on."
+  },
+  "3110": {
+   "accept": "Take it to Branstock Khalder, the priest trainer inside Anvilmar.",
+   "turnin": "He trains your priest spells from now on."
+  },
+  "3112": {
+   "accept": "Take it to Thran Khorman, the warrior trainer inside Anvilmar.",
+   "turnin": "He trains your warrior skills from now on."
+  },
+  "3114": {
+   "accept": "Take it to Marryk Nurribit, the mage trainer inside Anvilmar.",
+   "turnin": "He trains your mage spells from now on."
+  },
+  "3115": {
+   "accept": "Take it to Alamar Grimm, the warlock trainer inside Anvilmar.",
+   "turnin": "He trains your warlock spells from now on."
+  },
+  "3116": {
+   "accept": "Take it to Alyissia, the warrior trainer inside the tree Aldrassil.",
+   "turnin": "She trains your warrior skills from now on."
+  },
+  "3117": {
+   "accept": "Take it to Ayanna Everstride at the top of the tree Aldrassil.",
+   "turnin": "She trains your hunter spells from now on."
+  },
+  "3119": {
+   "accept": "Take it to Shanda, the priest trainer inside the tree Aldrassil.",
+   "turnin": "She trains your priest spells from now on."
+  },
+  "3120": {
+   "accept": "Read the sigil, then take it to Mardant Strongoak, the druid trainer inside the tree Aldrassil.",
+   "turnin": "He trains your druid spells from now on."
+  },
+  "335": {
+   "at": {
+    "map": 1431,
+    "object": "Tear of Tilloa",
+    "x": 78.3,
+    "y": 36.0
+   },
+   "do": "Pick the Tear of Tilloa at the east end of Darkshire in Duskwood, and a Musquash Root in the south-east of the Wetlands."
+  },
+  "336": {
+   "turnin": "Lord Wishock is in the Hall of Petitioners in Stormwind Keep."
+  },
+  "3631": {
+   "accept": "This is the quest for Summon Felsteed, your level 40 mount. It's just talking: Strahad Farsan in Ratchet teaches it."
+  },
+  "4487": {
+   "accept": "This is the quest for Summon Felsteed, your level 40 mount. It's just talking: Strahad Farsan in Ratchet teaches it."
+  },
+  "4488": {
+   "accept": "This is the quest for Summon Felsteed, your level 40 mount. It's just talking: Strahad Farsan in Ratchet teaches it."
+  },
+  "4489": {
+   "accept": "This is the quest for Summon Felsteed, your level 40 mount. It's just talking: Strahad Farsan in Ratchet teaches it."
+  },
+  "4490": {
+   "turnin": "You learn Summon Felsteed, your mount."
+  },
+  "4736": {
+   "accept": "This starts the warlock robe quest at 31 (the Enchanted Gold Bloodrobe). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4737": {
+   "accept": "This starts the warlock robe quest at 31 (the Enchanted Gold Bloodrobe). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4738": {
+   "accept": "This starts the warlock robe quest at 31 (the Enchanted Gold Bloodrobe). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4739": {
+   "accept": "This starts the warlock robe quest at 31 (the Enchanted Gold Bloodrobe). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4781": {
+   "do": "A Gold Bar comes from mining gold veins or the Auction House. Xizk Goodstitch is in Booty Bay, Stranglethorn Vale."
+  },
+  "4783": {
+   "at": {
+    "map": 1443,
+    "npc": "Hatefury Rogue",
+    "x": 73.8,
+    "y": 16.8
+   },
+   "do": "Kill Hatefury satyrs in the north-east of Desolace (level 31-33) for 10 Vials of Hatefury Blood, and Lesser Infernals at Mannoroc Coven in the south of Desolace (level 36-37) for a Lesser Infernal Stone."
+  },
+  "4784": {
+   "at": {
+    "map": 1417,
+    "npc": "Burning Exile",
+    "x": 25.8,
+    "y": 30.6
+   },
+   "do": "Fine Gold Thread comes from Xizk's next quest. Smoldering Coals drop from Burning Exiles in the north-west of the Arathi Highlands (level 38-39). You already have a Soul Shard (Drain Soul anything at your level)."
+  },
+  "4786": {
+   "do": "Wait next to Menara while she makes it, then talk to her again."
+  },
+  "4961": {
+   "do": "Tabetha summons the Demon of the Orb, an elite level 40 demon, when you're ready. It's hard alone: bring a friend, or wait until you're 40, and let your voidwalker tank it. Kill it, then talk to Tabetha."
+  },
+  "4962": {
+   "do": "Use the Felhas Ruby on a felhound in the south of Desolace, at Mannoroc Coven, and kill it while the ruby works to catch its spirit."
+  },
+  "4963": {
+   "at": {
+    "map": 1443,
+    "npc": "Lesser Infernal",
+    "x": 51.5,
+    "y": 75.6
+   },
+   "do": "Use the Infus Emerald on a Lesser Infernal at Mannoroc Coven in the south of Desolace, and kill it while the emerald works to catch its spirit."
+  },
+  "4964": {
+   "do": "Wait next to Menara while she makes it, then talk to her again."
+  },
+  "4965": {
+   "accept": "This starts the warlock orb quest at 35 (an off-hand). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4967": {
+   "accept": "This starts the warlock orb quest at 35 (an off-hand). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4968": {
+   "accept": "This starts the warlock orb quest at 35 (an off-hand). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4969": {
+   "accept": "This starts the warlock orb quest at 35 (an off-hand). Menara Voidrender is upstairs in the tower above Ratchet."
+  },
+  "4975": {
+   "do": "Wait next to Menara while she makes it, then talk to her again."
+  },
+  "5061": {
+   "turnin": "You learn Aquatic Form: travel form for water, with breathing underwater."
+  },
+  "5621": {
+   "at": {
+    "map": 1438,
+    "npc": "Sentinel Shaya",
+    "x": 57.2,
+    "y": 63.5
+   },
+   "do": "Sentinel Shaya is hurt, just south of Dolanaar. Target her and cast Lesser Heal (Rank 2; train it at level 4 if you haven't), then Power Word: Fortitude on her. Then go back.",
+   "turnin": "Pick your robe."
+  },
+  "5622": {
+   "accept": "This leads to the level 5 priest quest for a robe."
+  },
+  "5623": {
+   "accept": "This leads to the level 5 priest quest for a robe."
+  },
+  "5624": {
+   "at": {
+    "map": 1429,
+    "npc": "Guard Roberts",
+    "x": 48.1,
+    "y": 68.0
+   },
+   "do": "Guard Roberts is hurt, south-east of Goldshire, by the road. Target him and cast Lesser Heal (Rank 2; train it at level 4 if you haven't), then Power Word: Fortitude on him. Then go back.",
+   "turnin": "Pick your robe."
+  },
+  "5625": {
+   "at": {
+    "map": 1426,
+    "npc": "Mountaineer Dolf",
+    "x": 45.8,
+    "y": 54.6
+   },
+   "do": "Mountaineer Dolf is hurt, just south of Kharanos. Target him and cast Lesser Heal (Rank 2; train it at level 4 if you haven't), then Power Word: Fortitude on him. Then go back.",
+   "turnin": "Pick your robe."
+  },
+  "5626": {
+   "accept": "This leads to the level 5 priest quest for a robe."
+  },
+  "5628": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5629": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5630": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5631": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5632": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5633": {
+   "accept": "This takes you to your race's priest trainer in your capital, for your racial priest spell."
+  },
+  "5634": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5635": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5636": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5637": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5638": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5639": {
+   "turnin": "You learn Desperate Prayer: a big instant self-heal with a long cooldown."
+  },
+  "5641": {
+   "turnin": "You learn Fear Ward."
+  },
+  "5642": {
+   "turnin": "You learn Shadowguard."
+  },
+  "5643": {
+   "turnin": "You learn Shadowguard."
+  },
+  "5644": {
+   "turnin": "You learn Devouring Plague."
+  },
+  "5645": {
+   "turnin": "You learn Fear Ward."
+  },
+  "5646": {
+   "turnin": "You learn Devouring Plague."
+  },
+  "5647": {
+   "turnin": "You learn Fear Ward."
+  },
+  "5648": {
+   "at": {
+    "map": 1411,
+    "npc": "Grunt Kor'ja",
+    "x": 53.1,
+    "y": 46.5
+   },
+   "do": "Grunt Kor'ja is hurt, just south of Razor Hill. Target her and cast Lesser Heal (Rank 2; train it at level 4 if you haven't), then Power Word: Fortitude on her. Then go back.",
+   "turnin": "Pick your robe."
+  },
+  "5649": {
+   "accept": "This leads to the level 5 priest quest for a robe."
+  },
+  "5650": {
+   "at": {
+    "map": 1420,
+    "npc": "Deathguard Kel",
+    "x": 59.2,
+    "y": 46.5
+   },
+   "do": "Deathguard Kel is hurt, north-west of Brill. Target him and cast Lesser Heal (Rank 2; train it at level 4 if you haven't), then Power Word: Fortitude on him. Then go back.",
+   "turnin": "Pick your robe."
+  },
+  "5651": {
+   "accept": "This leads to the level 5 priest quest for a robe."
+  },
+  "5652": {
+   "turnin": "You learn Hex of Weakness."
+  },
+  "5654": {
+   "turnin": "You learn Hex of Weakness."
+  },
+  "5655": {
+   "turnin": "You learn Hex of Weakness."
+  },
+  "5656": {
+   "turnin": "You learn Hex of Weakness."
+  },
+  "5657": {
+   "turnin": "You learn Hex of Weakness."
+  },
+  "5658": {
+   "turnin": "You learn Touch of Weakness."
+  },
+  "5660": {
+   "turnin": "You learn Touch of Weakness."
+  },
+  "5661": {
+   "turnin": "You learn Touch of Weakness."
+  },
+  "5662": {
+   "turnin": "You learn Touch of Weakness."
+  },
+  "5663": {
+   "turnin": "You learn Touch of Weakness."
+  },
+  "5672": {
+   "turnin": "You learn Elune's Grace."
+  },
+  "5673": {
+   "turnin": "You learn Elune's Grace."
+  },
+  "5674": {
+   "turnin": "You learn Elune's Grace."
+  },
+  "5675": {
+   "turnin": "You learn Elune's Grace."
+  },
+  "5676": {
+   "turnin": "You learn Feedback."
+  },
+  "5677": {
+   "turnin": "You learn Feedback."
+  },
+  "5679": {
+   "turnin": "You learn Devouring Plague."
+  },
+  "5680": {
+   "turnin": "You learn Shadowguard."
+  },
+  "5921": {
+   "accept": "Cast Teleport: Moonglade from your spellbook (your trainer teaches it at 10) to get to Nighthaven. Teleport: Moonglade only goes one way: use your Hearthstone to get back.",
+   "turnin": "Dendrite Starblaze is in Nighthaven."
+  },
+  "5922": {
+   "accept": "Cast Teleport: Moonglade from your spellbook (your trainer teaches it at 10) to get to Nighthaven. Teleport: Moonglade only goes one way: use your Hearthstone to get back.",
+   "turnin": "Dendrite Starblaze is in Nighthaven."
+  },
+  "5923": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5924": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5925": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5926": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5927": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5928": {
+   "accept": "This starts the quests for Bear Form."
+  },
+  "5929": {
+   "at": {
+    "map": 1450,
+    "npc": "Great Bear Spirit",
+    "x": 39.1,
+    "y": 27.5
+   },
+   "do": "Follow the path north-west out of Nighthaven to the Great Bear Spirit in the north-west of Moonglade. Talk to it and go through everything it has to say (keep clicking until it's done), then go back to Dendrite."
+  },
+  "5930": {
+   "at": {
+    "map": 1450,
+    "npc": "Great Bear Spirit",
+    "x": 39.1,
+    "y": 27.5
+   },
+   "do": "Follow the path north-west out of Nighthaven to the Great Bear Spirit in the north-west of Moonglade. Talk to it and go through everything it has to say (keep clicking until it's done), then go back to Dendrite."
+  },
+  "5931": {
+   "accept": "Hearth or fly home: Teleport: Moonglade doesn't take you back. Mathrengyl is in the Cenarion Enclave, in the north-west of Darnassus."
+  },
+  "5932": {
+   "accept": "Hearth or fly home: Teleport: Moonglade doesn't take you back. Turak is on the Elder Rise in Thunder Bluff."
+  },
+  "6001": {
+   "at": {
+    "map": 1439,
+    "object": "Moonkin Stone",
+    "x": 43.5,
+    "y": 46.0
+   },
+   "do": "Go to the Moonkin Stone by a cave east of Auberdine in Darkshore and use the Cenarion Moondust next to it. Lunaclaw (level 12) appears and attacks: beat him, then talk to the Lunaclaw Spirit that takes his place. Go in at full health and mana; heal yourself between hits if it goes badly.",
+   "turnin": "Mathrengyl teaches you Bear Form."
+  },
+  "6002": {
+   "at": {
+    "map": 1413,
+    "object": "Moonkin Stone",
+    "x": 42.0,
+    "y": 60.9
+   },
+   "do": "Go to the Moonkin Stone by a cave west of Camp Taurajo, in the middle of the Barrens, and use the Cenarion Lunardust next to it. Lunaclaw (level 12) appears and attacks: beat him, then talk to the Lunaclaw Spirit that takes his place. Go in at full health and mana; heal yourself between hits if it goes badly.",
+   "turnin": "Turak teaches you Bear Form."
+  },
+  "6061": {
+   "at": {
+    "map": 1412,
+    "npc": "Adult Plainstrider",
+    "x": 42.9,
+    "y": 59.1
+   },
+   "do": "Find an Adult Plainstrider (level 6-8, the tall birds all over Mulgore; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6062": {
+   "at": {
+    "map": 1411,
+    "npc": "Dire Mottled Boar",
+    "x": 48.3,
+    "y": 45.9
+   },
+   "do": "Find a Dire Mottled Boar (level 6-7, all around Razor Hill; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6063": {
+   "at": {
+    "map": 1438,
+    "npc": "Webwood Lurker",
+    "x": 59.5,
+    "y": 59.7
+   },
+   "do": "Find a Webwood Lurker (level 5-6, the spiders east of Dolanaar; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6064": {
+   "at": {
+    "map": 1426,
+    "npc": "Large Crag Boar",
+    "x": 48.1,
+    "y": 47.2
+   },
+   "do": "Find a Large Crag Boar (level 6-7, around Kharanos; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6065": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6066": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6067": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6068": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6069": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6070": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6071": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6072": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6073": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6074": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6075": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6076": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6081": {
+   "accept": "After the three tamings, this trainer teaches you Tame Beast, Feed Pet and the rest: then tame any beast at your level or below as your pet.",
+   "turnin": "You learn Tame Beast. Tame a beast at your level or below; it gets better the more you use it."
+  },
+  "6082": {
+   "at": {
+    "map": 1411,
+    "npc": "Armored Scorpid",
+    "x": 46.8,
+    "y": 35.5
+   },
+   "do": "Find an Armored Scorpid (level 7-8, north of Razor Hill; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6083": {
+   "at": {
+    "map": 1411,
+    "npc": "Surf Crawler",
+    "x": 63.1,
+    "y": 74.0
+   },
+   "do": "Find a Surf Crawler (level 7-8, the crabs on the east coast, below Razor Hill; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6084": {
+   "at": {
+    "map": 1426,
+    "npc": "Snow Leopard",
+    "x": 48.3,
+    "y": 56.5
+   },
+   "do": "Find a Snow Leopard (level 7-8, around Kharanos; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6085": {
+   "at": {
+    "map": 1426,
+    "npc": "Ice Claw Bear",
+    "x": 38.5,
+    "y": 43.5
+   },
+   "do": "Find an Ice Claw Bear (level 7-8, west of Kharanos; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6086": {
+   "accept": "After the three tamings, this trainer teaches you Tame Beast, Feed Pet and the rest: then tame any beast at your level or below as your pet.",
+   "turnin": "You learn Tame Beast. Tame a beast at your level or below; it gets better the more you use it."
+  },
+  "6087": {
+   "at": {
+    "map": 1412,
+    "npc": "Prairie Stalker",
+    "x": 48.2,
+    "y": 52.5
+   },
+   "do": "Find a Prairie Stalker (level 7-8, the wolves around Bloodhoof Village; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6088": {
+   "at": {
+    "map": 1412,
+    "npc": "Swoop",
+    "x": 47.6,
+    "y": 50.0
+   },
+   "do": "Find a Swoop (level 7-9, the birds flying low north of Bloodhoof Village; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6089": {
+   "accept": "After the three tamings, this trainer teaches you Tame Beast, Feed Pet and the rest: then tame any beast at your level or below as your pet.",
+   "turnin": "You learn Tame Beast. Tame a beast at your level or below; it gets better the more you use it."
+  },
+  "6101": {
+   "at": {
+    "map": 1438,
+    "npc": "Nightsaber Stalker",
+    "x": 47.1,
+    "y": 70.9
+   },
+   "do": "Find a Nightsaber Stalker (level 7-8, south of Dolanaar; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6102": {
+   "at": {
+    "map": 1438,
+    "npc": "Strigid Screecher",
+    "x": 41.0,
+    "y": 68.4
+   },
+   "do": "Find a Strigid Screecher (level 7-8, the owls south and west of Dolanaar; Track Beasts helps) with nothing else close by. Hit it with Concussive Shot from max range, then use the Taming Rod: it's a 10-second channel and the beast attacks you meanwhile, so stand still and let it finish. Then go back to the trainer."
+  },
+  "6103": {
+   "accept": "After the three tamings, this trainer teaches you Tame Beast, Feed Pet and the rest: then tame any beast at your level or below as your pet.",
+   "turnin": "You learn Tame Beast. Tame a beast at your level or below; it gets better the more you use it."
+  },
+  "6121": {
+   "accept": "This starts the quests for Cure Poison. Cast Teleport: Moonglade to get to Dendrite."
+  },
+  "6122": {
+   "at": {
+    "map": 1439,
+    "object": "Cliffspring Falls Cave Mouth",
+    "x": 54.9,
+    "y": 33.3
+   },
+   "do": "Fly or ride to Auberdine, then go north-east along the river to Cliffspring Falls. Use the Empty Cliffspring Falls Sampler at the mouth of the cave by the falls; you don't need to go in. Deliver it to Alanndarian Nightsong in Auberdine."
+  },
+  "6123": {
+   "at": {
+    "map": 1439,
+    "object": "Lunar Fungal Bloom",
+    "x": 43.5,
+    "y": 49.1
+   },
+   "at:Earthroot": {
+    "map": 1438,
+    "object": "Earthroot",
+    "x": 45.1,
+    "y": 53.7
+   },
+   "do": "Pick 12 Lunar Fungus from the glowing Lunar Fungal Blooms east of Auberdine, around the Moonkin Stone cave.",
+   "do:Earthroot": "Earthroot is a herb. Pick it in Teldrassil or Darkshore if you have Herbalism (it grows by roads and rivers), or buy 5 at the Auction House."
+  },
+  "6124": {
+   "at": {
+    "map": 1439,
+    "npc": "Sickly Deer",
+    "x": 44.0,
+    "y": 52.9
+   },
+   "do": "Use the Curative Animal Salve on 10 Sickly Deer. They wander Darkshore from the river north of Auberdine all the way south to Ashenvale; they're slow and grey-looking. Each one you cure counts.",
+   "turnin": "Teleport back to Moonglade to hand it in."
+  },
+  "6125": {
+   "turnin": "You learn Cure Poison."
+  },
+  "6126": {
+   "accept": "This starts the quests for Cure Poison. Cast Teleport: Moonglade to get to Dendrite."
+  },
+  "6127": {
+   "at": {
+    "map": 1413,
+    "object": "Dreadmist Peak Pool",
+    "x": 48.4,
+    "y": 18.9
+   },
+   "do": "Go to Dreadmist Peak, north-west of the Crossroads in the Barrens, and climb to the top. Burning Blade cultists (level 11-12) camp on the way up: pull them one at a time. Use the Empty Dreadmist Peak Sampler at the pool on top, then take it to Tonga Runetotem at the Crossroads."
+  },
+  "6128": {
+   "at": {
+    "map": 1413,
+    "npc": "Lost Barrens Kodo",
+    "x": 54.8,
+    "y": 40.1
+   },
+   "at:Earthroot": {
+    "map": 1413,
+    "object": "Earthroot",
+    "x": 61.5,
+    "y": 28.1
+   },
+   "do": "Kill Lost Barrens Kodo (level 14-15) around the Crossroads for 5 Kodo Horns. Not every kodo drops one.",
+   "do:Earthroot": "Earthroot is a herb. Pick it around the Barrens if you have Herbalism (it grows all over the north), or buy 5 at the Auction House."
+  },
+  "6129": {
+   "at": {
+    "map": 1413,
+    "npc": "Sickly Gazelle",
+    "x": 53.4,
+    "y": 26.8
+   },
+   "do": "Use the Curative Animal Salve on 10 Sickly Gazelles. They're north of the road that runs east-west through the Crossroads; they look grey and walk slowly. Each one you cure counts.",
+   "turnin": "Teleport back to Moonglade to hand it in."
+  },
+  "6130": {
+   "turnin": "You learn Cure Poison."
+  },
+  "63": {
+   "at": {
+    "map": 1421,
+    "npc": "Corrupt Minor Manifestation of Water",
+    "x": 38.8,
+    "y": 44.3
+   },
+   "do": "Go to the Brazier of Everfount in the west of Silverpine Forest. The Corrupt Minor Manifestation of Water (level 22) is there: kill it for its bracers, then put the bracers and the Remaining Drops of Purest Water in the brazier.",
+   "turnin": "You get your Water Totem, and can learn Healing Stream Totem."
+  },
+  "6681": {
+   "accept": "The Elegant Letter drops from humanoids at 24 and up and invites you to Ravenholdt.",
+   "do": "Ravenholdt Manor is hidden in the hills between Hillsbrad and Alterac. From Hillsbrad, head north-east up into the hills (the arrow shows the way in) and follow the path up to the manor. Talk to Fahrad inside."
+  },
+  "6721": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "6722": {
+   "accept": "This starts the quests for taming a pet: three taming quests, then you learn Tame Beast."
+  },
+  "7463": {
+   "do": "Dungeon: kill Hydrospawn, the water elemental in the Warpwood Quarter of Dire Maul (east wing), and bring the Hydrospawn Essence to Lorekeeper Lydros in the Athenaeum. You need a group. The reward teaches Conjure Water's top rank."
+  },
+  "7498": {
+   "accept": "Garona: A Study on Stealth and Treachery is a book that drops from monsters at 54 and up. It goes to a Lorekeeper in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7499": {
+   "accept": "Codex of Defense is a book that drops from monsters at 54 and up. It goes to Lorekeeper Kildrath in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7500": {
+   "accept": "The Arcanist's Cookbook is a book that drops from monsters at 54 and up. It goes to Lorekeeper Kildrath in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7501": {
+   "accept": "The Light and How to Swing It is a book that drops from monsters at 54 and up. It goes to a Lorekeeper in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7502": {
+   "accept": "Harnessing Shadows is a book that drops from monsters at 54 and up. It goes to Lorekeeper Mykos in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7503": {
+   "accept": "The Greatest Race of Hunters is a book that drops from monsters at 54 and up. It goes to Lorekeeper Mykos in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7504": {
+   "accept": "Holy Bologna is a book that drops from monsters at 54 and up. It goes to a Lorekeeper in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7505": {
+   "accept": "Frost Shock and You is a book that drops from monsters at 54 and up. It goes to a Lorekeeper in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7506": {
+   "accept": "The Emerald Dream is a book that drops from monsters at 54 and up. It goes to Lorekeeper Javon in the library (the Athenaeum) inside Dire Maul, in Feralas."
+  },
+  "7562": {
+   "accept": "This starts the warlock's Dreadsteed chain at 60 (the epic mount). It needs dungeon runs, a lot of gold and materials, and a group for the end."
+  },
+  "7563": {
+   "at": {
+    "map": 1452,
+    "npc": "Raging Owlbeast",
+    "x": 56.6,
+    "y": 32.1
+   },
+   "do": "Kill owlbeasts in Winterspring (level 53-58) for 30 bottles of Raging Beast's Blood."
+  },
+  "7581": {
+   "do": "Dungeon: kill Wildspawn satyrs in the Warpwood Quarter of Dire Maul (east wing) for 15 Satyr Blood. You need a group. Daio is in the Tainted Scar in the Blasted Lands."
+  },
+  "7582": {
+   "at": {
+    "map": 1452,
+    "npc": "Hederine Slayer",
+    "x": 57.7,
+    "y": 79.8
+   },
+   "do": "Kill Hederine demons (elite, level 57-60) in Darkwhisper Gorge in the south of Winterspring for 5 Tears of the Hederine. Bring a group."
+  },
+  "7583": {
+   "do": "Find a Doomguard Commander in the Tainted Scar (Blasted Lands) and use the Glowing Crystal Prison on it. Demons pour in while it works: you need a group to hold them off."
+  },
+  "7601": {
+   "accept": "This starts the Warlock's level 50 quests with Impsy in Felwood, including Kroshius' Infernal Core. Niby and Impsy are in Felwood, near Jaedenar."
+  },
+  "7602": {
+   "do": "You need one Flawless Fel Essence from each of three places: Legashi satyrs in the north-east of Azshara, Jaedenar Legionnaires in Felwood, and Felguard Sentries by the Dark Portal in the Blasted Lands. One of each."
+  },
+  "7603": {
+   "at": {
+    "map": 1448,
+    "npc": "Kroshius",
+    "x": 45.7,
+    "y": 34.8
+   },
+   "do": "Go to Shatter Scar Vale in the north of Felwood and find Kroshius' remains. Use the Fel Fire next to them: Kroshius (an elite level 55 infernal) wakes up and attacks. Bring a group, kill him and take his core back to Impsy."
+  },
+  "7621": {
+   "accept": "This is the start of the priest's Benediction staff quests; the end of them needs a raid. Eris Havenfire is in the north-west of the Eastern Plaguelands, near Terrordale, and only priests can see her."
+  },
+  "7622": {
+   "at": {
+    "map": 1423,
+    "npc": "Eris Havenfire",
+    "x": 17.2,
+    "y": 12.8
+   },
+   "do": "Peasants walk out from the Stratholme side toward Eris. Keep them alive with heals while Scourge archers and footmen shoot at them: 50 must make it before 15 die. Use Renew and Prayer of Healing on groups, and kill the footmen when they reach the line. Bring a friend if you can."
+  },
+  "7623": {
+   "do": "Buy Shadowy Potions from Gorzeeki and drink one to sneak through Jaedenar in Felwood to Lord Banehollow, deep inside the satyr camp."
+  },
+  "7624": {
+   "at": {
+    "map": 1448,
+    "npc": "Ulathek",
+    "x": 40.8,
+    "y": 48.4
+   },
+   "do": "Ulathek (level 57) is in Jaedenar in Felwood. Kill him for The Traitor's Heart."
+  },
+  "7625": {
+   "do": "Buy Xorothian Stardust from Ur'dan (a vendor in the Shadow Hold in Felwood) and bring it to Gorzeeki."
+  },
+  "7626": {
+   "do": "Bring 10 Elixirs of Shadow Power: alchemists make them; buy them at the Auction House."
+  },
+  "7627": {
+   "do": "Large Brilliant Shards come from disenchanting epic and rare level 50+ gear; Dark Iron Ore from mining in Blackrock Depths and the Searing Gorge. Both sell at the Auction House."
+  },
+  "7628": {
+   "do": "Black Dragonscales drop from black dragonkin in the Burning Steppes (elite, level 52-58). 35 is a lot: bring a group or buy some."
+  },
+  "7629": {
+   "do": "Dungeon: take the Imp in a Jar into Scholomance to the alchemy lab, let the imp make the parchment, then bring the jar back. You need a group."
+  },
+  "7630": {
+   "do": "Bring 3 Arcanite Bars: alchemists transmute them; buy them at the Auction House."
+  },
+  "7637": {
+   "accept": "This is the paladin's epic mount (Charger) chain. It's long and costs a lot of gold: 150 here, 50 for horse feed, 150 for the barding, plus materials and Scholomance and Stratholme runs."
+  },
+  "7640": {
+   "at": {
+    "map": 1423,
+    "x": 14.0,
+    "y": 32.0
+   },
+   "do": "Go to Terrordale in the north-west of the Eastern Plaguelands, near the Stratholme gate. Stand in the green haze on the ground and use the Exorcism Censer: one to three Terrordale Spirits (level 59-60) appear. Kill 25 in all."
+  },
+  "7642": {
+   "do": "Runecloth drops from humanoids at 50 and up; Arcanite Bars come from alchemists (transmute) or the Auction House. Bring 150 gold too.",
+   "do:Arthas' Tears": "Arthas' Tears is a herb: pick it in the Western and Eastern Plaguelands, or buy it.",
+   "do:Stratholme Holy Water": "Dungeon: Stratholme Holy Water is in supply crates inside Stratholme."
+  },
+  "7645": {
+   "do": "Buy 20 Enriched Manna Biscuits from an Argent Dawn quartermaster (Light's Hope Chapel or Chillwind Camp), then bring them and 50 gold to Merideth Carlson in Southshore."
+  },
+  "7667": {
+   "accept": "This starts the shaman's level 60 quests for the Darkreaver set piece.",
+   "do": "An Azerothian Diamond comes from mining thorium veins; a Pristine Black Diamond drops from elites in the Western Plaguelands and from dungeons at 55 and up. Both sell at the Auction House."
+  },
+  "8151": {
+   "accept": "This starts the Hunter's level 50 quests for a trinket. Ogtinc is in Azshara, on top of the cliffs north-east of the Ruins of Eldarath."
+  },
+  "8153": {
+   "at": {
+    "map": 1447,
+    "npc": "Mosshoof Courser",
+    "x": 52.1,
+    "y": 35.4
+   },
+   "do": "Kill Mosshoof Coursers (deer, level 52-53) across central Azshara until one drops a pair of Perfect Courser Antlers. Not every one has them."
+  },
+  "8231": {
+   "at": {
+    "map": 1447,
+    "npc": "Wavethrasher",
+    "x": 84.1,
+    "y": 32.3
+   },
+   "do": "Kill Wavethrashers (level 52-53) on the north-east coast of Azshara for 6 Wavethrasher Scales."
+  },
+  "8232": {
+   "do": "Dungeon: the Tooth of Morphaz drops from Morphaz, a green dragon in the Sunken Temple (Swamp of Sorrows). You need a group."
+  },
+  "8234": {
+   "at": {
+    "map": 1447,
+    "npc": "Timbermaw Shaman",
+    "x": 44.1,
+    "y": 25.4
+   },
+   "do": "Kill Timbermaw Shamans (level 50-51) in the north of Azshara until one drops the Sealed Azure Bag, then take it to Archmage Xylem. Killing Timbermaw costs reputation with them."
+  },
+  "8235": {
+   "at": {
+    "map": 1447,
+    "npc": "Thunderhead Stagwing",
+    "x": 35.8,
+    "y": 44.2
+   },
+   "do": "Kill Thunderhead hippogryphs across Azshara (level 48-54) for 10 Encoded Fragments."
+  },
+  "8236": {
+   "do": "Dungeon: the Azure Key drops from Morphaz, a green dragon in the Sunken Temple (Swamp of Sorrows). You need a group."
+  },
+  "8250": {
+   "accept": "This starts the Mage's level 50 quests with Archmage Xylem in Azshara (Magic Dust, the Siren's Coral, Morphaz). Sanath Lim-yo is at the bottom of Xylem's tower, in western Azshara."
+  },
+  "8251": {
+   "at": {
+    "map": 1447,
+    "npc": "Blood Elf Surveyor",
+    "x": 56.7,
+    "y": 28.1
+   },
+   "do": "Kill Blood Elf Surveyors and Reclaimers (level 51-53) at the Thalassian Base Camp on the hill in the north of Azshara for 10 Glittering Dust. Pull them one at a time from below."
+  },
+  "8252": {
+   "at": {
+    "map": 1447,
+    "npc": "Spitelash Siren",
+    "x": 44.4,
+    "y": 53.9
+   },
+   "do": "Kill Spitelash Sirens (level 50-52) in the Ruins of Eldarath and on Southridge Beach for 6 Enchanted Coral."
+  },
+  "8253": {
+   "do": "Dungeon: the Arcane Shard drops from Morphaz, a green dragon in the Sunken Temple (Swamp of Sorrows). He comes with a second dragon: you need a group."
+  },
+  "8254": {
+   "accept": "This starts the Priest's level 50 quests with Ogtinc in Azshara (on top of the cliffs north-east of the Ruins of Eldarath), for a trinket."
+  },
+  "8255": {
+   "at": {
+    "map": 1447,
+    "npc": "Mosshoof Courser",
+    "x": 52.1,
+    "y": 35.4
+   },
+   "do": "Kill Mosshoof Coursers (deer, level 52-53) across central Azshara for 4 Healthy Courser Glands. Not every one has one."
+  },
+  "8256": {
+   "at": {
+    "map": 1422,
+    "npc": "Skeletal Flayer",
+    "x": 37.3,
+    "y": 59.4
+   },
+   "do": "Kill undead for an Ichor of Undeath: Zanzil's zombies in Stranglethorn Vale or the skeletons in the Western Plaguelands both drop it."
+  },
+  "8257": {
+   "do": "Dungeon: kill Morphaz, a green dragon in the Sunken Temple (Swamp of Sorrows), and take his blood to Greta Mosshoof in Felwood. You need a group."
+  },
+  "8258": {
+   "do": "Dungeon: in Scholomance, use the Divination Scryer in the Great Ossuary basement. Beat the spirits that come out, then Death Knight Darkreaver. You need a group."
+  },
+  "8410": {
+   "accept": "This starts the Shaman's level 50 quests with Bath'rah the Windwatcher in the Alterac Mountains, for a totem.",
+   "do": "Elemental Air, Earth, Fire and Water drop from elementals all over the world (air and earth in the Badlands, Tanaris and Silithus; fire in the Burning Steppes and Felwood; water in Stranglethorn and Azshara), and you can buy them at the Auction House."
+  },
+  "8411": {
+   "do": "Elemental Air, Earth, Fire and Water drop from elementals all over the world, or buy them at the Auction House."
+  },
+  "8412": {
+   "at": {
+    "map": 1422,
+    "npc": "Diseased Black Bear",
+    "x": 34.2,
+    "y": 62.1
+   },
+   "do": "Kill spiders and bears in the Western Plaguelands (level 50-56): spiders for Bloodshot Spider Eyes, bears and vultures for Thick Black Claws."
+  },
+  "8413": {
+   "do": "Dungeon: the voodoo feathers drop from the troll bosses in the Sunken Temple (Swamp of Sorrows): Gasher, Zul'Lor, Hukku, Mijan, Zolo and Loro. You need a group."
+  },
+  "8414": {
+   "at": {
+    "map": 1422,
+    "npc": "Skeletal Flayer",
+    "x": 37.3,
+    "y": 59.4
+   },
+   "do": "Kill skeletons in the Western Plaguelands (level 50-55) for 20 Minion's Scourgestones. Any undead there can drop them."
+  },
+  "8415": {
+   "accept": "This starts the Paladin's level 50 quests at Chillwind Camp in the Western Plaguelands, for a Mightstone."
+  },
+  "8416": {
+   "turnin": "Commander Ashlam Valorfist is at Chillwind Camp in the south of the Western Plaguelands."
+  },
+  "8417": {
+   "accept": "This starts the Warrior's level 50 quests with the Fallen Hero of the Horde, just outside the Blasted Lands, in the south of the Swamp of Sorrows."
+  },
+  "8418": {
+   "do": "Dungeon: the voodoo feathers drop from the troll bosses in the Sunken Temple (Swamp of Sorrows): Gasher, Zul'Lor, Hukku, Mijan, Zolo and Loro. You need a group."
+  },
+  "8419": {
+   "do": "Felcloth drops from satyrs in Azshara (Legashi) and demons in the Blasted Lands, Felwood and Jaedenar. Bring a piece to Impsy."
+  },
+  "8420": {
+   "do": "Felcloth drops from satyrs in Azshara (Legashi) and demons in the Blasted Lands, Felwood and Jaedenar. Bring a piece to Impsy."
+  },
+  "8421": {
+   "at": {
+    "map": 1448,
+    "npc": "Irontree Stomper",
+    "x": 51.0,
+    "y": 24.9
+   },
+   "do": "Kill Irontree treants in the north of Felwood (level 52-53) for 10 Rotting Wood, and Tainted Oozes near Jaedenar (level 51-52) for 4 Bloodvenom Essence."
+  },
+  "8422": {
+   "do": "Dungeon: the voodoo feathers drop from the troll bosses in the Sunken Temple (Swamp of Sorrows): Gasher, Zul'Lor, Hukku, Mijan, Zolo and Loro. You need a group."
+  },
+  "8423": {
+   "at": {
+    "map": 1419,
+    "npc": "Helboar",
+    "x": 53.6,
+    "y": 50.5
+   },
+   "do": "Kill 7 Helboar (level 52-53) in the Blasted Lands."
+  },
+  "8424": {
+   "at": {
+    "map": 1419,
+    "npc": "Shadowsworn Thug",
+    "x": 65.2,
+    "y": 34.0
+   },
+   "do": "Kill Shadowsworn cultists, thugs and adepts in the east of the Blasted Lands (level 51-53), at the Shadowsworn camps."
+  },
+  "8425": {
+   "do": "Dungeon: the voodoo feathers drop from the troll bosses in the Sunken Temple (Swamp of Sorrows): Gasher, Zul'Lor, Hukku, Mijan, Zolo and Loro. You need a group."
+  },
+  "8905": {
+   "accept": "This is the dungeon set upgrade (Wildheart to Feralheart). It needs the full Wildheart set from Scholomance, Stratholme, Lower Blackrock Spire and Upper Blackrock Spire, and 20 gold.",
+   "do:Silithus Venom Sample": "Kill Stonelash scorpids in Silithus for 15 Silithus Venom Samples.",
+   "do:Winterspring Blood Sample": "Kill frostsabers in Winterspring for 15 Winterspring Blood Samples."
+  },
+  "8913": {
+   "accept": "This is the dungeon set upgrade (Wildheart to Feralheart). It needs the full Wildheart set from Scholomance, Stratholme, Lower Blackrock Spire and Upper Blackrock Spire, and 20 gold.",
+   "do:Silithus Venom Sample": "Kill Stonelash scorpids in Silithus for 15 Silithus Venom Samples.",
+   "do:Winterspring Blood Sample": "Kill frostsabers in Winterspring for 15 Winterspring Blood Samples."
+  },
+  "8926": {
+   "do": "Dungeon: Wildheart Belt and Gloves drop from monsters in Blackrock Spire and Stratholme. Bring both."
+  },
+  "8927": {
+   "do": "Dungeon: Wildheart Belt and Gloves drop from monsters in Blackrock Spire and Stratholme. Bring both."
+  },
+  "8951": {
+   "do": "Dungeon: Wildheart Boots drop from Mother Smolderweb (Lower Blackrock Spire), the Kilt from Baron Rivendare (Stratholme) and the Spaulders from Gizrul the Slavener (Lower Blackrock Spire)."
+  },
+  "8999": {
+   "do": "Dungeon: the Wildheart Cowl drops from Darkmaster Gandling (Scholomance) and the Vest from General Drakkisath (Upper Blackrock Spire, 10 players)."
+  },
+  "9007": {
+   "do": "Dungeon: the Wildheart Cowl drops from Darkmaster Gandling (Scholomance) and the Vest from General Drakkisath (Upper Blackrock Spire, 10 players)."
+  },
+  "9016": {
+   "do": "Dungeon: Wildheart Boots drop from Mother Smolderweb (Lower Blackrock Spire), the Kilt from Baron Rivendare (Stratholme) and the Spaulders from Gizrul the Slavener (Lower Blackrock Spire)."
+  },
+  "9051": {
+   "at": {
+    "map": 1449,
+    "npc": "Devilsaur",
+    "x": 34.6,
+    "y": 22.4
+   },
+   "do": "Find a Devilsaur in Un'Goro (big green dinosaurs, level 54-55, roaming the north and west) and use the Devilsaur Barb on it. It will fight you: stab it and run, or bring a friend. Then go back to Torwa."
+  },
+  "9052": {
+   "at": {
+    "map": 1449,
+    "object": "Bloodpetal Sprout",
+    "x": 44.6,
+    "y": 42.5
+   },
+   "do": "Pick 8 Bloodcap from the Bloodpetal Sprouts that grow all over Un'Goro (small red plants on the ground).",
+   "do:Gorishi Sting": "Kill Gorishi wasps and workers (level 51-53) around the Gorishi hive in the south of Un'Goro for 8 Gorishi Stings."
+  },
+  "9053": {
+   "at": {
+    "map": 1435,
+    "x": 69.6,
+    "y": 53.6
+   },
+   "do": "Dungeon: the Putrid Vine drops from Atal'alarion, the guardian at the bottom of the Sunken Temple in the Swamp of Sorrows. You need a group. In the temple, light the statues on the lower level in the right order to make him appear."
+  },
+  "9063": {
+   "accept": "This is the start of the Druid's level 50 quests in Un'Goro Crater (a Bloodpetal poison, then the Sunken Temple). Torwa Pathfinder is in the south-east of Un'Goro."
+  },
+  "9250": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas."
+  },
+  "9251": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas."
+  },
+  "9257": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas."
+  },
+  "9269": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas. Take the staff into Stratholme, use it on the Consecrated Earth and defeat what comes out of it."
+  },
+  "9270": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas. Take the staff into Stratholme, use it on the Consecrated Earth and defeat what comes out of it."
+  },
+  "9271": {
+   "do": "Raid: this is for Atiesh, which takes Naxxramas."
+  },
+  "9362": {
+   "at": {
+    "map": 1447,
+    "npc": "Warlord Krellian",
+    "x": 41.0,
+    "y": 53.0
+   },
+   "do": "Kill Warlord Krellian (level 55, with one guard) in the Temple of Zin-Malor, in the Ruins of Eldarath, for the Prismatic Shell."
+  },
+  "9364": {
+   "at": {
+    "map": 1447,
+    "npc": "Spitelash Siren",
+    "x": 44.4,
+    "y": 53.9
+   },
+   "do": "Polymorph a Spitelash naga in the Ruins of Eldarath: the sheep splits into 2 to 6 Polymorph Clones. Kill them with Frost Nova and Arcane Explosion (a low rank is enough). 50 in all."
+  }
+ },
+ "names": {
+  "1442": "Seeking the Kor Gem",
+  "1470": "Piercing the Veil",
+  "1471": "The Binding",
+  "1472": "Devourer of Souls",
+  "1473": "Creature of the Void",
+  "1474": "The Binding",
+  "1476": "Hearts of the Pure",
+  "1478": "Halgar's Summons",
+  "1485": "Vile Familiars",
+  "1498": "Path of Defense",
+  "1499": "Vile Familiars",
+  "1501": "Creature of the Void",
+  "1502": "Thun'grim Firegaze",
+  "1503": "Forged Steel",
+  "1504": "The Binding",
+  "1505": "Veteran Uzzek",
+  "1506": "Gan'rul's Summons",
+  "1507": "Devourer of Souls",
+  "1508": "Blind Cazul",
+  "1509": "News of Dogran",
+  "1510": "News of Dogran",
+  "1511": "Ken'zigla's Draught",
+  "1512": "Love's Gift",
+  "1513": "The Binding",
+  "1515": "Dogran's Captivity",
+  "1516": "Call of Earth",
+  "1517": "Call of Earth",
+  "1518": "Call of Earth",
+  "1519": "Call of Earth",
+  "1520": "Call of Earth",
+  "1521": "Call of Earth",
+  "1522": "Call of Fire",
+  "1523": "Call of Fire",
+  "1524": "Call of Fire",
+  "1525": "Call of Fire",
+  "1526": "Call of Fire",
+  "1527": "Call of Fire",
+  "1528": "Call of Water",
+  "1529": "Call of Water",
+  "1530": "Call of Water",
+  "1531": "Call of Air",
+  "1532": "Call of Air",
+  "1534": "Call of Water",
+  "1535": "Call of Water",
+  "1536": "Call of Water",
+  "1598": "The Stolen Tome",
+  "1599": "Beginnings",
+  "1638": "A Warrior's Training",
+  "1639": "Bartleby the Drunk",
+  "1640": "Beat Bartleby",
+  "1641": "The Tome of Divinity",
+  "1642": "The Tome of Divinity",
+  "1643": "The Tome of Divinity",
+  "1644": "The Tome of Divinity",
+  "1645": "The Tome of Divinity",
+  "1646": "The Tome of Divinity",
+  "1647": "The Tome of Divinity",
+  "1648": "The Tome of Divinity",
+  "1649": "The Tome of Valor",
+  "1650": "The Tome of Valor",
+  "1651": "The Tome of Valor",
+  "1652": "The Tome of Valor",
+  "1653": "The Test of Righteousness",
+  "1654": "The Test of Righteousness",
+  "1655": "Bailor's Ore Shipment",
+  "1661": "The Tome of Nobility",
+  "1665": "Bartleby's Mug",
+  "1666": "Marshal Haggard",
+  "1667": "Dead-tooth Jack",
+  "1678": "Vejrek",
+  "1679": "Muren Stormpike",
+  "1680": "Tormus Deepforge",
+  "1681": "Ironband's Compound",
+  "1682": "Grey Iron Weapons",
+  "1683": "Vorlus Vilehoof",
+  "1684": "Elanaria",
+  "1685": "Gakin's Summons",
+  "1686": "The Shade of Elura",
+  "1688": "Surena Caledon",
+  "1689": "The Binding",
+  "1692": "Smith Mathiel",
+  "1693": "Weapons of Elunite",
+  "1698": "Yorus Barleybrew",
+  "1699": "The Rethban Gauntlet",
+  "1700": "Grimand Elmore",
+  "1701": "Fire Hardened Mail",
+  "1702": "The Shieldsmith",
+  "1703": "Mathiel",
+  "1704": "Klockmort Spannerspan",
+  "1705": "Burning Blood",
+  "1706": "Grimand's Armor",
+  "1708": "Iron Coral",
+  "1709": "Klockmort's Creation",
+  "1710": "Sunscorched Shells",
+  "1711": "Mathiel's Armor",
+  "1712": "Cyclonian",
+  "1713": "The Summoning",
+  "1715": "The Slaughtered Lamb",
+  "1716": "Devourer of Souls",
+  "1717": "Gakin's Summons",
+  "1718": "The Islander",
+  "1719": "The Affray",
+  "1738": "Heartswood",
+  "1739": "The Binding",
+  "1740": "The Orb of Soran'ruk",
+  "1758": "Tome of the Cabal",
+  "1778": "The Tome of Divinity",
+  "1779": "The Tome of Divinity",
+  "1780": "The Tome of Divinity",
+  "1781": "The Tome of Divinity",
+  "1782": "Furen's Armor",
+  "1783": "The Tome of Divinity",
+  "1784": "The Tome of Divinity",
+  "1785": "The Tome of Divinity",
+  "1786": "The Tome of Divinity",
+  "1787": "The Tome of Divinity",
+  "1788": "The Tome of Divinity",
+  "1791": "The Windwatcher",
+  "1792": "Whirlwind Weapon",
+  "1793": "The Tome of Valor",
+  "1794": "The Tome of Valor",
+  "1795": "The Binding",
+  "1796": "Components for the Enchanted Gold Bloodrobe",
+  "1798": "Seeking Strahad",
+  "1799": "Fragments of the Orb of Orahil",
+  "1801": "Tome of the Cabal",
+  "1802": "Tome of the Cabal",
+  "1803": "Tome of the Cabal",
+  "1804": "Tome of the Cabal",
+  "1805": "Tome of the Cabal",
+  "1806": "The Test of Righteousness",
+  "1818": "Speak with Dillinger",
+  "1819": "Ulag the Cleaver",
+  "1820": "Speak with Coleman",
+  "1821": "Agamand Heirlooms",
+  "1822": "Heirloom Weapon",
+  "1823": "Speak with Ruga",
+  "1824": "Trial at the Field of Giants",
+  "1825": "Speak with Thun'grim",
+  "1838": "Brutal Armor",
+  "1839": "Ula'elek and the Brutal Gauntlets",
+  "1840": "Orm Stonehoof and the Brutal Helm",
+  "1841": "Velora Nitely and the Brutal Legguards",
+  "1842": "Satyr Hooves",
+  "1843": "Brutal Gauntlets",
+  "1844": "Chimaeric Horn",
+  "1845": "Brutal Helm",
+  "1846": "Dragonmaw Shinbones",
+  "1847": "Brutal Legguards",
+  "1848": "Brutal Hauberk",
+  "1858": "The Shattered Hand",
+  "1859": "Therzok",
+  "1860": "Speak with Jennea",
+  "1861": "Mirror Lake",
+  "1879": "Speak with Bink",
+  "1880": "Mage-tastic Gizmonitor",
+  "1881": "Speak with Anastasia",
+  "1882": "The Balnir Farmstead",
+  "1883": "Speak with Un'thuwa",
+  "1884": "Ju-Ju Heaps",
+  "1885": "Mennet Carkad",
+  "1886": "The Deathstalkers",
+  "1898": "The Deathstalkers",
+  "1899": "The Deathstalkers",
+  "1919": "Report to Jennea",
+  "1920": "Investigate the Blue Recluse",
+  "1921": "Gathering Materials",
+  "1938": "Ur's Treatise on Shadow Magic",
+  "1939": "High Sorcerer Andromath",
+  "1940": "Pristine Spider Silk",
+  "1941": "Manaweave Robe",
+  "1942": "Astral Knot Garment",
+  "1943": "Speak with Deino",
+  "1944": "Waters of Xavian",
+  "1945": "Laughing Sisters",
+  "1946": "Nether-lace Garment",
+  "1947": "Journey to the Marsh",
+  "1948": "Items of Power",
+  "1949": "Hidden Secrets",
+  "1950": "Get the Scoop",
+  "1951": "Rituals of Power",
+  "1952": "Mage's Wand",
+  "1953": "Return to the Marsh",
+  "1954": "The Infernal Orb",
+  "1955": "The Exorcism",
+  "1956": "Power in Uldaman",
+  "1957": "Mana Surges",
+  "1958": "Celestial Power",
+  "1959": "Report to Anastasia",
+  "1960": "Investigate the Alchemist Shop",
+  "1961": "Gathering Materials",
+  "1962": "Spellfire Robes",
+  "1963": "The Shattered Hand",
+  "1978": "The Deathstalkers",
+  "1998": "Fenwick Thatros",
+  "1999": "Tools of the Trade",
+  "220": "Call of Water",
+  "2205": "Seek out SI: 7",
+  "2206": "Snatch and Grab",
+  "2218": "Road to Salvation",
+  "2238": "Simple Subterfugin'",
+  "2239": "Onin's Report",
+  "2241": "The Apple Falls",
+  "2242": "Destiny Calls",
+  "2259": "Erion Shadewhisper",
+  "2260": "Erion's Behest",
+  "2281": "Redridge Rendezvous",
+  "2282": "Alther's Mill",
+  "2298": "Kingly Shakedown",
+  "2299": "To Hulfdan!",
+  "2300": "SI:7",
+  "2358": "Horns of Nez'ra",
+  "2359": "Klaven's Tower",
+  "2360": "Mathias and the Defias",
+  "2378": "Find the Shattered Hand",
+  "2379": "Zando'zan",
+  "2380": "To Orgrimmar!",
+  "2381": "Plundering the Plunderers",
+  "2382": "Wrenix of Ratchet",
+  "2383": "Simple Parchment",
+  "2458": "Deep Cover",
+  "2460": "The Shattered Salute",
+  "2478": "Mission: Possible But Not Probable",
+  "2479": "Hinott's Assistance",
+  "2480": "Hinott's Assistance",
+  "26": "A Lesson to Learn",
+  "2607": "The Touch of Zanzil",
+  "2608": "The Touch of Zanzil",
+  "2609": "The Touch of Zanzil",
+  "27": "A Lesson to Learn",
+  "272": "Trial of the Sea Lion",
+  "28": "Trial of the Lake",
+  "29": "Trial of the Lake",
+  "2983": "Call of Fire",
+  "2984": "Call of Fire",
+  "2985": "Call of Water",
+  "2986": "Call of Water",
+  "2996": "Seeking Strahad",
+  "2997": "Tome of Divinity",
+  "2998": "Tome of Divinity",
+  "2999": "Tome of Divinity",
+  "30": "Trial of the Sea Lion",
+  "3000": "Tome of Divinity",
+  "3001": "Seeking Strahad",
+  "3065": "Simple Tablet",
+  "3082": "Etched Tablet",
+  "3083": "Encrypted Tablet",
+  "3084": "Rune-Inscribed Tablet",
+  "3085": "Hallowed Tablet",
+  "3086": "Glyphic Tablet",
+  "3087": "Etched Parchment",
+  "3088": "Encrypted Parchment",
+  "3089": "Rune-Inscribed Parchment",
+  "3090": "Tainted Parchment",
+  "3091": "Simple Note",
+  "3092": "Etched Note",
+  "3093": "Rune-Inscribed Note",
+  "3094": "Verdant Note",
+  "3095": "Simple Scroll",
+  "3096": "Encrypted Scroll",
+  "3097": "Hallowed Scroll",
+  "3098": "Glyphic Scroll",
+  "3099": "Tainted Scroll",
+  "31": "Aquatic Form",
+  "3100": "Simple Letter",
+  "3101": "Consecrated Letter",
+  "3102": "Encrypted Letter",
+  "3103": "Hallowed Letter",
+  "3104": "Glyphic Letter",
+  "3105": "Tainted Letter",
+  "3106": "Simple Rune",
+  "3107": "Consecrated Rune",
+  "3108": "Etched Rune",
+  "3109": "Encrypted Rune",
+  "3110": "Hallowed Rune",
+  "3112": "Simple Memorandum",
+  "3113": "Encrypted Memorandum",
+  "3114": "Glyphic Memorandum",
+  "3115": "Tainted Memorandum",
+  "3116": "Simple Sigil",
+  "3117": "Etched Sigil",
+  "3118": "Encrypted Sigil",
+  "3119": "Hallowed Sigil",
+  "3120": "Verdant Sigil",
+  "335": "A Noble Brew",
+  "336": "A Noble Brew",
+  "3631": "Summon Felsteed",
+  "3681": "Tome of Divinity",
+  "397": "You Have Served Us Well",
+  "4485": "The Tome of Nobility",
+  "4486": "The Tome of Nobility",
+  "4487": "Summon Felsteed",
+  "4488": "Summon Felsteed",
+  "4489": "Summon Felsteed",
+  "4490": "Summon Felsteed",
+  "4736": "In Search of Menara Voidrender",
+  "4737": "In Search of Menara Voidrender",
+  "4738": "In Search of Menara Voidrender",
+  "4739": "In Search of Menara Voidrender",
+  "4781": "Components for the Enchanted Gold Bloodrobe",
+  "4782": "Components for the Enchanted Gold Bloodrobe",
+  "4783": "Components for the Enchanted Gold Bloodrobe",
+  "4784": "Components for the Enchanted Gold Bloodrobe",
+  "4785": "Fine Gold Thread",
+  "4786": "The Completed Robe",
+  "4961": "Cleansing of the Orb of Orahil",
+  "4962": "Shard of a Felhound",
+  "4963": "Shard of an Infernal",
+  "4964": "The Completed Orb of Dar'Orahil",
+  "4965": "Knowledge of the Orb of Orahil",
+  "4967": "Knowledge of the Orb of Orahil",
+  "4968": "Knowledge of the Orb of Orahil",
+  "4969": "Knowledge of the Orb of Orahil",
+  "4975": "The Completed Orb of Noh'Orahil",
+  "4976": "Returning the Cleansed Orb",
+  "5061": "Aquatic Form",
+  "5621": "Garments of the Moon",
+  "5622": "In Favor of Elune",
+  "5623": "In Favor of the Light",
+  "5624": "Garments of the Light",
+  "5625": "Garments of the Light",
+  "5626": "In Favor of the Light",
+  "5627": "Stars of Elune",
+  "5628": "Returning Home",
+  "5629": "Returning Home",
+  "5630": "Returning Home",
+  "5631": "Returning Home",
+  "5632": "Returning Home",
+  "5633": "Returning Home",
+  "5634": "Desperate Prayer",
+  "5635": "Desperate Prayer",
+  "5636": "Desperate Prayer",
+  "5637": "Desperate Prayer",
+  "5638": "Desperate Prayer",
+  "5639": "Desperate Prayer",
+  "5641": "A Lack of Fear",
+  "5642": "Shadowguard",
+  "5643": "Shadowguard",
+  "5644": "Devouring Plague",
+  "5645": "A Lack of Fear",
+  "5646": "Devouring Plague",
+  "5647": "A Lack of Fear",
+  "5648": "Garments of Spirituality",
+  "5649": "In Favor of Spirituality",
+  "5650": "Garments of Darkness",
+  "5651": "In Favor of Darkness",
+  "5652": "Hex of Weakness",
+  "5654": "Hex of Weakness",
+  "5655": "Hex of Weakness",
+  "5656": "Hex of Weakness",
+  "5657": "Hex of Weakness",
+  "5658": "Touch of Weakness",
+  "5660": "Touch of Weakness",
+  "5661": "Touch of Weakness",
+  "5662": "Touch of Weakness",
+  "5663": "Touch of Weakness",
+  "5672": "Elune's Grace",
+  "5673": "Elune's Grace",
+  "5674": "Elune's Grace",
+  "5675": "Elune's Grace",
+  "5676": "Arcane Feedback",
+  "5677": "Arcane Feedback",
+  "5679": "Devouring Plague",
+  "5680": "Shadowguard",
+  "5921": "Moonglade",
+  "5922": "Moonglade",
+  "5923": "Heeding the Call",
+  "5924": "Heeding the Call",
+  "5925": "Heeding the Call",
+  "5926": "Heeding the Call",
+  "5927": "Heeding the Call",
+  "5928": "Heeding the Call",
+  "5929": "Great Bear Spirit",
+  "5930": "Great Bear Spirit",
+  "5931": "Back to Darnassus",
+  "5932": "Back to Thunder Bluff",
+  "6001": "Body and Heart",
+  "6002": "Body and Heart",
+  "6061": "Taming the Beast",
+  "6062": "Taming the Beast",
+  "6063": "Taming the Beast",
+  "6064": "Taming the Beast",
+  "6065": "The Hunter's Path",
+  "6066": "The Hunter's Path",
+  "6067": "The Hunter's Path",
+  "6068": "The Hunter's Path",
+  "6069": "The Hunter's Path",
+  "6070": "The Hunter's Path",
+  "6071": "The Hunter's Path",
+  "6072": "The Hunter's Path",
+  "6073": "The Hunter's Path",
+  "6074": "The Hunter's Path",
+  "6075": "The Hunter's Path",
+  "6076": "The Hunter's Path",
+  "6081": "Training the Beast",
+  "6082": "Taming the Beast",
+  "6083": "Taming the Beast",
+  "6084": "Taming the Beast",
+  "6085": "Taming the Beast",
+  "6086": "Training the Beast",
+  "6087": "Taming the Beast",
+  "6088": "Taming the Beast",
+  "6089": "Training the Beast",
+  "6101": "Taming the Beast",
+  "6102": "Taming the Beast",
+  "6103": "Training the Beast",
+  "6121": "Lessons Anew",
+  "6122": "The Principal Source",
+  "6123": "Gathering the Cure",
+  "6124": "Curing the Sick",
+  "6125": "Power over Poison",
+  "6126": "Lessons Anew",
+  "6127": "The Principal Source",
+  "6128": "Gathering the Cure",
+  "6129": "Curing the Sick",
+  "6130": "Power over Poison",
+  "63": "Call of Water",
+  "6681": "The Manor, Ravenholdt",
+  "6721": "The Hunter's Path",
+  "6722": "The Hunter's Path",
+  "7463": "Arcane Refreshment",
+  "7498": "Garona: A Study on Stealth and Treachery",
+  "7499": "Codex of Defense",
+  "7500": "The Arcanist's Cookbook",
+  "7501": "The Light and How To Swing It",
+  "7502": "Harnessing Shadows",
+  "7503": "The Greatest Race of Hunters",
+  "7504": "Holy Bologna: What the Light Won't Tell You",
+  "7505": "Frost Shock and You",
+  "7506": "The Emerald Dream...",
+  "7562": "Mor'zul Bloodbringer",
+  "7563": "Rage of Blood",
+  "7564": "Wildeyes",
+  "7581": "The Prison's Bindings",
+  "7582": "The Prison's Casing",
+  "7583": "Suppression",
+  "7601": "What Niby Commands",
+  "7602": "Flawless Fel Essence",
+  "7603": "Kroshius' Infernal Core",
+  "7621": "A Warning",
+  "7622": "The Balance of Light and Shadow",
+  "7623": "Lord Banehollow",
+  "7624": "Ulathek the Traitor",
+  "7625": "Xorothian Stardust",
+  "7626": "Bell of Dethmoora",
+  "7627": "Wheel of the Black March",
+  "7628": "Doomsday Candle",
+  "7629": "Imp Delivery",
+  "7630": "Arcanite",
+  "7637": "Emphasis on Sacrifice",
+  "7638": "Lord Grayson Shadowbreaker",
+  "7639": "To Show Due Judgment",
+  "7640": "Exorcising Terrordale",
+  "7641": "The Work of Grimand Elmore",
+  "7642": "Collection of Goods",
+  "7645": "Manna-Enriched Horse Feed",
+  "7648": "Grimand's Finest Work",
+  "7667": "Material Assistance",
+  "792": "Vile Familiars",
+  "8151": "The Hunter's Charm",
+  "8153": "Courser Antlers",
+  "8231": "Wavethrashing",
+  "8232": "The Green Drake",
+  "8233": "A Simple Request",
+  "8234": "Sealed Azure Bag",
+  "8235": "Encoded Fragments",
+  "8236": "The Azure Key",
+  "8250": "Magecraft",
+  "8251": "Magic Dust",
+  "8252": "The Siren's Coral",
+  "8253": "Destroy Morphaz",
+  "8254": "Cenarion Aid",
+  "8255": "Of Coursers We Know",
+  "8256": "The Ichor of Undeath",
+  "8257": "Blood of Morphaz",
+  "8258": "The Darkreaver Menace",
+  "8410": "Elemental Mastery",
+  "8411": "Mastering the Elements",
+  "8412": "Spirit Totem",
+  "8413": "Da Voodoo",
+  "8414": "Dispelling Evil",
+  "8415": "Chillwind Point",
+  "8416": "Inert Scourgestones",
+  "8417": "A Troubled Spirit",
+  "8418": "Forging the Mightstone",
+  "8419": "An Imp's Request",
+  "8420": "Hot and Itchy",
+  "8421": "The Wrong Stuff",
+  "8422": "Trolls of a Feather",
+  "8423": "Warrior Kinship",
+  "8424": "War on the Shadowsworn",
+  "8425": "Voodoo Feathers",
+  "8905": "An Earnest Proposition",
+  "8906": "An Earnest Proposition",
+  "8907": "An Earnest Proposition",
+  "8908": "An Earnest Proposition",
+  "8909": "An Earnest Proposition",
+  "8910": "An Earnest Proposition",
+  "8911": "An Earnest Proposition",
+  "8912": "An Earnest Proposition",
+  "8913": "An Earnest Proposition",
+  "8914": "An Earnest Proposition",
+  "8915": "An Earnest Proposition",
+  "8916": "An Earnest Proposition",
+  "8917": "An Earnest Proposition",
+  "8918": "An Earnest Proposition",
+  "8919": "An Earnest Proposition",
+  "8920": "An Earnest Proposition",
+  "8926": "Just Compensation",
+  "8927": "Just Compensation",
+  "8931": "Just Compensation",
+  "8932": "Just Compensation",
+  "8933": "Just Compensation",
+  "8934": "Just Compensation",
+  "8935": "Just Compensation",
+  "8936": "Just Compensation",
+  "8937": "Just Compensation",
+  "8938": "Just Compensation",
+  "8939": "Just Compensation",
+  "8940": "Just Compensation",
+  "8941": "Just Compensation",
+  "8942": "Just Compensation",
+  "8943": "Just Compensation",
+  "8944": "Just Compensation",
+  "8951": "Anthion's Parting Words",
+  "8952": "Anthion's Parting Words",
+  "8953": "Anthion's Parting Words",
+  "8954": "Anthion's Parting Words",
+  "8955": "Anthion's Parting Words",
+  "8956": "Anthion's Parting Words",
+  "8957": "Anthion's Parting Words",
+  "8958": "Anthion's Parting Words",
+  "8959": "Anthion's Parting Words",
+  "8999": "Saving the Best for Last",
+  "9000": "Saving the Best for Last",
+  "9001": "Saving the Best for Last",
+  "9002": "Saving the Best for Last",
+  "9003": "Saving the Best for Last",
+  "9004": "Saving the Best for Last",
+  "9005": "Saving the Best for Last",
+  "9006": "Saving the Best for Last",
+  "9007": "Saving the Best for Last",
+  "9008": "Saving the Best for Last",
+  "9009": "Saving the Best for Last",
+  "9010": "Saving the Best for Last",
+  "9011": "Saving the Best for Last",
+  "9012": "Saving the Best for Last",
+  "9013": "Saving the Best for Last",
+  "9014": "Saving the Best for Last",
+  "9016": "Anthion's Parting Words",
+  "9017": "Anthion's Parting Words",
+  "9018": "Anthion's Parting Words",
+  "9019": "Anthion's Parting Words",
+  "9020": "Anthion's Parting Words",
+  "9021": "Anthion's Parting Words",
+  "9022": "Anthion's Parting Words",
+  "9051": "Toxic Test",
+  "9052": "Bloodpetal Poison",
+  "9053": "A Better Ingredient",
+  "9063": "Torwa Pathfinder",
+  "9250": "Frame of Atiesh",
+  "9251": "Atiesh, the Befouled Greatstaff",
+  "9257": "Atiesh, Greatstaff of the Guardian",
+  "9269": "Atiesh, Greatstaff of the Guardian",
+  "9270": "Atiesh, Greatstaff of the Guardian",
+  "9271": "Atiesh, Greatstaff of the Guardian",
+  "9362": "Warlord Krellian",
+  "9364": "Fragmented Magic"
+ }
+}
