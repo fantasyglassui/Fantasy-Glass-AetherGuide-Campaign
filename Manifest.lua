@@ -9,6 +9,7 @@ local families={
     speed={"speed_alliance_duskwood_20_30","speed_alliance_endgame_48_55","speed_alliance_finish_60","speed_alliance_hyjal_55_60","speed_alliance_riverglades_37_42","speed_alliance_scarlet_42_48","speed_alliance_stv_30_37","speed_alliance_westfall_12_20","speed_horde_barrens_12_20","speed_horde_endgame_48_55","speed_horde_finish_60","speed_horde_hyjal_55_60","speed_horde_riverglades_37_42","speed_horde_scarlet_42_48","speed_horde_stonetalon_20_30","speed_horde_stv_30_37"},
     alt={"alt_alliance_duskwood_20_30","alt_alliance_endgame_48_55","alt_alliance_finish_60","alt_alliance_hyjal_55_60","alt_alliance_riverglades_37_42","alt_alliance_scarlet_42_48","alt_alliance_stv_30_37","alt_alliance_westfall_12_20","alt_horde_barrens_12_20","alt_horde_endgame_48_55","alt_horde_finish_60","alt_horde_hyjal_55_60","alt_horde_riverglades_37_42","alt_horde_scarlet_42_48","alt_horde_stonetalon_20_30","alt_horde_stv_30_37"},
     hardcore={"hardcore_alliance_duskwood_20_30","hardcore_alliance_endgame_48_55","hardcore_alliance_finish_60","hardcore_alliance_hyjal_55_60","hardcore_alliance_riverglades_37_42","hardcore_alliance_scarlet_42_48","hardcore_alliance_shendralas_48","hardcore_alliance_stv_30_37","hardcore_alliance_westfall_12_20","hardcore_horde_barrens_12_20","hardcore_horde_endgame_48_55","hardcore_horde_finish_60","hardcore_horde_hyjal_55_60","hardcore_horde_riverglades_37_42","hardcore_horde_scarlet_42_48","hardcore_horde_shendralas_48","hardcore_horde_silverpine_12_20","hardcore_horde_stonetalon_20_30","hardcore_horde_stv_30_37"},
+    group={"group_alliance_duskwood_20_30","group_alliance_endgame_48_55","group_alliance_finish_60","group_alliance_hyjal_55_60","group_alliance_riverglades_37_42","group_alliance_scarlet_42_48","group_alliance_shendralas_48","group_alliance_stv_30_37","group_alliance_westfall_12_20","group_horde_barrens_12_20","group_horde_endgame_48_55","group_horde_finish_60","group_horde_hyjal_55_60","group_horde_riverglades_37_42","group_horde_scarlet_42_48","group_horde_shendralas_48","group_horde_silverpine_12_20","group_horde_stonetalon_20_30","group_horde_stv_30_37"},
     dungeon={"campaign_alliance_dungeon_blackfathom_deeps","campaign_alliance_dungeon_blackrock_depths","campaign_alliance_dungeon_blackrock_spire","campaign_alliance_dungeon_dire_maul","campaign_alliance_dungeon_gnomeregan","campaign_alliance_dungeon_maraudon","campaign_alliance_dungeon_razorfen_downs","campaign_alliance_dungeon_razorfen_kraul","campaign_alliance_dungeon_scarlet_monastery","campaign_alliance_dungeon_scholomance","campaign_alliance_dungeon_stratholme","campaign_alliance_dungeon_the_deadmines","campaign_alliance_dungeon_the_stockade","campaign_alliance_dungeon_the_temple_of_atal_hakkar","campaign_alliance_dungeon_uldaman","campaign_alliance_dungeon_wailing_caverns","campaign_alliance_dungeon_zul_farrak","campaign_horde_dungeon_blackfathom_deeps","campaign_horde_dungeon_blackrock_depths","campaign_horde_dungeon_blackrock_spire","campaign_horde_dungeon_dire_maul","campaign_horde_dungeon_gnomeregan","campaign_horde_dungeon_maraudon","campaign_horde_dungeon_ragefire_chasm","campaign_horde_dungeon_razorfen_downs","campaign_horde_dungeon_razorfen_kraul","campaign_horde_dungeon_scarlet_monastery","campaign_horde_dungeon_scholomance","campaign_horde_dungeon_shadowfang_keep","campaign_horde_dungeon_stratholme","campaign_horde_dungeon_the_temple_of_atal_hakkar","campaign_horde_dungeon_uldaman","campaign_horde_dungeon_wailing_caverns","campaign_horde_dungeon_zul_farrak"},
 }
 -- Each guide's title, category, faction and levels: the guide menu lists a
@@ -84,6 +85,25 @@ local guides={
     ["hardcore_horde_silverpine_12_20"]={title="Hardcore-safe: Silverpine Forest (12-20)",category="Hardcore-safe route (12-60)",faction="Horde",minLevel=12,maxLevel=20},
     ["hardcore_horde_stonetalon_20_30"]={title="Hardcore-safe: Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)",category="Hardcore-safe route (12-60)",faction="Horde",minLevel=20,maxLevel=30},
     ["hardcore_horde_stv_30_37"]={title="Hardcore-safe: Needles, Stonetalon, Desolace, Stranglethorn, Arathi & Gnomeregan (30-37)",category="Hardcore-safe route (12-60)",faction="Horde",minLevel=30,maxLevel=37},
+    ["group_alliance_duskwood_20_30"]={title="Group: Duskwood, Wetlands & Ashenvale (20-30)",category="Group route (12-60)",faction="Alliance",minLevel=20,maxLevel=30},
+    ["group_alliance_endgame_48_55"]={title="Group: Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",category="Group route (12-60)",faction="Alliance",minLevel=48,maxLevel=55},
+    ["group_alliance_finish_60"]={title="Group: Plaguelands, Dire Maul & Silithus (60)",category="Group route (12-60)",faction="Alliance",minLevel=55,maxLevel=60},
+    ["group_alliance_hyjal_55_60"]={title="Group: Mount Hyjal (55-60)",category="Group route (12-60)",faction="Alliance",minLevel=55,maxLevel=60},
+    ["group_alliance_riverglades_37_42"]={title="Group: The Riverglades (37-42)",category="Group route (12-60)",faction="Alliance",minLevel=37,maxLevel=42},
+    ["group_alliance_scarlet_42_48"]={title="Group: Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",category="Group route (12-60)",faction="Alliance",minLevel=42,maxLevel=48},
+    ["group_alliance_shendralas_48"]={title="Group: Shen'dralas (48)",category="Group route (12-60)",faction="Alliance",minLevel=48,maxLevel=49},
+    ["group_alliance_stv_30_37"]={title="Group: Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",category="Group route (12-60)",faction="Alliance",minLevel=30,maxLevel=37},
+    ["group_alliance_westfall_12_20"]={title="Group: Westfall & Redridge (12-20)",category="Group route (12-60)",faction="Alliance",minLevel=12,maxLevel=20},
+    ["group_horde_barrens_12_20"]={title="Group: The Barrens (12-20)",category="Group route (12-60)",faction="Horde",minLevel=12,maxLevel=20},
+    ["group_horde_endgame_48_55"]={title="Group: Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",category="Group route (12-60)",faction="Horde",minLevel=48,maxLevel=55},
+    ["group_horde_finish_60"]={title="Group: Plaguelands, Dire Maul & Silithus (60)",category="Group route (12-60)",faction="Horde",minLevel=55,maxLevel=60},
+    ["group_horde_hyjal_55_60"]={title="Group: Mount Hyjal (55-60)",category="Group route (12-60)",faction="Horde",minLevel=55,maxLevel=60},
+    ["group_horde_riverglades_37_42"]={title="Group: The Riverglades (37-42)",category="Group route (12-60)",faction="Horde",minLevel=37,maxLevel=42},
+    ["group_horde_scarlet_42_48"]={title="Group: Scarlet Monastery, Badlands, Swamp, Stranglethorn & Dustwallow (42-48)",category="Group route (12-60)",faction="Horde",minLevel=42,maxLevel=48},
+    ["group_horde_shendralas_48"]={title="Group: Shen'dralas (48)",category="Group route (12-60)",faction="Horde",minLevel=48,maxLevel=49},
+    ["group_horde_silverpine_12_20"]={title="Group: Silverpine Forest (12-20)",category="Group route (12-60)",faction="Horde",minLevel=12,maxLevel=20},
+    ["group_horde_stonetalon_20_30"]={title="Group: Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)",category="Group route (12-60)",faction="Horde",minLevel=20,maxLevel=30},
+    ["group_horde_stv_30_37"]={title="Group: Needles, Stonetalon, Desolace, Stranglethorn, Arathi & Gnomeregan (30-37)",category="Group route (12-60)",faction="Horde",minLevel=30,maxLevel=37},
     ["campaign_alliance_dungeon_blackfathom_deeps"]={title="Blackfathom Deeps quests",category="Dungeon quests",faction="Alliance",minLevel=10,maxLevel=27},
     ["campaign_alliance_dungeon_blackrock_depths"]={title="Blackrock Depths quests",category="Dungeon quests",faction="Alliance",minLevel=40,maxLevel=60},
     ["campaign_alliance_dungeon_blackrock_spire"]={title="Blackrock Spire quests",category="Dungeon quests",faction="Alliance",minLevel=40,maxLevel=60},
@@ -125,7 +145,7 @@ for family,list in pairs(families) do
     for _,id in ipairs(list) do ids[#ids+1]=id; byId[id]=family end
 end
 table.sort(ids)
-E.CampaignCatalog={families=families,byId=byId,addons=addons,guides=guides,order={"campaign","speed","alt","hardcore","dungeon"}}
+E.CampaignCatalog={families=families,byId=byId,addons=addons,guides=guides,order={"campaign","speed","alt","hardcore","group","dungeon"}}
 if E.RegisterPack then
-    E:RegisterPack({id="campaign",addon="AetherGuide_Campaign",title="Complete Campaign (12-60)",kind="campaign",version="3.0.0",guides=ids,families=families,routeSchema=1})
+    E:RegisterPack({id="campaign",addon="AetherGuide_Campaign",title="Complete Campaign (12-60)",kind="campaign",version="3.1.0",guides=ids,families=families,routeSchema=1})
 end

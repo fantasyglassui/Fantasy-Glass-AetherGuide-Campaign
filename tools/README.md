@@ -2,22 +2,23 @@
 
 The campaign route files (`AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua`, `.../Horde_Campaign_12_60.lua`) are generated. Don't edit them by hand: change `generate.py` (zones, itineraries, level ranges) or `build_route.py` (how routes are planned), then regenerate.
 
-## Layout: one catalog add-on and five route families
+## Layout: one catalog add-on and six route families
 
-The campaign ships as six add-on folders in one zip (`tools/layout.py` says which file goes where):
+The campaign ships as seven add-on folders in one zip (`tools/layout.py` says which file goes where):
 
 | Folder | What's in it | Loads |
 | --- | --- | --- |
-| `AetherGuide_Campaign/` (the repo root) | `EngineCheck.lua`, `Manifest.lua` | with AetherGuide |
+| `AetherGuide_Campaign/` (the repo root) | `EngineCheck.lua`, `Manifest.lua`, `Group.lua` (the "Leveling with friends" setting) | with AetherGuide |
 | `AetherGuide_Campaign_Campaign/` | `Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.lua` | on demand (family `campaign`) |
 | `AetherGuide_Campaign_Speed/` | `Speed_Alliance.lua`, `Speed_Horde.lua` | on demand (`speed`) |
 | `AetherGuide_Campaign_Alt/` | `Alt_Alliance.lua`, `Alt_Horde.lua` | on demand (`alt`) |
 | `AetherGuide_Campaign_Hardcore/` | `Hardcore_Alliance.lua`, `Hardcore_Horde.lua` | on demand (`hardcore`) |
+| `AetherGuide_Campaign_Group/` | `Group_Alliance.lua`, `Group_Horde.lua` (`tools/packs/group.py`) | on demand (`group`) |
 | `AetherGuide_Campaign_Dungeon/` | `Alliance_Dungeon_Quests.lua`, `Horde_Dungeon_Quests.lua` | on demand (`dungeon`) |
 
 `Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families` and `routeSchema` (no `minimumEngine`: `EngineCheck.lua` tests for `EnsureGuideLoaded` and `LoadCampaignCatalog` instead of a version number). AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
 
-Every generator writes its route files into the family folder and then rewrites `Manifest.lua` and the five family TOCs from the guides in the route files (`layout.write_catalog`; `python3 tools/layout.py` does the same on its own). Don't edit them by hand. `python3 tools/layout.py --check`, `tools/verify.py` and `tests/check.sh` fail when they're out of date. The family TOCs take their version from `AetherGuide_Campaign.toc`.
+Every generator writes its route files into the family folder and then rewrites `Manifest.lua` and the six family TOCs from the guides in the route files (`layout.write_catalog`; `python3 tools/layout.py` does the same on its own). Don't edit them by hand. `python3 tools/layout.py --check`, `tools/verify.py` and `tests/check.sh` fail when they're out of date. The family TOCs take their version from `AetherGuide_Campaign.toc`.
 
 ## Corrections
 
@@ -220,7 +221,7 @@ python3 tools/packs/forever_extras.py --questiedb $Q
 
 Each product ships as its own add-on zip, attached to the same GitHub release by `.github/workflows/release.yml` when a `v*` tag is pushed:
 
-- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files), with `.pkgmeta`'s `move-folders` lifting the five `AetherGuide_Campaign_<Family>/` folders to the top of the zip beside `AetherGuide_Campaign/`. `tools/check_campaign_zip.sh` checks the zip holds exactly those six folders, each with its TOC (the release and check workflows run it). The download service matches `AetherGuide_Campaign-*.zip`, so players get all six from the one download.
+- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files), with `.pkgmeta`'s `move-folders` lifting the six `AetherGuide_Campaign_<Family>/` folders to the top of the zip beside `AetherGuide_Campaign/`. `tools/check_campaign_zip.sh` checks the zip holds exactly those seven folders, each with its TOC (the release and check workflows run it). The download service matches `AetherGuide_Campaign-*.zip`, so players get all seven from the one download.
 - `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
 
 Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.

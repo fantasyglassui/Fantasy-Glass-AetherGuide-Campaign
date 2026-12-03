@@ -30,5 +30,5 @@ jobs:
         uses: BigWigsMods/packager@v2
         with:
           args: -d
-      - name: The campaign zip holds its six add-on folders
+      - name: The campaign zip holds its seven add-on folders
         run: bash tools/check_campaign_zip.sh .release/AetherGuide_Campaign-*.zip

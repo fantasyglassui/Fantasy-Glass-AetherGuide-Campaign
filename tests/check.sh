@@ -45,8 +45,8 @@ done < <(git ls-files '*.lua' | grep -v '^tests/')
 # Manifest.lua). Every guide in a family's files must be in that family's
 # Manifest list and nowhere else, or the add-on can't find it to load it.
 root_files="$(grep -v '^#' AetherGuide_Campaign.toc | tr -d '\r' | sed '/^[[:space:]]*$/d' | tr '\n' ' ')"
-if [[ "$root_files" != "EngineCheck.lua Manifest.lua " ]]; then
-  echo "LAYOUT: AetherGuide_Campaign.toc should load EngineCheck.lua and Manifest.lua only (found: $root_files)"; fail=1
+if [[ "$root_files" != "EngineCheck.lua Manifest.lua Group.lua " ]]; then
+  echo "LAYOUT: AetherGuide_Campaign.toc should load EngineCheck.lua, Manifest.lua and Group.lua only (found: $root_files)"; fail=1
 fi
 root_version="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
 manifest_ids=0
