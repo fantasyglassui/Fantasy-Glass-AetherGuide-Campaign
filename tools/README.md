@@ -76,6 +76,27 @@ python3 tools/generate.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-Ae
 
 The planner simulates a character for each guide: it walks between quest givers, objectives and turn-ins (nearest first within the current zone), follows each guide's zone itinerary, tracks XP so level-gated quests appear when they should, and adds flight path, hearthstone and level-up steps. Each guide continues from the one before it.
 
+After planning, the whole route gets two passes (`Hooks.after_route`):
+
+- **Shorter walks** (`route_polish.py`): inside each zone visit, steps move, alone or in blocks of up to three, to wherever they make the walk shorter, as long as every quest is still accepted before its objectives and handed in after them, prerequisites (QuestieDB's, and `pre` on new-zone steps) are handed in first, and an accept with `minLevel` still comes after enough turn-ins to reach it by the time model. The first and last step of a visit, and class, race, reputation and route-choice steps, stay where they are.
+- **Flights and hearthstones** (`packs/routes.py: tighten_travel`): a "Fly to (zone)" step whenever the route changes zone and has learned a flight path in both zones on the same continent, and a hearthstone back to an inn the route returns to.
+
+Level-up stops at the end of a part only go as far as the next part starts (`grind_to`), since the next part's quests level you faster than killing monsters. Quests up to five levels under a part (`TOO_LOW` in `build_route.py`) are still taken: they give full XP.
+
+### 3.2 route tuning
+
+Measured with `tools/packs/estimate.py` (the same model for before and after):
+
+| Route | Before | After |
+| --- | --- | --- |
+| Alliance campaign | 112.7 h | 91.2 h |
+| Horde campaign | 97.5 h | 83.6 h |
+| Alliance speed / alt / group | 99.3 / 99.9 / 100.3 h | 86.8 / 87.3 / 87.2 h |
+| Horde speed / alt / group | 91.2 / 91.2 / 91.7 h | 80.1 / 82.3 / 82.9 h |
+| Alliance / Horde hardcore-safe | 148.5 / 139.1 h | 136.6 / 125.7 h |
+
+What changed: the passes above; Tanaris and Feralas's 41-47 quests at the end of 42-48 (both factions, `visits`), on the way to Shen'dralas; Azshara in 48-55; Mount Hyjal from 54 and the Riverglades from 36 (each zone's own range on Forever), so nobody grinds to a level the next zone doesn't need.
+
 What goes in:
 
 - **Zone quests**, including chain follow-ups that start in a capital.

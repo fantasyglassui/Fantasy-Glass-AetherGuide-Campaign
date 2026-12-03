@@ -36,7 +36,7 @@ CITIES = {"Alliance": [1519, 1537, 1657], "Horde": [1637, 1638, 1497]}
 # Mobalytics, Icy Veins and Warcraft Tavern: Gnomeregan 29-38, Scarlet
 # Monastery 30-46, Uldaman 41-51, Maraudon 46-55, Sunken Temple 50-60, Dire
 # Maul 54+; Riverglades about 35-45; Mount Hyjal from 54 (AllTheThings).
-ENDGAME_PART1 = [(357, 50), (405, 51), (440, 51), (47, 53), (490, 54), (361, 55), (8, 55), (618, 56)]
+ENDGAME_PART1 = [(357, 50), (405, 51), (440, 51), (47, 53), (490, 54), (361, 55), (16, 55), (8, 55), (618, 56)]
 # A second way through 48-55, east of the Kalimdor default: the Hinterlands, then
 # the Searing Gorge, Burning Steppes and Blasted Lands.
 ENDGAME_CHOICE = dict(group="48-55", text="Where to level from 48 to 55", options=[
@@ -76,12 +76,12 @@ GUIDES = {
                  dict(id="hillsbrad", text="Thousand Needles, Hillsbrad, Alterac and Arathi" + THIN,
                       visits=[(400, 34), (267, 35), (36, 37), (45, 39)]),
              ])),
-        dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (37-42)",
-             new_zone="Riverglades", levels=(37, 42), dungeons=["Krol'dok Stronghold"],
+        dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (36-42)",
+             new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Ride north through Redridge and take the new fork east before the Burning Steppes "
                    "into the Riverglades."),
         dict(id="campaign_alliance_scarlet_42_48", title="Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",
-             visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48)],
+             visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 38, 400]),
         dict(id="campaign_alliance_shendralas_48", title="Shen'dralas (48)",
              new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
@@ -90,8 +90,8 @@ GUIDES = {
              visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
              choices=ENDGAME_CHOICE),
-        dict(id="campaign_alliance_hyjal_55_60", title="Mount Hyjal (55-60)",
-             new_zone="Mount Hyjal", levels=(55, 60),
+        dict(id="campaign_alliance_hyjal_55_60", title="Mount Hyjal (54-60)",
+             new_zone="Mount Hyjal", levels=(54, 60),
              entry="From Winterspring, go through Darkwhisper Gorge up to Mount Hyjal."),
         dict(id="campaign_alliance_finish_60", title="Plaguelands, Dire Maul & Silithus (60)",
              visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA, dungeon_only=[490],
@@ -113,12 +113,12 @@ GUIDES = {
                  dict(id="hillsbrad", text="Hillsbrad, Alterac, Arathi and Dustwallow" + THIN,
                       visits=[(267, 34), (36, 36), (45, 38), (15, 39)]),
              ])),
-        dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (37-42)",
-             new_zone="Riverglades", levels=(37, 42), dungeons=["Krol'dok Stronghold"],
+        dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (36-42)",
+             new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Take the new road east off northern Redridge, or the ship from Tanaris to Powderfuse "
                    "Port, into the Riverglades."),
         dict(id="campaign_horde_scarlet_42_48", title="Scarlet Monastery, Badlands, Swamp, Stranglethorn & Dustwallow (42-48)",
-             visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48)],
+             visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 17, 400]),
         dict(id="campaign_horde_shendralas_48", title="Shen'dralas (48)",
              new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
@@ -127,8 +127,8 @@ GUIDES = {
              visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 215],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
              choices=ENDGAME_CHOICE),
-        dict(id="campaign_horde_hyjal_55_60", title="Mount Hyjal (55-60)",
-             new_zone="Mount Hyjal", levels=(55, 60),
+        dict(id="campaign_horde_hyjal_55_60", title="Mount Hyjal (54-60)",
+             new_zone="Mount Hyjal", levels=(54, 60),
              entry="From Winterspring, go through Darkwhisper Gorge up to Mount Hyjal."),
         dict(id="campaign_horde_finish_60", title="Plaguelands, Dire Maul & Silithus (60)",
              visits=FINISH, levels=(55, 60), extra=FINISH_EXTRA, dungeon_only=[490, 215],
@@ -248,8 +248,15 @@ class Hooks:
         return steps
 
     def after_route(self, faction, parts):
-        """Change the whole faction route: parts is [(guide, steps)]."""
-        return parts
+        """Change the whole faction route: parts is [(guide, steps)]. The campaign
+        flies between zones once it knows both flight paths, and hearths back to an
+        inn the route returns to (packs/routes.py: tighten_travel), along each path
+        through the route choices."""
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "packs"))
+        import routes  # noqa: E402 (packs/routes.py imports this file)
+        import route_polish  # noqa: E402
+        parts, _ = route_polish.polish(self.db, parts)
+        return routes.per_path(parts, lambda sub: routes.tighten_travel(self.db, sub))
 
     def drop_note_ok(self, qid, level):
         """Whether a quest that starts from a rare drop is worth a note (drop_notes.py) for a
@@ -283,7 +290,7 @@ def plan_classic(db, faction, g, start_done, start_level, last_zone, class_done,
                          "radius": 60, "optional": True,
                          "note": f"Head to {name} for this part of the route." if name else
                                  "Head to the first stop of this part of the route."})
-    top = g["levels"][1]
+    top = g.get("grind_to", g["levels"][1])
     if p.level < top and steps:
         last = steps[-1]
         steps.append({"action": "GRIND", "zoneMapId": last["zoneMapId"], "x": last["x"], "y": last["y"],
@@ -384,6 +391,10 @@ def build_parts(db, faction, starter_dir, new_zones, hooks=None):
         for later in guides[i + 1:]:
             if not later.get("branch"):
                 nxt = later["id"]
+                # Level up only as far as the next part starts: its own quests
+                # level you faster than killing monsters.
+                if not g.get("branch"):
+                    g = dict(g, grind_to=min(g["levels"][1], later["levels"][0]))
                 break
         if g.get("branch"):
             start_done, start_level = set(base_done), g["levels"][0]
