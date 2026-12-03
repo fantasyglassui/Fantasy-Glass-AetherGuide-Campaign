@@ -35,7 +35,22 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 PACK = ROOT / "packs" / "AetherGuide_DungeonsAndClasses"
 PACK_ID = "dungeons_classes"
-VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
+# Every step type the 2.0 engine knows (Core.lua ValidateAllGuides): the 1.x ones,
+# the endgame ones (EndgameProgress.lua) and the profession, item and hand-in ones
+# (AdaptiveProgress.lua).
+VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY",
+         "CHECKLIST", "ACQUIRE", "EQUIP", "REPUTATION", "ATTUNE", "INSTANCE", "BOSS", "ENCHANT",
+         "LEARN_PROFESSION", "TRAIN_RANK", "SKILL_TARGET", "GATHER_LOOP", "GATHER", "CRAFT", "LEARN_RECIPE",
+         "EVENT_WAIT", "HANDIN"}
+# Steps that may have no map position (RouteCodec.lua ValidateWaypoint): they finish
+# from your skill, bags or a hand-in, not from where you stand.
+NO_POSITION = {"LEARN_PROFESSION", "TRAIN_RANK", "SKILL_TARGET", "GATHER_LOOP", "GATHER", "CRAFT", "LEARN_RECIPE",
+               "EVENT_WAIT", "HANDIN"}
+
+
+def no_position(s):
+    return s.get("action") in NO_POSITION and s.get("zoneMapId") is None and s.get("x") is None \
+        and s.get("y") is None and not s.get("gameWaypoint")
 CLASSES = {"WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"}
 OTHER_ADDONS = re.compile(r"zygor|restedxp|rested xp|questie|dugi|joana|guidelime|azeroth auto pilot|tourguide",
                           re.I)
@@ -133,12 +148,12 @@ def check_structure(guides, packs, problems):
             texts += [s.get("note") or "", s.get("warn") or ""]
             if a not in VALID:
                 problems.append(f"{where}: bad action {a}")
-            if not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0:
+            if (not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0) and not no_position(s):
                 problems.append(f"{where}: missing map ID")
             inside = s.get("gameWaypoint") and s.get("questId") and s.get("x") is None and s.get("y") is None
             if not inside:
                 for c in ("x", "y"):
-                    if not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100:
+                    if (not isinstance(s.get(c), (int, float)) or not 0 <= s[c] <= 100) and not no_position(s):
                         problems.append(f"{where}: {c} out of range: {s.get(c)}")
             elif not s.get("dungeon"):
                 problems.append(f"{where}: a step without coordinates must be inside a dungeon")
