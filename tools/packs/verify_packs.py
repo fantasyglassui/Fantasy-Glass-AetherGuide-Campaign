@@ -194,6 +194,8 @@ def check_db(g, db, att, att_world, new_zone, problems):
                 done.add(q)
             continue
         quest = db.quest(q)
+        if not quest and att_world and (q in att_world or str(q) in att_world):
+            continue            # Forever's own quests in classic zones: AllTheThings' data
         if not quest:
             problems.append(f"{where}: quest not in the data")
             continue
