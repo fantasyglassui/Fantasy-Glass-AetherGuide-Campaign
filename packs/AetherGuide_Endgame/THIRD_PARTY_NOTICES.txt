@@ -34,7 +34,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-
-RewardCandidates.lua lists possible quest rewards taken from the forever-xp
-quest export, https://github.com/Jweyant/forever-xp (gamedata/quests.json).
-They're reference candidates for the gear comparison, not guaranteed rewards.

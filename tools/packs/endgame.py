@@ -424,7 +424,7 @@ def write_pack(guides_by_file):
         "",
         "## Category: Quests & Leveling",
         "",
-    ] + files + ["RewardCandidates.lua", "Pack.lua"]
+    ] + files + ["Pack.lua"]
     (OUT / f"{FOLDER}.toc").write_text("\n".join(toc) + "\n")
 
 
