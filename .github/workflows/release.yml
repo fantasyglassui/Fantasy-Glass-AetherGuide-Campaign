@@ -25,7 +25,7 @@ jobs:
             echo "::warning::Tag $GITHUB_REF_NAME doesn't match AetherGuide_Campaign.toc's Version $toc"
           fi
 
-      # The campaign zip must hold all six add-on folders before anything is
+      # The campaign zip must hold all seven add-on folders before anything is
       # uploaded: build it first without uploading and check it.
       - name: Build the campaign zip (no upload yet)
         uses: BigWigsMods/packager@v2
