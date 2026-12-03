@@ -10,9 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the packager names the zip from the git history
       - name: Install Lua 5.1 (the version WoW uses)
         run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
       - name: Syntax and TOC checks
         run: bash tests/check.sh luac5.1
       - name: Route structure check
         run: pip install lupa && python3 tools/verify.py
+      - name: Pack and dungeon quest structure check
+        run: python3 tools/packs/verify_packs.py
+      - name: Pack structure check (dungeons and classes)
+        run: python3 tools/packs/verify_dungeons_classes.py
+      - name: Pack structure check (TOC, pack registration, contract fields)
+        run: python3 tools/packs/verify_pack.py
+      - name: Each pack zips as its own add-on
+        run: bash tools/package_packs.sh "$RUNNER_TEMP/pack-zips"
+      - name: Build the campaign zip (no upload)
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+      - name: The campaign zip holds its six add-on folders
+        run: bash tools/check_campaign_zip.sh .release/AetherGuide_Campaign-*.zip

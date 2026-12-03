@@ -31,5 +31,59 @@ while IFS= read -r f; do
   fi
 done < <(git ls-files '*.lua' | grep -v '^tests/')
 
+# Route files (the campaign and the speed, alt and hardcore-safe routes) must stop
+# quietly on an engine they don't fit, like the campaign files do.
+while IFS= read -r f; do
+  if grep -q "RegisterGuide" "$f" && ! grep -q "AetherGuide.API_VERSION ~= 1 then return end" "$f"; then
+    echo "NO GUARD: $f registers guides without checking AetherGuide.API_VERSION"; fail=1
+  fi
+done < <(git ls-files '*.lua' | grep -v '^tests/')
+
+# The campaign is AetherGuide_Campaign (the repo root: EngineCheck.lua and the
+# Manifest.lua catalog, nothing else) plus one load-on-demand add-on per route
+# family, AetherGuide_Campaign_<Family>/ (tools/layout.py writes their TOCs and
+# Manifest.lua). Every guide in a family's files must be in that family's
+# Manifest list and nowhere else, or the add-on can't find it to load it.
+root_files="$(grep -v '^#' AetherGuide_Campaign.toc | tr -d '\r' | sed '/^[[:space:]]*$/d' | tr '\n' ' ')"
+if [[ "$root_files" != "EngineCheck.lua Manifest.lua " ]]; then
+  echo "LAYOUT: AetherGuide_Campaign.toc should load EngineCheck.lua and Manifest.lua only (found: $root_files)"; fail=1
+fi
+root_version="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
+manifest_ids=0
+for fam in campaign speed alt hardcore dungeon; do
+  dir="AetherGuide_Campaign_${fam^}"
+  toc="$dir/$dir.toc"
+  if [[ ! -f "$toc" ]]; then echo "LAYOUT: $toc is missing"; fail=1; continue; fi
+  for need in "## X-AetherGuide-Family: $fam" "## Dependencies: AetherGuide, AetherGuide_Campaign" \
+              "## LoadOnDemand: 1" "## X-Part-Of: AetherGuide" "## Interface: 16001" "## Version: $root_version"; do
+    if ! tr -d '\r' < "$toc" | grep -qxF "$need"; then echo "LAYOUT: $toc needs '$need'"; fail=1; fi
+  done
+  list="$(grep -E "^[[:space:]]*$fam=\{" Manifest.lua)"
+  if [[ -z "$list" ]]; then echo "LAYOUT: Manifest.lua has no $fam family"; fail=1; continue; fi
+  ids="$(cat "$dir"/*.lua | sed -n 's/^AetherGuide:RegisterGuide({$//;/^    id = "/s/^    id = "\([^"]*\)".*/\1/p')"
+  n=0
+  while IFS= read -r id; do
+    [[ -z "$id" ]] && continue
+    n=$((n + 1))
+    if [[ "$list" != *"\"$id\""* ]]; then echo "LAYOUT: $id ($dir) isn't in Manifest.lua's $fam list"; fail=1; fi
+  done <<< "$ids"
+  listed="$(grep -o '"[^"]*"' <<< "$list" | wc -l | tr -d ' ')"
+  if [[ "$listed" != "$n" ]]; then
+    echo "LAYOUT: Manifest.lua lists $listed $fam guides, $dir has $n (run python3 tools/layout.py)"; fail=1
+  fi
+  manifest_ids=$((manifest_ids + n))
+done
+if [[ $manifest_ids -eq 0 ]]; then echo "LAYOUT: no campaign guides found"; fail=1; fi
+
+# Load the catalog and each family add-on's TOC files in Lua: every family
+# registers exactly the guides the catalog lists for it, and EngineCheck asks
+# older engines to update.
+LUA="${LUA:-lua5.1}"
+if command -v "$LUA" >/dev/null 2>&1; then
+  if ! "$LUA" tests/manifest_test.lua; then fail=1; fi
+else
+  echo "(skipped tests/manifest_test.lua: no $LUA)"
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail

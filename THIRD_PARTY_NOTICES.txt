@@ -7,8 +7,10 @@ Questie's name and logo are theirs; this add-on isn't made or endorsed by the
 Questie team.
 
 
-The Riverglades, Shen'dralas and Mount Hyjal routes use quest data (quest IDs,
-quest givers and their positions, minimum levels and quest chains) from the
+The Riverglades, Shen'dralas and Mount Hyjal routes, the quests of Forever's new
+dungeons (Hall of Thanes, Ruins of Lordaeron, City of Dalaran and the others),
+and a few quest giver positions in the dungeon quest guides, use quest data
+(quest IDs, quest givers and their positions, minimum levels and quest chains) from the
 AllTheThings contributor database, https://github.com/ATTWoWAddon/AllTheThings,
 under the MIT licence below.
 
@@ -33,3 +35,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+A few quest level requirements (quests 17, 971, 7068 and 7070) follow the
+forever-xp quest export, https://github.com/Jweyant/forever-xp, where WoW:
+Forever differs from QuestieDB. See tools/data/corrections.json, "min_levels".

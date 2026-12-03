@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Complete Campaign (12-60)
 ## Notes: Full 12-60 leveling route campaign module for AetherGuide.
 ## Author: Jon
-## Version: 1.16.2
+## Version: 2.0.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## LoadOnDemand: 1
@@ -11,5 +11,4 @@
 ## Category: Quests & Leveling
 
 EngineCheck.lua
-Alliance_Campaign_12_60.lua
-Horde_Campaign_12_60.lua
+Manifest.lua

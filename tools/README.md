@@ -1,6 +1,33 @@
 # Route tools
 
-The campaign route files (`Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.lua`) are generated. Don't edit them by hand: change `generate.py` (zones, itineraries, level ranges) or `build_route.py` (how routes are planned), then regenerate.
+The campaign route files (`AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua`, `.../Horde_Campaign_12_60.lua`) are generated. Don't edit them by hand: change `generate.py` (zones, itineraries, level ranges) or `build_route.py` (how routes are planned), then regenerate.
+
+## Layout: one catalog add-on and five route families
+
+The campaign ships as six add-on folders in one zip (`tools/layout.py` says which file goes where):
+
+| Folder | What's in it | Loads |
+| --- | --- | --- |
+| `AetherGuide_Campaign/` (the repo root) | `EngineCheck.lua`, `Manifest.lua` | with AetherGuide |
+| `AetherGuide_Campaign_Campaign/` | `Alliance_Campaign_12_60.lua`, `Horde_Campaign_12_60.lua` | on demand (family `campaign`) |
+| `AetherGuide_Campaign_Speed/` | `Speed_Alliance.lua`, `Speed_Horde.lua` | on demand (`speed`) |
+| `AetherGuide_Campaign_Alt/` | `Alt_Alliance.lua`, `Alt_Horde.lua` | on demand (`alt`) |
+| `AetherGuide_Campaign_Hardcore/` | `Hardcore_Alliance.lua`, `Hardcore_Horde.lua` | on demand (`hardcore`) |
+| `AetherGuide_Campaign_Dungeon/` | `Alliance_Dungeon_Quests.lua`, `Horde_Dungeon_Quests.lua` | on demand (`dungeon`) |
+
+`Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families` and `routeSchema` (no `minimumEngine`: `EngineCheck.lua` tests for `EnsureGuideLoaded` and `LoadCampaignCatalog` instead of a version number). AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
+
+Every generator writes its route files into the family folder and then rewrites `Manifest.lua` and the five family TOCs from the guides in the route files (`layout.write_catalog`; `python3 tools/layout.py` does the same on its own). Don't edit them by hand. `python3 tools/layout.py --check`, `tools/verify.py` and `tests/check.sh` fail when they're out of date. The family TOCs take their version from `AetherGuide_Campaign.toc`.
+
+## Corrections
+
+`tools/data/corrections.json` fixes quest givers the AllTheThings imports put in the wrong spot. `tools/corrections.py` applies it whenever a tool loads `new_zones.json` or `att_world.json`, so the campaign, the speed, alt and hardcore-safe routes, the dungeon quest guides and the packs all get the fix. Only add a correction QuestieDB confirms (the NPC is the quest's giver in the import and QuestieDB has it within 1% of the map of the new position, on that map); `tools/verify.py --questiedb` checks each one is still true. Level and position fixes for QuestieDB's own quests don't go here: those come from QuestieDB.
+
+Reviewed so far (the 21 proposed in the 2.0.0-DEV5 test build, checked against QuestieDB only):
+
+- Applied: Unsealing Blackthorne Pact (96676), Master Mathias Shaw (NPC 332) in Stormwind at 78.3, 70.7 (AllTheThings had 75.8, 59.8; QuestieDB has him at 78.31, 70.74). This also moves the A Shaw Deal (96529) turn-in, which goes to him. In the campaign, speed, alt and hardcore-safe Alliance routes and the Endgame pack.
+- Not applied: the seven minimum level raises (Uldaman Reagent Run 17 to 38, Knowledge in the Deeps 971 to 18, Shadowshard Fragments 7068 and 7070 to 39). QuestieDB's required levels are 36, 10 and 38, which is what the routes already use.
+- The ten giver and turn-in moves in the free starter routes (Elwynn, Dun Morogh, Tirisfal, Mulgore) match QuestieDB; those files are in the public repo's `AetherGuide_Starter/`, so they're fixed there, not here.
 
 ## Data
 
@@ -24,7 +51,21 @@ cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/f
 cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
 ```
 
-The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need centaur reputation (most of Shen'dralas) are left out. Re-run the import when ATT updates, then regenerate.
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate.
+
+### Forever's new dungeons
+
+QuestieDB has the entrances of Forever's new dungeons (The Hall of Thanes, Ruins of Lordaeron, City of Dalaran, Excavation Site: Wetlands, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, The Shaper's Terrace) but none of their quests. Those come from the same AllTheThings checkout:
+
+```
+python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json --dungeons-out tools/data/new_dungeons.json
+```
+
+`att_dungeons.py` adds them to the loaded QuestieDB data (giver positions from ATT, or QuestieDB's for NPCs it already has), so they're routed like the classic dungeon chains: picked up on the way, objectives at the entrance, turned in after. A giver ATT gives no position for is met inside the dungeon (the step points at the entrance and says "inside"); a quest that starts from an item drops inside, so the pickup is at the entrance with `item = <itemId>`. ATT doesn't record turn-in NPCs: a quest goes to the next quest's giver when a chain continues, otherwise back to its giver, and those turn-ins carry `gameWaypoint`. Talk-to quests with no follow-up, quests ATT has no giver for, ones not in the game yet, repeatable and reputation-gated ones are left out. Each guide lists the dungeons it routes (`dungeons` in `generate.py`); `dungeon_only` zones are there only for a dungeon's entrance or givers. Krol'dok Stronghold is inside the Riverglades, so `build_new_zones.py` routes it with that zone.
+
+### Step fields for 2.0
+
+Quest steps get `dungeon = "<name>"` for dungeon quests, `warn` on group quests, `item`/`itemName` on pickups from an item and `object`/`objectName` on pickups from an object (wanted posters and the like). The dungeon keys are on the way too: an optional step at the entrance for The Scarlet Key and the Workshop Key (Gnomeregan), with `item`, once the character is level enough, and the Shadowforge Key's quest, Dark Iron Legacy (Franclorn Forgewright has no position in QuestieDB; the steps point at the Blackrock Depths entrance). QuestieDB has no suggested group size, so `groupSize` isn't written.
 
 ## Generate
 
@@ -38,11 +79,60 @@ What goes in:
 
 - **Zone quests**, including chain follow-ups that start in a capital.
 - **Group quests** (objectives that are all elite), as optional steps labelled "Group quest (skip if you're solo)".
-- **Dungeon quests**: objectives inside a dungeon point to its entrance (dungeon quests stay in a bracket up to 8 levels under it), as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after. Whole dungeon chains come along: the quests leading to a dungeon quest and the ones after it get the same level grace (up to 12 under, 5 over), talk-to steps are picked up whenever the route passes, and their pickups and turn-ins back in a zone already visited count as errands. Turn-in NPCs only met inside a dungeon (Celebras the Redeemed in Maraudon) point at the entrance, with "inside <dungeon>" in the note.
+- **Dungeon quests**: objectives inside a dungeon point to its entrance (battlegrounds don't count) (dungeon quests stay in a bracket up to 8 levels under it), as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after. Whole dungeon chains come along: the quests leading to a dungeon quest and the ones after it get the same level grace (up to 12 under, 5 over), talk-to steps are picked up whenever the route passes, and their pickups and turn-ins back in a zone already visited count as errands. Turn-in NPCs only met inside a dungeon (Celebras the Redeemed in Maraudon) point at the entrance, with "inside <dungeon>" in the note.
 - **Class quests** above level 12 (up to 12 are in the free starter routes, added by `add_class_quests.py`). They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
 - **Trainer visits**: a TRAIN step when the route passes your class trainer after two or more levels, and an optional detour to the nearest trainer when changing zones after four.
 
 Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
+
+### Rare-drop quest starters
+
+Quests that start from an item monsters drop only now and then aren't routed. Instead, `drop_notes.py` adds a line to the note of the step where the route already sends you to kill monsters that drop such an item: "If a <item> drops, it starts <quest>; it's worth taking." From QuestieDB's item and quest data: the item drops from two or more kinds of monster (one named monster's drop is usually certain), the quest is for every race of the faction (no class, profession, repeatable or event quests, nothing already on the route), the character's level at that step is at least the quest's required level with the quest at most 4 levels over or 5 under, and its prerequisites are handed in earlier. Only monsters living within 10 map units of the step count. Each item gets at most one note per guide on each path through its route choices, on a step everyone on that path sees if there is one (then optional steps, then class steps). The variants get the same notes; the hardcore-safe route leaves out quests its rules would (escorts, elite-only objectives, monsters well over the quest's level, the level margin), through `Hooks.drop_note_ok`.
+
+### Route choices
+
+Some parts of the route offer another way through the same levels (`choices` in `GUIDES`): Darkshore or Loch Modan instead of Westfall and Redridge at 12-20 (Alliance), Hillsbrad and Alterac instead of Stranglethorn at 30-37, and the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands instead of Kalimdor at 48-55. The 30-37 Hillsbrad options have far fewer quests than the default (Alliance 35 against 70, Horde 55 against 81, class quests not counted) and leave more levels to grind, so their text in the path picker ends with "(fewer quests, more grinding)". The guide gets `guide.choices` and each option's steps get `choice = "<id>"` (the contract in the engine's `docs/2.0-CONTRIBUTING.md`).
+
+- The first option is the route as it was: planned exactly as before, and the next part of the route follows on from it. Players who never choose see no change.
+- The other options are planned from the same starting point once the whole route is known. Each one hands in every quest it picks up, and leaves alone every quest a later part of the route does (the add-on treats a finished quest as "you've been through here", so doing one early would make it skip ahead). Quests that would break either rule are dropped and the option is planned again.
+- Chain follow-ups in later parts whose start was only in the first option are offered only to players who did it (their pickups carry `pre`).
+
+Add a choice by giving a guide `choices=dict(group=..., text=..., options=[dict(id=..., text=...), dict(id=..., text=..., visits=... or areas=..., extra=...), ...])`; an option's own keys replace the guide's for its plan.
+
+### Reputation quests
+
+Shen'dralas (`rep_quests=True`): the Gelkis and Magram clan quests need Honored with that clan. Each clan gets its own section after the main route, every step marked `rep = { factionId = 92 (Gelkis) or 93 (Magram), standing = 6 }`, so only players with that standing see it. The Desolace quests that lead into these chains aren't on the route; the pickups keep them as `pre`, so the add-on offers them only to players who did them. In AllTheThings' data the first Magram quests are Alliance-only, so Horde gets the Gelkis section only.
+
+### Shopping stops
+
+`vendors.py` marks steps where the route passes a food, water, ammo or reagent vendor: `vendor = { food = true, water = true, ammo = true, reagents = true }` (only the kinds that town sells). What each NPC sells comes from QuestieDB's item data (the everyday food and drink, arrows and shot, and class reagents). Friendly vendors standing close together make a town; the first step of each visit gets the tag, and a quick trip out and back (a few steps) is the same visit. Forever's new zones have no vendor data yet.
+
+## Keeping up with Forever
+
+When QuestieDB updates its Forever data, refresh the routes:
+
+```
+tools/refresh.sh ../QuestieDB ../Fantasy-Glass-AetherGuide/AetherGuide_Starter ../Fantasy-Glass-AetherGuide
+```
+
+It fetches the latest QuestieDB, moves the checkout to it (only the data files the generator reads), regenerates both route files, runs the full `verify.py`, `tests/check.sh` and (with the engine path) the engine's route simulator, then prints which QuestieDB data files changed and, per guide, the steps and quests that came in or went out (`route_diff.py`). Set `QDB_REF=<commit>` to use a given commit instead of the latest. Then review the diff, play the changed parts in game, and commit with the QuestieDB commit in the message. If the ATT data changed as well, re-run the import above first.
+
+The routes use QuestieDB's raw Forever tables (`data/Forever`). QuestieDB keeps many Forever fixes in separate correction and trace files (`src/corrections/Forever`) that its own build folds in; those are Lua programs, which we don't run, so fixes that only exist there don't reach the routes until they land in the raw tables.
+
+To play one path through the choices and reputations in the simulator, load `tests/sim_choices.lua` before the route files (from the engine repo):
+
+```
+SIM_CHOICES=darkshore,hillsbrad,eastern SIM_REP=92:6,93:6 \
+  lua5.1 tests/simulate.lua ../Campaign/tests/sim_choices.lua ../Campaign/AetherGuide_Campaign_Campaign/*_Campaign_12_60.lua
+```
+
+## Dungeon quests
+
+```
+python3 tools/dungeon_quests.py --questiedb ../QuestieDB --att-world att_world.json
+```
+
+Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` in `AetherGuide_Campaign_Dungeon/` (the `dungeon` family, category "Dungeon quests"): for each classic dungeon, a short guide that picks up every quest for it before you go in, then the objectives (pointing at the entrance) and the turn-ins after. Quick lead-ins (talk-to quests, and quests of the same dungeon) come along; a quest that needs a longer outdoor chain first keeps its pickup with `pre`, so the add-on passes it by if you haven't done that chain. `--att-world` is `tools/data/att_world.json` from the `att/world-import` branch; it fills in quest givers QuestieDB has no position for. Checked by `tools/packs/verify_packs.py` (see `packs/README.md`).
 
 ## Starter route class quests
 
@@ -59,4 +149,78 @@ python3 tools/verify.py                                   # structure only (runs
 python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 ```
 
-The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
+Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
+
+## Route variants: speed, alt and hardcore-safe
+
+The campaign also carries three other ways through 12-60, each in its own category so players can pick one, and each its own route family add-on: **Speed route (12-60)** (`AetherGuide_Campaign_Speed/Speed_*.lua`), **Alt route (12-60)** (`AetherGuide_Campaign_Alt/Alt_*.lua`) and **Hardcore-safe route (12-60)** (`AetherGuide_Campaign_Hardcore/Hardcore_*.lua`). Their guide ids start with `speed_`, `alt_` and `hardcore_`. Like the campaign files they're generated, so don't edit them by hand:
+
+```
+python3 tools/packs/speed.py    --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/packs/alt.py      --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/packs/hardcore.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/packs/routes.py   --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter   # self-check
+python3 tools/packs/estimate.py --questiedb ../QuestieDB --detail                                                   # time to 60
+```
+
+`tools/packs/routes.py` plans each variant with `generate.py`'s own builder (`generate.build_parts`, through the hooks in `generate.Hooks`), so the variants get everything the campaign has: Forever's new dungeons and the key steps, the route choices, the centaur reputation sections and the shopping stops. Its self-check confirms that, with no rules, it rebuilds the campaign files byte for byte. Whole-route passes (flights and hearthstones, the hardcore level margin and warnings) run once along each path through the route choices and reputation sections (`routes.per_path`), so one option's steps never move another option's clock. Run `alt.py` and `speed.py` after regenerating the campaign: they time the campaign's zones (default path only). The Shadowforge Key chain is left out of the hardcore route (you have to die to see Franclorn) and out of the alt and speed routes (a key chain).
+
+**Time model** (`tools/packs/estimate.py`): one simple model for every route, good for comparing them, not a promise of play time. Walking between steps (map distance; faster once mounted at 40), 6 minutes for changing zone on foot, 3 for a flight, 4 per kill or collect objective, 0.3 per talk, and level-up stops at one same-level kill a minute ((5 x level + 45) XP), 1.5 times that in a dungeon plus 10 minutes to find a group. Turn-ins give QuestieDB's quest XP, doubled for the monsters killed on the way (as the planner assumes).
+
+### Alt route rules (for a second character and beyond)
+
+1. **One way through**: no side branches (Horde's Silverpine part is left out).
+2. **No one-time chains.** A chain is every quest linked by prerequisites. A chain is skipped when it holds a raid attunement or dungeon key quest (a quest that rewards a key item in QuestieDB, a quest named "Attunement...", or one of Dragonkin Menace, Warlord's Command, Seal of Ascension, Attunement to the Core, The Key to Scholomance), or when it's a long story chain: 5 or more quests, givers in 3 or more zones, and fewer XP a minute (the chain on its own, by the time model) than a dungeon run at its level.
+3. **Quickest zones.** Using the campaign's own steps timed by the model, a zone visit is dropped when it earns fewer XP a minute than a dungeon run at that part's level; a new-zone part (Shen'dralas) is dropped the same way. Zones with no turn-ins of their own (the way into Gnomeregan or the Scarlet Monastery) stay.
+4. **Dungeon runs for levels**: a level-up stop becomes "Run (dungeon) with a group until level N" (with `dungeon` set) when a dungeon for that level is on the same continent, nearest entrance first. Solo players can still kill monsters instead.
+5. **Flights and hearthstones**: a "Fly to (zone)" step whenever the route changes zone and it has already learned a flight path in both zones (same continent); the optional "make this inn your home" steps are kept only where the route comes back to that zone later, and then a "Use your Hearthstone" step replaces the trip back (at most once an hour by the model's clock).
+
+### Speed route rules (the fastest way to 60)
+
+Everything in the alt route, plus:
+
+1. **Fewer small quests**: a quest stays only if, on its own (walk from the giver past its objectives to the turn-in, by the time model), it earns at least as much XP a minute as killing monsters of its level alone, or if it leads to a quest that stays. Dungeon quests, steps toward them and group quests (optional anyway) aren't judged this way.
+2. **More dungeons**: dungeon quests are planned as done in full (the campaign counts them at half, for players who skip them), so the level-up stops that remain become dungeon runs.
+
+### Hardcore-safe route rules
+
+1. **Left out**: escort quests (QuestieDB's party-accept flag), quests whose kill or loot monsters are all elite, rare elite or bosses (QuestieDB NPC rank), open-world group quests, quests whose monsters start more than 2 levels above the quest, Forever new-zone quests known to be group quests, and class quests that are escorts or have elite objectives (with everything that follows them).
+2. **Level margin**: every quest is taken at its level minus 2 or higher (no orange or red quests). The ACCEPT step's `minLevel` says so, and when the model character is too low a "Reach level N before taking the next quest" stop comes first.
+3. **Warnings** (`warn = "..."`) on the step that sends you to a danger spot: hostile elites (level at most 3 under yours) or rares (your level or higher) within 5 map units, kill or loot monsters 2 or more levels over you, and dungeon objectives. The same warning isn't repeated on the next step. New zones have no monster data yet, so their first step says so instead.
+4. Dungeon quests stay optional, as in the campaign, with a warning.
+
+### Checks
+
+`python3 tools/verify.py` checks every 12-60 route file (the campaign, speed, alt and hardcore families): that `Manifest.lua` and the family TOCs are up to date, structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/AetherGuide_Campaign_*/*.lua`.
+
+## Guide packs
+
+Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).
+
+## Regenerate everything
+
+After a change to the tools or the data, regenerate every file from its generator, in this order (the alt and speed routes time the campaign's zones, and the class guides place their pickups against the campaign):
+
+```
+Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
+python3 tools/generate.py --questiedb $Q --starter $S
+python3 tools/packs/speed.py --questiedb $Q --starter $S
+python3 tools/packs/alt.py --questiedb $Q --starter $S
+python3 tools/packs/hardcore.py --questiedb $Q --starter $S
+python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
+python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/professions.py --questiedb $Q
+python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
+python3 tools/packs/forever_extras.py --questiedb $Q
+```
+
+`tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
+
+## Packaging
+
+Each product ships as its own add-on zip, attached to the same GitHub release by `.github/workflows/release.yml` when a `v*` tag is pushed:
+
+- `AetherGuide_Campaign-<tag>-forever.zip` from the BigWigs packager: the repo root minus what `.pkgmeta` ignores (`packs/`, `tools/`, `tests/` and the repo files), with `.pkgmeta`'s `move-folders` lifting the five `AetherGuide_Campaign_<Family>/` folders to the top of the zip beside `AetherGuide_Campaign/`. `tools/check_campaign_zip.sh` checks the zip holds exactly those six folders, each with its TOC (the release and check workflows run it). The download service matches `AetherGuide_Campaign-*.zip`, so players get all six from the one download.
+- `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
+
+Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.
