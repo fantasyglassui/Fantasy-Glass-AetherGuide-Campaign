@@ -141,7 +141,16 @@ Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` in `AetherGu
 python3 tools/add_class_quests.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 ```
 
-Adds class quests up to level 12 to the free starter routes in the public repo (lines marked `-- class`; running it again replaces them). Commit the result there.
+Adds class quests up to level 12 to the free starter routes in the public repo (lines marked `-- class`; running it again replaces them). Then run `python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua` and commit the result there.
+
+## Class quest walkthroughs
+
+```
+python3 tools/class_walkthroughs.py            # campaign routes and the Dungeons and classes pack
+python3 tools/class_walkthroughs.py --check    # tests/check.sh runs this
+```
+
+The generators' class quest notes only say what to accept and hand in. `tools/data/class_walkthroughs.json` holds a walkthrough for each class quest with an objective: where to go, what to do there (use an item, beat an NPC until it gives up, Pick Pocket rather than kill, a timer, an emote) and what to watch out for, plus a line on what a chain leads to. Where a generator could only put an objective at the quest giver, the entry moves it to the real spot (`at`, an NPC or object resolved to map coordinates from QuestieDB). Steps of the dungeon quest guides keep their own notes. Editing the JSON and running the tool again replaces what it added before.
 
 ## Verify
 
@@ -213,7 +222,11 @@ python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
+python3 tools/class_walkthroughs.py
+python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 ```
+
+The last two add the class quest walkthroughs (below) to what the generators wrote.
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
 

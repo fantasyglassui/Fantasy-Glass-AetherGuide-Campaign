@@ -85,5 +85,12 @@ else
   echo "(skipped tests/manifest_test.lua: no $LUA)"
 fi
 
+# Class quest walkthroughs (tools/class_walkthroughs.py) are applied to every route file.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tools/class_walkthroughs.py --check; then
+    echo "WALKTHROUGHS: run python3 tools/class_walkthroughs.py"; fail=1
+  fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail
