@@ -203,8 +203,7 @@ Each has its generator in `tools/packs/` (see the docstring at the top for what 
 | Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings` |
 | Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings` |
 | World events | `AetherGuide_WorldEvents` | `python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
-| Skyborne journey | `AetherGuide_Skyborne` | `python3 tools/packs/skyborne.py --att ../AllTheThings --att-world tools/data/att_world.json` |
 
 All need engine 3.0 (`X-AetherGuide-MinEngine: 30000`). Known gaps, from the data: the Dreadsteed and Charger chains end inside dungeons with no turn-in position; Midsummer, Hallow's End, Children's Week, Harvest Festival and the Horde Scourge Invasion can't be planned through to their turn-ins yet; the Skyborne race token on mount steps (`Skyborne`) still needs checking in game.
 
-The free Zephras Isle starter route (in the engine repo) is generated here too: `python3 tools/starter_zephras.py --att ../AllTheThings --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/Skyborne_ZephrasIsle.lua`.
+The free Skyborne routes in the engine repo are generated here too: the Skyborne journey after the island with `python3 tools/packs/skyborne.py --att ../AllTheThings --att-world tools/data/att_world.json --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter`, and Zephras Isle itself with `python3 tools/starter_zephras.py --att ../AllTheThings --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/Skyborne_ZephrasIsle.lua`.
