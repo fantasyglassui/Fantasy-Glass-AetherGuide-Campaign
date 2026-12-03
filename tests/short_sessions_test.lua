@@ -1,10 +1,17 @@
--- Short sessions pack. Run from the engine checkout (it uses the engine's test harness):
+-- Short sessions (ShortSessions.lua, part of the campaign). Run from the engine checkout (it uses the engine's test harness):
 --   cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua
 local here = (arg and arg[0] or ""):match("^(.*)/tests/[^/]*$") or "."
-local H = dofile("tests/harness.lua")({ "RouteAhead.lua", here .. "/packs/AetherGuide_ShortSessions/ShortSessions.lua" })
+local H = dofile("tests/harness.lua")({ "RouteAhead.lua", here .. "/ShortSessions.lua" })
 local test, eq, Engine = H.test, H.eq, H.Engine
 local SS = Engine.ShortSessions
-print("Short sessions pack tests")
+print("Short sessions tests")
+
+test("off until you turn it on", function()
+    eq(Engine:GetSetting("shortSessions"), false, "default")
+    eq(SS:On(), false, "off")
+    Engine:SetSetting("shortSessions", true)
+    eq(SS:On(), true, "on")
+end)
 
 -- 10 yards per map percent on one continent; an inn at 50,50 and one at 90,50.
 Engine.GetStepWorldPos = function(_, s) return 0, (s.x or 0) * 10, (s.y or 0) * 10 end
