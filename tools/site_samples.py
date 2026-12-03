@@ -29,7 +29,7 @@ PICKS = [("campaign", "The 12-60 campaign", "AetherGuide_Campaign_Campaign/Allia
          ("world_events", "World events", "packs/AetherGuide_WorldEvents/WorldEvents_Alliance.lua", "events_alliance_lunar_festival"),
          ("endgame", "Endgame", "packs/AetherGuide_Endgame/Alliance_Endgame.lua", None),
          ("dungeons_classes", "Dungeons and classes", "packs/AetherGuide_DungeonsAndClasses", None),
-         ("skyborne", "Skyborne journey", "packs/AetherGuide_Skyborne/Skyborne_Alliance.lua", None)]
+         ]
 
 
 def load(path):

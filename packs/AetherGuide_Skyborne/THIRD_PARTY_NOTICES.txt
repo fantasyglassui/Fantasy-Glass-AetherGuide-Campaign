@@ -1,4 +1,0 @@
-AetherGuide Skyborne journey pack: third-party data
-
-The Skyborne quests, their givers, positions and objectives come from
-AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
