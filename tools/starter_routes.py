@@ -11,7 +11,7 @@ The campaign counts every quest the starter routes hand in as done, so after
 changing these, regenerate the campaign and its route variants:
 
     python3 tools/starter_routes.py --questiedb ../QuestieDB --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
-    python3 tools/generate.py ...   (and tools/packs/speed.py, alt.py, hardcore.py, group_duo.py)
+    python3 tools/generate.py ...   (and tools/packs/speed.py, alt.py, hardcore.py, group.py)
 """
 import argparse
 import pathlib

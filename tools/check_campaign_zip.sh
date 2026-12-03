@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check a packaged campaign zip (AetherGuide_Campaign-<tag>-forever.zip from the
-# BigWigs packager, see .pkgmeta): it must hold exactly the six add-on folders,
+# BigWigs packager, see .pkgmeta): it must hold exactly the seven add-on folders,
 # AetherGuide_Campaign and the five load-on-demand route families
 # (tools/layout.py), each with its own TOC, so it unzips straight into
 # Interface/AddOns. Prints the zip's top-level folders.
@@ -9,7 +9,7 @@
 # Used by .github/workflows/release.yml and check.yml after the packager runs.
 set -euo pipefail
 zip="${1:?usage: tools/check_campaign_zip.sh ZIP}"
-want="AetherGuide_Campaign AetherGuide_Campaign_Alt AetherGuide_Campaign_Campaign AetherGuide_Campaign_Dungeon AetherGuide_Campaign_Hardcore AetherGuide_Campaign_Speed"
+want="AetherGuide_Campaign AetherGuide_Campaign_Alt AetherGuide_Campaign_Campaign AetherGuide_Campaign_Dungeon AetherGuide_Campaign_Group AetherGuide_Campaign_Hardcore AetherGuide_Campaign_Speed"
 entries="$(unzip -Z1 "$zip")"
 top="$(sed 's|/.*||' <<< "$entries" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
 echo "$(basename "$zip"): $top"

@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: AetherGuide - Dungeon routes
 ## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
-## Version: 3.0.0
+## Version: 3.1.0
 ## Dependencies: AetherGuide, AetherGuide_Campaign
 ## LoadOnDemand: 1
 ## X-Part-Of: AetherGuide

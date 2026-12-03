@@ -19,7 +19,7 @@ import routes  # noqa: E402
 
 NAMES = {**routes.ZONE_NAMES, 2521: "Zephras Isle"}
 PICKS = [("campaign", "The 12-60 campaign", "AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua", "campaign_alliance_westfall_12_20"),
-         ("group_duo", "Group and duo", "packs/AetherGuide_GroupDuo/GroupDuo_Alliance.lua", "group_alliance_duskwood_20_30"),
+         ("group", "The campaign with friends", "AetherGuide_Campaign_Group/Group_Alliance.lua", "group_alliance_duskwood_20_30"),
          ("professions", "Professions", "packs/AetherGuide_Professions/GatheringRoutes.lua", None),
          ("gold", "Gold maker", "packs/AetherGuide_Gold/Gold_Alliance.lua", "gold_alliance_10_20"),
          ("battlegrounds", "Battlegrounds", "packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua", "bg_alliance_gear_29"),
