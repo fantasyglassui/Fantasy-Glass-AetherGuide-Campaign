@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: AetherGuide - Campaign routes
+## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
+## Version: 2.0.0
+## Dependencies: AetherGuide, AetherGuide_Campaign
+## LoadOnDemand: 1
+## X-Part-Of: AetherGuide
+## X-AetherGuide-Family: campaign
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+## Category: Quests & Leveling
+
+Alliance_Campaign_12_60.lua
+Horde_Campaign_12_60.lua
