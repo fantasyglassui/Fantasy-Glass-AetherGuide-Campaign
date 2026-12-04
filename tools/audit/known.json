@@ -1,0 +1,12 @@
+{
+  "about": "Findings looked at by hand and left as they are. Key: kind and quest ID. tools/audit_guides.py lists them under 'Known' instead of counting them.",
+  "known": {
+    "objective 1960": "Investigate the Alchemist Shop: you fetch the items from the mage trainer's room, then summon the creature in the Apothecarium; the step points at the Apothecarium and its note covers both. QuestieDB places the summoned objects elsewhere.",
+    "objective 8921": "The Ectoplasmic Distiller: the Delicate Arcanite Converter is made by engineers or bought; the step is at the Gadgetzan goblin engineers.",
+    "objective 1654": "The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.",
+    "objective 515": "Elixir of Agony: the Strong Troll's Blood Potion is made by alchemists; the step is at the Apothecarium.",
+    "stray 109": "Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.",
+    "orphan 2201": "Find the Gems: handed in to Talvash in Ironforge, whose position QuestieDB doesn't have.",
+    "orphan 94946": "The Magical City of Dalaran: the last pickup on Zephras Isle, handed in on the Skyborne journey that follows."
+  }
+}

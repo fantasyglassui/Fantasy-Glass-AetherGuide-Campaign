@@ -96,6 +96,9 @@ fi
 # and QUESTIEDB to run it; CI doesn't have them).
 if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   if ! python3 tools/quest_names.py --questiedb "$QUESTIEDB" --engine "$ENGINE" --check; then fail=1; fi
+  # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
+  if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
+      --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text; then fail=1; fi
 fi
 
 # AetherGuide_Content (tools/build_content.py): the parts the download service
