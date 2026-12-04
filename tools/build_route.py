@@ -72,6 +72,7 @@ class Planner:
         self.inside = {}                           # (kind, id) -> dungeon name, for turn-in notes
         self.inside_dungeon = {}                   # (kind, id) -> dungeon, where inside names a place instead
         self.objective_meta = {}                   # (qid, objective name) -> (WoW objective type, slot among that type)
+        self.at_giver = set()                      # (qid, label): objectives with no known place, put at the giver
         self.lead_ins = self.dungeon_lead_ins()
         self.last_trained = {}                     # class -> level at the last trainer visit
         # Forever's new dungeons (att_dungeons.py): givers met inside one, and
@@ -183,6 +184,9 @@ class Planner:
                         pt = self.npc_point(k, e)
                         if pt:
                             out.append((label, pt, False))
+                            # We don't know where it really is: the arrow follows the
+                            # game's own quest marker when there is one.
+                            self.at_giver.add((qid, str(label)))
                             return True
             if not by_area:
                 return False
@@ -725,11 +729,14 @@ class Planner:
                             if label[0] in ("kill", "collect", "do") and label[1]:
                                 okind, oslot = self.objective_meta.get((qid, label[1]), (None, None))
                                 self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
+                                          **({"gameWaypoint": True} if (qid, str(label)) in self.at_giver else {}),
                                           objective=label[1], objectiveType=okind, objectiveSlot=oslot,
                                           note=self.prefix(cands[qid]) + self.objective_note(qid, [targets[i]]))
                     if not left:
                         last = [targets[i] for i in here] if len(here) < len(targets) else targets
+                        unknown = any((qid, str(t[0])) in self.at_giver for t in last)
                         self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
+                                  **({"gameWaypoint": True} if unknown else {}),
                                   note=self.notes.get(("COMPLETE", qid)) or self.prefix(cands[qid]) +
                                   self.objective_note(qid, last))
                         ready.add(qid)

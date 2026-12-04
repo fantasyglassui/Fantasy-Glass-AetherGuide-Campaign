@@ -38,6 +38,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 5761, zoneMapId = 213, faction = "Horde", gameWaypoint = true, dungeon = "Ragefire Chasm", note = "Slaying the Beast: collect Taragaman the Hungerer's Heart from Taragaman the Hungerer, the second boss, in the lava cave past Oggleflint." },
         { action = "COMPLETE", questId = 5728, objective = "Jergosh the Invoker", objectiveType = "monster", objectiveSlot = 2, zoneMapId = 213, faction = "Horde", gameWaypoint = true, dungeon = "Ragefire Chasm", note = "Hidden Enemies: kill Jergosh the Invoker, the third boss, in the cultists' chamber." },
         { action = "COMPLETE", questId = 5728, objective = "Bazzalan", objectiveType = "monster", objectiveSlot = 1, zoneMapId = 213, faction = "Horde", gameWaypoint = true, dungeon = "Ragefire Chasm", note = "Hidden Enemies: kill Bazzalan, the fourth boss, at the far end of the cultists' tunnels." },
+        { action = "TURNIN", questId = 5724, zoneMapId = 1456, x = 70.1, y = 29.5, faction = "Horde", note = "After Ragefire Chasm: turn in Returning the Lost Satchel to Rahauro." },
     },
 })
 
@@ -207,6 +208,8 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 6565, zoneMapId = 221, faction = "Horde", gameWaypoint = true, dungeon = "Blackfathom Deeps", note = "Allegiance to the Old Gods: kill Lorgus Jett, the fourth boss, sometimes in the pools on the way down." },
         { action = "COMPLETE", questId = 1200, zoneMapId = 221, faction = "Alliance", gameWaypoint = true, dungeon = "Blackfathom Deeps", note = "Blackfathom Villainy: collect Head of Kelris from Twilight Lord Kelris, the sixth boss, in the shrine; lighting the fires starts a fight." },
         { action = "COMPLETE", questId = 6561, zoneMapId = 221, faction = "Horde", gameWaypoint = true, dungeon = "Blackfathom Deeps", note = "Blackfathom Villainy: collect Head of Kelris from Twilight Lord Kelris, the sixth boss, in the shrine; lighting the fires starts a fight." },
+        { action = "TURNIN", questId = 1200, zoneMapId = 1457, x = 56.2, y = 24.4, faction = "Alliance", note = "After Blackfathom Deeps: turn in Blackfathom Villainy to Dawnwatcher Selgorm." },
+        { action = "TURNIN", questId = 6561, zoneMapId = 1456, x = 71.1, y = 34.2, faction = "Horde", note = "After Blackfathom Deeps: turn in Blackfathom Villainy to Bashana Runetotem." },
     },
 })
 
@@ -304,6 +307,9 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 2928, zoneMapId = 226, faction = "Alliance", gameWaypoint = true, dungeon = "Gnomeregan", note = "Gyrodrillmatic Excavationators: collect Robo-mechanical Guts from Electrocutioner 6000, the third boss, in the workshop room." },
         { action = "COMPLETE", questId = 2841, objective = "Thermaplugg's Safe Combination", objectiveType = "item", objectiveSlot = 2, zoneMapId = 226, faction = "Horde", gameWaypoint = true, dungeon = "Gnomeregan", note = "Rig Wars: collect Thermaplugg's Safe Combination from Mekgineer Thermaplugg, the sixth boss, in the last room, past the big machines." },
         { action = "COMPLETE", questId = 2929, zoneMapId = 226, faction = "Alliance", gameWaypoint = true, dungeon = "Gnomeregan", note = "The Grand Betrayal: kill Mekgineer Thermaplugg, the sixth boss, in the last room, past the big machines." },
+        { action = "TURNIN", questId = 2904, zoneMapId = 1434, x = 27.6, y = 77.5, note = "After Gnomeregan: turn in A Fine Mess to Scooty." },
+        { action = "TURNIN", questId = 2947, zoneMapId = 1455, x = 36.4, y = 3.6, faction = "Alliance", note = "After Gnomeregan: turn in Return of the Ring to Talvash del Kissel." },
+        { action = "TURNIN", questId = 2949, zoneMapId = 1454, x = 76.0, y = 25.4, faction = "Horde", note = "After Gnomeregan: turn in Return of the Ring to Nogg." },
     },
 })
 
@@ -345,6 +351,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 1838, zoneMapId = 301, class = "WARRIOR", faction = "Horde", gameWaypoint = true, dungeon = "Razorfen Kraul", note = "Brutal Armor: collect Vial of Phlogiston from Roogug, the first boss, in the earth spirit cave early on." },
         { action = "COMPLETE", questId = 1101, zoneMapId = 301, faction = "Alliance", gameWaypoint = true, dungeon = "Razorfen Kraul", note = "The Crone of the Kraul: collect Razorflank's Medallion from Charlga Razorflank, the sixth boss, at the far end of the thorns." },
         { action = "COMPLETE", questId = 1102, zoneMapId = 301, faction = "Horde", gameWaypoint = true, dungeon = "Razorfen Kraul", note = "A Vengeful Fate: collect Razorflank's Heart from Charlga Razorflank, the sixth boss, at the far end of the thorns." },
+        { action = "TURNIN", questId = 1142, zoneMapId = 1457, x = 69.5, y = 67.8, faction = "Alliance", note = "After Razorfen Kraul: turn in Mortality Wanes to Treshala Fallowbrook." },
     },
 })
 
@@ -393,6 +400,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 1053, objective = "Scarlet Commander Mograine", objectiveType = "monster", objectiveSlot = 2, zoneMapId = 302, faction = "Alliance", gameWaypoint = true, dungeon = "Scarlet Monastery", note = "In the Name of the Light: kill Scarlet Commander Mograine, the seventh boss, Cathedral: in the main chapel." },
         { action = "COMPLETE", questId = 1048, objective = "High Inquisitor Whitemane", objectiveType = "monster", objectiveSlot = 1, zoneMapId = 302, faction = "Horde", gameWaypoint = true, dungeon = "Scarlet Monastery", note = "Into The Scarlet Monastery: kill High Inquisitor Whitemane, the eighth boss, Cathedral: comes in after Mograine falls." },
         { action = "COMPLETE", questId = 1053, objective = "High Inquisitor Whitemane", objectiveType = "monster", objectiveSlot = 1, zoneMapId = 302, faction = "Alliance", gameWaypoint = true, dungeon = "Scarlet Monastery", note = "In the Name of the Light: kill High Inquisitor Whitemane, the eighth boss, Cathedral: comes in after Mograine falls." },
+        { action = "TURNIN", questId = 1051, zoneMapId = 1424, x = 62.7, y = 18.9, faction = "Horde", note = "After Scarlet Monastery: turn in Vorrel's Revenge to Monika Sengutz." },
     },
 })
 
@@ -488,6 +496,10 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 2339, objective = "Shattered Necklace Sapphire", objectiveType = "item", objectiveSlot = 2, zoneMapId = 230, faction = "Horde", gameWaypoint = true, dungeon = "Uldaman", note = "Find the Gems and Power Source: collect Shattered Necklace Sapphire from Grimlok, the seventh boss, in the trogg cave." },
         { action = "COMPLETE", questId = 2204, zoneMapId = 230, faction = "Alliance", gameWaypoint = true, dungeon = "Uldaman", note = "Restoring the Necklace: collect Shattered Necklace Power Source from Archaedas, the eighth boss, in the last chamber, woken with the Disc of Norgannon." },
         { action = "COMPLETE", questId = 2339, objective = "Shattered Necklace Power Source", objectiveType = "item", objectiveSlot = 4, zoneMapId = 230, faction = "Horde", gameWaypoint = true, dungeon = "Uldaman", note = "Find the Gems and Power Source: collect Shattered Necklace Power Source from Archaedas, the eighth boss, in the last chamber, woken with the Disc of Norgannon." },
+        { action = "TURNIN", questId = 2279, zoneMapId = 1455, x = 69.9, y = 18.6, faction = "Alliance", note = "After Uldaman: turn in The Platinum Discs to High Explorer Magellas." },
+        { action = "TURNIN", questId = 2280, zoneMapId = 1456, x = 34.4, y = 46.9, faction = "Horde", note = "After Uldaman: turn in The Platinum Discs to Sage Truthseeker." },
+        { action = "TURNIN", questId = 2318, zoneMapId = 1418, x = 2.4, y = 46.1, faction = "Horde", note = "After Uldaman: turn in Translating the Journal to Jarkal Mossmeld." },
+        { action = "TURNIN", questId = 2240, zoneMapId = 1455, x = 74.6, y = 11.7, faction = "Alliance", note = "After Uldaman: turn in The Hidden Chamber to Prospector Stormpike." },
     },
 })
 
@@ -716,6 +728,12 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 4362, zoneMapId = 242, faction = "Alliance", gameWaypoint = true, dungeon = "Blackrock Depths", note = "The Fate of the Kingdom: kill Emperor Dagran Thaurissan, the number 16 boss, on the throne." },
         { action = "TURNIN", questId = 4003, zoneMapId = 242, faction = "Horde", gameWaypoint = true, dungeon = "Blackrock Depths", note = "Turn in The Royal Rescue to Princess Moira Bronzebeard inside Blackrock Depths." },
         { action = "TURNIN", questId = 4362, zoneMapId = 242, faction = "Alliance", gameWaypoint = true, dungeon = "Blackrock Depths", note = "Turn in The Fate of the Kingdom to Princess Moira Bronzebeard inside Blackrock Depths." },
+        { action = "TURNIN", questId = 4001, zoneMapId = 1454, x = 31.7, y = 37.8, faction = "Horde", note = "After Blackrock Depths: turn in What Is Going On? to Thrall." },
+        { action = "TURNIN", questId = 4004, zoneMapId = 1454, x = 31.7, y = 37.8, faction = "Horde", note = "After Blackrock Depths: turn in The Princess Saved? to Thrall." },
+        { action = "TURNIN", questId = 4242, zoneMapId = 1428, x = 84.7, y = 69.0, faction = "Alliance", note = "After Blackrock Depths: turn in Abandoned Hope to Marshal Maxwell." },
+        { action = "TURNIN", questId = 4322, zoneMapId = 1428, x = 84.7, y = 69.0, faction = "Alliance", note = "After Blackrock Depths: turn in Jail Break! to Marshal Maxwell." },
+        { action = "TURNIN", questId = 4361, zoneMapId = 1455, x = 39.1, y = 56.2, faction = "Alliance", note = "After Blackrock Depths: turn in The Bearer of Bad News to King Magni Bronzebeard." },
+        { action = "TURNIN", questId = 4363, zoneMapId = 1455, x = 39.1, y = 56.2, faction = "Alliance", note = "After Blackrock Depths: turn in The Princess's Surprise to King Magni Bronzebeard." },
     },
 })
 
@@ -795,6 +813,9 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 5102, zoneMapId = 253, faction = "Alliance", gameWaypoint = true, dungeon = "Blackrock Spire", note = "General Drakkisath's Demise: kill General Drakkisath, the number 14 boss, upper spire, in the last hall." },
         { action = "COMPLETE", questId = 6502, zoneMapId = 253, faction = "Alliance", gameWaypoint = true, dungeon = "Blackrock Spire", note = "Drakefire Amulet: collect Blood of the Black Dragon Champion from General Drakkisath, the number 14 boss, upper spire, in the last hall." },
         { action = "COMPLETE", questId = 6602, zoneMapId = 253, faction = "Horde", gameWaypoint = true, dungeon = "Blackrock Spire", note = "Blood of the Black Dragon Champion: collect Blood of the Black Dragon Champion from General Drakkisath, the number 14 boss, upper spire, in the last hall." },
+        { action = "TURNIN", questId = 4983, zoneMapId = 1418, x = 5.9, y = 47.6, faction = "Horde", note = "After Blackrock Spire: turn in Bijou's Reconnaissance Report to Lexlort." },
+        { action = "TURNIN", questId = 5002, zoneMapId = 1428, x = 84.7, y = 69.0, faction = "Alliance", note = "After Blackrock Spire: turn in Message to Maxwell to Marshal Maxwell." },
+        { action = "TURNIN", questId = 5160, zoneMapId = 1452, x = 54.5, y = 51.2, note = "After Blackrock Spire: turn in The Matron Protectorate to Haleh." },
     },
 })
 
@@ -996,5 +1017,6 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 5068, zoneMapId = 317, gameWaypoint = true, dungeon = "Stratholme", note = "Breastplate of Bloodthirst: collect Frayed Abomination Stitching from Ramstein the Gorger, the number 11 boss, Undead side: after the three ziggurats." },
         { action = "COMPLETE", questId = 5166, zoneMapId = 317, gameWaypoint = true, dungeon = "Stratholme", note = "Breastplate of the Chromatic Flight: collect Frayed Abomination Stitching from Ramstein the Gorger, the number 11 boss, Undead side: after the three ziggurats." },
         { action = "COMPLETE", questId = 5263, zoneMapId = 317, gameWaypoint = true, dungeon = "Stratholme", note = "Above and Beyond: collect Head of Baron Rivendare from Baron Rivendare, the number 12 boss, Undead side: in the slaughter house." },
+        { action = "TURNIN", questId = 5464, zoneMapId = 1423, x = 71.9, y = 48.3, note = "After Stratholme: turn in Menethil's Gift to Leonid Barthalomew the Revered." },
     },
 })

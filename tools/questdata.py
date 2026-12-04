@@ -192,5 +192,5 @@ class DB:
 
 
 @functools.lru_cache(maxsize=1)
-def load(root="/home/claude/qdb"):
+def load(root="../QuestieDB"):
     return DB(root)

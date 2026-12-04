@@ -174,6 +174,14 @@ python3 tools/class_walkthroughs.py --check    # tests/check.sh runs this
 The generators' class quest notes only say what to accept and hand in. `tools/data/class_walkthroughs.json` holds a walkthrough for each class quest with an objective: where to go, what to do there (use an item, beat an NPC until it gives up, Pick Pocket rather than kill, a timer, an emote) and what to watch out for, plus a line on what a chain leads to. Where a generator could only put an objective at the quest giver, the entry moves it to the real spot (`at`, an NPC or object resolved to map coordinates from QuestieDB). Steps of the dungeon quest guides keep their own notes. Editing the JSON and running the tool again replaces what it added before.
 
 
+### Guide audit
+
+```
+python3 tools/audit_guides.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide
+```
+
+Goes through every guide (the route families, every pack and the engine's starter routes) step by step and writes `tools/audit/REPORT.md`: notes that name a different quest than the step, objectives far from anything the quest needs, quests picked up and never handed in (or handed in without a pickup), class- or race-only quests without a class or race on the step, quests far above the guide's level, map IDs the game doesn't have, repeated steps and placeholders left in notes. Findings looked at and left as they are go in `tools/audit/known.json` with the reason. `tests/check.sh` runs it when ENGINE and QUESTIEDB are set.
+
 ### Quest names
 
 ```

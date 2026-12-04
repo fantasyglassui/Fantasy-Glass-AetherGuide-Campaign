@@ -397,6 +397,19 @@ class Dungeons:
         # Steps of a quest stay in order: pickups before objectives before turn-ins.
         entries.sort(key=lambda e: (e[0], e[1]))
         steps = [e[2] for e in entries]
+        # Quests picked up inside and handed in outside: say where, after the dungeon.
+        handed = {s["questId"] for s in steps if s["action"] == "TURNIN"}
+        for s in [s for s in steps if s["action"] == "ACCEPT" and s["questId"] not in handed]:
+            qid = s["questId"]
+            for kind, eid in db.enders(qid):
+                pt = next(((a, x, y) for a, pts in (db.spawns(kind, eid) or {}).items()
+                           if a not in areas and db.area_to_map.get(a) for x, y in pts if x is not None and x >= 0), None)
+                if pt:
+                    filt = {k: s[k] for k in ("class", "race", "faction", "minLevel", "pre", "preNeed", "excl") if k in s}
+                    steps.append(dict(action="TURNIN", questId=qid, zoneMapId=db.area_to_map[pt[0]],
+                                      x=round(pt[1], 1), y=round(pt[2], 1), **filt,
+                                      note=f"After {name}: turn in {db.quest(qid)['name']} to {db.name(kind, eid)}."))
+                    break
         seen = set()
         for s in steps:                       # a COMPLETE never comes before its inside ACCEPT
             if s["action"] == "ACCEPT":
