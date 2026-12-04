@@ -55,6 +55,17 @@ def crafting_starters():
                  dict(action="LEARN_RECIPE", skillName=prof,
                       note="Open your profession window and use /ag recipes to capture the recipes available in your "
                            "client. Choose a material plan and confirm this setup step manually.")]
+        # Milestones: each rank's cap, then the skill to reach before the next rank.
+        # The game tells us when each is done (skill and cap), so nothing is guessed.
+        for cap in (75, 150, 225, 300):
+            steps.append(dict(action="TRAIN_RANK", skillName=prof, skillCap=cap,
+                              stepId=f"craft:{prof.lower()}:cap{cap}",
+                              note=f"Train {prof} at a trainer once you can, so your cap is at least {cap}. "
+                                   f"/ag world service trainer {prof} lists trainers near you."))
+            steps.append(dict(action="SKILL_TARGET", skillName=prof, skillTarget=cap,
+                              stepId=f"craft:{prof.lower()}:skill{cap}",
+                              note=f"Raise {prof} to {cap}. Open your profession window and /ag recipeplan: it "
+                                   f"shows the recipes you know that still give skill, and what you have for them."))
         out.append((g, steps))
     return out
 

@@ -171,7 +171,7 @@ def lua_val(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "loopStart", "eventQuests",
+STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "stepId", "loopStart", "eventQuests",
               "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count",
               "zoneMapId", "x", "y", "radius", "profession", "minSkill", "faction", "race", "minLevel",
               "pre", "preNeed", "excl", "optional", "warn", "note"]
