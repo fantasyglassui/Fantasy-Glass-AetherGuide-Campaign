@@ -1,6 +1,0 @@
-AetherGuide Short sessions pack: third-party data
-
-The inns it stops at come from the free AetherGuide add-on's reference data,
-built from facts in the QuestieDB database, used with the Questie team's
-permission (https://github.com/Questie/Questie). Questie's name and logo are
-theirs; this add-on isn't made or endorsed by the Questie team.
