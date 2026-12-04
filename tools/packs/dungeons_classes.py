@@ -40,7 +40,7 @@ from dungeons_classes_dungeons import DUNGEONS  # noqa: E402
 
 PACK_ID = "dungeons_classes"
 PACK_TITLE = "Dungeons and classes pack"
-PACK_VERSION = "1.0.0"
+PACK_VERSION = "1.1.0"
 ADDON = "AetherGuide_DungeonsAndClasses"
 OUT = ROOT / "packs" / ADDON
 
