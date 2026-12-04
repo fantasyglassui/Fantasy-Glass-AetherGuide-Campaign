@@ -20,8 +20,8 @@ The service fetches the .json, then the byte ranges of the modules a buyer
 owns from the .bin, writes the TOC and the zip's central directory, and
 streams the result. It never compresses anything itself.
 
-    python3 tools/build_content.py --version 3.2.0 --out dist
-    python3 tools/build_content.py --version 3.2.0 --out dist --zip   # also a full zip, for testing
+    python3 tools/build_content.py --version 3.5.1 --out dist
+    python3 tools/build_content.py --version 3.5.1 --out dist --zip   # also a full zip, for testing
 """
 import argparse
 import json
