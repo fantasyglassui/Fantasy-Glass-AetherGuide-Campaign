@@ -19,4 +19,5 @@ ignore:
   - tests
   - packs
   - .release-packs
+  - .release-content
   - tools
