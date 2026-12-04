@@ -15,6 +15,14 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Alchemy", note = "Learn Alchemy from a trainer. Use /ag world service trainer Alchemy to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Alchemy", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Alchemy", skillCap = 75, stepId = "craft:alchemy:cap75", note = "Train Alchemy at a trainer once you can, so your cap is at least 75. /ag world service trainer Alchemy lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Alchemy", skillTarget = 75, stepId = "craft:alchemy:skill75", note = "Raise Alchemy to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Alchemy", skillCap = 150, stepId = "craft:alchemy:cap150", note = "Train Alchemy at a trainer once you can, so your cap is at least 150. /ag world service trainer Alchemy lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Alchemy", skillTarget = 150, stepId = "craft:alchemy:skill150", note = "Raise Alchemy to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Alchemy", skillCap = 225, stepId = "craft:alchemy:cap225", note = "Train Alchemy at a trainer once you can, so your cap is at least 225. /ag world service trainer Alchemy lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Alchemy", skillTarget = 225, stepId = "craft:alchemy:skill225", note = "Raise Alchemy to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Alchemy", skillCap = 300, stepId = "craft:alchemy:cap300", note = "Train Alchemy at a trainer once you can, so your cap is at least 300. /ag world service trainer Alchemy lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Alchemy", skillTarget = 300, stepId = "craft:alchemy:skill300", note = "Raise Alchemy to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
 
@@ -32,6 +40,14 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Blacksmithing", note = "Learn Blacksmithing from a trainer. Use /ag world service trainer Blacksmithing to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Blacksmithing", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Blacksmithing", skillCap = 75, stepId = "craft:blacksmithing:cap75", note = "Train Blacksmithing at a trainer once you can, so your cap is at least 75. /ag world service trainer Blacksmithing lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Blacksmithing", skillTarget = 75, stepId = "craft:blacksmithing:skill75", note = "Raise Blacksmithing to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Blacksmithing", skillCap = 150, stepId = "craft:blacksmithing:cap150", note = "Train Blacksmithing at a trainer once you can, so your cap is at least 150. /ag world service trainer Blacksmithing lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Blacksmithing", skillTarget = 150, stepId = "craft:blacksmithing:skill150", note = "Raise Blacksmithing to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Blacksmithing", skillCap = 225, stepId = "craft:blacksmithing:cap225", note = "Train Blacksmithing at a trainer once you can, so your cap is at least 225. /ag world service trainer Blacksmithing lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Blacksmithing", skillTarget = 225, stepId = "craft:blacksmithing:skill225", note = "Raise Blacksmithing to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Blacksmithing", skillCap = 300, stepId = "craft:blacksmithing:cap300", note = "Train Blacksmithing at a trainer once you can, so your cap is at least 300. /ag world service trainer Blacksmithing lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Blacksmithing", skillTarget = 300, stepId = "craft:blacksmithing:skill300", note = "Raise Blacksmithing to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
 
@@ -49,6 +65,14 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Enchanting", note = "Learn Enchanting from a trainer. Use /ag world service trainer Enchanting to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Enchanting", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Enchanting", skillCap = 75, stepId = "craft:enchanting:cap75", note = "Train Enchanting at a trainer once you can, so your cap is at least 75. /ag world service trainer Enchanting lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Enchanting", skillTarget = 75, stepId = "craft:enchanting:skill75", note = "Raise Enchanting to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Enchanting", skillCap = 150, stepId = "craft:enchanting:cap150", note = "Train Enchanting at a trainer once you can, so your cap is at least 150. /ag world service trainer Enchanting lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Enchanting", skillTarget = 150, stepId = "craft:enchanting:skill150", note = "Raise Enchanting to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Enchanting", skillCap = 225, stepId = "craft:enchanting:cap225", note = "Train Enchanting at a trainer once you can, so your cap is at least 225. /ag world service trainer Enchanting lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Enchanting", skillTarget = 225, stepId = "craft:enchanting:skill225", note = "Raise Enchanting to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Enchanting", skillCap = 300, stepId = "craft:enchanting:cap300", note = "Train Enchanting at a trainer once you can, so your cap is at least 300. /ag world service trainer Enchanting lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Enchanting", skillTarget = 300, stepId = "craft:enchanting:skill300", note = "Raise Enchanting to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
 
@@ -66,6 +90,14 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Engineering", note = "Learn Engineering from a trainer. Use /ag world service trainer Engineering to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Engineering", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Engineering", skillCap = 75, stepId = "craft:engineering:cap75", note = "Train Engineering at a trainer once you can, so your cap is at least 75. /ag world service trainer Engineering lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Engineering", skillTarget = 75, stepId = "craft:engineering:skill75", note = "Raise Engineering to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Engineering", skillCap = 150, stepId = "craft:engineering:cap150", note = "Train Engineering at a trainer once you can, so your cap is at least 150. /ag world service trainer Engineering lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Engineering", skillTarget = 150, stepId = "craft:engineering:skill150", note = "Raise Engineering to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Engineering", skillCap = 225, stepId = "craft:engineering:cap225", note = "Train Engineering at a trainer once you can, so your cap is at least 225. /ag world service trainer Engineering lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Engineering", skillTarget = 225, stepId = "craft:engineering:skill225", note = "Raise Engineering to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Engineering", skillCap = 300, stepId = "craft:engineering:cap300", note = "Train Engineering at a trainer once you can, so your cap is at least 300. /ag world service trainer Engineering lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Engineering", skillTarget = 300, stepId = "craft:engineering:skill300", note = "Raise Engineering to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
 
@@ -83,6 +115,14 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Leatherworking", note = "Learn Leatherworking from a trainer. Use /ag world service trainer Leatherworking to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Leatherworking", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Leatherworking", skillCap = 75, stepId = "craft:leatherworking:cap75", note = "Train Leatherworking at a trainer once you can, so your cap is at least 75. /ag world service trainer Leatherworking lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Leatherworking", skillTarget = 75, stepId = "craft:leatherworking:skill75", note = "Raise Leatherworking to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Leatherworking", skillCap = 150, stepId = "craft:leatherworking:cap150", note = "Train Leatherworking at a trainer once you can, so your cap is at least 150. /ag world service trainer Leatherworking lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Leatherworking", skillTarget = 150, stepId = "craft:leatherworking:skill150", note = "Raise Leatherworking to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Leatherworking", skillCap = 225, stepId = "craft:leatherworking:cap225", note = "Train Leatherworking at a trainer once you can, so your cap is at least 225. /ag world service trainer Leatherworking lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Leatherworking", skillTarget = 225, stepId = "craft:leatherworking:skill225", note = "Raise Leatherworking to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Leatherworking", skillCap = 300, stepId = "craft:leatherworking:cap300", note = "Train Leatherworking at a trainer once you can, so your cap is at least 300. /ag world service trainer Leatherworking lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Leatherworking", skillTarget = 300, stepId = "craft:leatherworking:skill300", note = "Raise Leatherworking to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
 
@@ -100,5 +140,13 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "LEARN_PROFESSION", skillName = "Tailoring", note = "Learn Tailoring from a trainer. Use /ag world service trainer Tailoring to inspect local reference candidates." },
         { action = "LEARN_RECIPE", skillName = "Tailoring", note = "Open your profession window and use /ag recipes to capture the recipes available in your client. Choose a material plan and confirm this setup step manually." },
+        { action = "TRAIN_RANK", skillName = "Tailoring", skillCap = 75, stepId = "craft:tailoring:cap75", note = "Train Tailoring at a trainer once you can, so your cap is at least 75. /ag world service trainer Tailoring lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Tailoring", skillTarget = 75, stepId = "craft:tailoring:skill75", note = "Raise Tailoring to 75. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Tailoring", skillCap = 150, stepId = "craft:tailoring:cap150", note = "Train Tailoring at a trainer once you can, so your cap is at least 150. /ag world service trainer Tailoring lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Tailoring", skillTarget = 150, stepId = "craft:tailoring:skill150", note = "Raise Tailoring to 150. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Tailoring", skillCap = 225, stepId = "craft:tailoring:cap225", note = "Train Tailoring at a trainer once you can, so your cap is at least 225. /ag world service trainer Tailoring lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Tailoring", skillTarget = 225, stepId = "craft:tailoring:skill225", note = "Raise Tailoring to 225. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
+        { action = "TRAIN_RANK", skillName = "Tailoring", skillCap = 300, stepId = "craft:tailoring:cap300", note = "Train Tailoring at a trainer once you can, so your cap is at least 300. /ag world service trainer Tailoring lists trainers near you." },
+        { action = "SKILL_TARGET", skillName = "Tailoring", skillTarget = 300, stepId = "craft:tailoring:skill300", note = "Raise Tailoring to 300. Open your profession window and /ag recipeplan: it shows the recipes you know that still give skill, and what you have for them." },
     },
 })
