@@ -180,7 +180,7 @@
    "step": 16,
    "was": {
     "action": "BUY",
-    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from {vendor}"
+    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from "
    },
    "set": {
     "skillName": "Fishing",
@@ -394,7 +394,7 @@
    "step": 12,
    "was": {
     "action": "BUY",
-    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from {vendor}"
+    "note": "At skill 125 (and level 20): buy Expert Fishing - The Bass and You from "
    },
    "set": {
     "skillName": "Fishing",

@@ -1,7 +1,7 @@
 """Check the dungeons and classes pack (packs/AetherGuide_DungeonsAndClasses).
 
 Without --questiedb it checks structure only (runs in CI):
-  - the TOC: interface, version 1.0.0, depends on AetherGuide, load on demand, lists every file
+  - the TOC: interface, version (dungeons_classes.PACK_VERSION), depends on AetherGuide, load on demand, lists every file
   - every guide has a unique id (not used by the campaign either), pack = "dungeons_classes",
     and Pack.lua registers exactly these guides
   - walkthroughs have kind = "walkthrough", a dungeon name and map IDs; class guides have
@@ -35,6 +35,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 PACK = ROOT / "packs" / "AetherGuide_DungeonsAndClasses"
 PACK_ID = "dungeons_classes"
+# The version the generator writes (dungeons_classes.py's PACK_VERSION).
+PACK_VERSION = re.search(r'^PACK_VERSION = "([^"]+)"', (HERE / "dungeons_classes.py").read_text(), re.M).group(1)
 # Every step type the 2.0 engine knows (Core.lua ValidateAllGuides): the 1.x ones,
 # the endgame ones (EndgameProgress.lua) and the profession, item and hand-in ones
 # (AdaptiveProgress.lua).
@@ -86,7 +88,7 @@ def read_toc(problems):
         return []
     text = tocs[0].read_text()
     meta = dict(re.findall(r"^## ([\w-]+): (.*)$", text, re.M))
-    want = {"Interface": "16001", "Version": "1.0.0", "Dependencies": "AetherGuide", "LoadOnDemand": "1",
+    want = {"Interface": "16001", "Version": PACK_VERSION, "Dependencies": "AetherGuide", "LoadOnDemand": "1",
             "X-Part-Of": "AetherGuide"}
     for k, v in want.items():
         if meta.get(k) != v:
@@ -119,7 +121,7 @@ def check_structure(guides, packs, problems):
         problems.append(f"Pack.lua should register one pack, registers {len(packs)}")
     else:
         p = packs[0]
-        if p.get("id") != PACK_ID or p.get("kind") != "pack" or p.get("version") != "1.0.0" or not p.get("title"):
+        if p.get("id") != PACK_ID or p.get("kind") != "pack" or p.get("version") != PACK_VERSION or not p.get("title"):
             problems.append(f"RegisterPack fields wrong: {dict((k, p.get(k)) for k in ('id', 'kind', 'version', 'title'))}")
         if sorted(p.get("guides") or []) != sorted(ids):
             problems.append("RegisterPack guides don't match the guides in the pack")
