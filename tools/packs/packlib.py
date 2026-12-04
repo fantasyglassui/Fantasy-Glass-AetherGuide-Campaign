@@ -544,6 +544,18 @@ def add_requirements(db, faction, steps):
     """pre/preNeed/excl/minLevel on each ACCEPT (same rule as the campaign)."""
     import generate
     generate.add_requirements(db, faction, steps, {})
+    # A quest can't be taken before its prerequisites can (Ruined Kegs, 8409, says 25
+    # but needs Rotten Eggs at 30): raise minLevel to the lowest level that could
+    # have finished enough of them.
+    for s in steps:
+        pre = s.get("pre") if s["action"] == "ACCEPT" else None
+        if not pre or not s.get("minLevel"):  # no level in the data: leave it open
+            continue
+        lv = sorted(((db.quest(q) or {}).get("requiredLevel") or 0) for q in pre)
+        need = min(s.get("preNeed") or len(lv), len(lv))
+        floor = lv[need - 1]
+        if floor > (s.get("minLevel") or 0):
+            s["minLevel"] = floor
 
 
 def check_coords(steps):
