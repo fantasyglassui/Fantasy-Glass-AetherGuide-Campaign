@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: AetherGuide - Hardcore routes
 ## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
-## Version: 3.1.0
+## Version: 3.2.0
 ## Dependencies: AetherGuide, AetherGuide_Campaign
 ## LoadOnDemand: 1
 ## X-Part-Of: AetherGuide

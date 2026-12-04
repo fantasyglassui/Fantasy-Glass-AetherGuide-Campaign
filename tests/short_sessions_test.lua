@@ -1,10 +1,17 @@
--- Short sessions pack. Run from the engine checkout (it uses the engine's test harness):
+-- Short sessions (ShortSessions.lua, part of the campaign). Run from the engine checkout (it uses the engine's test harness):
 --   cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua
 local here = (arg and arg[0] or ""):match("^(.*)/tests/[^/]*$") or "."
-local H = dofile("tests/harness.lua")({ "RouteAhead.lua", here .. "/packs/AetherGuide_ShortSessions/ShortSessions.lua" })
+local H = dofile("tests/harness.lua")({ "RouteAhead.lua", here .. "/ShortSessions.lua" })
 local test, eq, Engine = H.test, H.eq, H.Engine
 local SS = Engine.ShortSessions
-print("Short sessions pack tests")
+print("Short sessions tests")
+
+test("off until you turn it on", function()
+    eq(Engine:GetSetting("shortSessions"), false, "default")
+    eq(SS:On(), false, "off")
+    Engine:SetSetting("shortSessions", true)
+    eq(SS:On(), true, "on")
+end)
 
 -- 10 yards per map percent on one continent; an inn at 50,50 and one at 90,50.
 Engine.GetStepWorldPos = function(_, s) return 0, (s.x or 0) * 10, (s.y or 0) * 10 end
@@ -98,6 +105,28 @@ test("finishing the stop step points at the inn once", function()
     print = real
     eq(wp and wp.x, 90, "arrow at the inn")
     eq(#said, 1, "said once")
+end)
+
+test("an old Short sessions pack is turned off, with one tracker line left", function()
+    -- The 3.0 pack loading after the campaign: its own line and command.
+    Engine:RegisterNoteLine("shortSession", function() return "old pack line" end, 95)
+    Engine.ShortSessions = {}
+    Engine.slashCommands.short = { fn = function() end }
+    local disabled
+    C_AddOns = { IsAddOnLoaded = function(n) return n == "AetherGuide_ShortSessions" end,
+                 DisableAddOn = function(n) disabled = n end }
+    local said = {}
+    local real = print; print = function(s) said[#said + 1] = s end
+    eq(SS:RetireOldPack(), true, "found it")
+    print = real
+    eq(disabled, "AetherGuide_ShortSessions", "turned off for next login")
+    eq(#said, 1, "told once")
+    local n = 0
+    for _, p in ipairs(Engine.noteProviders) do if p.id == "shortSession" then n = n + 1; eq(p.fn, SS.noteFn, "ours") end end
+    eq(n, 1, "one tracker line")
+    eq(Engine.ShortSessions, SS, "ours again")
+    eq(Engine.slashCommands.short, SS.slash, "our /ag short")
+    C_AddOns = nil
 end)
 
 H.done()

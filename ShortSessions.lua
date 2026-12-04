@@ -1,6 +1,8 @@
--- AetherGuide_ShortSessions/ShortSessions.lua
--- Short sessions pack: plays any route in pieces of about an hour (or the
--- length you pick), each ending at an inn so you log out rested.
+-- AetherGuide_Campaign/ShortSessions.lua
+-- Short sessions (part of the campaign since 3.2; in 3.0 it was its own pack):
+-- plays any route in pieces of about an hour (or the length you pick), each
+-- ending at an inn so you log out rested. Off until you turn it on in settings
+-- (Quests) or with /ag short on.
 --
 -- It doesn't copy the routes. While you play, it looks at the steps ahead on
 -- your route (only the ones for your class, race and route choices), works
@@ -11,8 +13,8 @@
 --   /ag short            where this session stops
 --   /ag short 45         sessions of 45 minutes (20-180)
 --   /ag short new        start a new session now (the timer starts at login)
---   /ag short off|on     turn it off or on
-if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
+--   /ag short on|off     turn it on or off
+if not AetherGuide or AetherGuide.API_VERSION ~= 1 or not AetherGuide.RegisterSetting then return end
 local Engine = AetherGuide
 local L = Engine.L or setmetatable({}, { __index = function(_, k) return k end })
 
@@ -65,7 +67,8 @@ function SS:Minutes()
     return m and math.max(20, math.min(180, m)) or self.DEFAULT_MINUTES
 end
 
-function SS:On() return not (AetherGuideDB and AetherGuideDB.shortSessionsOff) end
+SS.KEY = "shortSessions"
+function SS:On() return Engine:GetSetting(SS.KEY) and true or false end
 
 -- Session clock: since login, or since /ag short new.
 local startedAt
@@ -179,13 +182,43 @@ function SS:Line()
     return (L["Short session: %s in. Stop after \"%s\" at %s, in about %s."]):format(T(self:Elapsed()), desc, InnPlace(p.inn), T(p.minutes))
 end
 
-Engine:RegisterNoteLine("shortSession", function()
+SS.noteFn = function()
     local line = SS:Line()
     return line and AetherGuide:ThemeText("|cff8899aa" .. line .. "|r") or nil
-end, 95)
+end
+Engine:RegisterNoteLine("shortSession", SS.noteFn, 95)
+
+Engine:RegisterSetting({
+    key = SS.KEY, section = "quests", default = false,
+    label = "Short sessions",
+    tooltip = "Play in pieces of about an hour, each ending near an inn so you log out rested. The tracker says where this session stops. /ag short 45 changes the length.",
+    onChange = function() SS.plan, SS.done = nil, false; SS:Refresh() end,
+})
+
+-- The 3.0 Short sessions pack (AetherGuide_ShortSessions) may still be installed.
+-- It loads after the campaign and would add a second, always-on tracker line:
+-- turn it off for next login and keep only this one.
+local OLD_PACK = "AetherGuide_ShortSessions"
+function SS:RetireOldPack()
+    local mine = SS.noteFn
+    if Engine.noteProviders then
+        for i = #Engine.noteProviders, 1, -1 do
+            local p = Engine.noteProviders[i]
+            if p.id == "shortSession" and p.fn ~= mine then table.remove(Engine.noteProviders, i) end
+        end
+    end
+    Engine.ShortSessions = SS
+    if Engine.slashCommands and SS.slash then Engine.slashCommands.short = SS.slash end
+    local loaded = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(OLD_PACK)
+    if loaded and C_AddOns.DisableAddOn then
+        pcall(C_AddOns.DisableAddOn, OLD_PACK)
+        Say(L["Short sessions are part of the campaign now. The old Short sessions pack is turned off; you can delete its AetherGuide_ShortSessions folder."])
+    end
+    return loaded and true or false
+end
 
 Engine:RegisterCallback("STEP_CHANGED", function() SS:Refresh() end)
-Engine:RegisterCallback("ENGINE_READY", function() SS:NewSession(); SS:Refresh() end)
+Engine:RegisterCallback("ENGINE_READY", function() SS:RetireOldPack(); SS:NewSession(); SS:Refresh() end)
 
 Engine:RegisterSlash("short", function(rest)
     rest = (rest or ""):lower():match("^%s*(.-)%s*$")
@@ -199,12 +232,15 @@ Engine:RegisterSlash("short", function(rest)
         SS:NewSession(); SS.done = false; SS:Refresh()
         Say(L["new session started."])
     elseif rest == "off" or rest == "on" then
-        AetherGuideDB.shortSessionsOff = rest == "off" or nil
+        Engine:SetSetting(SS.KEY, rest == "on")
         SS.done = false; SS:Refresh()
         Say(rest == "off" and L["short sessions are off."] or L["short sessions are on."])
     end
-    if rest == "" or n or rest == "new" or rest == "on" then
+    if not SS:On() and rest ~= "off" then
+        Say(L["short sessions are off. /ag short on turns them on."])
+    elseif rest == "" or n or rest == "new" or rest == "on" then
         local line = SS:Line()
         Say(line or L["no inn stop found ahead on this route yet. Keep going and check again."])
     end
 end, "short sessions: where this one stops; /ag short <minutes>, new, off, on")
+SS.slash = Engine.slashCommands and Engine.slashCommands.short
