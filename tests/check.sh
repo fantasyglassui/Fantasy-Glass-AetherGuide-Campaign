@@ -92,5 +92,11 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# AetherGuide_Content (tools/build_content.py): the parts the download service
+# stitches into each buyer's folder build, and stitched zips are whole.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/content_test.py; then fail=1; fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail

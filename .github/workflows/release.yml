@@ -58,3 +58,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "$GITHUB_REF_NAME" .release-packs/*.zip --clobber --repo "$GITHUB_REPOSITORY"
+
+      # AetherGuide 3.1 and newer: everything a player buys is one folder,
+      # AetherGuide_Content. The download service stitches each buyer's zip from
+      # these parts (tools/build_content.py explains them). The full zip is for testing.
+      - name: Build the AetherGuide_Content parts
+        run: python3 tools/build_content.py --version "$GITHUB_REF_NAME" --out .release-content --zip
+
+      - name: Attach the AetherGuide_Content parts to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          gh release upload "$GITHUB_REF_NAME" \
+            ".release-content/content-parts-$v.bin" ".release-content/content-parts-$v.json" \
+            ".release-content/AetherGuide_Content-$v-full.zip" --clobber --repo "$GITHUB_REPOSITORY"
