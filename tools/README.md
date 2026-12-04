@@ -173,6 +173,16 @@ python3 tools/class_walkthroughs.py --check    # tests/check.sh runs this
 
 The generators' class quest notes only say what to accept and hand in. `tools/data/class_walkthroughs.json` holds a walkthrough for each class quest with an objective: where to go, what to do there (use an item, beat an NPC until it gives up, Pick Pocket rather than kill, a timer, an emote) and what to watch out for, plus a line on what a chain leads to. Where a generator could only put an objective at the quest giver, the entry moves it to the real spot (`at`, an NPC or object resolved to map coordinates from QuestieDB). Steps of the dungeon quest guides keep their own notes. Editing the JSON and running the tool again replaces what it added before.
 
+
+### Quest names
+
+```
+python3 tools/quest_names.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide
+python3 tools/quest_names.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide --check
+```
+
+The game only knows a quest's name once it has seen it, so a step for a quest you haven't picked up, or one of Forever's own (writs, new zones), would show "Quest #94214". This writes `AetherGuide_QuestNames` in the engine repo: the name of every quest the campaign, the packs and the starter routes point at, from QuestieDB and `tools/data/*.json`. The engine asks the game first, then this table. Run it after regenerating routes or packs, then `python3 tools/build_modules.py` in the engine repo, and commit there. `--check` fails if a quest has no name or the engine's file is out of date.
+
 ## Verify
 
 ```
