@@ -333,7 +333,7 @@ AetherGuide:RegisterGuide({
     title = "Maraudon quests",
     category = "Dungeon quests",
     faction = "Horde",
-    minLevel = 38,
+    minLevel = 39,
     maxLevel = 51,
     protected = true,
     steps = {

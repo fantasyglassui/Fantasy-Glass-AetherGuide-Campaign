@@ -336,7 +336,7 @@ def apply_overrides(data, extra):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--questiedb", default="/home/claude/qdb")
+    ap.add_argument("--questiedb", default="../QuestieDB")
     args = ap.parse_args()
     data = json.loads((TOOLS / "data" / "forever_extras.json").read_text())
     apply_overrides(data, json.loads((TOOLS / "data" / "forever_extras_overrides.json").read_text()))

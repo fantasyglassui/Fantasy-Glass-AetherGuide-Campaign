@@ -261,6 +261,8 @@ class FastTravel:
                          f"killing monsters alone. Solo? Kill monsters at your level instead.")
 
     def after_route(self, faction, parts):
+        import route_polish
+        parts, _ = route_polish.polish(self.db, parts)
         return per_path(parts, lambda sub: tighten_travel(self.db, sub))
 
 

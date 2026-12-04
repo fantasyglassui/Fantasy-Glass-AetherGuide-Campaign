@@ -817,7 +817,7 @@ class Pack:
                 lvl = self.db.items[EXPERT_FISHING].get("requiredLevel") or 1
                 steps += self.buy_step(EXPERT_FISHING, faction, 33,
                                        f"At skill 125 (and level {lvl}): buy Expert Fishing - The Bass and You from "
-                                       "{{vendor}} in {{place}} and read it (your cap goes to 225).", P)
+                                       "{vendor} in {place} and read it (your cap goes to 225).", P)
             if band[0] == 225:
                 al, hl, art = ARTISAN_QUESTS[P]
                 for qid in ([al] if faction == "Alliance" else [hl]) + [art]:

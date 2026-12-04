@@ -62,7 +62,7 @@ AetherGuide:RegisterGuide({
     title = "Blackfathom Deeps quests",
     category = "Dungeon quests",
     faction = "Alliance",
-    minLevel = 10,
+    minLevel = 18,
     maxLevel = 27,
     protected = true,
     steps = {
@@ -362,7 +362,7 @@ AetherGuide:RegisterGuide({
     title = "Maraudon quests",
     category = "Dungeon quests",
     faction = "Alliance",
-    minLevel = 38,
+    minLevel = 39,
     maxLevel = 51,
     protected = true,
     steps = {

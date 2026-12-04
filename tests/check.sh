@@ -92,6 +92,15 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# Quest names for every route and pack quest, in the engine repo (set ENGINE
+# and QUESTIEDB to run it; CI doesn't have them).
+if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
+  if ! python3 tools/quest_names.py --questiedb "$QUESTIEDB" --engine "$ENGINE" --check; then fail=1; fi
+  # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
+  if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
+      --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text; then fail=1; fi
+fi
+
 # AetherGuide_Content (tools/build_content.py): the parts the download service
 # stitches into each buyer's folder build, and stitched zips are whole.
 if command -v python3 >/dev/null 2>&1; then
