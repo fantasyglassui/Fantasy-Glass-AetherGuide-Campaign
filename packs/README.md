@@ -127,6 +127,19 @@ SIM_CLASS=MAGE SIM_RACE_ALLIANCE=Gnome SIM_RACE_HORDE=Troll lua5.1 tests/simulat
     ../Fantasy-Glass-AetherGuide-Campaign/tests/sim_as.lua $P/Dungeons.lua $P/Dungeons_Forever.lua $P/Class_*.lua $P/Pack.lua
 ```
 
+## Bounties and elite quests (`AetherGuide_Bounties`, id `bounties`) — 4.0, not on sale yet
+
+Generator `tools/packs/bounties.py`. One file per faction, two guides per level band (10-19 up to 50-60):
+
+- **Bounties**: every quest started from a WANTED poster (an object whose name starts with "Wanted") or titled "Wanted: ...", with the quests leading up to it. Bounties on elite monsters say so on the pickup.
+- **Elite quests**: quests outside dungeons, raids and battlegrounds whose objective monsters (or the monsters dropping their objective items) are elite in QuestieDB (rank 1 or 2). Pickups and objectives carry `groupSize` (3, or 5 when the monster is 5+ levels over the quest) and objectives a `warn` naming the monster and its level.
+
+```
+python3 tools/packs/bounties.py --questiedb ../QuestieDB --att-world tools/data/att_world.json
+```
+
+Not wired into the store yet: it needs a product and a price before the download service can sell it (`AetherGuide_Bounties` is the module name the content builder uses).
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
