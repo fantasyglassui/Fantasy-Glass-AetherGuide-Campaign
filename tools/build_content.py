@@ -46,16 +46,16 @@ TOC_HEADER = [
     "## Category: Quests & Leveling",
     "Check.lua",
 ]
-CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide 3.2 or newer (modules).
+CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide @VERSION@ or newer.
 local E = AetherGuide
 if not E then return end
-if not E.RegisterModule then
+if not E.RegisterModule or (tonumber(E.ENGINE_VERSION) or 0) < @MIN@ then
     local function say()
-        print("|cff66d9ffAetherGuide:|r your campaign and packs need a newer AetherGuide. Update the free AetherGuide add-on (3.2 or newer).")
+        print("|cff66d9ffAetherGuide:|r your campaign and packs need a newer AetherGuide. Update the free AetherGuide add-on (@VERSION@ or newer).")
     end
     if C_Timer and C_Timer.After then C_Timer.After(5, say) else say() end
 end
-"""
+""".replace("@MIN@", str(MIN_ENGINE)).replace("@VERSION@", f"{MIN_ENGINE // 10000}.{MIN_ENGINE // 100 % 100}")
 
 
 def lua_str(s):
