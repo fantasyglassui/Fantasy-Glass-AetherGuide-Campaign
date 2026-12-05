@@ -5,10 +5,10 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "endgame",
     title = "Endgame pack",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_Endgame",
     routeSchema = 2,
     author = "Fantasy Glass UI",
-    guides = { "endgame_alliance_onyxia", "endgame_alliance_molten_core", "endgame_alliance_blackwing_lair", "endgame_alliance_gear", "endgame_alliance_rep_argent_dawn", "endgame_alliance_rep_timbermaw_hold", "endgame_alliance_rep_cenarion_circle", "endgame_alliance_rep_thorium_brotherhood", "endgame_alliance_hyjal_60", "endgame_alliance_raid_prep", "endgame_horde_onyxia", "endgame_horde_molten_core", "endgame_horde_blackwing_lair", "endgame_horde_gear", "endgame_horde_rep_argent_dawn", "endgame_horde_rep_timbermaw_hold", "endgame_horde_rep_cenarion_circle", "endgame_horde_rep_thorium_brotherhood", "endgame_horde_hyjal_60", "endgame_horde_raid_prep" },
+    guides = { "endgame_alliance_onyxia", "endgame_alliance_molten_core", "endgame_alliance_blackwing_lair", "endgame_alliance_scholomance_key", "endgame_alliance_gear", "endgame_alliance_rep_argent_dawn", "endgame_alliance_rep_timbermaw_hold", "endgame_alliance_rep_cenarion_circle", "endgame_alliance_rep_thorium_brotherhood", "endgame_alliance_hyjal_60", "endgame_alliance_raid_prep", "endgame_horde_onyxia", "endgame_horde_molten_core", "endgame_horde_blackwing_lair", "endgame_horde_scholomance_key", "endgame_horde_gear", "endgame_horde_rep_argent_dawn", "endgame_horde_rep_timbermaw_hold", "endgame_horde_rep_cenarion_circle", "endgame_horde_rep_thorium_brotherhood", "endgame_horde_hyjal_60", "endgame_horde_raid_prep" },
 })

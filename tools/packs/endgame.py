@@ -11,7 +11,8 @@ position for a quest giver (Reginald Windsor, Lothos Riftwaker...), its
 position is used instead.
 
 Guides, one set per faction:
-  - Onyxia, Molten Core and Blackwing Lair attunements (whole chains)
+  - Onyxia, Molten Core and Blackwing Lair attunements (whole chains), and the
+    Scholomance key (4.0)
   - Pre-raid gear: quests at 55+ that reward rare or epic gear, without raid kills
   - Reputations: Argent Dawn, Timbermaw Hold, Cenarion Circle, Thorium Brotherhood
   - Mount Hyjal at 60: every Hyjal quest (AllTheThings data), rewards and quartermasters
@@ -30,7 +31,7 @@ import build_route as br  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.0.0", "kind": "pack", "addon": "AetherGuide_Endgame",
+PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.1.0", "kind": "pack", "addon": "AetherGuide_Endgame",
         "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Endgame"
 CATEGORY = "Endgame pack"
@@ -46,6 +47,10 @@ ATTUNEMENTS = [
     ("blackwing_lair", "Blackwing Lair attunement", {"Both": ["Seal of Ascension", "Blackhand's Command"]},
      "The Seal of Ascension (key to Upper Blackrock Spire), then Blackhand's Command, which lets you "
      "into Blackwing Lair."),
+    # 4.0: dungeon keys the campaign doesn't pick up.
+    ("scholomance_key", "Scholomance key", {"Both": ["The Key to Scholomance"]},
+     "The chain to the Skeleton Key that opens Scholomance in the Western Plaguelands. Part of it is done "
+     "in the plaguelands and needs a group for the elite steps."),
 ]
 REPS = [(529, "Argent Dawn"), (576, "Timbermaw Hold"), (609, "Cenarion Circle"), (59, "Thorium Brotherhood")]
 RANKS = {"FRIENDLY": "Friendly", "HONORED": "Honored", "REVERED": "Revered", "EXALTED": "Exalted"}

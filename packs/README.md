@@ -27,6 +27,7 @@ Packaging: each pack is its own add-on zip. `.pkgmeta` leaves `packs/` out of th
 Level 60 guides, one set per faction (category "Endgame pack"):
 
 - **Raid attunements**: Onyxia's Lair (the Drakefire Amulet chain for each faction), Molten Core (Attunement to the Core plus Duke Hydraxis' Hydraxian Waterlords chain) and Blackwing Lair (Seal of Ascension, then Blackhand's Command). Whole chains, lead-ins included.
+- **Scholomance key** (1.1.0): the whole chain to The Key to Scholomance for each faction.
 - **Pre-raid gear quests**: quests at 55+ that reward rare or epic weapons or armor (item level 58+), leaving out anything that needs a raid kill, PvP or the dungeon set upgrade. Turn-ins name the rewards.
 - **Reputations**: Argent Dawn, Timbermaw Hold, Cenarion Circle and Thorium Brotherhood: every one-time quest that raises it, then optional stops at the NPCs who take repeatable hand-ins.
 - **Mount Hyjal at 60**: every Mount Hyjal quest from AllTheThings' data in hub order, with rare rewards named on the turn-ins, then the Barkskin Burrow and Guardians of Hyjal quartermasters with their reputation rewards as optional BUY steps.
