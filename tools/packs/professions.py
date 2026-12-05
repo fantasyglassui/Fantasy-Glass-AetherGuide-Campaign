@@ -34,40 +34,37 @@ ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
 CAT_PROF, CAT_ROUTES, CAT_FISH = "Professions", "Gathering routes", "Fishing and cooking"
-CAT_CRAFT = "Crafting professions (starter)"
 # The engine needs 2.0 (engine 20006) for the profession step types (AdaptiveProgress.lua).
 MIN_ENGINE = 20006
 CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"]
 ADAPTIVE = C.ROOT / "tools" / "data" / "adaptive_steps.json"
 
 
+GUIDES = C.ROOT / "tools" / "data" / "professions" / "guides.json"
+
+
+def guide_data():
+    return json.loads(GUIDES.read_text(encoding="utf-8"))
+
+
 def crafting_starters():
-    """A short guide per crafting profession: learn it, then plan with /ag recipes
-    (recipes and materials come from the game's profession window, not from us)."""
+    """The 1-300 crafting guides (and fish Cooking): each stage's recipe, skill range and
+    reagents per craft come from the ledger in tools/data/professions/CraftingSources.csv.
+    The game reports skill and cap, so every step completes on its own."""
     out = []
-    for prof in CRAFTS:
-        g = dict(id=f"professions_crafting_{prof.lower()}", title=f"{prof}: live recipe planner", category=CAT_CRAFT,
-                 faction="Both", minLevel=1, maxLevel=60, pack=PACK_ID, kind="profession", autoSelect=False,
-                 protected=True)
-        steps = [dict(action="LEARN_PROFESSION", skillName=prof,
-                      note=f"Learn {prof} from a trainer. Use /ag world service trainer {prof} to inspect local "
-                           f"reference candidates."),
-                 dict(action="LEARN_RECIPE", skillName=prof,
-                      note="Open your profession window and use /ag recipes to capture the recipes available in your "
-                           "client. Choose a material plan and confirm this setup step manually.")]
-        # Milestones: each rank's cap, then the skill to reach before the next rank.
-        # The game tells us when each is done (skill and cap), so nothing is guessed.
-        for cap in (75, 150, 225, 300):
-            steps.append(dict(action="TRAIN_RANK", skillName=prof, skillCap=cap,
-                              stepId=f"craft:{prof.lower()}:cap{cap}",
-                              note=f"Train {prof} at a trainer once you can, so your cap is at least {cap}. "
-                                   f"/ag world service trainer {prof} lists trainers near you."))
-            steps.append(dict(action="SKILL_TARGET", skillName=prof, skillTarget=cap,
-                              stepId=f"craft:{prof.lower()}:skill{cap}",
-                              note=f"Raise {prof} to {cap}. Open your profession window and /ag recipeplan: it "
-                                   f"shows the recipes you know that still give skill, and what you have for them."))
-        out.append((g, steps))
+    for g in guide_data()["crafting"]:
+        g = dict(g)
+        out.append((g, g.pop("steps")))
     return out
+
+
+def apply_guide_steps(files):
+    """Guides whose steps are kept as checked data (First Aid) rather than generated."""
+    fixed = guide_data()["steps"]
+    for guides in files.values():
+        for i, (g, s) in enumerate(guides):
+            if g["id"] in fixed:
+                guides[i] = (g, [dict(x) for x in fixed[g["id"]]])
 
 
 def apply_adaptive(files):
@@ -995,6 +992,7 @@ class Pack:
             "CraftingStarter.lua": crafting_starters(),
         }
         apply_adaptive(self.files)
+        apply_guide_steps(self.files)
         for name, guides in self.files.items():
             for g, s in guides:
                 assert s, f"{g['id']} has no steps"

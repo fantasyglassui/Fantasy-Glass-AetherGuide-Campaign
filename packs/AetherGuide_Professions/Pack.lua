@@ -56,5 +56,6 @@ AetherGuide:RegisterPack({
         "professions_crafting_engineering",
         "professions_crafting_leatherworking",
         "professions_crafting_tailoring",
+        "professions_cooking_fish",
     },
 })

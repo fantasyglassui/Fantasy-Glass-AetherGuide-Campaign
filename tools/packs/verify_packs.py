@@ -134,7 +134,10 @@ def in_log_guide(g):
 
 def waypoint_only(g, s):
     """Steps the game's own quest marker guides (gameWaypoint) may have no map or
-    coordinates: objectives and turn-ins, and anything inside a dungeon in a walkthrough."""
+    coordinates: objectives and turn-ins, and anything inside a dungeon in a walkthrough.
+    A walkthrough's BOSS steps have none either."""
+    if s.get("action") == "BOSS" and s.get("bossIndex") and g.get("kind") == "walkthrough":
+        return True   # done when that boss dies; the floor diagram shows where (the engine refuses a map here)
     return bool(s.get("gameWaypoint")) and (s.get("action") in ("COMPLETE", "TURNIN", "CRAFT", "HANDIN")
                                             or g.get("kind") == "walkthrough")
 

@@ -150,6 +150,8 @@ def check_structure(guides, packs, problems):
             texts += [s.get("note") or "", s.get("warn") or ""]
             if a not in VALID:
                 problems.append(f"{where}: bad action {a}")
+            if s.get("action") == "BOSS" and s.get("bossIndex") and g.get("kind") == "walkthrough":
+                continue   # done when that boss dies; no position (the engine refuses one)
             if (not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0) and not no_position(s):
                 problems.append(f"{where}: missing map ID")
             inside = s.get("gameWaypoint") and s.get("questId") and s.get("x") is None and s.get("y") is None
@@ -189,6 +191,7 @@ def check_facts(guides, args, problems):
         import corrections
         att = {q["id"]: q for q in corrections.load_att_world(args.att_world)["quests"].values()}
     unchecked = set()
+    roster_unchecked = []
     for g in guides:
         kind, gid = g.get("kind"), g["id"]
         known = set()
@@ -263,10 +266,19 @@ def check_facts(guides, args, problems):
                        for z, x, y in locs):
                 problems.append(f"{gid}: entrance isn't the data's entrance")
             for b in g.get("bosses") or []:
-                if b.get("npcId") and b["npcId"] not in db.npcs:
-                    problems.append(f"{gid}: boss {b['name']} has an unknown NPC ID")
-                if b.get("npcId") and db.npcs[b["npcId"]]["name"] != b["name"]:
-                    problems.append(f"{gid}: boss {b['name']} NPC ID is {db.npcs[b['npcId']]['name']}")
+                nid = b.get("npcId")
+                if not nid:
+                    continue
+                if nid not in db.npcs:
+                    # Encounter rosters come from the client's encounter records, newer than QuestieDB.
+                    if g.get("encounterRoster"):
+                        roster_unchecked.append(f"{gid}: {b['name']}")
+                    else:
+                        problems.append(f"{gid}: boss {b['name']} has an unknown NPC ID")
+                elif db.npcs[nid]["name"] not in (b["name"], b.get("encounterName")):
+                    problems.append(f"{gid}: boss {b['name']} NPC ID is {db.npcs[nid]['name']}")
+    if roster_unchecked:
+        print(f"note: {len(roster_unchecked)} encounter-roster bosses aren't in QuestieDB yet, not checked")
     if unchecked:
         print(f"note: {len(unchecked)} quests in Forever's new dungeons not checked "
               "(pass --att-world with the AllTheThings import to check them)")

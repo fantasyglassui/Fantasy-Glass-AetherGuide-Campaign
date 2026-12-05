@@ -74,9 +74,9 @@ def lua_val(v, indent="    "):
 
 STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level",
               "radius", "class", "race", "faction", "optional", "gameWaypoint", "item", "dungeon", "minLevel", "pre",
-              "preNeed", "excl", "routeGuide", "warn", "note"]
+              "preNeed", "excl", "routeGuide", "bossIndex", "stepId", "warn", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "kind", "class", "dungeon",
-               "instanceId", "mapIds", "entrance", "protected"]
+               "instanceId", "encounterRoster", "mapIds", "entrance", "protected"]
 
 
 def guide_lua(guide, steps, extra=()):
@@ -490,6 +490,35 @@ def forever_dungeons(db, att, report):
     return out
 
 
+ENCOUNTERS = TOOLS / "data" / "dungeons" / "encounters.json"
+
+
+def load_encounters():
+    """Checked boss rosters: encounter IDs from the client's encounter records, with
+    alternate IDs and the client's name where it differs from the creature's.
+    Keyed by guide ID; extraGuides are walkthroughs written by hand."""
+    if not ENCOUNTERS.exists():
+        return {}, []
+    data = json.loads(ENCOUNTERS.read_text(encoding="utf-8"))
+    return data.get("guides", {}), data.get("extraGuides", [])
+
+
+def apply_encounters(guide, steps, fixes):
+    fix = fixes.get(guide["id"])
+    if not fix:
+        return
+    guide["bosses"] = fix["bosses"]
+    for k in ("instanceId", "encounterRoster"):
+        if fix.get(k):
+            guide[k] = fix[k]
+    if fix.get("entranceNote") and steps and steps[0]["action"] == "TRAVEL":
+        steps[0]["note"] = fix["entranceNote"]
+
+
+# Floor diagrams and listed loot, bundled with the walkthroughs (see THIRD_PARTY_NOTICES.txt).
+DUNGEON_DATA = ["DungeonFloorData.lua", "DungeonLootData.lua"]
+
+
 # --------------------------------------------------------------------------- classes
 def default_steps(g):
     """A campaign guide's steps on its default path: not the other route choices
@@ -829,11 +858,13 @@ def main():
     report, ids, files = [], [], []
 
     report.append("Dungeon walkthroughs:")
+    fixes, extra_guides = load_encounters()
     dg = Dungeons(db, args.questiedb, report, att_encounters(args.att))
     chunks = []
     for area in DUNGEONS:
         r = dg.build(area)
         if r:
+            apply_encounters(r[0], r[1], fixes)
             ids.append(r[0]["id"])
             chunks.append(guide_lua(r[0], r[1], extra=("bosses", "tips")))
     (out / "Dungeons.lua").write_text(file_header("Dungeons.lua", "Dungeon walkthroughs for the classic dungeons.")
@@ -843,9 +874,15 @@ def main():
     att_path = pathlib.Path(args.att_world)
     if att_path.exists():
         chunks = []
-        for g, s in forever_dungeons(db, corrections.load_att_world(att_path), report):
+        built = forever_dungeons(db, corrections.load_att_world(att_path), report)
+        for g in extra_guides:
+            g = dict(g)
+            built.append((g, g.pop("steps")))
+        built.sort(key=lambda r: r[0]["dungeon"].lower().removeprefix("the "))
+        for g, s in built:
+            apply_encounters(g, s, fixes)
             ids.append(g["id"])
-            chunks.append(guide_lua(g, s))
+            chunks.append(guide_lua(g, s, extra=("bosses",)))
         if chunks:
             (out / "Dungeons_Forever.lua").write_text(
                 file_header("Dungeons_Forever.lua", "Short walkthroughs for Forever's new dungeons "
@@ -853,6 +890,12 @@ def main():
             files.append("Dungeons_Forever.lua")
     else:
         report.append(f"  no {att_path}: Forever's new dungeons left out (run tools/att_world.py first)")
+
+    for name in DUNGEON_DATA:
+        src = TOOLS / "data" / "dungeons" / name
+        if src.exists():
+            (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+            files.append(name)
 
     report.append("Class guides:")
     for cls in CLASSES:
