@@ -20,8 +20,8 @@ The service fetches the .json, then the byte ranges of the modules a buyer
 owns from the .bin, writes the TOC and the zip's central directory, and
 streams the result. It never compresses anything itself.
 
-    python3 tools/build_content.py --version 3.5.1 --out dist
-    python3 tools/build_content.py --version 3.5.1 --out dist --zip   # also a full zip, for testing
+    python3 tools/build_content.py --version 3.6.0 --out dist
+    python3 tools/build_content.py --version 3.6.0 --out dist --zip   # also a full zip, for testing
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDER = "AetherGuide_Content"
-MIN_ENGINE = 30200            # AetherGuide 3.2: Modules.lua
+MIN_ENGINE = 30600            # AetherGuide 3.6: encounter rosters and BOSS steps in walkthroughs
 KEEP_META = ("Version", "X-Part-Of", "X-AetherGuide-Family", "X-AetherGuide-MinEngine", "X-AetherGuide-Data")
 TOC_HEADER = [
     "## Interface: 16001",
