@@ -20,8 +20,8 @@ The service fetches the .json, then the byte ranges of the modules a buyer
 owns from the .bin, writes the TOC and the zip's central directory, and
 streams the result. It never compresses anything itself.
 
-    python3 tools/build_content.py --version 3.6.0 --out dist
-    python3 tools/build_content.py --version 3.6.0 --out dist --zip   # also a full zip, for testing
+    python3 tools/build_content.py --version 3.6.1 --out dist
+    python3 tools/build_content.py --version 3.6.1 --out dist --zip   # also a full zip, for testing
 """
 import argparse
 import json
@@ -49,7 +49,9 @@ TOC_HEADER = [
 CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide @VERSION@ or newer.
 local E = AetherGuide
 if not E then return end
-if not E.RegisterModule or (tonumber(E.ENGINE_VERSION) or 0) < @MIN@ then
+-- Each content module checks this result before registering any chunks.
+E.contentCoreCompatible = type(E.RegisterModule) == "function" and (tonumber(E.ENGINE_VERSION) or 0) >= @MIN@
+if not E.contentCoreCompatible then
     local function say()
         print("|cff66d9ffAetherGuide:|r your campaign and packs need a newer AetherGuide. Update the free AetherGuide add-on (@VERSION@ or newer).")
     end
@@ -102,7 +104,8 @@ def module_lua(name, folder, toc):
     lod = meta.get("LoadOnDemand") == "1"
     lines = [f"-- {name}: built by tools/build_content.py (don't edit)",
              "local E = AetherGuide",
-             "if not (E and E.RegisterModule) then return end",
+             # Check.lua runs first: on an engine that's too old, no module registers.
+             "if not (E and E.contentCoreCompatible) then return end",
              "E:RegisterModule({ name = %s, title = %s, notes = %s, loadOnDemand = %s, deps = { %s }, meta = { %s } })" % (
                  lua_str(name), lua_str(title), lua_str(meta.get("Notes", "")), "true" if lod else "false",
                  ", ".join(lua_str(d) for d in deps),

@@ -203,8 +203,9 @@ local seen={}
 local rosterEntries, numericBosses, extraRosters = 0, 0, 0
 local instances={}
 E.API_VERSION=1
-E.ENGINE_VERSION=30000
+E.ENGINE_VERSION=30600
 E.RegisterModule=noop
+dofile("../AetherGuide_Content/Check.lua")
 function E:RegisterGuide(g)
     assert(not seen[g.id],g.id);seen[g.id]=g
     local ok, why=self:ValidateRouteData(g)
@@ -593,8 +594,7 @@ print(("%d non-overlapping hub orders saved at least 50 estimated yards against 
 E.DungeonFloors=nil;E.DungeonLootReference=nil
 dofile("Modules.lua")
 local mod="../AetherGuide_Content/Modules/"
--- Built releases bundle the floor and loot data inside AetherGuide_DungeonsAndClasses.
-for _,n in ipairs({"DungeonsAndClasses","DungeonFloorData","DungeonLootData","Professions"}) do local f=io.open(mod.."AetherGuide_"..n..".lua") if f then f:close() dofile(mod.."AetherGuide_"..n..".lua") end end
+for _,n in ipairs({"DungeonsAndClasses","Professions"}) do dofile(mod.."AetherGuide_"..n..".lua") end
 assert(E.DungeonFloors==nil and E.DungeonLootReference==nil)
 assert(E:LoadModule("AetherGuide_DungeonsAndClasses"))
 assert(E:LoadModule("AetherGuide_Professions"))

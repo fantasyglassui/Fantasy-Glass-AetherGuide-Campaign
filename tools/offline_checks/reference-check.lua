@@ -61,7 +61,7 @@ for line in io.lines(dir.."/EncounterIDs.tsv") do
 end
 local aliases={Gelihast="Geilhast",["Kirtonos the Herald"]="Kirtonos",["Ras Frostwhisper"]="Ras Frostwhisperer"}
 local total,alternates=0,0
-AetherGuide={API_VERSION=1,RegisterModule=function() end}
+AetherGuide={API_VERSION=1,ENGINE_VERSION=30600,RegisterModule=function() end}
 function AetherGuide:RegisterGuide(g)
  local skill=g.id:match("^professions_crafting_(%a+)$") or (g.id=="professions_cooking_fish" and "cooking")
  if skill then checkCraft(g,skill) end
@@ -83,10 +83,10 @@ function AetherGuide:AddModuleChunk(_,name,src)
   assert((loadstring or load)(src,"@"..name))()
  end
 end
+dofile("../AetherGuide_Content/Check.lua")
 local mod="../AetherGuide_Content/Modules/"
 dofile(mod.."AetherGuide_DungeonsAndClasses.lua")
--- Built releases bundle the floor data inside AetherGuide_DungeonsAndClasses.
-local floorFile = io.open(mod.."AetherGuide_DungeonFloorData.lua") if floorFile then floorFile:close() dofile(mod.."AetherGuide_DungeonFloorData.lua") end
+
 dofile(mod.."AetherGuide_Professions.lua")
 assert(craftGuides==7 and recipeStages==65)
 print("65 recipe stages matched the source ledger for spell, rank interval and per-craft materials")
