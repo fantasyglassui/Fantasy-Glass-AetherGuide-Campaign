@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: AetherGuide - Group routes
 ## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
-## Version: 3.6.0
+## Version: 3.6.1
 ## Dependencies: AetherGuide, AetherGuide_Campaign
 ## LoadOnDemand: 1
 ## X-Part-Of: AetherGuide

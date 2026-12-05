@@ -13,6 +13,7 @@ local O=E.GuideOptimization
 local guides={}
 function E:RegisterGuide(g) if self.GuideHubCandidates[g.id] then guides[g.id]=g end end
 function E:RegisterModule() end
+dofile("../AetherGuide_Content/Check.lua")
 function E:AddModuleChunk(_,_,src)
  if src:find("campaign_horde_silverpine_12_20",1,true) then assert((loadstring or load)(src))() end
 end

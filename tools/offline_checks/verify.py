@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as temp:
     manifest.write_text("\n".join(str(file) for file in files), encoding="utf-8")
     subprocess.run([lua, str(script), str(manifest)], check=True, cwd=addon)
 print(f"Parsed {len(files)} addon Lua files. Both TOCs resolved.", flush=True)
-scripts = ["reference-check.lua", "ag-test.lua"]
+scripts = ["reference-check.lua", "ag-test.lua", "test2-walkthrough.lua"]
 if args.benchmark:
     scripts.append("benchmark.lua")
 for name in scripts:

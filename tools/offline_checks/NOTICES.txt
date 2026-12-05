@@ -1,0 +1,272 @@
+AetherGuide/LICENSE
+
+MIT License
+
+Copyright (c) 2026 Fantasy Glass UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+AetherGuide_Content/Modules/AetherGuide_Battlegrounds/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Battlegrounds pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The guides are
+built from facts in the QuestieDB database (quest IDs, givers and positions,
+quest rewards), used with the Questie team's permission. Questie's name and
+logo are theirs; this add-on isn't made or endorsed by the Questie team.
+
+Item slots, armour types, quality and item levels come from AllTheThings'
+item export (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
+
+AetherGuide_Content/Modules/AetherGuide_Campaign/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Campaign: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The routes
+are planned with facts from the QuestieDB database (quest IDs, NPC and
+objective positions, quest chains), used with the Questie team's permission.
+Questie's name and logo are theirs; this add-on isn't made or endorsed by the
+Questie team.
+
+
+The Riverglades, Shen'dralas and Mount Hyjal routes, the quests of Forever's new
+dungeons (Hall of Thanes, Ruins of Lordaeron, City of Dalaran and the others),
+and a few quest giver positions in the dungeon quest guides, use quest data
+(quest IDs, quest givers and their positions, minimum levels and quest chains) from the
+AllTheThings contributor database, https://github.com/ATTWoWAddon/AllTheThings,
+under the MIT licence below.
+
+MIT License
+
+Copyright (c) 2026 AllTheThings WoW Addon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+A few quest level requirements (quests 17, 971, 7068 and 7070) follow the
+forever-xp quest export, https://github.com/Jweyant/forever-xp, where WoW:
+Forever differs from QuestieDB. See tools/data/corrections.json, "min_levels".
+
+AetherGuide_Content/Modules/AetherGuide_DungeonsAndClasses/THIRD_PARTY_NOTICES.txt
+
+AetherGuide - Dungeons and classes pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The dungeon
+walkthroughs and class guides use facts from the QuestieDB database (quest IDs,
+NPC and object IDs and positions, dungeon entrances, instance and map IDs, quest
+chains), used with the Questie team's permission. Questie's name and logo are
+theirs; this add-on isn't made or endorsed by the Questie team.
+
+The walkthroughs for Forever's new dungeons use quest data (quest IDs and
+names, factions, races, classes and minimum levels) from the AllTheThings
+contributor database, https://github.com/ATTWoWAddon/AllTheThings, under the
+MIT licence below.
+
+MIT License
+
+Copyright (c) 2026 AllTheThings WoW Addon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Dungeon floor paths, stop coordinates and encounter ID records
+ForeverDungeonRoutes v1.5.6, 8ce7b6b175f4cb69e333b12ef604b7faa284291b
+https://github.com/Checkov23/ForeverDungeonRoutes/tree/v1.5.6
+Classic paths originally traced by that project from Aetherflask walkthrough maps. The Forever-specific routes are approximate. This addon includes simplified numeric paths and stop labels. Floor artwork is not included.
+
+MIT License
+
+Copyright (c) 2026 Checkov23
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+AetherGuide_Content/Modules/AetherGuide_Endgame/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Endgame pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The guides
+are planned with facts from the QuestieDB database (quest IDs, NPC and
+objective positions, quest chains, item IDs), used with the Questie team's
+permission. Questie's name and logo are theirs; this add-on isn't made or
+endorsed by the Questie team.
+
+
+The Mount Hyjal guide, some quest giver positions and some item IDs (quest
+rewards, quartermaster stock and costs) come from the AllTheThings
+contributor database, https://github.com/ATTWoWAddon/AllTheThings, under the
+MIT licence below.
+
+MIT License
+
+Copyright (c) 2026 AllTheThings WoW Addon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+AetherGuide_Content/Modules/AetherGuide_Explorer/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Explorer and achievements pack: third-party data
+
+The exploration areas of each zone and their positions come from
+AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
+
+AetherGuide_Content/Modules/AetherGuide_ForeverExtras/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Forever extras: third-party data
+
+The Waylaid Crates, Craftsman's Writs and library book guides use data (quest
+IDs, item IDs, NPC and object positions, reward values) from the AllTheThings
+contributor database, https://github.com/ATTWoWAddon/AllTheThings, under the
+MIT licence below. Dungeon entrances and NPC cross-checks come from QuestieDB,
+used with the Questie team's permission (https://github.com/Questie/Questie).
+
+MIT License
+
+Copyright (c) 2026 AllTheThings WoW Addon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+AetherGuide_Content/Modules/AetherGuide_Gold/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Gold maker pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The guides
+are built from facts in the QuestieDB database (which creatures drop which
+items, creature and banker positions), used with the Questie team's
+permission. Questie's name and logo are theirs; this add-on isn't made or
+endorsed by the Questie team.
+
+AetherGuide_Content/Modules/AetherGuide_MountsPets/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Mounts and pets pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). Quest, vendor,
+drop and NPC facts come from the QuestieDB database, used with the Questie
+team's permission. Questie's name and logo are theirs; this add-on isn't made
+or endorsed by the Questie team.
+
+Forever's mount quests and the list of companion pets come from AllTheThings'
+Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
+
+AetherGuide_Content/Modules/AetherGuide_Professions/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Professions pack: third-party data
+
+Thanks to the Questie team (https://github.com/Questie/Questie). The guides
+are built from facts in the QuestieDB database (quest IDs, NPC, vendor and
+trainer positions, herb, ore and fish school spawn points, which creatures
+drop which items), used with the Questie team's permission. Questie's name
+and logo are theirs; this add-on isn't made or endorsed by the Questie team.
+
+AetherGuide_Content/Modules/AetherGuide_Treasure/THIRD_PARTY_NOTICES.txt
+
+AetherGuide Treasure and rare hunter pack: third-party data
+
+Rares, treasures, their positions and drops come from AllTheThings' Forever
+data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings). Creature
+levels come from the QuestieDB database (https://github.com/Questie/Questie),
+used with the Questie team's permission.
+
+AetherGuide_Content/Modules/AetherGuide_WorldEvents/THIRD_PARTY_NOTICES.txt
+
+AetherGuide World events pack: third-party data
+
+Quests, givers and objectives come from the QuestieDB database
+(https://github.com/Questie/Questie), used with the Questie team's permission.
+Which quests belong to each holiday, and the invasion bosses, come from
+AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
