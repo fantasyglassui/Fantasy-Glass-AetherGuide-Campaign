@@ -1,0 +1,2467 @@
+{
+ "source": "Crafting stages checked against the ledger in tools/data/professions/CraftingSources.csv (spell, skill range, reagents per craft). First Aid checked against the Forever guides listed there.",
+ "crafting": [
+  {
+   "id": "professions_crafting_alchemy",
+   "title": "Alchemy (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Alchemy. Keep the vial specified by each recipe in your bags. Open the profession window to check known recipes.",
+     "skillName": "Alchemy",
+     "stepId": "craft:alchemy:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Alchemy until your skill cap is at least 75. Use /ag world service trainer Alchemy to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Alchemy",
+     "stepId": "craft:alchemy:cap75"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Minor Defense until Alchemy reaches 60. Each craft uses 1 Silverleaf, 1 Peacebloom, 1 Empty Vial.",
+     "recipeId": 7183,
+     "skillName": "Alchemy",
+     "skillTarget": 60,
+     "stepId": "craft:alchemy:skill60"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 5640,
+     "note": "Learn Rage Potion from Recipe: Rage Potion. Xandar Goodbeard in Loch Modan or Hagrus in Orgrimmar sells the recipe. If you use another skill-up recipe, reaching 90 also clears this stage.",
+     "recipeId": 6617,
+     "skillName": "Alchemy",
+     "stageTarget": 90,
+     "stepId": "craft:alchemy:learn6617"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rage Potion until Alchemy reaches 75. Each craft uses 1 Sharp Claw, 1 Briarthorn, 1 Empty Vial.",
+     "recipeId": 6617,
+     "skillName": "Alchemy",
+     "skillTarget": 75,
+     "stepId": "craft:alchemy:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Alchemy until your skill cap is at least 150. Use /ag world service trainer Alchemy to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Alchemy",
+     "stepId": "craft:alchemy:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rage Potion until Alchemy reaches 90. Each craft uses 1 Sharp Claw, 1 Briarthorn, 1 Empty Vial.",
+     "recipeId": 6617,
+     "skillName": "Alchemy",
+     "skillTarget": 90,
+     "stepId": "craft:alchemy:skill90"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Elixir of Wisdom from an Alchemy trainer. If you use another skill-up recipe, reaching 140 also clears this stage.",
+     "recipeId": 3171,
+     "skillName": "Alchemy",
+     "stageTarget": 140,
+     "stepId": "craft:alchemy:learn3171"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Wisdom until Alchemy reaches 140. Each craft uses 1 Mageroyal, 2 Briarthorn, 1 Empty Vial.",
+     "recipeId": 3171,
+     "skillName": "Alchemy",
+     "skillTarget": 140,
+     "stepId": "craft:alchemy:skill140"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Elixir of Fire Power from an Alchemy trainer. If you use another skill-up recipe, reaching 195 also clears this stage.",
+     "recipeId": 7845,
+     "skillName": "Alchemy",
+     "stageTarget": 195,
+     "stepId": "craft:alchemy:learn7845"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Fire Power until Alchemy reaches 150. Each craft uses 2 Fire Oil, 1 Kingsblood, 1 Leaded Vial.",
+     "recipeId": 7845,
+     "skillName": "Alchemy",
+     "skillTarget": 150,
+     "stepId": "craft:alchemy:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Alchemy until your skill cap is at least 225. Use /ag world service trainer Alchemy to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Alchemy",
+     "stepId": "craft:alchemy:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Fire Power until Alchemy reaches 195. Each craft uses 2 Fire Oil, 1 Kingsblood, 1 Leaded Vial. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 7845,
+     "skillName": "Alchemy",
+     "skillTarget": 195,
+     "stepId": "craft:alchemy:skill195"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Elixir of Defense from an Alchemy trainer. If you use another skill-up recipe, reaching 240 also clears this stage.",
+     "recipeId": 11450,
+     "skillName": "Alchemy",
+     "stageTarget": 240,
+     "stepId": "craft:alchemy:learn11450"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Defense until Alchemy reaches 225. Each craft uses 1 Wild Steelbloom, 1 Goldthorn, 1 Leaded Vial.",
+     "recipeId": 11450,
+     "skillName": "Alchemy",
+     "skillTarget": 225,
+     "stepId": "craft:alchemy:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Alchemy until your skill cap is at least 300. Use /ag world service trainer Alchemy to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Alchemy",
+     "stepId": "craft:alchemy:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Defense until Alchemy reaches 240. Each craft uses 1 Wild Steelbloom, 1 Goldthorn, 1 Leaded Vial. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 11450,
+     "skillName": "Alchemy",
+     "skillTarget": 240,
+     "stepId": "craft:alchemy:skill240"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Elixir of Greater Agility from an Alchemy trainer. If you use another skill-up recipe, reaching 280 also clears this stage.",
+     "recipeId": 11467,
+     "skillName": "Alchemy",
+     "stageTarget": 280,
+     "stepId": "craft:alchemy:learn11467"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Elixir of Greater Agility until Alchemy reaches 280. Each craft uses 1 Sungrass, 1 Goldthorn, 1 Crystal Vial. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 11467,
+     "skillName": "Alchemy",
+     "skillTarget": 280,
+     "stepId": "craft:alchemy:skill280"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 13490,
+     "note": "Learn Greater Stoneshield Potion from Recipe: Greater Stoneshield Potion. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 17570,
+     "skillName": "Alchemy",
+     "stageTarget": 300,
+     "stepId": "craft:alchemy:learn17570"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Greater Stoneshield Potion until Alchemy reaches 300. Each craft uses 3 Stonescale Oil, 1 Thorium Ore, 1 Crystal Vial.",
+     "recipeId": 17570,
+     "skillName": "Alchemy",
+     "skillTarget": 300,
+     "stepId": "craft:alchemy:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_crafting_blacksmithing",
+   "title": "Blacksmithing (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Blacksmithing. Keep a Blacksmith Hammer and work beside an anvil when the recipe calls for it. Open the profession window to check known recipes.",
+     "skillName": "Blacksmithing",
+     "stepId": "craft:blacksmithing:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Blacksmithing until your skill cap is at least 75. Use /ag world service trainer Blacksmithing to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Blacksmithing",
+     "stepId": "craft:blacksmithing:cap75"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Sharpening Stone until Blacksmithing reaches 25. Each craft uses 1 Rough Stone.",
+     "recipeId": 2660,
+     "skillName": "Blacksmithing",
+     "skillTarget": 25,
+     "stepId": "craft:blacksmithing:skill25"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Rough Grinding Stone from a Blacksmithing trainer. If you use another skill-up recipe, reaching 85 also clears this stage.",
+     "recipeId": 3320,
+     "skillName": "Blacksmithing",
+     "stageTarget": 85,
+     "stepId": "craft:blacksmithing:learn3320"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Grinding Stone until Blacksmithing reaches 75. Each craft uses 2 Rough Stone. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3320,
+     "skillName": "Blacksmithing",
+     "skillTarget": 75,
+     "stepId": "craft:blacksmithing:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Blacksmithing until your skill cap is at least 150. Use /ag world service trainer Blacksmithing to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Blacksmithing",
+     "stepId": "craft:blacksmithing:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Grinding Stone until Blacksmithing reaches 85. Each craft uses 2 Rough Stone. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3320,
+     "skillName": "Blacksmithing",
+     "skillTarget": 85,
+     "stepId": "craft:blacksmithing:skill85"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Rough Bronze Leggings from a Blacksmithing trainer. If you use another skill-up recipe, reaching 140 also clears this stage.",
+     "recipeId": 2668,
+     "skillName": "Blacksmithing",
+     "stageTarget": 140,
+     "stepId": "craft:blacksmithing:learn2668"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Bronze Leggings until Blacksmithing reaches 140. Each craft uses 6 Bronze Bar. Tool required: Blacksmith Hammer. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 2668,
+     "skillName": "Blacksmithing",
+     "skillTarget": 140,
+     "stepId": "craft:blacksmithing:skill140"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Green Iron Bracers from a Blacksmithing trainer. If you use another skill-up recipe, reaching 185 also clears this stage.",
+     "recipeId": 3501,
+     "skillName": "Blacksmithing",
+     "stageTarget": 185,
+     "stepId": "craft:blacksmithing:learn3501"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Green Iron Bracers until Blacksmithing reaches 150. Each craft uses 6 Iron Bar, 1 Green Dye. Tool required: Blacksmith Hammer.",
+     "recipeId": 3501,
+     "skillName": "Blacksmithing",
+     "skillTarget": 150,
+     "stepId": "craft:blacksmithing:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Blacksmithing until your skill cap is at least 225. Use /ag world service trainer Blacksmithing to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Blacksmithing",
+     "stepId": "craft:blacksmithing:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Green Iron Bracers until Blacksmithing reaches 185. Each craft uses 6 Iron Bar, 1 Green Dye. Tool required: Blacksmith Hammer. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3501,
+     "skillName": "Blacksmithing",
+     "skillTarget": 185,
+     "stepId": "craft:blacksmithing:skill185"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Golden Scale Bracers from a Blacksmithing trainer. If you use another skill-up recipe, reaching 194 also clears this stage.",
+     "recipeId": 7223,
+     "skillName": "Blacksmithing",
+     "stageTarget": 194,
+     "stepId": "craft:blacksmithing:learn7223"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Golden Scale Bracers until Blacksmithing reaches 194. Each craft uses 5 Steel Bar, 2 Heavy Grinding Stone. Tool required: Blacksmith Hammer.",
+     "recipeId": 7223,
+     "skillName": "Blacksmithing",
+     "skillTarget": 194,
+     "stepId": "craft:blacksmithing:skill194"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Heavy Mithril Gauntlet from a Blacksmithing trainer. If you use another skill-up recipe, reaching 210 also clears this stage.",
+     "recipeId": 9928,
+     "skillName": "Blacksmithing",
+     "stageTarget": 210,
+     "stepId": "craft:blacksmithing:learn9928"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Heavy Mithril Gauntlet until Blacksmithing reaches 210. Each craft uses 6 Mithril Bar, 4 Mageweave Cloth.",
+     "recipeId": 9928,
+     "skillName": "Blacksmithing",
+     "skillTarget": 210,
+     "stepId": "craft:blacksmithing:skill210"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 7989,
+     "note": "Learn Mithril Spurs from Plans: Mithril Spurs. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 244 also clears this stage.",
+     "recipeId": 9964,
+     "skillName": "Blacksmithing",
+     "stageTarget": 244,
+     "stepId": "craft:blacksmithing:learn9964"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Mithril Spurs until Blacksmithing reaches 225. Each craft uses 4 Mithril Bar, 3 Solid Grinding Stone.",
+     "recipeId": 9964,
+     "skillName": "Blacksmithing",
+     "skillTarget": 225,
+     "stepId": "craft:blacksmithing:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Blacksmithing until your skill cap is at least 300. Use /ag world service trainer Blacksmithing to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Blacksmithing",
+     "stepId": "craft:blacksmithing:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Mithril Spurs until Blacksmithing reaches 244. Each craft uses 4 Mithril Bar, 3 Solid Grinding Stone. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 9964,
+     "skillName": "Blacksmithing",
+     "skillTarget": 244,
+     "stepId": "craft:blacksmithing:skill244"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 12684,
+     "note": "Learn Thorium Bracers from Plans: Thorium Bracers. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 261 also clears this stage.",
+     "recipeId": 16644,
+     "skillName": "Blacksmithing",
+     "stageTarget": 261,
+     "stepId": "craft:blacksmithing:learn16644"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Thorium Bracers until Blacksmithing reaches 261. Each craft uses 12 Thorium Bar, 4 Blue Power Crystal. Tool required: Blacksmith Hammer. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 16644,
+     "skillName": "Blacksmithing",
+     "skillTarget": 261,
+     "stepId": "craft:blacksmithing:skill261"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 12694,
+     "note": "Learn Thorium Helm from Plans: Thorium Helm. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 286 also clears this stage.",
+     "recipeId": 16653,
+     "skillName": "Blacksmithing",
+     "stageTarget": 286,
+     "stepId": "craft:blacksmithing:learn16653"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Thorium Helm until Blacksmithing reaches 286. Each craft uses 24 Thorium Bar, 1 Star Ruby, 4 Yellow Power Crystal. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 16653,
+     "skillName": "Blacksmithing",
+     "skillTarget": 286,
+     "stepId": "craft:blacksmithing:skill286"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 12704,
+     "note": "Learn Thorium Leggings from Plans: Thorium Leggings. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 16662,
+     "skillName": "Blacksmithing",
+     "stageTarget": 300,
+     "stepId": "craft:blacksmithing:learn16662"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Thorium Leggings until Blacksmithing reaches 300. Each craft uses 26 Thorium Bar, 4 Red Power Crystal.",
+     "recipeId": 16662,
+     "skillName": "Blacksmithing",
+     "skillTarget": 300,
+     "stepId": "craft:blacksmithing:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_crafting_enchanting",
+   "title": "Enchanting (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Enchanting. Keep reusable runed rods and a suitable item to enchant. Replacing its existing enchant consumes reagents each time. Open the profession window to check known recipes.",
+     "skillName": "Enchanting",
+     "stepId": "craft:enchanting:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Enchanting until your skill cap is at least 75. Use /ag world service trainer Enchanting to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Enchanting",
+     "stepId": "craft:enchanting:cap75"
+    },
+    {
+     "action": "CRAFT",
+     "count": 1,
+     "itemId": 6218,
+     "note": "Keep a Runed Copper Rod. To make one, use 1 Copper Rod and 1 Mote of Magic. If your current rod already satisfies this recipe, mark the step done.",
+     "skillName": "Enchanting",
+     "stageTarget": 15,
+     "stepId": "craft:enchanting:tool6218"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Bracer - Inferior Stamina until Enchanting reaches 15. Each craft uses 1 Mote of Magic. Tool required: Runed Copper Rod.",
+     "recipeId": 7418,
+     "skillName": "Enchanting",
+     "skillTarget": 15,
+     "stepId": "craft:enchanting:skill15"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Enchant Chest - Inferior Stamina from an Enchanting trainer. If you use another skill-up recipe, reaching 70 also clears this stage.",
+     "recipeId": 7420,
+     "skillName": "Enchanting",
+     "stageTarget": 70,
+     "stepId": "craft:enchanting:learn7420"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Chest - Inferior Stamina until Enchanting reaches 70. Each craft uses 1 Strange Dust. Tool required: Runed Copper Rod.",
+     "recipeId": 7420,
+     "skillName": "Enchanting",
+     "skillTarget": 70,
+     "stepId": "craft:enchanting:skill70"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Enchant Cloak - Minor Protection from an Enchanting trainer. If you use another skill-up recipe, reaching 130 also clears this stage.",
+     "recipeId": 7771,
+     "skillName": "Enchanting",
+     "stageTarget": 130,
+     "stepId": "craft:enchanting:learn7771"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Cloak - Minor Protection until Enchanting reaches 75. Each craft uses 2 Strange Dust. Tool required: Runed Copper Rod.",
+     "recipeId": 7771,
+     "skillName": "Enchanting",
+     "skillTarget": 75,
+     "stepId": "craft:enchanting:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Enchanting until your skill cap is at least 150. Use /ag world service trainer Enchanting to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Enchanting",
+     "stepId": "craft:enchanting:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Cloak - Minor Protection until Enchanting reaches 130. Each craft uses 2 Strange Dust. Tool required: Runed Copper Rod.",
+     "recipeId": 7771,
+     "skillName": "Enchanting",
+     "skillTarget": 130,
+     "stepId": "craft:enchanting:skill130"
+    },
+    {
+     "action": "CRAFT",
+     "count": 1,
+     "itemId": 6339,
+     "note": "Keep a Runed Silver Rod. To make one, use 1 Silver Rod, 3 Strange Dust, 4 Lesser Magic Essence and 1 Shadowgem. If your current rod already satisfies this recipe, mark the step done.",
+     "skillName": "Enchanting",
+     "stageTarget": 180,
+     "stepId": "craft:enchanting:tool6339"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Enchant Bracer - Lesser Stamina from an Enchanting trainer. If you use another skill-up recipe, reaching 180 also clears this stage.",
+     "recipeId": 13501,
+     "skillName": "Enchanting",
+     "stageTarget": 180,
+     "stepId": "craft:enchanting:learn13501"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Bracer - Lesser Stamina until Enchanting reaches 150. Each craft uses 1 Soul Dust. Tool required: Runed Silver Rod.",
+     "recipeId": 13501,
+     "skillName": "Enchanting",
+     "skillTarget": 150,
+     "stepId": "craft:enchanting:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Enchanting until your skill cap is at least 225. Use /ag world service trainer Enchanting to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Enchanting",
+     "stepId": "craft:enchanting:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Bracer - Lesser Stamina until Enchanting reaches 180. Each craft uses 1 Soul Dust. Tool required: Runed Silver Rod. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 13501,
+     "skillName": "Enchanting",
+     "skillTarget": 180,
+     "stepId": "craft:enchanting:skill180"
+    },
+    {
+     "action": "CRAFT",
+     "count": 1,
+     "itemId": 11130,
+     "note": "Keep a Runed Golden Rod. To make one, use 1 Golden Rod, 1 Iridescent Pearl, 1 Greater Astral Essence and 1 Soul Dust. If your current rod already satisfies this recipe, mark the step done.",
+     "skillName": "Enchanting",
+     "stageTarget": 210,
+     "stepId": "craft:enchanting:tool11130"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Enchant Bracer - Strength from an Enchanting trainer. If you use another skill-up recipe, reaching 210 also clears this stage.",
+     "recipeId": 13661,
+     "skillName": "Enchanting",
+     "stageTarget": 210,
+     "stepId": "craft:enchanting:learn13661"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Bracer - Strength until Enchanting reaches 210. Each craft uses 1 Vision Dust. Tool required: Runed Golden Rod.",
+     "recipeId": 13661,
+     "skillName": "Enchanting",
+     "skillTarget": 210,
+     "stepId": "craft:enchanting:skill210"
+    },
+    {
+     "action": "CRAFT",
+     "count": 1,
+     "itemId": 11145,
+     "note": "Keep a Runed Truesilver Rod. To make one, use 1 Truesilver Rod, 1 Black Pearl, 1 Greater Mystic Essence and 1 Vision Dust. If your current rod already satisfies this recipe, mark the step done.",
+     "skillName": "Enchanting",
+     "stageTarget": 250,
+     "stepId": "craft:enchanting:tool11145"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Enchant Gloves - Agility from an Enchanting trainer. If you use another skill-up recipe, reaching 250 also clears this stage.",
+     "recipeId": 13815,
+     "skillName": "Enchanting",
+     "stageTarget": 250,
+     "stepId": "craft:enchanting:learn13815"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Gloves - Agility until Enchanting reaches 225. Each craft uses 1 Vision Dust. Tool required: Runed Truesilver Rod.",
+     "recipeId": 13815,
+     "skillName": "Enchanting",
+     "skillTarget": 225,
+     "stepId": "craft:enchanting:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Enchanting until your skill cap is at least 300. Use /ag world service trainer Enchanting to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Enchanting",
+     "stepId": "craft:enchanting:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Enchant Gloves - Agility until Enchanting reaches 250. Each craft uses 1 Vision Dust. Tool required: Runed Truesilver Rod.",
+     "recipeId": 13815,
+     "skillName": "Enchanting",
+     "skillTarget": 250,
+     "stepId": "craft:enchanting:skill250"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 20754,
+     "note": "Learn Lesser Mana Oil from Formula: Lesser Mana Oil. Check Kania in Silithus. If you use another skill-up recipe, reaching 275 also clears this stage.",
+     "recipeId": 25127,
+     "skillName": "Enchanting",
+     "stageTarget": 275,
+     "stepId": "craft:enchanting:learn25127"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Lesser Mana Oil until Enchanting reaches 275. Each craft uses 1 Dream Dust, 1 Purple Lotus, 1 Crystal Vial. Tool required: Runed Truesilver Rod. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 25127,
+     "skillName": "Enchanting",
+     "skillTarget": 275,
+     "stepId": "craft:enchanting:skill275"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 20755,
+     "note": "Learn Wizard Oil from Formula: Wizard Oil. Check Kania in Silithus. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 25128,
+     "skillName": "Enchanting",
+     "stageTarget": 300,
+     "stepId": "craft:enchanting:learn25128"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Wizard Oil until Enchanting reaches 300. Each craft uses 3 Illusion Dust, 2 Firebloom, 1 Crystal Vial. Tool required: Runed Truesilver Rod. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 25128,
+     "skillName": "Enchanting",
+     "skillTarget": 300,
+     "stepId": "craft:enchanting:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_crafting_engineering",
+   "title": "Engineering (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Engineering. Keep a Blacksmith Hammer. Learn and make an Arclight Spanner when your recipes begin to require one. Open the profession window to check known recipes.",
+     "skillName": "Engineering",
+     "stepId": "craft:engineering:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Engineering until your skill cap is at least 75. Use /ag world service trainer Engineering to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Engineering",
+     "stepId": "craft:engineering:cap75"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Blasting Powder until Engineering reaches 30. Each craft uses 1 Rough Stone.",
+     "recipeId": 3918,
+     "skillName": "Engineering",
+     "skillTarget": 30,
+     "stepId": "craft:engineering:skill30"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Rough Copper Bomb from an Engineering trainer. If you use another skill-up recipe, reaching 60 also clears this stage.",
+     "recipeId": 3923,
+     "skillName": "Engineering",
+     "stageTarget": 60,
+     "stepId": "craft:engineering:learn3923"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rough Copper Bomb until Engineering reaches 60. Each craft uses 1 Copper Bar, 1 Handful of Copper Bolts, 2 Rough Blasting Powder, 1 Linen Cloth. Tool required: Blacksmith Hammer.",
+     "recipeId": 3923,
+     "skillName": "Engineering",
+     "skillTarget": 60,
+     "stepId": "craft:engineering:skill60"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Crude Scope from an Engineering trainer. If you use another skill-up recipe, reaching 100 also clears this stage.",
+     "recipeId": 3977,
+     "skillName": "Engineering",
+     "stageTarget": 100,
+     "stepId": "craft:engineering:learn3977"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Crude Scope until Engineering reaches 75. Each craft uses 1 Copper Tube, 1 Malachite, 1 Handful of Copper Bolts. Tool required: Arclight Spanner.",
+     "recipeId": 3977,
+     "skillName": "Engineering",
+     "skillTarget": 75,
+     "stepId": "craft:engineering:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Engineering until your skill cap is at least 150. Use /ag world service trainer Engineering to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Engineering",
+     "stepId": "craft:engineering:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Crude Scope until Engineering reaches 100. Each craft uses 1 Copper Tube, 1 Malachite, 1 Handful of Copper Bolts. Tool required: Arclight Spanner.",
+     "recipeId": 3977,
+     "skillName": "Engineering",
+     "skillTarget": 100,
+     "stepId": "craft:engineering:skill100"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Flying Tiger Goggles from an Engineering trainer. If you use another skill-up recipe, reaching 145 also clears this stage.",
+     "recipeId": 3934,
+     "skillName": "Engineering",
+     "stageTarget": 145,
+     "stepId": "craft:engineering:learn3934"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Flying Tiger Goggles until Engineering reaches 145. Each craft uses 6 Light Leather, 2 Tigerseye. Tool required: Arclight Spanner.",
+     "recipeId": 3934,
+     "skillName": "Engineering",
+     "skillTarget": 145,
+     "stepId": "craft:engineering:skill145"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Bronze Framework from an Engineering trainer. If you use another skill-up recipe, reaching 170 also clears this stage.",
+     "recipeId": 3953,
+     "skillName": "Engineering",
+     "stageTarget": 170,
+     "stepId": "craft:engineering:learn3953"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bronze Framework until Engineering reaches 150. Each craft uses 2 Bronze Bar, 1 Medium Leather, 1 Wool Cloth.",
+     "recipeId": 3953,
+     "skillName": "Engineering",
+     "skillTarget": 150,
+     "stepId": "craft:engineering:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Engineering until your skill cap is at least 225. Use /ag world service trainer Engineering to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Engineering",
+     "stepId": "craft:engineering:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bronze Framework until Engineering reaches 170. Each craft uses 2 Bronze Bar, 1 Medium Leather, 1 Wool Cloth.",
+     "recipeId": 3953,
+     "skillName": "Engineering",
+     "skillTarget": 170,
+     "stepId": "craft:engineering:skill170"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Gyrochronatom from an Engineering trainer. If you use another skill-up recipe, reaching 210 also clears this stage.",
+     "recipeId": 3961,
+     "skillName": "Engineering",
+     "stageTarget": 210,
+     "stepId": "craft:engineering:learn3961"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Gyrochronatom until Engineering reaches 210. Each craft uses 1 Iron Bar, 1 Gold Power Core. Tool required: Blacksmith Hammer, Arclight Spanner. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3961,
+     "skillName": "Engineering",
+     "skillTarget": 210,
+     "stepId": "craft:engineering:skill210"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Hi-Impact Mithril Slugs from an Engineering trainer. If you use another skill-up recipe, reaching 245 also clears this stage.",
+     "recipeId": 12596,
+     "skillName": "Engineering",
+     "stageTarget": 245,
+     "stepId": "craft:engineering:learn12596"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Hi-Impact Mithril Slugs until Engineering reaches 225. Each craft uses 1 Mithril Bar, 1 Solid Blasting Powder. Tool required: Blacksmith Hammer.",
+     "recipeId": 12596,
+     "skillName": "Engineering",
+     "skillTarget": 225,
+     "stepId": "craft:engineering:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Engineering until your skill cap is at least 300. Use /ag world service trainer Engineering to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Engineering",
+     "stepId": "craft:engineering:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Hi-Impact Mithril Slugs until Engineering reaches 245. Each craft uses 1 Mithril Bar, 1 Solid Blasting Powder. Tool required: Blacksmith Hammer. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 12596,
+     "skillName": "Engineering",
+     "skillTarget": 245,
+     "stepId": "craft:engineering:skill245"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Mithril Gyro-Shot from an Engineering trainer. If you use another skill-up recipe, reaching 260 also clears this stage.",
+     "recipeId": 12621,
+     "skillName": "Engineering",
+     "stageTarget": 260,
+     "stepId": "craft:engineering:learn12621"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Mithril Gyro-Shot until Engineering reaches 260. Each craft uses 2 Mithril Bar, 2 Solid Blasting Powder. Tool required: Blacksmith Hammer.",
+     "recipeId": 12621,
+     "skillName": "Engineering",
+     "skillTarget": 260,
+     "stepId": "craft:engineering:skill260"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 16042,
+     "note": "Learn Thorium Widget from Schematic: Thorium Widget. Alliance can check Gearcutter Cogspinner in Ironforge. Horde can check Sovik in Orgrimmar. If you use another skill-up recipe, reaching 286 also clears this stage.",
+     "recipeId": 19791,
+     "skillName": "Engineering",
+     "stageTarget": 286,
+     "stepId": "craft:engineering:learn19791"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Thorium Widget until Engineering reaches 286. Each craft uses 3 Thorium Bar, 1 Runecloth. Tool required: Blacksmith Hammer, Arclight Spanner.",
+     "recipeId": 19791,
+     "skillName": "Engineering",
+     "skillTarget": 286,
+     "stepId": "craft:engineering:skill286"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 16047,
+     "note": "Learn Thorium Tube from Schematic: Thorium Tube. Buy the schematic yourself from Xizzer Fizzbolt in Winterspring. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 19795,
+     "skillName": "Engineering",
+     "stageTarget": 300,
+     "stepId": "craft:engineering:learn19795"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Thorium Tube until Engineering reaches 300. Each craft uses 6 Thorium Bar. Keep a Blacksmith Hammer and Arclight Spanner in your bags.",
+     "recipeId": 19795,
+     "skillName": "Engineering",
+     "skillTarget": 300,
+     "stepId": "craft:engineering:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_crafting_leatherworking",
+   "title": "Leatherworking (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Leatherworking. Keep thread and salt from a trade supplier for cured hides and armor kits. Open the profession window to check known recipes.",
+     "skillName": "Leatherworking",
+     "stepId": "craft:leatherworking:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Leatherworking until your skill cap is at least 75. Use /ag world service trainer Leatherworking to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Leatherworking",
+     "stepId": "craft:leatherworking:cap75"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Light Armor Kit until Leatherworking reaches 35. Each craft uses 1 Light Leather.",
+     "recipeId": 2152,
+     "skillName": "Leatherworking",
+     "skillTarget": 35,
+     "stepId": "craft:leatherworking:skill35"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Cured Light Hide from a Leatherworking trainer. If you use another skill-up recipe, reaching 54 also clears this stage.",
+     "recipeId": 3816,
+     "skillName": "Leatherworking",
+     "stageTarget": 54,
+     "stepId": "craft:leatherworking:learn3816"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Cured Light Hide until Leatherworking reaches 54. Each craft uses 1 Light Hide, 1 Salt.",
+     "recipeId": 3816,
+     "skillName": "Leatherworking",
+     "skillTarget": 54,
+     "stepId": "craft:leatherworking:skill54"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Embossed Leather Gloves from a Leatherworking trainer. If you use another skill-up recipe, reaching 90 also clears this stage.",
+     "recipeId": 3756,
+     "skillName": "Leatherworking",
+     "stageTarget": 90,
+     "stepId": "craft:leatherworking:learn3756"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Embossed Leather Gloves until Leatherworking reaches 75. Each craft uses 3 Light Leather, 2 Coarse Thread.",
+     "recipeId": 3756,
+     "skillName": "Leatherworking",
+     "skillTarget": 75,
+     "stepId": "craft:leatherworking:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Leatherworking until your skill cap is at least 150. Use /ag world service trainer Leatherworking to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Leatherworking",
+     "stepId": "craft:leatherworking:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Embossed Leather Gloves until Leatherworking reaches 90. Each craft uses 3 Light Leather, 2 Coarse Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3756,
+     "skillName": "Leatherworking",
+     "skillTarget": 90,
+     "stepId": "craft:leatherworking:skill90"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 2406,
+     "note": "Learn Fine Leather Boots from Pattern: Fine Leather Boots. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 125 also clears this stage.",
+     "recipeId": 2158,
+     "skillName": "Leatherworking",
+     "stageTarget": 125,
+     "stepId": "craft:leatherworking:learn2158"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Fine Leather Boots until Leatherworking reaches 125. Each craft uses 7 Light Leather, 2 Coarse Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 2158,
+     "skillName": "Leatherworking",
+     "skillTarget": 125,
+     "stepId": "craft:leatherworking:skill125"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Heavy Leather from a Leatherworking trainer. If you use another skill-up recipe, reaching 135 also clears this stage.",
+     "recipeId": 20649,
+     "skillName": "Leatherworking",
+     "stageTarget": 135,
+     "stepId": "craft:leatherworking:learn20649"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Heavy Leather until Leatherworking reaches 135. Each craft uses 5 Medium Leather. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 20649,
+     "skillName": "Leatherworking",
+     "skillTarget": 135,
+     "stepId": "craft:leatherworking:skill135"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 252811,
+     "note": "Learn Mystic Heavy Armor Kit from Pattern: Mystic Heavy Armor Kit. Look for Mahu in Thunder Bluff or Saenorion in Darnassus. If you use another skill-up recipe, reaching 166 also clears this stage.",
+     "recipeId": 1255096,
+     "skillName": "Leatherworking",
+     "stageTarget": 166,
+     "stepId": "craft:leatherworking:learn1255096"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Mystic Heavy Armor Kit until Leatherworking reaches 150. Each craft uses 1 Heavy Armor Kit, 2 Soul Dust, 2 Lesser Mana Potion.",
+     "recipeId": 1255096,
+     "skillName": "Leatherworking",
+     "skillTarget": 150,
+     "stepId": "craft:leatherworking:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Leatherworking until your skill cap is at least 225. Use /ag world service trainer Leatherworking to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Leatherworking",
+     "stepId": "craft:leatherworking:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Mystic Heavy Armor Kit until Leatherworking reaches 166. Each craft uses 1 Heavy Armor Kit, 2 Soul Dust, 2 Lesser Mana Potion. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 1255096,
+     "skillName": "Leatherworking",
+     "skillTarget": 166,
+     "stepId": "craft:leatherworking:skill166"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Guardian Gloves from a Leatherworking trainer. If you use another skill-up recipe, reaching 198 also clears this stage.",
+     "recipeId": 7156,
+     "skillName": "Leatherworking",
+     "stageTarget": 198,
+     "stepId": "craft:leatherworking:learn7156"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Guardian Gloves until Leatherworking reaches 198. Each craft uses 4 Heavy Leather, 1 Cured Heavy Hide, 1 Silken Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 7156,
+     "skillName": "Leatherworking",
+     "skillTarget": 198,
+     "stepId": "craft:leatherworking:skill198"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Nightscape Headband from a Leatherworking trainer. If you use another skill-up recipe, reaching 220 also clears this stage.",
+     "recipeId": 10507,
+     "skillName": "Leatherworking",
+     "stageTarget": 220,
+     "stepId": "craft:leatherworking:learn10507"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Nightscape Headband until Leatherworking reaches 220. Each craft uses 5 Thick Leather, 2 Silken Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 10507,
+     "skillName": "Leatherworking",
+     "skillTarget": 220,
+     "stepId": "craft:leatherworking:skill220"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Nightscape Pants from a Leatherworking trainer. If you use another skill-up recipe, reaching 235 also clears this stage.",
+     "recipeId": 10548,
+     "skillName": "Leatherworking",
+     "stageTarget": 235,
+     "stepId": "craft:leatherworking:learn10548"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Nightscape Pants until Leatherworking reaches 225. Each craft uses 14 Thick Leather, 4 Silken Thread.",
+     "recipeId": 10548,
+     "skillName": "Leatherworking",
+     "skillTarget": 225,
+     "stepId": "craft:leatherworking:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Leatherworking until your skill cap is at least 300. Use /ag world service trainer Leatherworking to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Leatherworking",
+     "stepId": "craft:leatherworking:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Nightscape Pants until Leatherworking reaches 235. Each craft uses 14 Thick Leather, 4 Silken Thread.",
+     "recipeId": 10548,
+     "skillName": "Leatherworking",
+     "skillTarget": 235,
+     "stepId": "craft:leatherworking:skill235"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 252859,
+     "note": "Learn Blue Suede Shoes from Pattern: Blue Suede Shoes. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 250 also clears this stage.",
+     "recipeId": 1255048,
+     "skillName": "Leatherworking",
+     "stageTarget": 250,
+     "stepId": "craft:leatherworking:learn1255048"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Blue Suede Shoes until Leatherworking reaches 250. Each craft uses 8 Rugged Leather, 1 Rune Thread, 1 Blue Dye.",
+     "recipeId": 1255048,
+     "skillName": "Leatherworking",
+     "skillTarget": 250,
+     "stepId": "craft:leatherworking:skill250"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 15737,
+     "note": "Learn Chimeric Boots from Pattern: Chimeric Boots. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 282 also clears this stage.",
+     "recipeId": 19063,
+     "skillName": "Leatherworking",
+     "stageTarget": 282,
+     "stepId": "craft:leatherworking:learn19063"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Chimeric Boots until Leatherworking reaches 282. Each craft uses 4 Rugged Leather, 8 Chimera Leather, 1 Rune Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 19063,
+     "skillName": "Leatherworking",
+     "skillTarget": 282,
+     "stepId": "craft:leatherworking:skill282"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 15761,
+     "note": "Learn Frostsaber Gloves from Pattern: Frostsaber Gloves. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 19087,
+     "skillName": "Leatherworking",
+     "stageTarget": 300,
+     "stepId": "craft:leatherworking:learn19087"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Frostsaber Gloves until Leatherworking reaches 300. Each craft uses 6 Rugged Leather, 10 Frostsaber Leather, 1 Rune Thread.",
+     "recipeId": 19087,
+     "skillName": "Leatherworking",
+     "skillTarget": 300,
+     "stepId": "craft:leatherworking:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_crafting_tailoring",
+   "title": "Tailoring (1-300)",
+   "category": "Crafting professions",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Tailoring. Make the required bolts or buy them, and keep thread and dyes from a trade supplier. Open the profession window to check known recipes.",
+     "skillName": "Tailoring",
+     "stepId": "craft:tailoring:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Tailoring until your skill cap is at least 75. Use /ag world service trainer Tailoring to find nearby trainers.",
+     "skillCap": 75,
+     "skillName": "Tailoring",
+     "stepId": "craft:tailoring:cap75"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bolt of Linen Cloth until Tailoring reaches 15. Each craft uses 2 Linen Cloth.",
+     "recipeId": 2963,
+     "skillName": "Tailoring",
+     "skillTarget": 15,
+     "stepId": "craft:tailoring:skill15"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Linen Belt from a Tailoring trainer. If you use another skill-up recipe, reaching 60 also clears this stage.",
+     "recipeId": 8776,
+     "skillName": "Tailoring",
+     "stageTarget": 60,
+     "stepId": "craft:tailoring:learn8776"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Linen Belt until Tailoring reaches 60. Each craft uses 1 Bolt of Linen Cloth, 1 Coarse Thread.",
+     "recipeId": 8776,
+     "skillName": "Tailoring",
+     "skillTarget": 60,
+     "stepId": "craft:tailoring:skill60"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Reinforced Linen Cape from a Tailoring trainer. If you use another skill-up recipe, reaching 75 also clears this stage.",
+     "recipeId": 2397,
+     "skillName": "Tailoring",
+     "stageTarget": 75,
+     "stepId": "craft:tailoring:learn2397"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Reinforced Linen Cape until Tailoring reaches 75. Each craft uses 2 Bolt of Linen Cloth, 3 Coarse Thread.",
+     "recipeId": 2397,
+     "skillName": "Tailoring",
+     "skillTarget": 75,
+     "stepId": "craft:tailoring:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Tailoring until your skill cap is at least 150. Use /ag world service trainer Tailoring to find nearby trainers.",
+     "skillCap": 150,
+     "skillName": "Tailoring",
+     "stepId": "craft:tailoring:cap150"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Simple Kilt from a Tailoring trainer. If you use another skill-up recipe, reaching 100 also clears this stage.",
+     "recipeId": 12046,
+     "skillName": "Tailoring",
+     "stageTarget": 100,
+     "stepId": "craft:tailoring:learn12046"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Simple Kilt until Tailoring reaches 100. Each craft uses 4 Bolt of Linen Cloth, 1 Fine Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 12046,
+     "skillName": "Tailoring",
+     "skillTarget": 100,
+     "stepId": "craft:tailoring:skill100"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Bolt of Silk Cloth from a Tailoring trainer. If you use another skill-up recipe, reaching 120 also clears this stage.",
+     "recipeId": 3839,
+     "skillName": "Tailoring",
+     "stageTarget": 120,
+     "stepId": "craft:tailoring:learn3839"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bolt of Silk Cloth until Tailoring reaches 120. Each craft uses 4 Silk Cloth. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 3839,
+     "skillName": "Tailoring",
+     "skillTarget": 120,
+     "stepId": "craft:tailoring:skill120"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Azure Silk Hood from a Tailoring trainer. If you use another skill-up recipe, reaching 135 also clears this stage.",
+     "recipeId": 8760,
+     "skillName": "Tailoring",
+     "stageTarget": 135,
+     "stepId": "craft:tailoring:learn8760"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Azure Silk Hood until Tailoring reaches 135. Each craft uses 2 Bolt of Silk Cloth, 2 Blue Dye, 1 Fine Thread.",
+     "recipeId": 8760,
+     "skillName": "Tailoring",
+     "skillTarget": 135,
+     "stepId": "craft:tailoring:skill135"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Formal White Shirt from a Tailoring trainer. If you use another skill-up recipe, reaching 150 also clears this stage.",
+     "recipeId": 3871,
+     "skillName": "Tailoring",
+     "stageTarget": 150,
+     "stepId": "craft:tailoring:learn3871"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Formal White Shirt until Tailoring reaches 150. Each craft uses 3 Bolt of Silk Cloth, 2 Bleach, 1 Fine Thread.",
+     "recipeId": 3871,
+     "skillName": "Tailoring",
+     "skillTarget": 150,
+     "stepId": "craft:tailoring:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Tailoring until your skill cap is at least 225. Use /ag world service trainer Tailoring to find nearby trainers.",
+     "skillCap": 225,
+     "skillName": "Tailoring",
+     "stepId": "craft:tailoring:cap225"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Crimson Silk Vest from a Tailoring trainer. If you use another skill-up recipe, reaching 178 also clears this stage.",
+     "recipeId": 8791,
+     "skillName": "Tailoring",
+     "stageTarget": 178,
+     "stepId": "craft:tailoring:learn8791"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Crimson Silk Vest until Tailoring reaches 178. Each craft uses 4 Bolt of Silk Cloth, 2 Red Dye, 2 Fine Thread.",
+     "recipeId": 8791,
+     "skillName": "Tailoring",
+     "skillTarget": 178,
+     "stepId": "craft:tailoring:skill178"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Crimson Silk Pantaloons from a Tailoring trainer. If you use another skill-up recipe, reaching 193 also clears this stage.",
+     "recipeId": 8799,
+     "skillName": "Tailoring",
+     "stageTarget": 193,
+     "stepId": "craft:tailoring:learn8799"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Crimson Silk Pantaloons until Tailoring reaches 193. Each craft uses 4 Bolt of Silk Cloth, 2 Red Dye, 2 Silken Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 8799,
+     "skillName": "Tailoring",
+     "skillTarget": 193,
+     "stepId": "craft:tailoring:skill193"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Black Mageweave Gloves from a Tailoring trainer. If you use another skill-up recipe, reaching 215 also clears this stage.",
+     "recipeId": 12053,
+     "skillName": "Tailoring",
+     "stageTarget": 215,
+     "stepId": "craft:tailoring:learn12053"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Black Mageweave Gloves until Tailoring reaches 215. Each craft uses 2 Bolt of Mageweave, 2 Heavy Silken Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 12053,
+     "skillName": "Tailoring",
+     "skillTarget": 215,
+     "stepId": "craft:tailoring:skill215"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "note": "Learn Runecloth Belt from a Tailoring trainer. If you use another skill-up recipe, reaching 234 also clears this stage.",
+     "recipeId": 18402,
+     "skillName": "Tailoring",
+     "stageTarget": 234,
+     "stepId": "craft:tailoring:learn18402"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Runecloth Belt until Tailoring reaches 225. Each craft uses 3 Bolt of Runecloth, 1 Rune Thread.",
+     "recipeId": 18402,
+     "skillName": "Tailoring",
+     "skillTarget": 225,
+     "stepId": "craft:tailoring:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Train Tailoring until your skill cap is at least 300. Use /ag world service trainer Tailoring to find nearby trainers.",
+     "skillCap": 300,
+     "skillName": "Tailoring",
+     "stepId": "craft:tailoring:cap300"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Runecloth Belt until Tailoring reaches 234. Each craft uses 3 Bolt of Runecloth, 1 Rune Thread.",
+     "recipeId": 18402,
+     "skillName": "Tailoring",
+     "skillTarget": 234,
+     "stepId": "craft:tailoring:skill234"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 14484,
+     "note": "Learn Brightcloth Cloak from Pattern: Brightcloth Cloak. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 257 also clears this stage.",
+     "recipeId": 18420,
+     "skillName": "Tailoring",
+     "stageTarget": 257,
+     "stepId": "craft:tailoring:learn18420"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Brightcloth Cloak until Tailoring reaches 257. Each craft uses 4 Bolt of Runecloth, 2 Gold Bar, 1 Rune Thread.",
+     "recipeId": 18420,
+     "skillName": "Tailoring",
+     "skillTarget": 257,
+     "stepId": "craft:tailoring:skill257"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 14500,
+     "note": "Learn Wizardweave Robe from Pattern: Wizardweave Robe. Check the Auction House for this recipe before buying its materials. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 18446,
+     "skillName": "Tailoring",
+     "stageTarget": 300,
+     "stepId": "craft:tailoring:learn18446"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Wizardweave Robe until Tailoring reaches 300. Each craft uses 8 Bolt of Runecloth, 2 Dream Dust, 1 Rune Thread. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 18446,
+     "skillName": "Tailoring",
+     "skillTarget": 300,
+     "stepId": "craft:tailoring:skill300"
+    }
+   ]
+  },
+  {
+   "id": "professions_cooking_fish",
+   "title": "Cooking (1-300) - fish recipes",
+   "category": "Fishing and cooking",
+   "faction": "Both",
+   "minLevel": 1,
+   "maxLevel": 60,
+   "pack": "professions",
+   "kind": "profession",
+   "autoSelect": null,
+   "protected": true,
+   "steps": [
+    {
+     "action": "LEARN_PROFESSION",
+     "note": "Learn Cooking. Use a cooking fire and bring raw fish for the listed recipe. Open the profession window to check known recipes.",
+     "skillName": "Cooking",
+     "stepId": "craft:cooking:start"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Learn Apprentice Cooking from a cooking trainer.",
+     "skillCap": 75,
+     "skillName": "Cooking",
+     "stepId": "craft:cooking:cap75"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 6326,
+     "note": "Learn Slitherskin Mackerel from Recipe: Slitherskin Mackerel. Recipe vendors include Martine Tramblay (Horde) and Kriggon Talsone (Alliance). If you use another skill-up recipe, reaching 50 also clears this stage.",
+     "recipeId": 7752,
+     "skillName": "Cooking",
+     "stageTarget": 50,
+     "stepId": "craft:cooking:learn7752"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Slitherskin Mackerel until Cooking reaches 50. Each craft uses 1 Raw Slitherskin Mackerel.",
+     "recipeId": 7752,
+     "skillName": "Cooking",
+     "skillTarget": 50,
+     "stepId": "craft:cooking:skill50"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 6368,
+     "note": "Learn Rainbow Fin Albacore from Recipe: Rainbow Fin Albacore. Recipe vendors include Stuart Fleming (Alliance) and Shankys (Horde). If you use another skill-up recipe, reaching 100 also clears this stage.",
+     "recipeId": 7827,
+     "skillName": "Cooking",
+     "stageTarget": 100,
+     "stepId": "craft:cooking:learn7827"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rainbow Fin Albacore until Cooking reaches 75. Each craft uses 1 Raw Rainbow Fin Albacore.",
+     "recipeId": 7827,
+     "skillName": "Cooking",
+     "skillTarget": 75,
+     "stepId": "craft:cooking:skill75"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Learn Journeyman Cooking from a cooking trainer.",
+     "skillCap": 150,
+     "skillName": "Cooking",
+     "stepId": "craft:cooking:cap150"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rainbow Fin Albacore until Cooking reaches 100. Each craft uses 1 Raw Rainbow Fin Albacore.",
+     "recipeId": 7827,
+     "skillName": "Cooking",
+     "skillTarget": 100,
+     "stepId": "craft:cooking:skill100"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 6330,
+     "note": "Learn Bristle Whisker Catfish from Recipe: Bristle Whisker Catfish. Recipe vendors include Lindea Rabonne (Alliance) and Derak Nightfall (Horde). If you use another skill-up recipe, reaching 175 also clears this stage.",
+     "recipeId": 7755,
+     "skillName": "Cooking",
+     "stageTarget": 175,
+     "stepId": "craft:cooking:learn7755"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bristle Whisker Catfish until Cooking reaches 150. Each craft uses 1 Raw Bristle Whisker Catfish.",
+     "recipeId": 7755,
+     "skillName": "Cooking",
+     "skillTarget": 150,
+     "stepId": "craft:cooking:skill150"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "Read the Expert Cookbook from Shandrina in Ashenvale (Alliance) or Wulan in Desolace (Horde).",
+     "skillCap": 225,
+     "skillName": "Cooking",
+     "stepId": "craft:cooking:cap225"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Bristle Whisker Catfish until Cooking reaches 175. Each craft uses 1 Raw Bristle Whisker Catfish. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 7755,
+     "skillName": "Cooking",
+     "skillTarget": 175,
+     "stepId": "craft:cooking:skill175"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 6369,
+     "note": "Learn Rockscale Cod from Recipe: Rockscale Cod. Recipe vendors include Lindea Rabonne (Alliance) and Kelsey Yance (both factions). If you use another skill-up recipe, reaching 225 also clears this stage.",
+     "recipeId": 7828,
+     "skillName": "Cooking",
+     "stageTarget": 225,
+     "stepId": "craft:cooking:learn7828"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Rockscale Cod until Cooking reaches 225. Each craft uses 1 Raw Rockscale Cod. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 7828,
+     "skillName": "Cooking",
+     "skillTarget": 225,
+     "stepId": "craft:cooking:skill225"
+    },
+    {
+     "action": "TRAIN_RANK",
+     "note": "At character level 35 and Cooking 225, take 12 Giant Eggs, 10 Zesty Clam Meat and 20 Alterac Swiss to Dirge Quikcleave in Gadgetzan. Finish Clamlette Surprise to unlock Artisan Cooking.",
+     "skillCap": 300,
+     "skillName": "Cooking",
+     "stepId": "craft:cooking:cap300"
+    },
+    {
+     "action": "LEARN_RECIPE",
+     "itemId": 13941,
+     "note": "Learn Filet of Redgill from Recipe: Filet of Redgill. Visit Kelsey Yance in Booty Bay. If you use another skill-up recipe, reaching 300 also clears this stage.",
+     "recipeId": 18241,
+     "skillName": "Cooking",
+     "stageTarget": 300,
+     "stepId": "craft:cooking:learn18241"
+    },
+    {
+     "action": "SKILL_TARGET",
+     "note": "Make Filet of Redgill until Cooking reaches 300. Each craft uses 1 Raw Redgill. Skill gains slow near the end. Check your current recipes with /ag recipeplan for alternatives.",
+     "recipeId": 18241,
+     "skillName": "Cooking",
+     "skillTarget": 300,
+     "stepId": "craft:cooking:skill300"
+    }
+   ]
+  }
+ ],
+ "steps": {
+  "professions_firstaid_alliance": [
+   {
+    "action": "LEARN_PROFESSION",
+    "note": "Learn First Aid from Shaina Fuller in Stormwind. It comes with the Linen Bandage recipe.",
+    "skillName": "First Aid",
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Linen Cloth. Stop 1 of 4: Riverpaw Mongrel and Defias Pillager drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 31.63,
+    "y": 52.32,
+    "zoneMapId": 1436
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Defias Digger and Defias Pillager drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 42.15,
+    "y": 74.43,
+    "zoneMapId": 1436
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Riverpaw Gnoll and Murloc Coastrunner drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 56.32,
+    "y": 12.73,
+    "zoneMapId": 1436
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Linen Bandage until First Aid reaches 40. Each craft uses 1 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 40,
+    "x": 45.49,
+    "y": 21.72,
+    "zoneMapId": 1436
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Linen Bandage from a First Aid trainer.",
+    "recipeId": 3276,
+    "skillName": "First Aid",
+    "stageTarget": 80,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Linen Bandage until First Aid reaches 50. Each craft uses 2 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 50,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "TRAIN_RANK",
+    "note": "Train Journeyman First Aid when eligible.",
+    "skillCap": 150,
+    "skillName": "First Aid",
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Linen Bandage until First Aid reaches 80. Each craft uses 2 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 80,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Wool Bandage from a First Aid trainer.",
+    "recipeId": 3277,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Wool Cloth. Stop 1 of 4: Thistlefur Shaman and Thistlefur Avenger drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 37.81,
+    "y": 34.88,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Wildthorn Stalker and Ghostpaw Runner drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 23.15,
+    "y": 57.45,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Slime and Ashenvale Outrunner drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 73.91,
+    "y": 75.1,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Wool Bandage until First Aid reaches 115. Each craft uses 1 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 115,
+    "x": 86.44,
+    "y": 58.84,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Wool Bandage from a First Aid trainer.",
+    "recipeId": 3278,
+    "skillName": "First Aid",
+    "stageTarget": 150,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Wool Bandage until First Aid reaches 125. Each craft uses 2 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 125,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "TRAIN_RANK",
+    "count": 1,
+    "itemId": 16084,
+    "note": "Buy and use Expert First Aid - Under Wraps here. Pick up the Heavy Silk Bandage and Mageweave Bandage manuals for later.",
+    "skillCap": 225,
+    "skillName": "First Aid",
+    "x": 26.97,
+    "y": 58.83,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Wool Bandage until First Aid reaches 150. Each craft uses 2 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 150,
+    "x": 26.97,
+    "y": 58.83,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Silk Bandage from a First Aid trainer.",
+    "recipeId": 7928,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 53,
+    "y": 44.68,
+    "zoneMapId": 1453
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Silk Cloth. Stop 1 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 45.53,
+    "y": 36.55,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Venture Co. Geologist and Jungle Thunderer drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 42.35,
+    "y": 22.22,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Kurzen Medicine Man and Kurzen Jungle Fighter drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 46.43,
+    "y": 7.87,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Silk Bandage until First Aid reaches 180. Each craft uses 1 Silk Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 180,
+    "x": 24.57,
+    "y": 10.65,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "itemId": 16112,
+    "note": "Use Manual: Heavy Silk Bandage. The marked vendor sells it if you need a copy.",
+    "recipeId": 7929,
+    "skillName": "First Aid",
+    "stageTarget": 210,
+    "x": 26.97,
+    "y": 58.83,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Silk Bandage until First Aid reaches 210. Each craft uses 2 Silk Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 210,
+    "x": 26.97,
+    "y": 58.83,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "itemId": 16113,
+    "note": "Use Manual: Mageweave Bandage. The marked vendor sells it if you need a copy.",
+    "recipeId": 10840,
+    "skillName": "First Aid",
+    "stageTarget": 240,
+    "x": 26.97,
+    "y": 58.83,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Mageweave Cloth. Bring extra mageweave and runecloth to the Triage doctor for the later recipes. Stop 1 of 4: Bloodsail Deckhand and Bloodsail Sea Dog drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 30.1,
+    "y": 87.5,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skymane Gorilla and Jaguero Stalker drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 40.29,
+    "y": 82.04,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 44.49,
+    "y": 40.9,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Mageweave Bandage until First Aid reaches 225. Each craft uses 1 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 225,
+    "x": 26.94,
+    "y": 63.7,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "ACCEPT",
+    "minLevel": 35,
+    "minSkill": 225,
+    "note": "Accept Alliance Trauma from Nissa Firestone.",
+    "profession": "First Aid",
+    "questId": 6625,
+    "x": 55.09,
+    "y": 58.26,
+    "zoneMapId": 1455
+   },
+   {
+    "action": "TURNIN",
+    "minSkill": 225,
+    "note": "Turn in Alliance Trauma to Doctor Gustaf VanHowzen.",
+    "profession": "First Aid",
+    "questId": 6625,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "ACCEPT",
+    "minLevel": 35,
+    "minSkill": 225,
+    "note": "Accept Triage from Doctor Gustaf VanHowzen.",
+    "profession": "First Aid",
+    "questId": 6624,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "COMPLETE",
+    "minSkill": 225,
+    "note": "Triage: save the wounded soldiers in the doctor's tent (bandage the most hurt first) before time runs out.",
+    "profession": "First Aid",
+    "questId": 6624,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "TURNIN",
+    "minSkill": 225,
+    "note": "Turn in Triage to Doctor Gustaf VanHowzen.",
+    "profession": "First Aid",
+    "questId": 6624,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "TRAIN_RANK",
+    "note": "Complete Triage to raise the First Aid cap to 300.",
+    "skillCap": 300,
+    "skillName": "First Aid",
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Mageweave Bandage until First Aid reaches 240. Each craft uses 1 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 240,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Mageweave Bandage from the Triage doctor.",
+    "recipeId": 10841,
+    "skillName": "First Aid",
+    "stageTarget": 260,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Mageweave Bandage until First Aid reaches 260. Each craft uses 2 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 260,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Runecloth Bandage from the Triage doctor.",
+    "recipeId": 18629,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Runecloth if needed. Stop 1 of 4: Slavering Ghoul and Skeletal Flayer drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 50.36,
+    "y": 80.05,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skeletal Acolyte and Skeletal Executioner drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 44.12,
+    "y": 68.28,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Cadaver and Blighted Zombie drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 45.04,
+    "y": 52,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Runecloth Bandage until First Aid reaches 290. Each craft uses 1 Runecloth.",
+    "skillName": "First Aid",
+    "skillTarget": 290,
+    "x": 63.64,
+    "y": 58.57,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Runecloth Bandage from the Triage doctor.",
+    "recipeId": 18630,
+    "skillName": "First Aid",
+    "stageTarget": 300,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Runecloth Bandage until First Aid reaches 300. Each craft uses 2 Runecloth.",
+    "skillName": "First Aid",
+    "skillTarget": 300,
+    "x": 67.76,
+    "y": 48.97,
+    "zoneMapId": 1445
+   }
+  ],
+  "professions_firstaid_horde": [
+   {
+    "action": "LEARN_PROFESSION",
+    "note": "Learn First Aid from Vira Younghoof in Mulgore. It comes with the Linen Bandage recipe.",
+    "skillName": "First Aid",
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Linen Cloth. Stop 1 of 4: Venture Co. Worker and Venture Co. Supervisor drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 59.05,
+    "y": 48.1,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Flatland Prowler and Bristleback Interloper drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 55.06,
+    "y": 31.85,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Flatland Prowler and Prairie Wolf Alpha drop Linen Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 40,
+    "x": 42.48,
+    "y": 24.41,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Linen Bandage until First Aid reaches 40. Each craft uses 1 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 40,
+    "x": 59.52,
+    "y": 67.88,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Linen Bandage from a First Aid trainer.",
+    "recipeId": 3276,
+    "skillName": "First Aid",
+    "stageTarget": 80,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Linen Bandage until First Aid reaches 50. Each craft uses 2 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 50,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAIN_RANK",
+    "note": "Train Journeyman First Aid when eligible.",
+    "skillCap": 150,
+    "skillName": "First Aid",
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Linen Bandage until First Aid reaches 80. Each craft uses 2 Linen Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 80,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Wool Bandage from a First Aid trainer.",
+    "recipeId": 3277,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Wool Cloth. Stop 1 of 4: Thistlefur Shaman and Thistlefur Avenger drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 37.81,
+    "y": 34.88,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Wildthorn Stalker and Ghostpaw Runner drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 23.15,
+    "y": 57.45,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Rotting Slime and Ashenvale Outrunner drop Wool Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 115,
+    "x": 73.91,
+    "y": 75.1,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Wool Bandage until First Aid reaches 115. Each craft uses 1 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 115,
+    "x": 86.44,
+    "y": 58.84,
+    "zoneMapId": 1440
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Wool Bandage from a First Aid trainer.",
+    "recipeId": 3278,
+    "skillName": "First Aid",
+    "stageTarget": 150,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Wool Bandage until First Aid reaches 125. Each craft uses 2 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 125,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAIN_RANK",
+    "count": 1,
+    "itemId": 16084,
+    "note": "Buy and use Expert First Aid - Under Wraps here. Pick up the Heavy Silk Bandage and Mageweave Bandage manuals for later.",
+    "skillCap": 225,
+    "skillName": "First Aid",
+    "x": 36.49,
+    "y": 30.36,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Wool Bandage until First Aid reaches 150. Each craft uses 2 Wool Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 150,
+    "x": 36.49,
+    "y": 30.36,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Silk Bandage from a First Aid trainer.",
+    "recipeId": 7928,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 46.08,
+    "y": 63.96,
+    "zoneMapId": 1412
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Silk Cloth. Stop 1 of 4: Venture Co. Geologist and Jungle Thunderer drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 42.35,
+    "y": 22.22,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 45.53,
+    "y": 36.55,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Bloodscalp Mystic and Bloodscalp Scout drop Silk Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 180,
+    "x": 24.57,
+    "y": 10.65,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Silk Bandage until First Aid reaches 180. Each craft uses 1 Silk Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 180,
+    "x": 46.43,
+    "y": 7.87,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "itemId": 16112,
+    "note": "Use Manual: Heavy Silk Bandage. The marked vendor sells it if you need a copy.",
+    "recipeId": 7929,
+    "skillName": "First Aid",
+    "stageTarget": 210,
+    "x": 36.49,
+    "y": 30.36,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Silk Bandage until First Aid reaches 210. Each craft uses 2 Silk Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 210,
+    "x": 36.49,
+    "y": 30.36,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "itemId": 16113,
+    "note": "Use Manual: Mageweave Bandage. The marked vendor sells it if you need a copy.",
+    "recipeId": 10840,
+    "skillName": "First Aid",
+    "stageTarget": 240,
+    "x": 36.49,
+    "y": 30.36,
+    "zoneMapId": 1445
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Mageweave Cloth. Bring extra mageweave and runecloth to the Triage doctor for the later recipes. Stop 1 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 44.49,
+    "y": 40.9,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Naga Explorer and Bloodsail Mage drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 26.94,
+    "y": 63.7,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Bloodsail Deckhand and Bloodsail Sea Dog drop Mageweave Cloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 225,
+    "x": 30.1,
+    "y": 87.5,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Mageweave Bandage until First Aid reaches 225. Each craft uses 1 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 225,
+    "x": 40.29,
+    "y": 82.04,
+    "zoneMapId": 1434
+   },
+   {
+    "action": "ACCEPT",
+    "minLevel": 35,
+    "minSkill": 225,
+    "note": "Accept Horde Trauma from Arnok.",
+    "profession": "First Aid",
+    "questId": 6623,
+    "x": 34.18,
+    "y": 84.58,
+    "zoneMapId": 1454
+   },
+   {
+    "action": "TURNIN",
+    "minSkill": 225,
+    "note": "Turn in Horde Trauma to Doctor Gregory Victor.",
+    "profession": "First Aid",
+    "questId": 6623,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "ACCEPT",
+    "minLevel": 35,
+    "minSkill": 225,
+    "note": "Accept Triage from Doctor Gregory Victor.",
+    "profession": "First Aid",
+    "questId": 6622,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "COMPLETE",
+    "minSkill": 225,
+    "note": "Triage: save the wounded soldiers in the doctor's tent (bandage the most hurt first) before time runs out.",
+    "profession": "First Aid",
+    "questId": 6622,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "TURNIN",
+    "minSkill": 225,
+    "note": "Turn in Triage to Doctor Gregory Victor.",
+    "profession": "First Aid",
+    "questId": 6622,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "TRAIN_RANK",
+    "note": "Complete Triage to raise the First Aid cap to 300.",
+    "skillCap": 300,
+    "skillName": "First Aid",
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Mageweave Bandage until First Aid reaches 240. Each craft uses 1 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 240,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Mageweave Bandage from the Triage doctor.",
+    "recipeId": 10841,
+    "skillName": "First Aid",
+    "stageTarget": 260,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Mageweave Bandage until First Aid reaches 260. Each craft uses 2 Mageweave Cloth.",
+    "skillName": "First Aid",
+    "skillTarget": 260,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Runecloth Bandage from the Triage doctor.",
+    "recipeId": 18629,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Collect Runecloth if needed. Stop 1 of 4: Skeletal Acolyte and Skeletal Executioner drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 44.12,
+    "y": 68.28,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 2 of 4: Slavering Ghoul and Skeletal Flayer drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 50.36,
+    "y": 80.05,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "TRAVEL",
+    "note": "Stop 3 of 4: Hungering Wraith and Wailing Death drop Runecloth here.",
+    "profession": "First Aid",
+    "radius": 30,
+    "skillName": "First Aid",
+    "stageTarget": 290,
+    "x": 63.64,
+    "y": 58.57,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Runecloth Bandage until First Aid reaches 290. Each craft uses 1 Runecloth.",
+    "skillName": "First Aid",
+    "skillTarget": 290,
+    "x": 45.04,
+    "y": 52,
+    "zoneMapId": 1422
+   },
+   {
+    "action": "LEARN_RECIPE",
+    "note": "Learn Heavy Runecloth Bandage from the Triage doctor.",
+    "recipeId": 18630,
+    "skillName": "First Aid",
+    "stageTarget": 300,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   },
+   {
+    "action": "SKILL_TARGET",
+    "note": "Make Heavy Runecloth Bandage until First Aid reaches 300. Each craft uses 2 Runecloth.",
+    "skillName": "First Aid",
+    "skillTarget": 300,
+    "x": 73.41,
+    "y": 36.89,
+    "zoneMapId": 1417
+   }
+  ]
+ }
+}

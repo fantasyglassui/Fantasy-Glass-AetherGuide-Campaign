@@ -13,6 +13,8 @@
 
 Dungeons.lua
 Dungeons_Forever.lua
+DungeonFloorData.lua
+DungeonLootData.lua
 Class_Warrior.lua
 Class_Paladin.lua
 Class_Hunter.lua

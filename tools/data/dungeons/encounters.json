@@ -1,0 +1,1614 @@
+{
+ "source": "Encounter IDs checked against the client encounter records (see THIRD_PARTY_NOTICES.txt and the 3.5 reference notes).",
+ "guides": {
+  "pack_dc_dungeon_ragefire_chasm": {
+   "bosses": [
+    {
+     "name": "Oggleflint",
+     "encounterId": 2732,
+     "npcId": 11517,
+     "where": "in the first big cave"
+    },
+    {
+     "name": "Taragaman the Hungerer",
+     "encounterId": 2733,
+     "npcId": 11520,
+     "where": "in the lava cave past Oggleflint"
+    },
+    {
+     "name": "Jergosh the Invoker",
+     "encounterId": 2734,
+     "npcId": 11518,
+     "where": "in the cultists' chamber"
+    },
+    {
+     "name": "Bazzalan",
+     "encounterId": 2735,
+     "npcId": 11519,
+     "where": "at the far end of the cultists' tunnels"
+    }
+   ]
+  },
+  "pack_dc_dungeon_wailing_caverns": {
+   "bosses": [
+    {
+     "name": "Lady Anacondra",
+     "encounterId": 585,
+     "npcId": 3671,
+     "where": "on a ledge in the first big cavern"
+    },
+    {
+     "name": "Kresh",
+     "encounterId": 587,
+     "npcId": 3653,
+     "where": "a turtle wandering the water channels"
+    },
+    {
+     "name": "Lord Pythas",
+     "encounterId": 588,
+     "npcId": 3670,
+     "where": "on the upper path"
+    },
+    {
+     "name": "Lord Cobrahn",
+     "encounterId": 586,
+     "npcId": 3669,
+     "where": "in a side cave off the upper path"
+    },
+    {
+     "name": "Skum",
+     "encounterId": 589,
+     "npcId": 3674,
+     "where": "in the flooded cave below"
+    },
+    {
+     "name": "Lord Serpentis",
+     "encounterId": 590,
+     "npcId": 3673,
+     "where": "at the top of the ramps"
+    },
+    {
+     "name": "Verdan the Everliving",
+     "encounterId": 591,
+     "npcId": 5775,
+     "where": "in the pool past the ramps"
+    },
+    {
+     "name": "Mutanus the Devourer",
+     "encounterId": 592,
+     "npcId": 3654,
+     "where": "appears at the end of the Disciple of Naralex's escort"
+    }
+   ]
+  },
+  "pack_dc_dungeon_the_deadmines": {
+   "bosses": [
+    {
+     "name": "Rhahk'Zor",
+     "encounterId": 2741,
+     "npcId": 644,
+     "where": "behind the first door, in the mine"
+    },
+    {
+     "name": "Miner Johnson",
+     "encounterId": 3676,
+     "npcId": 3586,
+     "where": "a rare that sometimes walks the mine tunnels"
+    },
+    {
+     "name": "Sneed's Shredder",
+     "npcId": 642,
+     "where": "in the lumber room; Sneed climbs out when it breaks"
+    },
+    {
+     "name": "Gilnid",
+     "encounterId": 2743,
+     "npcId": 1763,
+     "where": "in the smelting room on the ledges"
+    },
+    {
+     "name": "Mr. Smite",
+     "encounterId": 2745,
+     "npcId": 646,
+     "where": "at the cannon by the ship"
+    },
+    {
+     "name": "Cookie",
+     "encounterId": 2746,
+     "npcId": 645,
+     "where": "in the ship's galley"
+    },
+    {
+     "name": "Captain Greenskin",
+     "encounterId": 2744,
+     "npcId": 647,
+     "where": "on the main deck"
+    },
+    {
+     "name": "Edwin VanCleef",
+     "encounterId": 2747,
+     "npcId": 639,
+     "where": "on the top deck of the ship"
+    }
+   ]
+  },
+  "pack_dc_dungeon_shadowfang_keep": {
+   "bosses": [
+    {
+     "name": "Rethilgore",
+     "encounterId": 2748,
+     "npcId": 3914,
+     "where": "in the courtyard cells; free the prisoner after"
+    },
+    {
+     "name": "Razorclaw the Butcher",
+     "encounterId": 2749,
+     "npcId": 3886,
+     "where": "in the kitchen"
+    },
+    {
+     "name": "Baron Silverlaine",
+     "encounterId": 2750,
+     "npcId": 3887,
+     "where": "in the dining hall"
+    },
+    {
+     "name": "Commander Springvale",
+     "encounterId": 2751,
+     "npcId": 4278,
+     "where": "in the chapel courtyard"
+    },
+    {
+     "name": "Odo the Blindwatcher",
+     "encounterId": 2752,
+     "npcId": 4279,
+     "where": "on the ramparts walkway"
+    },
+    {
+     "name": "Fenrus the Devourer",
+     "encounterId": 2753,
+     "npcId": 4274,
+     "where": "in the wolf room"
+    },
+    {
+     "name": "Wolf Master Nandos",
+     "encounterId": 2754,
+     "npcId": 3927,
+     "where": "in the room past Fenrus"
+    },
+    {
+     "name": "Archmage Arugal",
+     "encounterId": 2755,
+     "npcId": 4275,
+     "where": "at the top of the keep"
+    }
+   ]
+  },
+  "pack_dc_dungeon_blackfathom_deeps": {
+   "bosses": [
+    {
+     "name": "Ghamoo-ra",
+     "encounterId": 2697,
+     "alternateEncounterIds": [
+      2761,
+      2916
+     ],
+     "npcId": 4887,
+     "where": "a giant turtle in the first pool"
+    },
+    {
+     "name": "Lady Sarevess",
+     "encounterId": 2699,
+     "alternateEncounterIds": [
+      2762,
+      2915
+     ],
+     "npcId": 4831,
+     "where": "on the bridge past the pool"
+    },
+    {
+     "name": "Gelihast",
+     "encounterId": 2704,
+     "alternateEncounterIds": [
+      2763,
+      2914
+     ],
+     "npcId": 6243,
+     "where": "in the murloc cave"
+    },
+    {
+     "name": "Lorgus Jett",
+     "encounterId": 2710,
+     "alternateEncounterIds": [
+      2764,
+      2913
+     ],
+     "npcId": 12902,
+     "where": "sometimes in the pools on the way down"
+    },
+    {
+     "name": "Baron Aquanis",
+     "npcId": 12876,
+     "where": "summoned from the Fathom Stone in the water (Horde quest)"
+    },
+    {
+     "name": "Twilight Lord Kelris",
+     "encounterId": 2766,
+     "alternateEncounterIds": [
+      2825,
+      2911
+     ],
+     "npcId": 4832,
+     "where": "in the shrine; lighting the fires starts a fight"
+    },
+    {
+     "name": "Old Serra'kis",
+     "encounterId": 2765,
+     "alternateEncounterIds": [
+      2912
+     ],
+     "npcId": 4830,
+     "where": "underwater on the way to the last room"
+    },
+    {
+     "name": "Aku'mai",
+     "encounterId": 2767,
+     "alternateEncounterIds": [
+      2891,
+      2910
+     ],
+     "npcId": 4829,
+     "where": "in the lair at the very end"
+    }
+   ]
+  },
+  "pack_dc_dungeon_the_stockade": {
+   "bosses": [
+    {
+     "name": "Targorr the Dread",
+     "encounterId": 2756,
+     "npcId": 1696,
+     "where": "in the first left-hand cell block"
+    },
+    {
+     "name": "Kam Deepfury",
+     "encounterId": 2757,
+     "npcId": 1666,
+     "where": "in the right-hand cell block"
+    },
+    {
+     "name": "Hamhock",
+     "encounterId": 2758,
+     "npcId": 1717,
+     "where": "further along the right-hand cells"
+    },
+    {
+     "name": "Bazil Thredd",
+     "encounterId": 2760,
+     "npcId": 1716,
+     "where": "in the far cell block"
+    },
+    {
+     "name": "Dextren Ward",
+     "encounterId": 2759,
+     "npcId": 1663,
+     "where": "in the last cells"
+    },
+    {
+     "name": "Bruegal Ironknuckle",
+     "npcId": 1720,
+     "where": "a rare in a side cell"
+    }
+   ]
+  },
+  "pack_dc_dungeon_gnomeregan": {
+   "bosses": [
+    {
+     "name": "Grubbis",
+     "encounterId": 2768,
+     "alternateEncounterIds": [
+      2925
+     ],
+     "npcId": 7361,
+     "where": "comes with Chomper when the event at the entrance starts"
+    },
+    {
+     "name": "Viscous Fallout",
+     "encounterId": 2769,
+     "alternateEncounterIds": [
+      2928
+     ],
+     "npcId": 7079,
+     "where": "in the tunnels below the start"
+    },
+    {
+     "name": "Electrocutioner 6000",
+     "encounterId": 2770,
+     "alternateEncounterIds": [
+      2927
+     ],
+     "npcId": 6235,
+     "where": "in the workshop room"
+    },
+    {
+     "name": "Crowd Pummeler 9-60",
+     "encounterId": 2771,
+     "alternateEncounterIds": [
+      2899
+     ],
+     "npcId": 6229,
+     "where": "in the arena near the end"
+    },
+    {
+     "name": "Dark Iron Ambassador",
+     "npcId": 6228,
+     "where": "a rare in the engineering labs"
+    },
+    {
+     "name": "Mekgineer Thermaplugg",
+     "encounterId": 2772,
+     "alternateEncounterIds": [
+      2940
+     ],
+     "npcId": 7800,
+     "where": "in the last room, past the big machines"
+    }
+   ]
+  },
+  "pack_dc_dungeon_razorfen_kraul": {
+   "bosses": [
+    {
+     "name": "Roogug",
+     "encounterId": 2773,
+     "npcId": 6168,
+     "where": "in the earth spirit cave early on"
+    },
+    {
+     "name": "Aggem Thorncurse",
+     "encounterId": 2774,
+     "npcId": 4424,
+     "where": "with his boars past the first tunnels"
+    },
+    {
+     "name": "Death Speaker Jargba",
+     "encounterId": 2775,
+     "npcId": 4428,
+     "where": "in the cave beyond Aggem"
+    },
+    {
+     "name": "Overlord Ramtusk",
+     "encounterId": 2776,
+     "npcId": 4420,
+     "where": "on the high ground in the middle"
+    },
+    {
+     "name": "Agathelos the Raging",
+     "encounterId": 2777,
+     "npcId": 4422,
+     "where": "in the boar pen"
+    },
+    {
+     "name": "Charlga Razorflank",
+     "encounterId": 2778,
+     "npcId": 4421,
+     "where": "at the far end of the thorns"
+    }
+   ]
+  },
+  "pack_dc_dungeon_scarlet_monastery": {
+   "bosses": [
+    {
+     "name": "Interrogator Vishas",
+     "encounterId": 444,
+     "npcId": 3983,
+     "where": "Graveyard: in the crypt hall"
+    },
+    {
+     "name": "Bloodmage Thalnos",
+     "encounterId": 2779,
+     "npcId": 4543,
+     "where": "Graveyard: at the end of the crypts"
+    },
+    {
+     "name": "Houndmaster Loksey",
+     "encounterId": 446,
+     "npcId": 3974,
+     "where": "Library: in the first big hall with his dogs"
+    },
+    {
+     "name": "Arcanist Doan",
+     "encounterId": 447,
+     "npcId": 6487,
+     "where": "Library: at the end of the library"
+    },
+    {
+     "name": "Herod",
+     "encounterId": 448,
+     "npcId": 3975,
+     "where": "Armory: in the training hall at the end"
+    },
+    {
+     "name": "High Inquisitor Fairbanks",
+     "encounterId": 449,
+     "npcId": 4542,
+     "where": "Cathedral: behind the chapel, in a side room"
+    },
+    {
+     "name": "Scarlet Commander Mograine",
+     "npcId": 3976,
+     "where": "Cathedral: in the main chapel"
+    },
+    {
+     "name": "High Inquisitor Whitemane",
+     "encounterId": 450,
+     "npcId": 3977,
+     "where": "Cathedral: comes in after Mograine falls"
+    }
+   ]
+  },
+  "pack_dc_dungeon_razorfen_downs": {
+   "bosses": [
+    {
+     "name": "Tuten'kash",
+     "encounterId": 2780,
+     "npcId": 7355,
+     "where": "comes after the waves at the gong"
+    },
+    {
+     "name": "Plaguemaw the Rotting",
+     "encounterId": 2781,
+     "npcId": 7356,
+     "where": "in the rooms after the gong"
+    },
+    {
+     "name": "Mordresh Fire Eye",
+     "encounterId": 2782,
+     "npcId": 7357,
+     "where": "on the ramp up the bramble mound"
+    },
+    {
+     "name": "Glutton",
+     "encounterId": 2784,
+     "npcId": 8567,
+     "where": "on the path near the top"
+    },
+    {
+     "name": "Amnennar the Coldbringer",
+     "encounterId": 2785,
+     "npcId": 7358,
+     "where": "at the top of the mound"
+    }
+   ]
+  },
+  "pack_dc_dungeon_uldaman": {
+   "bosses": [
+    {
+     "name": "Baelog",
+     "npcId": 6906,
+     "where": "with Eric and Olaf at the start of the dig"
+    },
+    {
+     "name": "Revelosh",
+     "encounterId": 547,
+     "npcId": 6910,
+     "where": "in the cave with the troggs"
+    },
+    {
+     "name": "Ironaya",
+     "encounterId": 549,
+     "npcId": 7228,
+     "where": "behind the sealed door you open with the Staff of Prehistoria"
+    },
+    {
+     "name": "Obsidian Sentinel",
+     "encounterId": 1887,
+     "npcId": 7023,
+     "where": "in the hall past Ironaya"
+    },
+    {
+     "name": "Ancient Stone Keeper",
+     "encounterId": 551,
+     "npcId": 7206,
+     "where": "in the room before the dwarves"
+    },
+    {
+     "name": "Galgann Firehammer",
+     "encounterId": 552,
+     "npcId": 7291,
+     "where": "with the Dark Iron dwarves"
+    },
+    {
+     "name": "Grimlok",
+     "encounterId": 553,
+     "npcId": 4854,
+     "where": "in the trogg cave"
+    },
+    {
+     "name": "Archaedas",
+     "encounterId": 554,
+     "npcId": 2748,
+     "where": "in the last chamber, woken with the Disc of Norgannon"
+    }
+   ]
+  },
+  "pack_dc_dungeon_zul_farrak": {
+   "bosses": [
+    {
+     "name": "Antu'sul",
+     "encounterId": 595,
+     "npcId": 8127,
+     "where": "in the basilisk basin to the side"
+    },
+    {
+     "name": "Theka the Martyr",
+     "encounterId": 596,
+     "npcId": 7272,
+     "where": "in the scarab room"
+    },
+    {
+     "name": "Witch Doctor Zum'rah",
+     "encounterId": 597,
+     "npcId": 7271,
+     "where": "at the graveyard; zombies rise when you get close"
+    },
+    {
+     "name": "Hydromancer Velratha",
+     "encounterId": 593,
+     "npcId": 7795,
+     "where": "at the sacred pool"
+    },
+    {
+     "name": "Gahz'rilla",
+     "encounterId": 594,
+     "npcId": 7273,
+     "where": "rises from the pool when you ring the mallet gong"
+    },
+    {
+     "name": "Nekrum Gutchewer",
+     "encounterId": 598,
+     "npcId": 7796,
+     "where": "at the top of the pyramid stairs"
+    },
+    {
+     "name": "Shadowpriest Sezz'ziz",
+     "encounterId": 599,
+     "npcId": 7275,
+     "where": "with Nekrum at the top"
+    },
+    {
+     "name": "Chief Ukorz Sandscalp",
+     "encounterId": 600,
+     "npcId": 7267,
+     "where": "in the last courtyard with Ruuzlu"
+    }
+   ]
+  },
+  "pack_dc_dungeon_maraudon": {
+   "bosses": [
+    {
+     "name": "Noxxion",
+     "encounterId": 422,
+     "npcId": 13282,
+     "where": "in the purple wing"
+    },
+    {
+     "name": "Razorlash",
+     "encounterId": 423,
+     "npcId": 12258,
+     "where": "in the purple wing"
+    },
+    {
+     "name": "Lord Vyletongue",
+     "encounterId": 424,
+     "npcId": 12236,
+     "where": "at the end of the purple wing"
+    },
+    {
+     "name": "Celebras the Cursed",
+     "encounterId": 425,
+     "npcId": 12225,
+     "where": "in the orange wing; he becomes friendly once beaten"
+    },
+    {
+     "name": "Landslide",
+     "encounterId": 426,
+     "npcId": 12203,
+     "where": "in the inner caverns"
+    },
+    {
+     "name": "Tinkerer Gizlock",
+     "encounterId": 427,
+     "npcId": 13601,
+     "where": "with his goblins near the waterfall"
+    },
+    {
+     "name": "Rotgrip",
+     "encounterId": 428,
+     "npcId": 13596,
+     "where": "in the water below the waterfall"
+    },
+    {
+     "name": "Princess Theradras",
+     "encounterId": 429,
+     "npcId": 12201,
+     "where": "in the last room"
+    }
+   ]
+  },
+  "pack_dc_dungeon_the_temple_of_atal_hakkar": {
+   "bosses": [
+    {
+     "name": "Atal'alarion",
+     "encounterId": 2814,
+     "alternateEncounterIds": [
+      2952,
+      3582
+     ],
+     "npcId": 8580,
+     "where": "in the lower ring; step on the statues in the right order to call him"
+    },
+    {
+     "name": "Dreamscythe",
+     "encounterId": 486,
+     "alternateEncounterIds": [
+      3588
+     ],
+     "npcId": 5721,
+     "where": "a green dragon on the upper ring"
+    },
+    {
+     "name": "Weaver",
+     "encounterId": 487,
+     "alternateEncounterIds": [
+      3587
+     ],
+     "npcId": 5720,
+     "where": "a green dragon on the upper ring"
+    },
+    {
+     "name": "Jammal'an the Prophet",
+     "encounterId": 488,
+     "alternateEncounterIds": [
+      3589
+     ],
+     "npcId": 5710,
+     "where": "on the central platform with Ogom"
+    },
+    {
+     "name": "Ogom the Wretched",
+     "npcId": 5711,
+     "where": "with Jammal'an"
+    },
+    {
+     "name": "Morphaz",
+     "encounterId": 490,
+     "alternateEncounterIds": [
+      3586
+     ],
+     "npcId": 5719,
+     "where": "a dragon in the deepest level"
+    },
+    {
+     "name": "Hazzas",
+     "encounterId": 491,
+     "alternateEncounterIds": [
+      3585
+     ],
+     "npcId": 5722,
+     "where": "with Morphaz"
+    },
+    {
+     "name": "Avatar of Hakkar",
+     "encounterId": 492,
+     "alternateEncounterIds": [
+      2956,
+      3583
+     ],
+     "npcId": 8443,
+     "where": "summoned with the Egg of Hakkar"
+    },
+    {
+     "name": "Shade of Eranikus",
+     "encounterId": 493,
+     "alternateEncounterIds": [
+      2959,
+      3584
+     ],
+     "npcId": 5709,
+     "where": "at the bottom of the temple"
+    }
+   ]
+  },
+  "pack_dc_dungeon_blackrock_depths": {
+   "bosses": [
+    {
+     "name": "Lord Roccor",
+     "encounterId": 228,
+     "npcId": 9025,
+     "where": "near the entrance"
+    },
+    {
+     "name": "High Interrogator Gerstahn",
+     "encounterId": 227,
+     "npcId": 9018,
+     "where": "in the prison block"
+    },
+    {
+     "name": "Houndmaster Grebmar",
+     "encounterId": 229,
+     "npcId": 9319,
+     "where": "in the kennels"
+    },
+    {
+     "name": "Bael'Gar",
+     "encounterId": 235,
+     "npcId": 9016,
+     "where": "in the lava cave"
+    },
+    {
+     "name": "Lord Incendius",
+     "encounterId": 232,
+     "npcId": 9017,
+     "where": "at the Black Anvil"
+    },
+    {
+     "name": "Fineous Darkvire",
+     "encounterId": 234,
+     "npcId": 9056,
+     "where": "in the vault halls"
+    },
+    {
+     "name": "Warder Stilgiss",
+     "encounterId": 233,
+     "npcId": 9041,
+     "where": "in the vault"
+    },
+    {
+     "name": "Pyromancer Loregrain",
+     "encounterId": 231,
+     "npcId": 9024,
+     "where": "in the shrine area"
+    },
+    {
+     "name": "General Angerforge",
+     "encounterId": 236,
+     "npcId": 9033,
+     "where": "in the barracks overlook"
+    },
+    {
+     "name": "Golem Lord Argelmach",
+     "encounterId": 237,
+     "npcId": 8983,
+     "where": "in the golem workshop"
+    },
+    {
+     "name": "Hurley Blackbreath",
+     "encounterId": 238,
+     "npcId": 9537,
+     "where": "in the Grim Guzzler"
+    },
+    {
+     "name": "Plugger Spazzring",
+     "encounterId": 241,
+     "npcId": 9499,
+     "where": "the Grim Guzzler's barkeep"
+    },
+    {
+     "name": "Phalanx",
+     "encounterId": 239,
+     "npcId": 9502,
+     "where": "outside the Grim Guzzler"
+    },
+    {
+     "name": "Ambassador Flamelash",
+     "encounterId": 242,
+     "npcId": 9156,
+     "where": "in the chamber of enchantment"
+    },
+    {
+     "name": "Magmus",
+     "encounterId": 244,
+     "npcId": 9938,
+     "where": "at the throne room door"
+    },
+    {
+     "name": "Emperor Dagran Thaurissan",
+     "encounterId": 2790,
+     "npcId": 9019,
+     "where": "on the throne"
+    }
+   ]
+  },
+  "pack_dc_dungeon_blackrock_spire": {
+   "bosses": [
+    {
+     "name": "Highlord Omokk",
+     "encounterId": 267,
+     "npcId": 9196,
+     "where": "lower spire, in the ogre camp"
+    },
+    {
+     "name": "Shadow Hunter Vosh'gajin",
+     "encounterId": 268,
+     "npcId": 9236,
+     "where": "lower spire, in the troll area"
+    },
+    {
+     "name": "War Master Voone",
+     "encounterId": 269,
+     "npcId": 9237,
+     "where": "lower spire, at the troll camp"
+    },
+    {
+     "name": "Mother Smolderweb",
+     "encounterId": 270,
+     "npcId": 10596,
+     "where": "lower spire, in the spider nest"
+    },
+    {
+     "name": "Urok Doomhowl",
+     "encounterId": 271,
+     "npcId": 10584,
+     "where": "lower spire, summoned at his challenge"
+    },
+    {
+     "name": "Quartermaster Zigris",
+     "encounterId": 272,
+     "npcId": 9736,
+     "where": "lower spire, in the storeroom"
+    },
+    {
+     "name": "Halycon",
+     "encounterId": 274,
+     "npcId": 10220,
+     "where": "lower spire, in the worg den"
+    },
+    {
+     "name": "Gizrul the Slavener",
+     "encounterId": 273,
+     "npcId": 10268,
+     "where": "lower spire, after Halycon"
+    },
+    {
+     "name": "Overlord Wyrmthalak",
+     "encounterId": 275,
+     "npcId": 9568,
+     "where": "lower spire, at the end"
+    },
+    {
+     "name": "Pyroguard Emberseer",
+     "encounterId": 3062,
+     "npcId": 9816,
+     "where": "upper spire, the first room"
+    },
+    {
+     "name": "Solakar Flamewreath",
+     "npcId": 10264,
+     "where": "upper spire, after the dragon eggs"
+    },
+    {
+     "name": "Warchief Rend Blackhand",
+     "encounterId": 3063,
+     "npcId": 10429,
+     "where": "upper spire, after the arena waves (with Gyth)"
+    },
+    {
+     "name": "The Beast",
+     "encounterId": 3068,
+     "npcId": 10430,
+     "where": "upper spire, in the hall past the arena"
+    },
+    {
+     "name": "General Drakkisath",
+     "encounterId": 3069,
+     "npcId": 10363,
+     "where": "upper spire, in the last hall"
+    }
+   ]
+  },
+  "pack_dc_dungeon_dire_maul": {
+   "bosses": [
+    {
+     "name": "Pusillin",
+     "encounterId": 2792,
+     "npcId": 14354,
+     "where": "East: the imp you chase to his lair"
+    },
+    {
+     "name": "Zevrim Thornhoof",
+     "encounterId": 343,
+     "npcId": 11490,
+     "where": "East: on the lower level"
+    },
+    {
+     "name": "Hydrospawn",
+     "encounterId": 344,
+     "npcId": 13280,
+     "where": "East: in the pool room"
+    },
+    {
+     "name": "Lethtendris",
+     "encounterId": 345,
+     "npcId": 14327,
+     "where": "East: with her pet near the end"
+    },
+    {
+     "name": "Alzzin the Wildshaper",
+     "encounterId": 346,
+     "npcId": 11492,
+     "where": "East: in the last room"
+    },
+    {
+     "name": "Tendris Warpwood",
+     "encounterId": 350,
+     "npcId": 11489,
+     "where": "West: in the garden"
+    },
+    {
+     "name": "Illyanna Ravenoak",
+     "encounterId": 347,
+     "npcId": 11488,
+     "where": "West: in the courtyard"
+    },
+    {
+     "name": "Magister Kalendris",
+     "encounterId": 348,
+     "npcId": 11487,
+     "where": "West: in the library hall"
+    },
+    {
+     "name": "Immol'thar",
+     "encounterId": 349,
+     "npcId": 11496,
+     "where": "West: inside the pylon prison"
+    },
+    {
+     "name": "Prince Tortheldrin",
+     "encounterId": 361,
+     "npcId": 11486,
+     "where": "West: in the throne room"
+    },
+    {
+     "name": "Guard Mol'dar",
+     "encounterId": 362,
+     "npcId": 14326,
+     "where": "North: at the gate"
+    },
+    {
+     "name": "Stomper Kreeg",
+     "encounterId": 363,
+     "npcId": 14322,
+     "where": "North: by the drinks"
+    },
+    {
+     "name": "Guard Fengus",
+     "encounterId": 364,
+     "npcId": 14321,
+     "where": "North: in the courtyard"
+    },
+    {
+     "name": "Guard Slip'kik",
+     "encounterId": 365,
+     "npcId": 14323,
+     "where": "North: further in"
+    },
+    {
+     "name": "Captain Kromcrush",
+     "encounterId": 366,
+     "npcId": 14325,
+     "where": "North: before the king"
+    },
+    {
+     "name": "King Gordok",
+     "encounterId": 368,
+     "npcId": 11501,
+     "where": "North: on the throne"
+    }
+   ]
+  },
+  "pack_dc_dungeon_scholomance": {
+   "bosses": [
+    {
+     "name": "Kirtonos the Herald",
+     "encounterId": 2805,
+     "npcId": 10506,
+     "where": "on the balcony, called with the Blood of Innocents"
+    },
+    {
+     "name": "Jandice Barov",
+     "encounterId": 2804,
+     "npcId": 10503,
+     "where": "in the hall below; she splits into copies"
+    },
+    {
+     "name": "Rattlegore",
+     "encounterId": 2811,
+     "npcId": 11622,
+     "where": "in the bone room"
+    },
+    {
+     "name": "Marduk Blackpool",
+     "encounterId": 2809,
+     "npcId": 10433,
+     "where": "on the balcony with Vectus"
+    },
+    {
+     "name": "Vectus",
+     "encounterId": 2813,
+     "npcId": 10432,
+     "where": "on the balcony"
+    },
+    {
+     "name": "Ras Frostwhisper",
+     "encounterId": 2810,
+     "npcId": 10508,
+     "where": "in the room past the viewing room"
+    },
+    {
+     "name": "Instructor Malicia",
+     "encounterId": 2803,
+     "npcId": 10505,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "Doctor Theolen Krastinov",
+     "encounterId": 2802,
+     "npcId": 11261,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "Lorekeeper Polkelt",
+     "encounterId": 2808,
+     "npcId": 10901,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "The Ravenian",
+     "encounterId": 2812,
+     "npcId": 10507,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "Lord Alexei Barov",
+     "encounterId": 2807,
+     "npcId": 10504,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "Lady Illucia Barov",
+     "encounterId": 2806,
+     "npcId": 10502,
+     "where": "in one of the side rooms"
+    },
+    {
+     "name": "Darkmaster Gandling",
+     "encounterId": 2801,
+     "npcId": 1853,
+     "where": "appears in the middle room after the six side rooms"
+    }
+   ]
+  },
+  "pack_dc_dungeon_stratholme": {
+   "bosses": [
+    {
+     "name": "Hearthsinger Forresten",
+     "encounterId": 473,
+     "npcId": 10558,
+     "where": "Living side: near the start"
+    },
+    {
+     "name": "The Unforgiven",
+     "encounterId": 472,
+     "npcId": 10516,
+     "where": "Living side: in the square"
+    },
+    {
+     "name": "Timmy the Cruel",
+     "encounterId": 474,
+     "npcId": 10808,
+     "where": "Living side: in the market"
+    },
+    {
+     "name": "Cannon Master Willey",
+     "encounterId": 475,
+     "npcId": 10997,
+     "where": "Living side: at the cannons"
+    },
+    {
+     "name": "Archivist Galford",
+     "encounterId": 477,
+     "npcId": 10811,
+     "where": "Living side: in the library"
+    },
+    {
+     "name": "Balnazzar",
+     "encounterId": 478,
+     "npcId": 10813,
+     "where": "Living side: in the crusader hall at the end"
+    },
+    {
+     "name": "Magistrate Barthilas",
+     "encounterId": 482,
+     "npcId": 10435,
+     "where": "Undead side: runs toward the service gate"
+    },
+    {
+     "name": "Nerub'enkan",
+     "encounterId": 480,
+     "npcId": 10437,
+     "where": "Undead side: in one ziggurat"
+    },
+    {
+     "name": "Baroness Anastari",
+     "encounterId": 479,
+     "npcId": 10436,
+     "where": "Undead side: in one ziggurat"
+    },
+    {
+     "name": "Maleki the Pallid",
+     "encounterId": 481,
+     "npcId": 10438,
+     "where": "Undead side: in one ziggurat"
+    },
+    {
+     "name": "Ramstein the Gorger",
+     "encounterId": 483,
+     "npcId": 10439,
+     "where": "Undead side: after the three ziggurats"
+    },
+    {
+     "name": "Baron Rivendare",
+     "encounterId": 484,
+     "npcId": 10440,
+     "where": "Undead side: in the slaughter house"
+    }
+   ]
+  },
+  "pack_dc_dungeon_alcaz_prison": {
+   "instanceId": 2994,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Overseer Wrex",
+     "encounterId": 3403,
+     "npcId": 255391
+    },
+    {
+     "name": "Tidemistress Ca'zass",
+     "encounterId": 3410,
+     "npcId": 255997
+    },
+    {
+     "name": "Katerina the Cleaner",
+     "encounterId": 3418,
+     "npcId": 257016
+    },
+    {
+     "name": "The Questioner",
+     "encounterId": 3415,
+     "npcId": 256236
+    },
+    {
+     "name": "Blazeroar",
+     "encounterId": 3409,
+     "npcId": 255702
+    }
+   ],
+   "entranceNote": "Alcaz Prison: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_blackmaw_hold": {
+   "instanceId": 2974,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Withermaw",
+     "encounterId": 3315,
+     "npcId": 247195
+    },
+    {
+     "name": "Impaan the Imprisoner",
+     "encounterId": 3316,
+     "npcId": 247206
+    },
+    {
+     "name": "Elder Shaman Bloodmane",
+     "encounterId": 3327,
+     "npcId": 247209
+    },
+    {
+     "name": "Bonesnout the Unbroken",
+     "encounterId": 3322,
+     "npcId": 247198
+    },
+    {
+     "name": "Varrox Bleakhoof",
+     "encounterId": 3334,
+     "npcId": 247234
+    },
+    {
+     "name": "Blackmaw Behemoth",
+     "encounterId": 3323,
+     "npcId": 247207
+    },
+    {
+     "name": "Unbound Spirit",
+     "encounterId": 3336,
+     "npcId": 247231
+    }
+   ],
+   "entranceNote": "Blackmaw Hold: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_city_of_dalaran": {
+   "instanceId": 2959,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Arcane Anomaly",
+     "encounterId": 3298,
+     "npcId": 245999
+    },
+    {
+     "name": "Fel Ancient",
+     "encounterId": 3299,
+     "npcId": 246003
+    },
+    {
+     "name": "Mana Devourer",
+     "encounterId": 3300,
+     "npcId": 246008
+    },
+    {
+     "name": "Arcanic Enigma",
+     "encounterName": "Mana Elemental",
+     "encounterId": 3301,
+     "npcId": 246016
+    },
+    {
+     "name": "Unstable Sentinel",
+     "encounterId": 3302,
+     "npcId": 246017
+    },
+    {
+     "name": "Lyn the Ignored",
+     "encounterId": 3310,
+     "npcId": 247032
+    },
+    {
+     "name": "Atrexis the Grave Knight",
+     "encounterId": 3311,
+     "npcId": 247126
+    },
+    {
+     "name": "Mana Wraith",
+     "encounterId": 3312
+    },
+    {
+     "name": "Shade of the Archmage",
+     "encounterId": 3303,
+     "npcId": 246020
+    }
+   ],
+   "entranceNote": "City of Dalaran: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_excavation_site_wetlands": {
+   "instanceId": 2998,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Saltspine",
+     "encounterId": 3480,
+     "npcId": 260322
+    },
+    {
+     "name": "Shadetooth",
+     "encounterId": 3481,
+     "npcId": 260325
+    },
+    {
+     "name": "Highland Horror",
+     "encounterId": 3644,
+     "npcId": 260808
+    },
+    {
+     "name": "Relic Guardian",
+     "encounterId": 3482,
+     "npcId": 260326
+    }
+   ],
+   "entranceNote": "Excavation Site: Wetlands: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_krol_dok_stronghold": {
+   "instanceId": 3039,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Slavecrusher Grox",
+     "encounterId": 3450,
+     "npcId": 258966
+    },
+    {
+     "name": "Twilight Commander Zarmok",
+     "encounterId": 3452,
+     "npcId": 258972
+    },
+    {
+     "name": "War Handler Ashka",
+     "encounterName": "Handler Ashka",
+     "encounterId": 3453,
+     "npcId": 259281
+    },
+    {
+     "name": "Nar'gurk",
+     "encounterId": 3449,
+     "npcId": 258964
+    },
+    {
+     "name": "Overlord Mugg",
+     "encounterName": "Overseer Mugg",
+     "encounterId": 3451,
+     "npcId": 258968
+    }
+   ],
+   "entranceNote": "Krol'dok Stronghold: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_ruins_of_lordaeron": {
+   "instanceId": 2999,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Witherfang",
+     "encounterId": 3353,
+     "npcId": 250483
+    },
+    {
+     "name": "The Abandoned",
+     "encounterId": 3357,
+     "npcId": 250631
+    },
+    {
+     "name": "The Baron",
+     "encounterName": "The Butcher",
+     "encounterId": 3355,
+     "npcId": 250660
+    },
+    {
+     "name": "Lordaeron Captain",
+     "encounterId": 3408,
+     "npcId": 255699
+    },
+    {
+     "name": "Viktor the Vile",
+     "encounterId": 3411,
+     "npcId": 256035
+    },
+    {
+     "name": "Bjork",
+     "encounterId": 3412,
+     "npcId": 256097
+    },
+    {
+     "name": "Rath'mael",
+     "encounterId": 3354,
+     "npcId": 250657
+    }
+   ],
+   "entranceNote": "Ruins of Lordaeron: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_the_drowned_city": {
+   "instanceId": 2970,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Zul'Alai",
+     "encounterId": 3474,
+     "npcId": 258905
+    },
+    {
+     "name": "Var'Taka",
+     "encounterId": 3475,
+     "npcId": 258924
+    },
+    {
+     "name": "Captain Dreadrise",
+     "encounterId": 3476,
+     "npcId": 260042
+    },
+    {
+     "name": "Deathless Guardians",
+     "encounterId": 3478
+    },
+    {
+     "name": "Primeval Elemental",
+     "encounterId": 3511,
+     "npcId": 263886
+    },
+    {
+     "name": "Min'loth the Serpent",
+     "encounterId": 3479,
+     "npcId": 260274
+    }
+   ],
+   "entranceNote": "The Drowned City: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  },
+  "pack_dc_dungeon_the_shaper_s_terrace": {
+   "instanceId": 3001,
+   "encounterRoster": true,
+   "bosses": [
+    {
+     "name": "Titanosaur",
+     "encounterId": 3498,
+     "npcId": 253201
+    },
+    {
+     "name": "Ravasaur Hunters",
+     "encounterId": 3499
+    },
+    {
+     "name": "Thunderhoof",
+     "encounterId": 3500,
+     "npcId": 261812
+    },
+    {
+     "name": "Venomridge",
+     "encounterId": 3501,
+     "npcId": 261813
+    },
+    {
+     "name": "Direhorn Matriarch",
+     "encounterId": 3507,
+     "npcId": 262127
+    },
+    {
+     "name": "Cinder",
+     "encounterId": 3503,
+     "npcId": 261974
+    },
+    {
+     "name": "King Op",
+     "encounterId": 3504,
+     "npcId": 261993
+    },
+    {
+     "name": "Snowtalon",
+     "encounterId": 3597,
+     "npcId": 262297
+    },
+    {
+     "name": "Bolt",
+     "encounterId": 3505,
+     "npcId": 262081
+    },
+    {
+     "name": "Vitrix",
+     "encounterId": 3600,
+     "npcId": 272561
+    },
+    {
+     "name": "Nanaya",
+     "encounterId": 3502,
+     "npcId": 261809
+    }
+   ],
+   "entranceNote": "The Shaper's Terrace: the entrance is here. Follow the quest steps inside. Open /ag dungeonroute to view the encounter roster."
+  }
+ },
+ "extraGuides": [
+  {
+   "bosses": [
+    {
+     "encounterId": 3493,
+     "name": "Faldrim Anvilmar",
+     "npcId": 261306
+    },
+    {
+     "encounterId": 3495,
+     "encounterName": "Infurnus",
+     "name": "Magmatus",
+     "npcId": 261316
+    },
+    {
+     "encounterId": 3494,
+     "name": "Plunder",
+     "npcId": 261311
+    },
+    {
+     "encounterId": 3496,
+     "name": "Durgen Dirgehammer",
+     "npcId": 261319
+    }
+   ],
+   "category": "Dungeon walkthroughs",
+   "dungeon": "The Hall of Thanes",
+   "encounterRoster": true,
+   "entrance": {
+    "x": 27.6,
+    "y": 47.8,
+    "zoneMapId": 1455
+   },
+   "faction": "Both",
+   "id": "pack_dc_dungeon_hall_of_thanes",
+   "instanceId": 3065,
+   "kind": "walkthrough",
+   "maxLevel": 18,
+   "minLevel": 13,
+   "pack": "dungeons_classes",
+   "protected": true,
+   "steps": [
+    {
+     "action": "TRAVEL",
+     "note": "The entrance is beneath Old Ironforge. Open /ag dungeonroute for the floor diagram.",
+     "optional": true,
+     "radius": 40,
+     "x": 27.6,
+     "y": 47.8,
+     "zoneMapId": 1455,
+     "dungeon": "The Hall of Thanes"
+    },
+    {
+     "action": "BOSS",
+     "bossIndex": 1,
+     "note": "Defeat Faldrim Anvilmar. Players on An Ancient Grudge can then return to the Ghostly Attendant.",
+     "stepId": "thanes:faldrim"
+    },
+    {
+     "action": "BOSS",
+     "bossIndex": 2,
+     "note": "Find Magmatus at the eastern stop on the floor diagram. The encounter is listed as Infurnus.",
+     "stepId": "thanes:infurnus"
+    },
+    {
+     "action": "BOSS",
+     "bossIndex": 3,
+     "note": "Return toward the middle of the floor to face Plunder.",
+     "stepId": "thanes:plunder"
+    },
+    {
+     "action": "BOSS",
+     "bossIndex": 4,
+     "note": "Continue north to Durgen Dirgehammer. Pick up his head if you have Old Ironforge Incursion.",
+     "stepId": "thanes:durgen"
+    },
+    {
+     "action": "COMPLETE",
+     "faction": "Alliance",
+     "gameWaypoint": true,
+     "note": "For Old Ironforge Incursion, collect Durgen's head.",
+     "optional": true,
+     "questId": 96393,
+     "dungeon": "The Hall of Thanes",
+     "zoneMapId": 1455
+    },
+    {
+     "action": "COMPLETE",
+     "faction": "Alliance",
+     "gameWaypoint": true,
+     "note": "For The Restless Dead, check your log for remaining apparitions and souls.",
+     "optional": true,
+     "questId": 96394,
+     "dungeon": "The Hall of Thanes",
+     "zoneMapId": 1455
+    },
+    {
+     "action": "COMPLETE",
+     "faction": "Alliance",
+     "gameWaypoint": true,
+     "note": "For Important Heirlooms, collect eight Dwarven Heirlooms before leaving.",
+     "optional": true,
+     "questId": 96403,
+     "dungeon": "The Hall of Thanes",
+     "zoneMapId": 1455
+    },
+    {
+     "action": "COMPLETE",
+     "gameWaypoint": true,
+     "note": "Check An Ancient Grudge and return to the Ghostly Attendant inside.",
+     "optional": true,
+     "questId": 96395,
+     "dungeon": "The Hall of Thanes",
+     "zoneMapId": 1455
+    }
+   ],
+   "title": "The Hall of Thanes walkthrough"
+  }
+ ]
+}
