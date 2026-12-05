@@ -1,5 +1,10 @@
 package-as: AetherGuide_Campaign
 
+# Release notes: this file, written by hand for each release.
+manual-changelog:
+  filename: RELEASE_NOTES.md
+  markup-type: markdown
+
 # One zip, seven add-on folders: AetherGuide_Campaign (the repo root: EngineCheck.lua
 # and the Manifest.lua catalog) and one load-on-demand add-on per route family
 # (tools/layout.py). The download service finds this zip as AetherGuide_Campaign-*.zip.
