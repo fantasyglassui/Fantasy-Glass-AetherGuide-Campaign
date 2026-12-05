@@ -1,5 +1,5 @@
 {
- "source": "Crafting stages checked against the ledger in tools/data/professions/CraftingSources.csv (spell, skill range, reagents per craft). First Aid checked against the Forever guides listed there.",
+ "source": "Crafting stages checked against the ledger in tools/offline_checks/CraftingSources.csv (spell, skill range, reagents per craft). First Aid checked against the Forever guides listed there.",
  "crafting": [
   {
    "id": "professions_crafting_alchemy",

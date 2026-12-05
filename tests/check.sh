@@ -29,7 +29,7 @@ while IFS= read -r f; do
   if ! grep -qxF "$f" <<< "$listed"; then
     echo "UNLISTED: $f isn't in any TOC, so WoW won't load it"; fail=1
   fi
-done < <(git ls-files '*.lua' | grep -v '^tests/')
+done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
 
 # Route files (the campaign and the speed, alt and hardcore-safe routes) must stop
 # quietly on an engine they don't fit, like the campaign files do.
@@ -37,7 +37,7 @@ while IFS= read -r f; do
   if grep -q "RegisterGuide" "$f" && ! grep -q "AetherGuide.API_VERSION ~= 1 then return end" "$f"; then
     echo "NO GUARD: $f registers guides without checking AetherGuide.API_VERSION"; fail=1
   fi
-done < <(git ls-files '*.lua' | grep -v '^tests/')
+done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
 
 # The campaign is AetherGuide_Campaign (the repo root: EngineCheck.lua and the
 # Manifest.lua catalog, nothing else) plus one load-on-demand add-on per route

@@ -49,7 +49,7 @@ def guide_data():
 
 def crafting_starters():
     """The 1-300 crafting guides (and fish Cooking): each stage's recipe, skill range and
-    reagents per craft come from the ledger in tools/data/professions/CraftingSources.csv.
+    reagents per craft come from the ledger in tools/offline_checks/CraftingSources.csv.
     The game reports skill and cap, so every step completes on its own."""
     out = []
     for g in guide_data()["crafting"]:
