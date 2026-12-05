@@ -140,6 +140,14 @@ python3 tools/packs/bounties.py --questiedb ../QuestieDB --att-world tools/data/
 
 Not wired into the store yet: it needs a product and a price before the download service can sell it (`AetherGuide_Bounties` is the module name the content builder uses).
 
+## Zone completionist (`AetherGuide_Completionist`, id `completionist`) — 4.0, not on sale yet
+
+Generator `tools/packs/completionist.py`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet, so they have no guide (they'd come from the AllTheThings import, roadmap idea "Forever completionist").
+
+```
+python3 tools/packs/completionist.py --questiedb ../QuestieDB --att-world tools/data/att_world.json
+```
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
