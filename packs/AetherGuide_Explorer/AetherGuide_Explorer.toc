@@ -18,5 +18,7 @@ Completionist_Alliance.lua
 Completionist_Horde.lua
 Completionist_Forever_Alliance.lua
 Completionist_Forever_Horde.lua
+Secret_Alliance.lua
+Secret_Horde.lua
 Places.lua
 Pack.lua

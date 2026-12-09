@@ -204,6 +204,8 @@ def main():
     att_world = corrections.load_att_world(args.att_world)["quests"]
     files += completionist.build_files(db, att_world, report)
     files += forever_completionist.build_files(db, report, att_world)
+    import secret_quests
+    files += secret_quests.build_files(db, att_world, report)
     write_pack(files, places)
     for line in report:
         print(line)

@@ -150,6 +150,10 @@ Every quest in Forever's new zones: the Riverglades, Shen'dralas and Mount Hyjal
 
 Left out: class quests and repeatable hand-ins. Zephras Isle has no guide here: its quests are Skyborne only and the free starter guide does all of them.
 
+## Secret quests (4.0, part of Explorer and achievements, 1.2.0)
+
+Built by `tools/packs/secret_quests.py`, which `tools/packs/explorer.py` calls, into `AetherGuide_Explorer/Secret_Alliance.lua` and `Secret_Horde.lua`: quests no quest giver offers, the ones QuestieDB says start only from items or objects (a looted letter, a corpse, a footlocker). Per faction, one guide per continent and level band (1-29, 30-60), planned nearest first with the Router, lead-ins included, under "Secret quests". Left out: dungeon and raid quests, class, repeatable and profession quests, wanted posters (the Treasure pack's bounty guides have them) and item starts with no known monster or spot. Drop chances aren't in the data, so the notes don't give one.
+
 ## Places: unexplored areas and zone notes (4.0, part of Explorer and achievements, 1.2.0)
 
 `tools/packs/explorer.py` also writes `AetherGuide_Explorer/Places.lua`: each zone's exploration areas with a point inside each (the same AllTheThings positions the explore guides use) through `AetherGuide:RegisterExplorationAreas(uiMapID, {...})`, and a short history note per zone through `AetherGuide:RegisterPlaceNotes({...})`. The notes are our own writing, in `tools/data/explorer_lore.json` (never copy text from the game or websites). Forever's new zones have no note yet: their story is Forever's own. The pack's `.toc` says `## X-AetherGuide-Places: 1`, so the engine (`Places.lua`, 4.0) loads the pack when it needs the data: the world map marks areas you haven't explored (the game says which you have), and entering a zone the first time shows its note, read aloud if the player wants. Older engines skip the file.
