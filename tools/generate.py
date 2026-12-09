@@ -64,8 +64,12 @@ GUIDES = {
                  dict(id="lochmodan", text="Loch Modan and the Wetlands", visits=[(38, 20), (11, 22)],
                       extra=[1, 12]),
              ])),
-        dict(id="campaign_alliance_duskwood_20_30", title="Duskwood, Wetlands & Ashenvale (20-30)",
-             areas=[10, 11, 331], levels=(20, 30), extra=[44, 40, 12, 38, 148],
+        # Ashenvale first: most of Duskwood's quests are 25-30. Ashenvale's later
+        # quests (24-32) wait for a second visit at the end, back through the Wetlands
+        # (the Menethil boat), which keeps more quests than one pass through each zone.
+        dict(id="campaign_alliance_duskwood_20_30", title="Ashenvale, Wetlands & Duskwood (20-30)",
+             visits=[(331, 99), (11, 99), (10, 99), (11, 99), (331, 99)], levels=(20, 30),
+             extra=[44, 40, 12, 38, 148],
              dungeons=["Excavation Site: Wetlands"]),
         dict(id="campaign_alliance_stv_30_37", title="Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",
              visits=[(1, 34), (405, 36), (33, 38), (45, 39)],
