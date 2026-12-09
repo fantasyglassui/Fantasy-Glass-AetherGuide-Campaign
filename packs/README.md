@@ -52,7 +52,7 @@ python3 tools/packs/endgame.py --questiedb ../QuestieDB --att ../AllTheThings --
 
 Not in the data, so not in the pack (yet):
 
-- **Mount Hyjal daily quests.** Neither QuestieDB (no Hyjal quests at all) nor AllTheThings (no daily or repeatable flag on any Hyjal quest, and no reputation amounts) says which Hyjal quests are dailies or how much reputation each gives. The guide routes every Hyjal quest once; "Beads for Brerufa" (8 Deadwood Tribal Beads) looks like a hand-in but isn't marked repeatable. The two Hyjal reputations have no faction IDs in the data either, so those BUY steps say the standing they need in the note instead of a `rep` filter.
+- **Mount Hyjal daily quests.** Neither QuestieDB (no Hyjal quests at all) nor AllTheThings (no daily or repeatable flag on any Hyjal quest, and no reputation amounts) says which Hyjal quests are dailies or how much reputation each gives. Since 4.0 the engine learns both in game (QuestLearn.lua): the reputation each hand-in gave and whether the quest window calls it daily, shown on its steps. The guide routes every Hyjal quest once; "Beads for Brerufa" (8 Deadwood Tribal Beads) looks like a hand-in but isn't marked repeatable. The two Hyjal reputations have no faction IDs in the data either, so those BUY steps say the standing they need in the note instead of a `rep` filter.
 - Lothos Riftwaker and Vaelan have no position in either database: their steps point at the Blackrock Mountain entrance and say so.
 - QuestieDB has no auctioneers, so auction house items point at the city bank.
 
