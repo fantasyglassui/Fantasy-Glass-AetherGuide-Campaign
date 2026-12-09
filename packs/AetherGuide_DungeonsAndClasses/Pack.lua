@@ -42,6 +42,7 @@ if AetherGuide.RegisterPack then
             "pack_dc_dungeon_krol_dok_stronghold",
             "pack_dc_dungeon_ruins_of_lordaeron",
             "pack_dc_dungeon_the_shaper_s_terrace",
+            "pack_dc_dungeon_dire_maul_tribute",
             "pack_dc_class_warrior_alliance",
             "pack_dc_class_warrior_horde",
             "pack_dc_class_paladin_alliance",

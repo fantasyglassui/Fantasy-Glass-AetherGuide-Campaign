@@ -100,6 +100,20 @@ What's in it:
   is placed by level; from level 12 on, each chain's pickup also says which campaign part it fits into
   (`routeGuide` names that guide). Quests whose NPCs the data has no position for are left out; the
   generator prints them.
+- **Dungeon extras (4.0)** (`DungeonExtras.lua`, from `tools/packs/dungeons_classes_dungeon_extras.py`,
+  which `dungeons_classes.py` calls when `--att` is given): `AetherGuide.DungeonExtras` with each
+  walkthrough's boss and trash drops (uncommon and better gear, read from AllTheThings' dungeon files by
+  `tools/packs/att_loot.py`) and the item records the engine filters them by (quality, required level,
+  slot, armor or weapon type, class mask, from AllTheThings' copies of the client's item tables); the
+  dungeon set of each class and where each piece drops; boss role cards (tank, healer, damage), tank
+  notes and target clear times (our own words and targets, in `tools/packs/dungeons_classes_dungeon_notes.py`;
+  targets are 4/6/8 minutes a boss for gold/silver/bronze, rounded up to 5 minutes, at least 15). It
+  also adds the Gordok Tribute Chest to the loot panel. The engine's `DungeonGear.lua`, `DungeonSets.lua`,
+  `RoleCards.lua` and `SpeedChallenge.lua` read it.
+- **Dire Maul tribute run (4.0)** (`Dungeons_Tribute.lua`): a walkthrough of the North wing that kills
+  only King Gordok: the frost trap for Guard Slip'kik, the ogre suit for Captain Kromcrush, which guards to
+  leave alive, and Mizzle and the chest after the king. Its bosses are the North wing's; the chest's loot
+  shows in the loot panel.
 
 Generate (about five minutes):
 
