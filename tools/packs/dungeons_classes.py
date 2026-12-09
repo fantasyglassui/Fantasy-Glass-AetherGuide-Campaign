@@ -910,6 +910,11 @@ def main():
                                 + "\n\n".join(chunks) + "\n")
         files.append(name)
 
+    import class_extras  # epic class quests, grinding, pets, weapons, services, escapes
+    more_ids, more_files = class_extras.write(db, out, report, args.att, args.att_world)
+    ids += more_ids
+    files += more_files
+
     pack = ("AetherGuide.RegisterPack is new in AetherGuide 2.0; older versions still get the guides.\n"
             "if AetherGuide.RegisterPack then\n"
             f"    AetherGuide:RegisterPack({{\n        id = {lua_val(PACK_ID)},\n        title = {lua_val(PACK_TITLE)},\n"

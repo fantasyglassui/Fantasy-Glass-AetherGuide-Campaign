@@ -140,6 +140,12 @@ def check_structure(guides, packs, problems):
         elif kind == "class":
             if g.get("class") not in CLASSES or g.get("faction") not in ("Alliance", "Horde"):
                 problems.append(f"{gid}: class guide needs class and faction")
+        elif kind == "class_extra":
+            # class_extras.py: epic chains, grinding, pets, weapons, services, escapes.
+            if g.get("faction") not in ("Alliance", "Horde") or (g.get("class") and g["class"] not in CLASSES):
+                problems.append(f"{gid}: class extra needs a faction (and a known class, if any)")
+            if not any(s.get("class") for s in g["steps"]):
+                problems.append(f"{gid}: class extra without class steps")
         else:
             problems.append(f"{gid}: unknown kind {kind}")
         accepted = set()
@@ -239,6 +245,8 @@ def check_facts(guides, args, problems):
                     problems.append(f"{where}: needs all of {group} turned in first")
             if a == "TURNIN":
                 done.add(q)
+            if kind == "class_extra" and s.get("gameWaypoint"):
+                continue   # AllTheThings' position or a dungeon entrance: the game's marker leads
             if a in ("ACCEPT", "TURNIN") and s.get("x") is not None and not s.get("item"):
                 givers = [x for x in db.starters(q) if x[0] != "item"] if a == "ACCEPT" else db.enders(q)
                 # NPCs only met inside a dungeon have no position: the step points at its entrance.
