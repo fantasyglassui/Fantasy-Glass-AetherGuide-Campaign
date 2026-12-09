@@ -44,10 +44,18 @@ FAMILIES += [
     ("pvp", "PvP realm routes", ["PvP_Alliance.lua", "PvP_Horde.lua"]),
     ("quiet", "Quiet routes", ["Quiet_Alliance.lua", "Quiet_Horde.lua"]),
 ]
+# 4.1 route families (routes-41a): dungeon leveling, no-grind, gathering (Mining or Herbalism).
+FAMILIES += [
+    ("runs", "Dungeon leveling routes", ["Runs_Alliance.lua", "Runs_Horde.lua"]),
+    ("nogrind", "No-grind routes", ["NoGrind_Alliance.lua", "NoGrind_Horde.lua"]),
+    ("gather", "Gathering routes", ["Mining_Alliance.lua", "Mining_Horde.lua", "Herbalism_Alliance.lua",
+                                    "Herbalism_Horde.lua"]),
+]
 FAMILY_OF = {name: fam for fam, _, files in FAMILIES for name in files}
 # The 12-60 routes (every family but the stand-alone dungeon quest guides).
 ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore", "group")
 ROUTE_FAMILIES += ("duo", "hardcoreduo", "healer", "melee", "caster", "pvp", "quiet")   # 4.1 routes-41b
+ROUTE_FAMILIES += ("runs", "nogrind", "gather")   # 4.1 routes-41a
 
 # The pack's catalog entry, as the engine reads it (AetherGuide.CampaignCatalog,
 # RegisterPack). routeSchema is the step-field contract version the routes use. No

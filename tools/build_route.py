@@ -884,9 +884,10 @@ def lua_value(v):
 
 def to_lua(guide, steps):
     val = lua_value
-    order = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
+    order = ["action", "skillName", "skillTarget", "skillCap", "loopStart", "itemId", "count", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
              "race", "choice", "rep", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl",
-             "dungeon", "groupSize", "item", "itemName", "object", "objectName", "vendor", "warn", "note"]
+             "dungeon", "groupSize", "item", "itemName", "object", "objectName", "vendor", "profession", "minSkill", "warn",
+             "note"]
     lines = ["AetherGuide:RegisterGuide({"]
     for k in ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "protected"]:
         if guide.get(k) is not None:

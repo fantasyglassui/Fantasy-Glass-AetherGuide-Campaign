@@ -51,7 +51,8 @@ fi
 root_version="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
 manifest_ids=0
 # 4.1 routes-41b families: duo hardcoreduo healer melee caster pvp quiet
-for fam in campaign speed alt hardcore dungeon duo hardcoreduo healer melee caster pvp quiet; do
+# 4.1 routes-41a families: runs nogrind gather
+for fam in campaign speed alt hardcore dungeon duo hardcoreduo healer melee caster pvp quiet runs nogrind gather; do
   dir="AetherGuide_Campaign_${fam^}"
   toc="$dir/$dir.toc"
   if [[ ! -f "$toc" ]]; then echo "LAYOUT: $toc is missing"; fail=1; continue; fi

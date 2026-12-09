@@ -22,6 +22,9 @@ move-folders:
   AetherGuide_Campaign/AetherGuide_Campaign_Caster: AetherGuide_Campaign_Caster
   AetherGuide_Campaign/AetherGuide_Campaign_Pvp: AetherGuide_Campaign_Pvp
   AetherGuide_Campaign/AetherGuide_Campaign_Quiet: AetherGuide_Campaign_Quiet
+  AetherGuide_Campaign/AetherGuide_Campaign_Runs: AetherGuide_Campaign_Runs
+  AetherGuide_Campaign/AetherGuide_Campaign_Nogrind: AetherGuide_Campaign_Nogrind
+  AetherGuide_Campaign/AetherGuide_Campaign_Gather: AetherGuide_Campaign_Gather
 
 ignore:
   - .github

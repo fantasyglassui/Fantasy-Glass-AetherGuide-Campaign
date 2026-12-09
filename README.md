@@ -8,4 +8,6 @@ Besides the 12-60 campaign, the add-on carries a Speed route, an Alt route (for 
 
 Since 4.1 it also carries a Duo route, a Hardcore duo route, a Healer route, Melee and Caster routes, a PvP realm route and a Quiet route, each its own family ([rules](tools/README.md#duo-hardcore-duo-and-healer-routes-41)).
 
+Also since 4.1: a Dungeon leveling route, a No-grind route and Mining and Herbalism routes ([rules](tools/README.md#dungeon-leveling-no-grind-and-gathering-routes-41)).
+
 The guide packs (Endgame, Professions, Dungeons and classes, Forever extras) are separate add-ons in `packs/`, each released as its own zip; see [packs/README.md](packs/README.md). The dungeon quest guides are part of the campaign add-on.

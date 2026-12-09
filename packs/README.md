@@ -311,6 +311,10 @@ The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveli
 
 Seven more 12-60 route variants (tools/packs/routes.py), each its own load-on-demand family: `AetherGuide_Campaign_Duo` (`duo.py`), `_Hardcoreduo` (`hardcore_duo.py`), `_Healer` (`healer.py`), `_Melee` and `_Caster` (`style.py`), `_Pvp` (`pvp.py`) and `_Quiet` (`quiet.py`). Their rules are in [tools/README.md](../tools/README.md#duo-hardcore-duo-and-healer-routes-41). Players pick them in the guide menu; nothing switches to them by itself. The PvP realm and quiet routes pair with the engine's busy-zone line (`ZoneCrowds.lua`, setting "Learn when zones are busy"), which learns busy hours from nameplates in game.
 
+## Dungeon leveling, no-grind and gathering routes (part of the campaign since 4.1)
+
+Three more families: `AetherGuide_Campaign_Runs` (`runs.py`: level mostly through dungeons, with each dungeon's quests picked up before the run), `AetherGuide_Campaign_Nogrind` (`nogrind.py`: quests only, no level-up stops) and `AetherGuide_Campaign_Gather` (`gather.py`: Mining or Herbalism worked into the campaign, from the Professions pack's node data and plan). Rules in [tools/README.md](../tools/README.md#dungeon-leveling-no-grind-and-gathering-routes-41). Players pick them in the guide menu.
+
 ## Gold, treasure and Forever extras planners (4.0)
 
 Free updates that pair pack data with engine features (engine 4.0: `PackData.lua`, `AuctionPrices.lua`, `VendorStock.lua`, `CraftProfit.lua`, `RareWatch.lua`, `GoldPlanner.lua`, `ForeverPlanner.lua`). A pack hands data over with `AetherGuide:RegisterPackData(kind, table)`; prices, stock, restock and respawn times are never in the data: the engine learns them in game (auction pages the player browses, vendors they talk to, rares they see), saved per account.

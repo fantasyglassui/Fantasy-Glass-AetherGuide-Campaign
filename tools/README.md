@@ -21,6 +21,9 @@ The campaign ships as seven add-on folders in one zip (`tools/layout.py` says wh
 | `AetherGuide_Campaign_Melee/`, `AetherGuide_Campaign_Caster/` | `Melee_*.lua`, `Caster_*.lua` (`tools/packs/style.py`) | on demand (`melee`, `caster`) |
 | `AetherGuide_Campaign_Pvp/` | `PvP_Alliance.lua`, `PvP_Horde.lua` (`tools/packs/pvp.py`) | on demand (`pvp`) |
 | `AetherGuide_Campaign_Quiet/` | `Quiet_Alliance.lua`, `Quiet_Horde.lua` (`tools/packs/quiet.py`) | on demand (`quiet`) |
+| `AetherGuide_Campaign_Runs/` | `Runs_Alliance.lua`, `Runs_Horde.lua` (`tools/packs/runs.py`) | on demand (`runs`) |
+| `AetherGuide_Campaign_Nogrind/` | `NoGrind_Alliance.lua`, `NoGrind_Horde.lua` (`tools/packs/nogrind.py`) | on demand (`nogrind`) |
+| `AetherGuide_Campaign_Gather/` | `Mining_*.lua`, `Herbalism_*.lua` (`tools/packs/gather.py`) | on demand (`gather`) |
 
 `Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families` and `routeSchema` (no `minimumEngine`: `EngineCheck.lua` tests for `EnsureGuideLoaded` and `LoadCampaignCatalog` instead of a version number). AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
 
@@ -293,6 +296,14 @@ QuestieDB has no player counts and nothing about times of day, so neither route 
 - **Cost**: by the time model the Alliance PvP realm and quiet routes take about 95.5 hours to 60, against about 84 for the campaign's other variants: the eastern 48-55 option has fewer quests and more level-up stops. The Kalimdor option is still in the path picker. Horde's picks don't change (about 84 hours).
 - **Quiet route** (`quiet.py`, `quiet_*`): objectives whose monsters or object have a single spawn point in QuestieDB (a named monster) say so on their step: when it's busy, players queue for them.
 
+### Dungeon leveling, no-grind and gathering routes (4.1)
+
+Hours by `tools/packs/estimate.py` (same model as every route; the campaign is about 84.1 hours for Alliance and 83.7 for Horde).
+
+- **Dungeon leveling route** (`runs.py`, guide ids `runs_*`, category "Dungeon leveling route (12-60)"): finishes the dungeon family. One guide per dungeon of `routes.DUNGEONS` the faction reaches easily, in level order (a dungeon you're already past is skipped): its quests you can take at that level (the dungeon quest guides' selection, nothing whose earlier quests aren't on the route, nothing started from a dropped item or from someone only found by the way in), the way in, "Run X with a group until level N" (`GRIND` with `dungeon`; N from the time model so the turn-ins after it reach the next dungeon's level; the last runs to 60), the objectives inside and the turn-ins after. Before the first dungeon (Ragefire Chasm at 13, the Deadmines at 17), the campaign's first part, cut at the turn-in that reaches that level, quests not handed in by then left out. About 170 hours by the model for each faction: it counts a run at only 1.5 times killing monsters alone (plus 10 minutes to find a group), so it's no promise; with a steady group runs go faster.
+- **No-grind route** (`nogrind.py`, `nogrind_*`): the campaign with no level-up stops. A part doesn't end with "reach level N" and the next part starts at the level the character really has; where the planner would stop for levels, it adds the zone with the most quest XP at that level (quests up to 5 under and 4 over; a zone the part doesn't visit yet first, the same continent first, then a second visit to one it does for the quests that were too high), up to 10 per part, and plans the part again. A part before one of Forever's new zones has to reach that zone's level this way. One way through each part (the route choices' other options are the "fewer quests, more grinding" ones). 0 level-up stops; about 89.1 hours (Alliance) and 89.7 (Horde).
+- **Gathering routes** (`gather.py`; Mining `mining_*`, Herbalism `herbalism_*`, categories "Mining route (12-60)" and "Herbalism route (12-60)"): the campaign, plus: learn the profession from the trainer nearest the first step (`LEARN_PROFESSION`; ticks itself off if you have it) and, for Mining, buy a Mining Pick; for each skill range of the Professions pack's plan (`professions.py` MINING_PLAN, HERB_PLAN), a gathering loop at the end of the zone stay at those levels with the most nodes of that range (QuestieDB spawn points, at least 12): up to 8 `GATHER_LOOP` stops, round again until the skill (`skillTarget`; `loopStart` on the last stop); each rank (`TRAIN_RANK`, Journeyman, Expert, Artisan) after the loop that reaches its skill, once the character has Forever's level for it, at a trainer in a zone the route reaches soon after or the capital; and on the first step of every zone stay, which nodes to gather on the way. Profession steps carry `profession`, so without the profession the route is the campaign. Horde's Silverpine branch gets its own. The time model walks each loop round until its skill, one node per stop each time round, 0.1 minutes a node, not counting what you gather on the way: Mining about 95.4 hours (Alliance) and 95.7 (Horde), Herbalism 95.7 and 93.9.
+
 ### Checks
 
 `python3 tools/verify.py` checks every 12-60 route file (the campaign, speed, alt and hardcore families): that `Manifest.lua` and the family TOCs are up to date, structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/AetherGuide_Campaign_*/*.lua`.
@@ -318,6 +329,9 @@ python3 tools/packs/healer.py --questiedb $Q --starter $S
 python3 tools/packs/style.py --questiedb $Q --starter $S
 python3 tools/packs/pvp.py --questiedb $Q --starter $S
 python3 tools/packs/quiet.py --questiedb $Q --starter $S
+python3 tools/packs/nogrind.py --questiedb $Q --starter $S
+python3 tools/packs/gather.py --questiedb $Q --starter $S
+python3 tools/packs/runs.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q --att $ATT

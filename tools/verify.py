@@ -40,6 +40,8 @@ import layout  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
+# The gathering routes' profession steps (the engine's AdaptiveProgress.lua).
+VALID |= {"LEARN_PROFESSION", "TRAIN_RANK", "GATHER_LOOP"}
 
 
 def route_files():
@@ -55,6 +57,9 @@ CATEGORIES = {"Complete Campaign (12-60)", "Speed route (12-60)", "Alt route (12
 # 4.1 routes-41b.
 CATEGORIES |= {"Duo route (12-60)", "Hardcore duo route (12-60)", "Healer route (12-60)", "Melee route (12-60)",
                "Caster route (12-60)", "PvP realm route (12-60)", "Quiet route (12-60)"}
+# 4.1 routes-41a.
+CATEGORIES |= {"Dungeon leveling route (12-60)", "No-grind route (12-60)", "Mining route (12-60)",
+               "Herbalism route (12-60)"}
 
 
 def load_guides(path):

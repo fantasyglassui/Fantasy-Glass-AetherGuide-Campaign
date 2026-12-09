@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: AetherGuide - Gathering routes
+## Notes: Part of the AetherGuide campaign. AetherGuide loads it when you pick one of its guides.
+## Version: 4.0.0
+## Dependencies: AetherGuide, AetherGuide_Campaign
+## LoadOnDemand: 1
+## X-Part-Of: AetherGuide
+## X-AetherGuide-Family: gather
+## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
+## Category: Quests & Leveling
+
+Mining_Alliance.lua
+Mining_Horde.lua
+Herbalism_Alliance.lua
+Herbalism_Horde.lua
