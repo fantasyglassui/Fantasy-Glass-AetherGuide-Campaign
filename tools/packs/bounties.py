@@ -1,4 +1,4 @@
-"""Bounties and elite quests pack (4.0): WANTED posters and elite quests, by level.
+"""Bounties and elite quests (4.0), part of the Treasure and rare hunter pack.
 
 For each faction and level band (10-19 up to 50-60), two guides:
 - Bounties: every quest started from a WANTED poster (an object whose name
@@ -9,9 +9,9 @@ For each faction and level band (10-19 up to 50-60), two guides:
   how many players it's meant for (3, or 5 for a monster 5+ levels over the
   quest), so the engine can offer a group message (/ag lfg).
 
-    python3 tools/packs/bounties.py --questiedb ../QuestieDB --att-world tools/data/att_world.json
+Built by tools/packs/treasure.py (pass --att-world), which writes them into
+AetherGuide_Treasure as Bounties_Alliance.lua and Bounties_Horde.lua.
 """
-import argparse
 import pathlib
 import sys
 
@@ -20,11 +20,8 @@ import packlib as pl  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "bounties", "title": "Bounties and elite quests", "version": "1.0.0", "kind": "pack",
-        "addon": "AetherGuide_Bounties", "routeSchema": 2, "author": "Fantasy Glass UI"}
-FOLDER = "AetherGuide_Bounties"
+PACK = {"id": "treasure"}  # guides belong to the Treasure and rare hunter pack
 CATEGORY = "Bounties and elite quests"
-OUT = pl.ROOT / "packs" / FOLDER
 BANDS = [(10, 19), (20, 29), (30, 39), (40, 49), (50, 60)]
 ELITE_RANKS = (1, 2)
 
@@ -165,46 +162,14 @@ def elite_guides(db, faction, att_world, report):
     return out
 
 
-def write_pack(guides_by_file):
-    OUT.mkdir(parents=True, exist_ok=True)
-    gen = "tools/packs/bounties.py"
-    ids, files = [], []
-    for fname, guides in guides_by_file:
-        body = "\n\n".join(pl.guide_lua(g, s) for g, s in guides)
-        (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
-        ids += [g["id"] for g, _ in guides]
-        files.append(fname)
-    (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
-    toc = ["## Interface: 16001", "## Title: AetherGuide - Bounties and elite quests",
-           "## Notes: WANTED posters and elite quests by level, with group sizes.",
-           "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
-           "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
-           "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
-    (OUT / f"{FOLDER}.toc").write_text("\n".join(toc + files + ["Pack.lua"]) + "\n")
-    (OUT / "THIRD_PARTY_NOTICES.txt").write_text(
-        "AetherGuide Bounties and elite quests pack: third-party data\n\n"
-        "Thanks to the Questie team (https://github.com/Questie/Questie). The guides are\n"
-        "built from facts in the QuestieDB database (quest IDs, givers and positions,\n"
-        "monster ranks and levels), used with the Questie team's permission. Questie's\n"
-        "name and logo are theirs; this add-on isn't made or endorsed by the Questie team.\n\n"
-        "Some quest giver positions come from AllTheThings' contributor database\n"
-        "(MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--att-world", required=True)
-    args = ap.parse_args()
-    db = qd.DB(args.questiedb)
-    att_world = corrections.load_att_world(args.att_world)["quests"]
-    report, files = [], []
+def build_files(db, att_world, report):
+    """[(file name, [(guide, steps)])] for Treasure's write_pack."""
+    files = []
     for faction in ("Alliance", "Horde"):
         guides = bounty_guides(db, faction, att_world, report) + elite_guides(db, faction, att_world, report)
         files.append((f"Bounties_{faction}.lua", guides))
-    write_pack(files)
-    print("\n".join(report))
+    return files
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit("Bounties are part of the Treasure pack now: run tools/packs/treasure.py with --att-world.")

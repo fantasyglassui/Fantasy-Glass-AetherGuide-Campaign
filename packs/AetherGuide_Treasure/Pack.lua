@@ -5,10 +5,10 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "treasure",
     title = "Treasure and rare hunter",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_Treasure",
     routeSchema = 2,
     author = "Fantasy Glass UI",
-    guides = { "treasure_alliance_ek_low", "treasure_alliance_ek_high", "treasure_alliance_k_low", "treasure_alliance_k_high", "treasure_alliance_new", "treasure_horde_ek_low", "treasure_horde_ek_high", "treasure_horde_k_low", "treasure_horde_k_high", "treasure_horde_new" },
+    guides = { "treasure_alliance_ek_low", "treasure_alliance_ek_high", "treasure_alliance_k_low", "treasure_alliance_k_high", "treasure_alliance_new", "treasure_horde_ek_low", "treasure_horde_ek_high", "treasure_horde_k_low", "treasure_horde_k_high", "treasure_horde_new", "bounties_alliance_10_19", "bounties_alliance_30_39", "bounties_alliance_40_49", "bounties_alliance_50_60", "elites_alliance_10_19", "elites_alliance_20_29", "elites_alliance_30_39", "elites_alliance_40_49", "elites_alliance_50_60", "bounties_horde_10_19", "bounties_horde_20_29", "bounties_horde_30_39", "bounties_horde_40_49", "bounties_horde_50_60", "elites_horde_10_19", "elites_horde_20_29", "elites_horde_30_39", "elites_horde_40_49", "elites_horde_50_60" },
 })

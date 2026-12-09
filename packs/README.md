@@ -128,26 +128,16 @@ SIM_CLASS=MAGE SIM_RACE_ALLIANCE=Gnome SIM_RACE_HORDE=Troll lua5.1 tests/simulat
     ../Fantasy-Glass-AetherGuide-Campaign/tests/sim_as.lua $P/Dungeons.lua $P/Dungeons_Forever.lua $P/Class_*.lua $P/Pack.lua
 ```
 
-## Bounties and elite quests (`AetherGuide_Bounties`, id `bounties`) — 4.0, not on sale yet
+## Bounties and elite quests (4.0, part of Treasure and rare hunter)
 
-Generator `tools/packs/bounties.py`. One file per faction, two guides per level band (10-19 up to 50-60):
+A free update to the Treasure and rare hunter pack (1.1.0). The guides are built by `tools/packs/bounties.py`, which `tools/packs/treasure.py` calls (it needs `--att-world`), into `AetherGuide_Treasure/Bounties_Alliance.lua` and `Bounties_Horde.lua`. Two guides per level band (10-19 up to 50-60):
 
 - **Bounties**: every quest started from a WANTED poster (an object whose name starts with "Wanted") or titled "Wanted: ...", with the quests leading up to it. Bounties on elite monsters say so on the pickup.
 - **Elite quests**: quests outside dungeons, raids and battlegrounds whose objective monsters (or the monsters dropping their objective items) are elite in QuestieDB (rank 1 or 2). Pickups and objectives carry `groupSize` (3, or 5 when the monster is 5+ levels over the quest) and objectives a `warn` naming the monster and its level.
 
-```
-python3 tools/packs/bounties.py --questiedb ../QuestieDB --att-world tools/data/att_world.json
-```
+## Zone completionist (4.0, part of Explorer and achievements)
 
-Not wired into the store yet: it needs a product and a price before the download service can sell it (`AetherGuide_Bounties` is the module name the content builder uses).
-
-## Zone completionist (`AetherGuide_Completionist`, id `completionist`) — 4.0, not on sale yet
-
-Generator `tools/packs/completionist.py`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet, so they have no guide (they'd come from the AllTheThings import, roadmap idea "Forever completionist").
-
-```
-python3 tools/packs/completionist.py --questiedb ../QuestieDB --att-world tools/data/att_world.json
-```
+A free update to the Explorer and achievements pack (1.1.0). The guides are built by `tools/packs/completionist.py`, which `tools/packs/explorer.py` calls (it needs `--questiedb` and `--att-world`), into `AetherGuide_Explorer/Completionist_Alliance.lua` and `Completionist_Horde.lua`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet, so they have no guide (they'd come from the AllTheThings import, roadmap idea "Forever completionist").
 
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
@@ -222,8 +212,8 @@ Each has its generator in `tools/packs/` (see the docstring at the top for what 
 | Gold maker | `AetherGuide_Gold` | `python3 tools/packs/gold.py --questiedb ../QuestieDB` |
 | Battlegrounds | `AetherGuide_Battlegrounds` | `python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 | Mounts and pets | `AetherGuide_MountsPets` | `python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
-| Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings` |
-| Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings` |
+| Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings --questiedb ../QuestieDB --att-world tools/data/att_world.json` |
+| Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 | World events | `AetherGuide_WorldEvents` | `python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 
 All need engine 3.0 (`X-AetherGuide-MinEngine: 30000`). Known gaps, from the data: the Dreadsteed and Charger chains end inside dungeons with no turn-in position; Children's Week only covers adopting the orphan (the orphan's outings need the whistle and aren't routed), and Hallow's End leaves out the tricks and the quests the data can't place. Events drop only the quests they can't take to a hand-in, not the whole event. The engine matches the `Skyborne` race token against any race file starting with it, so it works whatever WoW: Forever calls the race; `/ag bug` shows the race file.

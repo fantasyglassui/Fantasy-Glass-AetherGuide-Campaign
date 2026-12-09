@@ -1,9 +1,0 @@
-AetherGuide Bounties and elite quests pack: third-party data
-
-Thanks to the Questie team (https://github.com/Questie/Questie). The guides are
-built from facts in the QuestieDB database (quest IDs, givers and positions,
-monster ranks and levels), used with the Questie team's permission. Questie's
-name and logo are theirs; this add-on isn't made or endorsed by the Questie team.
-
-Some quest giver positions come from AllTheThings' contributor database
-(MIT licence, https://github.com/ATTWoWAddon/AllTheThings).

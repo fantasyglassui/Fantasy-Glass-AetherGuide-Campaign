@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import packlib as pl  # noqa: E402
 
-PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.0.0", "kind": "pack",
+PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.1.0", "kind": "pack",
         "addon": "AetherGuide_Explorer", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Explorer"
 CATEGORY = "Explorer and achievements"
@@ -140,7 +140,7 @@ def write_pack(files):
         names.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Explorer and achievements",
-           "## Notes: Every area of every zone in short loops, for the exploration achievements.",
+           "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -148,14 +148,25 @@ def write_pack(files):
     (OUT / "THIRD_PARTY_NOTICES.txt").write_text(
         "AetherGuide Explorer and achievements pack: third-party data\n\n"
         "The exploration areas of each zone and their positions come from\n"
-        "AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
+        "AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n\n"
+        "The zone completionist guides are built from facts in the QuestieDB database\n"
+        "(https://github.com/Questie/Questie: quest IDs, givers and positions), used with\n"
+        "the Questie team's permission. Questie's name and logo are theirs; this add-on\n"
+        "isn't made or endorsed by the Questie team. Some quest giver positions come from\n"
+        "AllTheThings' contributor database (MIT licence).\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--att", required=True)
+    ap.add_argument("--questiedb", required=True, help="for the zone completionist guides")
+    ap.add_argument("--att-world", required=True, help="tools/data/att_world.json, for the zone completionist guides")
     args = ap.parse_args()
     files, report = build(args.att)
+    import completionist
+    import corrections
+    import questdata as qd
+    files += completionist.build_files(qd.DB(args.questiedb), corrections.load_att_world(args.att_world)["quests"], report)
     write_pack(files)
     for line in report:
         print(line)

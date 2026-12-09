@@ -20,7 +20,7 @@ import packlib as pl  # noqa: E402
 import explorer as X  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.0.0", "kind": "pack",
+PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.1.0", "kind": "pack",
         "addon": "AetherGuide_Treasure", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Treasure"
 CATEGORY = "Treasure and rare hunter"
@@ -144,7 +144,7 @@ def write_pack(files):
         names.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Treasure and rare hunter",
-           "## Notes: Rare monsters and treasures in a loop for each zone, with what they drop.",
+           "## Notes: Rare monsters and treasures in a loop for each zone, with what they drop; WANTED posters and elite quests by level.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -154,17 +154,26 @@ def write_pack(files):
         "Rares, treasures, their positions and drops come from AllTheThings' Forever\n"
         "data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings). Creature\n"
         "levels come from the QuestieDB database (https://github.com/Questie/Questie),\n"
-        "used with the Questie team's permission.\n")
+        "used with the Questie team's permission.\n\n"
+        "The bounty and elite quest guides are built from facts in the QuestieDB database\n"
+        "(quest IDs, givers and positions, monster ranks and levels), used with the\n"
+        "Questie team's permission. Questie's name and logo are theirs; this add-on isn't\n"
+        "made or endorsed by the Questie team. Some quest giver positions come from\n"
+        "AllTheThings' contributor database (MIT licence).\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questiedb", required=True)
     ap.add_argument("--att", required=True)
+    ap.add_argument("--att-world", required=True, help="tools/data/att_world.json, for the bounty and elite guides")
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
     att = pl.load_att_items(args.att)
     files, report = build(db, att, args.att)
+    import bounties
+    import corrections
+    files += bounties.build_files(db, corrections.load_att_world(args.att_world)["quests"], report)
     write_pack(files)
     for line in report:
         print(line)
