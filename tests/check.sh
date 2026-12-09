@@ -50,7 +50,8 @@ if [[ "$root_files" != "EngineCheck.lua Manifest.lua Group.lua ShortSessions.lua
 fi
 root_version="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
 manifest_ids=0
-for fam in campaign speed alt hardcore dungeon; do
+# 4.1 routes-41b families: duo hardcoreduo healer melee caster pvp quiet
+for fam in campaign speed alt hardcore dungeon duo hardcoreduo healer melee caster pvp quiet; do
   dir="AetherGuide_Campaign_${fam^}"
   toc="$dir/$dir.toc"
   if [[ ! -f "$toc" ]]; then echo "LAYOUT: $toc is missing"; fail=1; continue; fi
@@ -110,6 +111,13 @@ if command -v python3 >/dev/null 2>&1; then
   # Talent builds for the class guides fit the talent trees (tools/packs/talent_builds.py).
   if ! python3 tests/talent_builds_test.py >/dev/null; then
     echo "TALENTS: python3 tests/talent_builds_test.py fails"; fail=1
+  fi
+fi
+
+# The 4.1 route variants' rules (duo, hardcore duo, healer, melee/caster, PvP realm, quiet).
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/route_variants_41_test.py >/dev/null; then
+    echo "VARIANTS: python3 tests/route_variants_41_test.py fails"; fail=1
   fi
 fi
 

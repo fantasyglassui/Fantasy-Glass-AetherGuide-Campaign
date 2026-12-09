@@ -52,6 +52,9 @@ def route_files():
 # The route each guide category is, so a player can tell them apart.
 CATEGORIES = {"Complete Campaign (12-60)", "Speed route (12-60)", "Alt route (12-60)", "Hardcore-safe route (12-60)",
               "Group route (12-60)"}
+# 4.1 routes-41b.
+CATEGORIES |= {"Duo route (12-60)", "Hardcore duo route (12-60)", "Healer route (12-60)", "Melee route (12-60)",
+               "Caster route (12-60)", "PvP realm route (12-60)", "Quiet route (12-60)"}
 
 
 def load_guides(path):
@@ -351,6 +354,45 @@ def check_hardcore(name, guides, db, problems):
         problems.append(f"{name}: no danger warnings")
 
 
+def check_hardcore_duo(name, guides, db, problems):
+    """Hardcore duo route: the hardcore-safe checks, except that a quest with elite
+    objectives is allowed when a pair can do it safely (hardcore_duo.pair_safe), with
+    groupSize 2 and a minLevel of at least its elites' level."""
+    sys.path.insert(0, str(pathlib.Path(__file__).parent / "packs"))
+    import hardcore as hc
+    import hardcore_duo as hd
+    warned = pairs = 0
+    for g in guides:
+        for i, s in enumerate(g["steps"], 1):
+            warned += bool(s.get("warn"))
+            q = s.get("questId")
+            if s.get("action") != "ACCEPT" or not q:
+                continue
+            where = f"{g['id']} #{i} (ACCEPT {q})"
+            if q in NEW_ZONE_QUESTS:
+                need = (NEW_ZONE_QUESTS[q]["minLevel"] or 1) + 2 - hc.LEVEL_MARGIN
+            elif db.quest(q):
+                need = (db.quest(q)["questLevel"] or 0) - hc.LEVEL_MARGIN
+                why = "needs you to die" if q in hc.DEATH_QUESTS else hc.risky(db, q)
+                if s.get("dungeon") or "Dungeon (" in s.get("note", ""):
+                    pass                                     # optional dungeon quests, as in the hardcore route
+                elif why == "elite objectives" and hd.pair_safe(db, q):
+                    pairs += 1
+                    need = hd.pair_level(db, q)
+                    if s.get("groupSize") != 2:
+                        problems.append(f"{where}: pair quest without groupSize 2")
+                elif why and (q in hc.DEATH_QUESTS or "Dungeon (" not in s.get("note", "")):
+                    problems.append(f"{where}: {why} in the hardcore duo route")
+            else:
+                continue
+            if (s.get("minLevel") or 0) < need:
+                problems.append(f"{where}: minLevel {s.get('minLevel')} under {need}")
+    if not warned:
+        problems.append(f"{name}: no danger warnings")
+    if not pairs:
+        problems.append(f"{name}: no pair quests (the duo part of the route is missing)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questiedb")
@@ -394,6 +436,8 @@ def main():
             check_against_db(path.name, guides, db, starter_done, problems, branch)
             if path.name.startswith("Hardcore_"):
                 check_hardcore(path.name, guides, db, problems)
+            if path.name.startswith("HardcoreDuo_"):
+                check_hardcore_duo(path.name, guides, db, problems)
     for p in problems:
         print("FAIL " + p)
     print(f"{len(problems)} problems")
