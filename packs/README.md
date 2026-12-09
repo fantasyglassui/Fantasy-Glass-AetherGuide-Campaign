@@ -137,7 +137,18 @@ A free update to the Treasure and rare hunter pack (1.1.0). The guides are built
 
 ## Zone completionist (4.0, part of Explorer and achievements)
 
-A free update to the Explorer and achievements pack (1.1.0). The guides are built by `tools/packs/completionist.py`, which `tools/packs/explorer.py` calls (it needs `--questiedb` and `--att-world`), into `AetherGuide_Explorer/Completionist_Alliance.lua` and `Completionist_Horde.lua`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet, so they have no guide (they'd come from the AllTheThings import, roadmap idea "Forever completionist").
+A free update to the Explorer and achievements pack (1.1.0). The guides are built by `tools/packs/completionist.py`, which `tools/packs/explorer.py` calls (it needs `--questiedb` and `--att-world`), into `AetherGuide_Explorer/Completionist_Alliance.lua` and `Completionist_Horde.lua`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet: they have their own guides (Forever completionist, below).
+
+## Forever completionist (4.0, part of Explorer and achievements, 1.2.0)
+
+Every quest in Forever's new zones: the Riverglades, Shen'dralas and Mount Hyjal. Built by `tools/packs/forever_completionist.py`, which `tools/packs/explorer.py` calls, into `AetherGuide_Explorer/Completionist_Forever_Alliance.lua` and `Completionist_Forever_Horde.lua`. The quests come from the AllTheThings import (`tools/data/new_zones.json` with corrections) and are planned hub by hub by `build_new_zones.ZoneRoute`, as the campaign does. One guide per zone and faction, under "Zone completionist: Forever's new zones", chained with `nextGuideId` (Riverglades, Shen'dralas, Mount Hyjal) so the three are one route. Next to what the campaign's parts have:
+
+- the Krol'dok Stronghold quests that start in the Riverglades (optional `dungeon` steps);
+- Shen'dralas' centaur clan quests, a section per clan after the main route, every step marked `rep` (`generate.rep_sections`);
+- quests that follow a prerequisite the route can't send you to (one in another zone, such as Rot and Regret or Stolen Power, or one with no giver position, which starts from something you find): planned as if it were done, every step optional, and the pickup says what has to be done first (`pre` on the step keeps it from being offered in game until it is);
+- a prerequisite of the other faction is dropped when the quest has others (Smuggler's Paradise follows either faction's trader quest); quests only the other faction can unlock are left out.
+
+Left out: class quests and repeatable hand-ins. Zephras Isle has no guide here: its quests are Skyborne only and the free starter guide does all of them.
 
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 

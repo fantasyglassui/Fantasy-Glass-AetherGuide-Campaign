@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import packlib as pl  # noqa: E402
 
-PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.1.0", "kind": "pack",
+PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_Explorer", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Explorer"
 CATEGORY = "Explorer and achievements"
@@ -140,7 +140,7 @@ def write_pack(files):
         names.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Explorer and achievements",
-           "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone.",
+           "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -153,7 +153,10 @@ def write_pack(files):
         "(https://github.com/Questie/Questie: quest IDs, givers and positions), used with\n"
         "the Questie team's permission. Questie's name and logo are theirs; this add-on\n"
         "isn't made or endorsed by the Questie team. Some quest giver positions come from\n"
-        "AllTheThings' contributor database (MIT licence).\n")
+        "AllTheThings' contributor database (MIT licence).\n\n"
+        "The Forever completionist guides (Forever's new zones) are built from\n"
+        "AllTheThings' contributor database (MIT licence): quest IDs, givers, their\n"
+        "positions, levels and chains.\n")
 
 
 def main():
@@ -166,7 +169,11 @@ def main():
     import completionist
     import corrections
     import questdata as qd
-    files += completionist.build_files(qd.DB(args.questiedb), corrections.load_att_world(args.att_world)["quests"], report)
+    import forever_completionist
+    db = qd.DB(args.questiedb)
+    att_world = corrections.load_att_world(args.att_world)["quests"]
+    files += completionist.build_files(db, att_world, report)
+    files += forever_completionist.build_files(db, report, att_world)
     write_pack(files)
     for line in report:
         print(line)

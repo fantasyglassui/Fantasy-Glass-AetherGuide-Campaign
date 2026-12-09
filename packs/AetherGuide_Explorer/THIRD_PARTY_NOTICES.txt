@@ -8,3 +8,7 @@ The zone completionist guides are built from facts in the QuestieDB database
 the Questie team's permission. Questie's name and logo are theirs; this add-on
 isn't made or endorsed by the Questie team. Some quest giver positions come from
 AllTheThings' contributor database (MIT licence).
+
+The Forever completionist guides (Forever's new zones) are built from
+AllTheThings' contributor database (MIT licence): quest IDs, givers, their
+positions, levels and chains.
