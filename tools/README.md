@@ -102,7 +102,7 @@ What goes in:
 - **Zone quests**, including chain follow-ups that start in a capital.
 - **Group quests** (objectives that are all elite), as optional steps labelled "Group quest (skip if you're solo)".
 - **Dungeon quests**: objectives inside a dungeon point to its entrance (battlegrounds don't count) (dungeon quests stay in a bracket up to 8 levels under it), as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after. Whole dungeon chains come along: the quests leading to a dungeon quest and the ones after it get the same level grace (up to 12 under, 5 over), talk-to steps are picked up whenever the route passes, and their pickups and turn-ins back in a zone already visited count as errands. Turn-in NPCs only met inside a dungeon (Celebras the Redeemed in Maraudon) point at the entrance, with "inside <dungeon>" in the note.
-- **Class quests** above level 12 (up to 12 are in the free starter routes, added by `add_class_quests.py`). They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
+- **Class quests** above level 12 (up to 12 are in the free starter routes, added by `starter_routes.py`). A giver QuestieDB has no position for (the Minor Manifestation of Water, summoned for Call of Water) takes AllTheThings' position. They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
 - **Trainer visits**: a TRAIN step when the route passes your class trainer after two or more levels, and an optional detour to the nearest trainer when changing zones after four.
 
 Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
@@ -159,10 +159,17 @@ Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` in `AetherGu
 ## Starter route class quests
 
 ```
-python3 tools/add_class_quests.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/starter_routes.py --questiedb ../QuestieDB --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 ```
 
-Adds class quests up to level 12 to the free starter routes in the public repo (lines marked `-- class`; running it again replaces them). Then run `python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua` and commit the result there.
+The free starter routes are planned by `starter_routes.py`, which also adds their class quests up to level 12 (`build_route.insert_class_quests`), for the zone's own races. A class chain that starts in the zone or its capital is followed to its end wherever it leads (Call of Fire into the Barrens, The Shade of Elura into Darkshore, Veteran Uzzek, The Tome of Divinity); a quest started from an item an earlier quest gives (the Tome of Divinity) is picked up where that quest is handed in, and an objective found everywhere (Linen Cloth) is placed in the starting zone. Then run the walkthroughs and commit the result in the public repo; regenerate the campaign and its variants after, since they count the starter's quests as done. (`add_class_quests.py` is the older script that patched class quests into hand-written starter routes; don't run it on the generated ones.)
+
+To see which class quests nobody routes:
+
+```
+python3 tools/class_coverage.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+```
 
 ## Class quest walkthroughs
 
@@ -252,6 +259,7 @@ After a change to the tools or the data, regenerate every file from its generato
 
 ```
 Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
+python3 tools/starter_routes.py --questiedb $Q --out $S
 python3 tools/generate.py --questiedb $Q --starter $S
 python3 tools/packs/speed.py --questiedb $Q --starter $S
 python3 tools/packs/alt.py --questiedb $Q --starter $S

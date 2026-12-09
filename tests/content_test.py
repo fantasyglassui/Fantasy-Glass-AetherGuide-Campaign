@@ -50,4 +50,40 @@ try:
     check(all(e["length"] > 0 for x in j["modules"] for e in x["entries"]), "every part has bytes")
 finally:
     shutil.rmtree(tmp)
+
+
+def all_quest_names(folder):
+    """Names of the quests a folder's guides pick up, read from their pickup notes."""
+    import os
+    import re
+    names = set()
+    for f in pathlib.Path(folder).rglob("*.lua"):
+        for line in f.read_text().splitlines():
+            if 'action = "ACCEPT"' in line:
+                names.update(re.findall(r'accept (.+?) from ', line))
+                names.update(re.findall(r'to start (.+?)\.', line))
+    return names
+
+
+def test_missing_class_quests_now_routed():
+    """The level 10-12 class chains that leave the starting zone are in the free
+    starter routes; Call of Water is in the Horde campaign."""
+    import os
+    engine = pathlib.Path(os.environ.get("ENGINE") or ROOT.parent / "Fantasy-Glass-AetherGuide")
+    starter = pathlib.Path(os.environ.get("STARTER") or engine / "AetherGuide_Starter")
+    if starter.is_dir():
+        have = all_quest_names(starter)
+        for name in ("Call of Fire", "The Shade of Elura", "Smith Mathiel", "Path of Defense", "Veteran Uzzek",
+                     "The Tome of Divinity", "The Hunter's Path", "The Slaughtered Lamb", "Desperate Prayer",
+                     "Touch of Weakness", "Hex of Weakness", "Returning Home"):
+            check(name in have, f"starter routes pick up {name}")
+    else:
+        print(f"  skip starter class quests: no {starter} (set ENGINE or STARTER)")
+    check("Call of Water" in all_quest_names(ROOT / "AetherGuide_Campaign_Campaign"), "the campaign picks up Call of Water")
+    campaign = (ROOT / "AetherGuide_Campaign_Campaign" / "Horde_Campaign_12_60.lua").read_text()
+    for qid in (100, 96):
+        check(f"questId = {qid}, " in campaign, f"the Horde campaign has Call of Water {qid}")
+
+
+test_missing_class_quests_now_routed()
 sys.exit(fail)
