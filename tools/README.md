@@ -52,7 +52,7 @@ cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/f
 cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
 ```
 
-The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate.
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate. The Explorer pack's Forever completionist guides (`tools/packs/forever_completionist.py`) use the same import and router, so regenerate that pack too.
 
 ### Forever's new dungeons
 
@@ -102,7 +102,7 @@ What goes in:
 - **Zone quests**, including chain follow-ups that start in a capital.
 - **Group quests** (objectives that are all elite), as optional steps labelled "Group quest (skip if you're solo)".
 - **Dungeon quests**: objectives inside a dungeon point to its entrance (battlegrounds don't count) (dungeon quests stay in a bracket up to 8 levels under it), as optional steps labelled "Dungeon (name)". The dungeon quests are picked up on the way, and turned in after. Whole dungeon chains come along: the quests leading to a dungeon quest and the ones after it get the same level grace (up to 12 under, 5 over), talk-to steps are picked up whenever the route passes, and their pickups and turn-ins back in a zone already visited count as errands. Turn-in NPCs only met inside a dungeon (Celebras the Redeemed in Maraudon) point at the entrance, with "inside <dungeon>" in the note.
-- **Class quests** above level 12 (up to 12 are in the free starter routes, added by `add_class_quests.py`). They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
+- **Class quests** above level 12 (up to 12 are in the free starter routes, added by `starter_routes.py`). A giver QuestieDB has no position for (the Minor Manifestation of Water, summoned for Call of Water) takes AllTheThings' position. They're fitted in after the main route is planned, where the route reaches each chain's level, next to the nearest step, and can be anywhere in the world since only that class follows them.
 - **Trainer visits**: a TRAIN step when the route passes your class trainer after two or more levels, and an optional detour to the nearest trainer when changing zones after four.
 
 Left out: profession quests, repeatable, holiday and world-event quests (Ahn'Qiraj war effort, Scourge invasion), the level-60 dungeon set upgrade chain, and quests whose objectives are outside the guide's zones (other than dungeons).
@@ -113,7 +113,7 @@ Quests that start from an item monsters drop only now and then aren't routed. In
 
 ### Route choices
 
-Some parts of the route offer another way through the same levels (`choices` in `GUIDES`): Darkshore or Loch Modan instead of Westfall and Redridge at 12-20 (Alliance), Hillsbrad and Alterac instead of Stranglethorn at 30-37, and the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands instead of Kalimdor at 48-55. The 30-37 Hillsbrad options have far fewer quests than the default (Alliance 35 against 70, Horde 55 against 81, class quests not counted) and leave more levels to grind, so their text in the path picker ends with "(fewer quests, more grinding)". The guide gets `guide.choices` and each option's steps get `choice = "<id>"` (the contract in the engine's `docs/2.0-CONTRIBUTING.md`).
+Some parts of the route offer another way through the same levels (`choices` in `GUIDES`): Darkshore only, or Loch Modan and the Wetlands, instead of Westfall, Redridge and Darkshore at 12-20 (Alliance), Hillsbrad and Alterac instead of Stranglethorn at 30-37, and the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands instead of Kalimdor at 48-55. The 30-37 Hillsbrad options have far fewer quests than the default (Alliance 35 against 70, Horde 55 against 81, class quests not counted) and leave more levels to grind, so their text in the path picker ends with "(fewer quests, more grinding)". The guide gets `guide.choices` and each option's steps get `choice = "<id>"` (the contract in the engine's `docs/2.0-CONTRIBUTING.md`).
 
 - The first option is the route as it was: planned exactly as before, and the next part of the route follows on from it. Players who never choose see no change.
 - The other options are planned from the same starting point once the whole route is known. Each one hands in every quest it picks up, and leaves alone every quest a later part of the route does (the add-on treats a finished quest as "you've been through here", so doing one early would make it skip ahead). Quests that would break either rule are dropped and the option is planned again.
@@ -159,10 +159,32 @@ Writes `Alliance_Dungeon_Quests.lua` and `Horde_Dungeon_Quests.lua` in `AetherGu
 ## Starter route class quests
 
 ```
-python3 tools/add_class_quests.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/starter_routes.py --questiedb ../QuestieDB --out ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 ```
 
-Adds class quests up to level 12 to the free starter routes in the public repo (lines marked `-- class`; running it again replaces them). Then run `python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua` and commit the result there.
+The free starter routes are planned by `starter_routes.py`, which also adds their class quests up to level 12 (`build_route.insert_class_quests`), for the zone's own races. A class chain that starts in the zone or its capital is followed to its end wherever it leads (Call of Fire into the Barrens, The Shade of Elura into Darkshore, Veteran Uzzek, The Tome of Divinity); a quest started from an item an earlier quest gives (the Tome of Divinity) is picked up where that quest is handed in, and an objective found everywhere (Linen Cloth) is placed in the starting zone. Then run the walkthroughs and commit the result in the public repo; regenerate the campaign and its variants after, since they count the starter's quests as done. (`add_class_quests.py` is the older script that patched class quests into hand-written starter routes; don't run it on the generated ones.)
+
+### Forever's own class quests
+
+```
+python3 tools/forever_class_quests.py --att ../AllTheThings --questiedb ../QuestieDB
+```
+
+QuestieDB's Forever data has the classic class quests only. Forever added its own for its new race and class pairs (Skyborne druids, hunters, shamans and warriors, Undead paladins, Dwarf shamans, Gnome priests, Orc mages, Troll warlocks, Human hunters) and a few chains for every class; AllTheThings has them. This writes `tools/data/forever_class_quests.json`: the ones kept, the ones left out (`excluded`, with the reason, for checking by hand) and the kept ones that can't be routed yet (`notRouted`). The rule (also in the file):
+
+- kept: a class quest QuestieDB doesn't have, that AllTheThings marks (or the zone or header it's filed under) as added in Forever 1.60.1 (`TIMELINE.ADDED_1_60_1`);
+- left out: hidden tracking entries ("Completed by spell ...", "<NYI> ...", "REUSE ME", "(Before 2015)", "(Original: ...)", `.hqt` files), ones only created (`CREATED_1_60_1`) or removed, classic or Classic Era quests with no Forever timeline that QuestieDB's Forever data doesn't have either (the Incubus quests, Darnassus's Desperate Prayer), profession quests (`requireSkill`), library research entries, and repeatable ones no chain needs (the Saptas);
+- races: AllTheThings' (its race groups such as `HORDE_PALADINS` read from its `races.lua`; `SKYBORNE_ALLIANCE`/`SKYBORNE_HORDE` become the race name `Skyborne`, which the engine matches against any Skyborne race file); Zephras Isle's are for the Skyborne; a quest with no races takes its chain's; a prerequisite only other races can take is dropped (AllTheThings' The Great Windborne Cat Spirit lists the Tauren The Great Cat Spirit);
+- a quest without a class that a kept chain needs (The Great Windborne Cat Spirit, 98404) comes along for that class, as the class guides do with QuestieDB's.
+
+`forever_class_quests.inject(db)` adds them to the loaded QuestieDB data in its own shape (like `att_dungeons.py`), so the class guides, the campaign (`insert_class_quests`), its variants and the starter routes place them like any other class quest. Givers stand where QuestieDB has them, or at AllTheThings' position (a stand-in when QuestieDB has the NPC or object only on another map: the Brazier of the Dormant Flame is in Durotar there, Loch Modan here). Objectives go to the first spot AllTheThings gives, otherwise to the giver with `gameWaypoint`. AllTheThings doesn't record turn-ins: a quest goes to the next quest's giver when its chain continues, otherwise its turn-in says "the game's quest marker shows where"; both carry `gameWaypoint`. A quest with no level takes its prerequisites', else the lowest of its giver's other quests. `generate.py`, `starter_routes.py`, `routes.py` (speed, alt, hardcore, group), `dungeons_classes.py`, `estimate.py` and `verify.py` inject them. In the starter routes, they're only taken when they start in the zone or its capital (or follow a chain that does). Re-run the import when AllTheThings updates, then regenerate everything.
+
+To see which class quests nobody routes:
+
+```
+python3 tools/class_coverage.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
+```
 
 ## Class quest walkthroughs
 
@@ -252,22 +274,37 @@ After a change to the tools or the data, regenerate every file from its generato
 
 ```
 Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
+python3 tools/starter_routes.py --questiedb $Q --out $S
 python3 tools/generate.py --questiedb $Q --starter $S
 python3 tools/packs/speed.py --questiedb $Q --starter $S
 python3 tools/packs/alt.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
-python3 tools/packs/professions.py --questiedb $Q
+python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
 python3 tools/class_walkthroughs.py
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
+python3 tools/route_data.py --questiedb $Q
 ```
 
 The last two add the class quest walkthroughs (below) to what the generators wrote.
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
+
+## Route data for the 4.0 features
+
+```
+python3 tools/route_data.py --questiedb ../QuestieDB           # writes RouteData.lua
+python3 tools/route_data.py --questiedb ../QuestieDB --check   # tests/check.sh runs this with QUESTIEDB set
+```
+
+`RouteData.lua` (in the campaign's root add-on, so every route family has it) hands the engine's 4.0 route features their data through `AetherGuide:RegisterRouteData` (engine `RouteData.lua`); on an older engine it does nothing. Run it last, after the route files: it reads them.
+
+- **Grinding spots** (engine `GrindSpots.lua`, `/ag grind`): in every zone the routes visit, QuestieDB spawn points of hostile or neutral normal-rank monsters (no elites, rares, bosses, quest givers, vendors or critters) on a 5-map-unit grid; a cell is a spot with at least 8 spawn points of monsters within 3 levels and no elite or rare spawn in it, at the middle of those spawns; the busiest 3 per map and level are kept. QuestieDB has no respawn times, so a spot is only as good as its spawn count; the engine learns each class's real XP an hour at each spot while players grind there.
+- **Quest chains** (engine `QuestChains.lua`, `/ag chain`): route quests linked by QuestieDB's prerequisites and `nextQuestInChain`, four or more together, ordered so each quest follows what it needs; named after the last quest.
+- **Tricky-spot pictures** (engine `SpotPictures.lua`, `/ag picture`): the engine shows a picture for a step when this add-on has one. Pictures go in `Art/Spots/<key>.tga` (256x128, a power-of-two size the game can load); `tools/data/spot_pictures.json` holds an optional hint line per key (`{"dungeon_wailing_caverns": "..."}`, only things checked in game). The keys the routes can use, with the map and position of each spot, are in `tools/data/spot_pictures_wanted.json` (dungeon entrances, objects a quest starts from, objectives that are objects); `"have"` says which have art. None are made yet: they have to be screenshots from the game. In game, `/ag picture key` prints the keys of the current step.
 
 ## Packaging
 

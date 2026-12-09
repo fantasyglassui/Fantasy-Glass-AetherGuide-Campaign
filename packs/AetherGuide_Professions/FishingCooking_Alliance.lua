@@ -11,7 +11,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Cooking", zoneMapId = 1429, x = 44.37, y = 65.99, note = "Learn Cooking from Tomas in Elwynn Forest." },
+        { action = "LEARN_PROFESSION", skillName = "Cooking", zoneMapId = 1429, x = 44.37, y = 65.99, note = "Learn Cooking from Tomas in Elwynn Forest. You need level 5." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1429, x = 56.43, y = 75.24, radius = 30, profession = "Cooking", note = "Cooking 1-50 in Elwynn Forest: collect Stringy Wolf Meat and Chunk of Boar Meat. Cook Charred Wolf Meat or Roasted Boar Meat (the trainer teaches both) until your skill is 50. Stop 1 of 4: Rockhide Boar and Mangy Wolf here." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1429, x = 77.76, y = 78.09, radius = 30, profession = "Cooking", note = "Stop 2 of 4: Prowler and Rockhide Boar here." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1429, x = 63.19, y = 63.69, radius = 30, profession = "Cooking", note = "Stop 3 of 4: Gray Forest Wolf and Mangy Wolf here." },
@@ -144,7 +144,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Fishing", zoneMapId = 1429, x = 47.61, y = 62.32, note = "Learn Fishing from Lee Brown in Elwynn Forest. You also need a Fishing Pole (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Fishing", zoneMapId = 1429, x = 47.61, y = 62.32, note = "Learn Fishing from Lee Brown in Elwynn Forest. You also need a Fishing Pole (next step). You need level 5." },
         { action = "BUY", itemId = 6256, count = 1, zoneMapId = 1429, x = 41.82, y = 67.16, profession = "Fishing", note = "Buy a Fishing Pole from Tharynn Bouden in Elwynn Forest." },
         { action = "SKILL_TARGET", skillName = "Fishing", skillTarget = 75, zoneMapId = 1429, x = 47.61, y = 62.32, radius = 30, note = "Fishing 1-75: fish in the water by Lee Brown in Elwynn Forest until your Fishing skill is 75. Fish here or at one of the next spots." },
         { action = "TRAVEL", zoneMapId = 1426, x = 35.48, y = 40.22, radius = 30, profession = "Fishing", optional = true, note = "Or: fish in the water by Paxton Ganter in Dun Morogh until your Fishing skill is 75." },

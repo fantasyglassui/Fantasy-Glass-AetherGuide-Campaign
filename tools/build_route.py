@@ -448,7 +448,11 @@ class Planner:
             return None
         allowed = mask & fmask
         names = [n for bit, n in self.RACE_NAMES.items() if allowed & bit]
-        if allowed & ~sum(self.RACE_NAMES):        # Skyborne bits: no file name known yet
+        # Skyborne (bit 32 Alliance, 33 Horde): the engine matches "Skyborne" against
+        # any race file that starts with it (SkyborneAlliance, ...).
+        if allowed & ((1 << 32) | (1 << 33)):
+            names.append("Skyborne")
+        if allowed & ~(sum(self.RACE_NAMES) | (1 << 32) | (1 << 33)):
             return []
         return names
 
@@ -950,24 +954,92 @@ HOLIDAY_SORTS = {-22, -284, -364, -366, -369, -370, -376, -1001, -1002, -1003, -
 # Ahn'Qiraj war effort and Scourge invasion turn-ins, plus the dungeon set upgrade chain.
 EVENT_SORTS = {-365, -369}
 NOT_LEVELING = {"An Earnest Proposition"}
+def att_giver_points(db):
+    """npc id -> (area, x, y) from AllTheThings' quest giver positions, for NPCs
+    QuestieDB has no spawn for: the ones a quest summons (the Minor Manifestation
+    of Water appears by the Brazier of Everfount for Call of Water)."""
+    if getattr(db, "_att_giver_points", None) is None:
+        import corrections
+        out = {}
+        for q in corrections.load_att_world()["quests"].values():
+            npc = q.get("giver")
+            if not npc or npc in out or db.spawns("npc", npc):
+                continue
+            for m, x, y in q.get("points") or []:
+                area = db.map_to_area.get(m)
+                if area:
+                    out[npc] = (area, x, y)
+                    break
+        db._att_giver_points = out
+    return db._att_giver_points
+
+
+def chain_items(db):
+    """Class quests started by an item that an earlier quest gives as its reward
+    (The Tome of Divinity): quest id -> (item id, quest that gives the item)."""
+    if getattr(db, "_chain_items", None) is None:
+        out = {}
+        for qid, q in db.quests.items():
+            if not q["requiredClasses"]:
+                continue
+            for kind, iid in db.starters(qid):
+                if kind != "item":
+                    continue
+                item = db.items.get(iid) or {}
+                if item.get("npcDrops") or item.get("objectDrops") or item.get("vendors"):
+                    continue
+                pre = (q["preQuestSingle"] or []) + (q["preQuestGroup"] or [])
+                giver = [r for r in item.get("questRewards") or [] if r in pre]
+                if giver:
+                    out[qid] = (iid, giver[0])
+                    break
+        db._chain_items = out
+    return db._chain_items
+
+
 TASK_NOTES = {
     "Taming the Beast": "Taming the Beast: use the Taming Rod on the beast named in your quest log "
                         "(it lives nearby), then come back.",
 }
 
 
-def insert_class_quests(db, faction, steps, level_range, done_before, class_done, min_quest_level=12):
+def turnin_fields(db, qid, head, kind, eid):
+    """The note (and gameWaypoint) of a class quest's TURNIN. Forever's own class quests
+    (forever_class_quests.py) have their turn-in worked out from the chain, so the
+    game's marker leads; with no follow-up, nobody knows who takes it."""
+    q = db.quest(qid)
+    if qid in (getattr(db, "fcq_end_unknown", None) or ()):
+        return {"gameWaypoint": True, "note": f"{head}turn in {q['name']}: the game's quest marker shows where."}
+    out = {"note": f"{head}turn in {q['name']} to {db.name(kind, eid)}."}
+    if qid in (getattr(db, "fcq_quests", None) or ()):
+        out["gameWaypoint"] = True
+    return out
+
+
+def insert_class_quests(db, faction, steps, level_range, done_before, class_done, min_quest_level=12,
+                        prefer_areas=()):
     """Fit class quest chains into a planned route.
 
     Each chain goes where the route reaches the chain's level, next to the route
     step nearest the quest giver. Class quests can be anywhere in the world, since
     only that class follows them. Returns (new steps, quest ids added, skipped notes).
     Quests at or below min_quest_level are left to the starter routes (which pass 0).
+    An objective found in many zones (Linen Cloth) goes in the first of
+    prefer_areas that has it (the starter routes pass their zone and capital).
     """
     lo, hi = level_range
     every_area = set(db.area_to_map)
     p = Planner(db, faction, areas=[], visits=[(0, 99)], level_range=level_range, extra_areas=every_area)
+    p.areas = list(prefer_areas) + p.areas
     route_turnins = {s["questId"]: i for i, s in enumerate(steps) if s["action"] == "TURNIN" and s.get("questId")}
+    att_points = att_giver_points(db)
+    items = chain_items(db)
+    # A repeatable quest that hands out the item a chain starts from is the way in.
+    item_givers = {giver for _, giver in items.values()}
+
+    def point(kind, eid):
+        return p.npc_point(kind, eid) or (att_points.get(eid) if kind == "npc" else None)
+
     chosen, skipped = {}, []
     for qid, q in db.quests.items():
         if not q["requiredClasses"] or qid in done_before or qid in class_done:
@@ -975,14 +1047,19 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
         ql, rl = q["questLevel"] or 0, q["requiredLevel"] or 0
         if ql <= min_quest_level or ql < lo - 2 or ql > hi + 2 or rl >= hi:
             continue
-        if not db.faction_ok(qid, faction) or q["requiredSkill"] or (q["specialFlags"] or 0) & 1:
+        if not db.faction_ok(qid, faction) or q["requiredSkill"]:
+            continue
+        if (q["specialFlags"] or 0) & 1 and qid not in item_givers:
             continue
         if (q["zoneOrSort"] or 0) in HOLIDAY_SORTS:
             continue
         starts = [s for s in db.starters(qid) if s[0] != "item" and db.friendly(*s, faction)]
         ends = [e for e in db.enders(qid) if db.friendly(*e, faction)]
-        sp = [x for x in (p.npc_point(k, e) for k, e in starts) if x]
-        ep = [x for x in (p.npc_point(k, e) for k, e in ends) if x]
+        if not starts and qid in items:
+            # Started from an item the previous quest gives: it starts where that one ends.
+            starts = [e for e in db.enders(items[qid][1]) if db.friendly(*e, faction)]
+        sp = [x for x in (point(k, e) for k, e in starts) if x]
+        ep = [x for x in (point(k, e) for k, e in ends) if x]
         if not sp or not ep:
             continue
         targets = p.objective_targets(qid)
@@ -1040,8 +1117,14 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
             common["optional"] = True
             common["dungeon"] = c["dungeon"]
         k, e = c["starts"][0]
-        new = [dict(action="ACCEPT", zoneMapId=gmap, x=round(c["start"][1], 1), y=round(c["start"][2], 1),
-                    **common, note=f"{head}accept {q['name']} from {db.name(k, e)}.")]
+        if qid in items and not any(k2 != "item" for k2, _ in db.starters(qid)):
+            iid = items[qid][0]
+            new = [dict(action="ACCEPT", zoneMapId=gmap, x=round(c["start"][1], 1), y=round(c["start"][2], 1),
+                        **common, item=iid, note=f"{head}use {db.items[iid]['name']} from your bags to start "
+                                                 f"{q['name']}.")]
+        else:
+            new = [dict(action="ACCEPT", zoneMapId=gmap, x=round(c["start"][1], 1), y=round(c["start"][2], 1),
+                        **common, note=f"{head}accept {q['name']} from {db.name(k, e)}.")]
         for n_i, (label, pt, _) in enumerate(c["targets"]):
             note = TASK_NOTES.get(q["name"]) if label[0] == "task" else None
             s = dict(action="COMPLETE", zoneMapId=db.area_to_map.get(pt[0]), x=round(pt[1], 1), y=round(pt[2], 1),
@@ -1049,10 +1132,17 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
                 s["objectiveType"], s["objectiveSlot"] = p.objective_meta.get((qid, label[1]), (None, None))
+            if (qid, str(label)) in p.at_giver and qid in (getattr(db, "fcq_quests", None) or ()):
+                s["gameWaypoint"] = True       # Forever's own: AllTheThings doesn't say where
             new.append(s)
         ek, ee = c["ends"][0]
         new.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
-                        y=round(c["end"][2], 1), **common, note=f"{head}turn in {q['name']} to {db.name(ek, ee)}."))
+                        y=round(c["end"][2], 1), **common, **turnin_fields(db, qid, head, ek, ee)))
+        # Repeatable pickups that are there to use when you need them, not
+        # steps everyone must do (Water Sapta, for a shaman's water totem).
+        if qid in OPTIONAL_REPEATABLE:
+            for st in new:
+                st["optional"] = True
         inserts.setdefault(at, []).extend(new)
 
     out = []
@@ -1060,3 +1150,6 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
         out.append(s)
         out.extend(inserts.get(j, []))
     return out, set(chosen), skipped
+
+
+OPTIONAL_REPEATABLE = {1103}

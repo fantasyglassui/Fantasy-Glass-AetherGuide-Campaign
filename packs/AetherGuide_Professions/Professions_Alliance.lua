@@ -11,7 +11,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Mining", zoneMapId = 1453, x = 59.25, y = 37.83, note = "Learn Mining from Gelman Stonehand in Stormwind. You also need a Mining Pick in your bags (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Mining", zoneMapId = 1453, x = 59.25, y = 37.83, note = "Learn Mining from Gelman Stonehand in Stormwind. You also need a Mining Pick in your bags (next step). You need level 5." },
         { action = "BUY", itemId = 2901, count = 1, zoneMapId = 1436, x = 57.64, y = 54.05, profession = "Mining", note = "Buy a Mining Pick from Gina MacGregor in Westfall." },
         { action = "TRAVEL", skillName = "Mining", stageTarget = 65, zoneMapId = 1436, x = 31.86, y = 60.64, radius = 30, profession = "Mining", note = "Mining 1-65 in Westfall: follow this loop and mine every Copper Vein you pass. Also good: Loch Modan. Stop 1 of 8: Copper Vein spawn around here (4 spots)." },
         { action = "TRAVEL", skillName = "Mining", stageTarget = 65, zoneMapId = 1436, x = 29.95, y = 46.47, radius = 30, profession = "Mining", note = "Stop 2 of 8: Copper Vein spawn around here (24 spots)." },
@@ -77,7 +77,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Herbalism", zoneMapId = 1429, x = 39.96, y = 48.41, note = "Learn Herbalism from Herbalist Pomeroy in Elwynn Forest." },
+        { action = "LEARN_PROFESSION", skillName = "Herbalism", zoneMapId = 1429, x = 39.96, y = 48.41, note = "Learn Herbalism from Herbalist Pomeroy in Elwynn Forest. You need level 5." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1429, x = 63.9, y = 63.81, radius = 30, profession = "Herbalism", note = "Herbalism 1-50 in Elwynn Forest: follow this loop and pick every Peacebloom, Silverleaf and Earthroot you pass. Also good: Dun Morogh. Stop 1 of 8: Peacebloom and Silverleaf spawn around here (8 spots)." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1429, x = 52.48, y = 57.59, radius = 30, profession = "Herbalism", note = "Stop 2 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (6 spots)." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1429, x = 41.44, y = 55.27, radius = 30, profession = "Herbalism", note = "Stop 3 of 8: Silverleaf and Peacebloom spawn around here (7 spots)." },
@@ -158,7 +158,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Skinning", zoneMapId = 1453, x = 72.14, y = 62.21, note = "Learn Skinning from Maris Granger in Stormwind. You also need a Skinning Knife (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Skinning", zoneMapId = 1453, x = 72.14, y = 62.21, note = "Learn Skinning from Maris Granger in Stormwind. You also need a Skinning Knife (next step). You need level 5." },
         { action = "BUY", itemId = 7005, count = 1, zoneMapId = 1426, x = 46.67, y = 53.49, profession = "Skinning", note = "Buy a Skinning Knife from Golorn Frostbeard in Dun Morogh." },
         { action = "TRAVEL", skillName = "Skinning", stageTarget = 50, zoneMapId = 1426, x = 43.64, y = 59.65, radius = 30, profession = "Skinning", note = "Skinning 1-50 in Dun Morogh: kill and skin beasts of level 5-13 (Elder Crag Boar, Crag Boar and Snow Leopard). At skill 1 you can skin beasts up to level 10; skin everything you kill. Also good: Elwynn Forest. Stop 1 of 5: Crag Boar and Juvenile Snow Leopard here." },
         { action = "TRAVEL", skillName = "Skinning", stageTarget = 50, zoneMapId = 1426, x = 59.02, y = 57.88, radius = 30, profession = "Skinning", note = "Stop 2 of 5: Snow Leopard and Elder Crag Boar here." },

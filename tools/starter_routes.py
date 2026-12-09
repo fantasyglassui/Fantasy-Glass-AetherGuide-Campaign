@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import att_dungeons  # noqa: E402
+import forever_class_quests  # noqa: E402
 import build_route as br  # noqa: E402
 import generate as gen  # noqa: E402
 import questdata as qd  # noqa: E402
@@ -64,6 +65,13 @@ def home_spots(db, steps, maps):
             if spots:
                 a, (x, y) = spots[0]
                 s.update(zoneMapId=home_areas[a], x=round(x, 1), y=round(y, 1))
+                # Another giver of the same quest stands here (Veteran Uzzek: Tarshaw
+                # in Durotar, not Krang in Mulgore): the note names this one.
+                here = db.name(kind, eid)
+                for k2, e2 in who:
+                    other = db.name(k2, e2) if k2 != "item" else None
+                    if other and other != here and s.get("note"):
+                        s["note"] = s["note"].replace(f" {other}.", f" {here}.").replace(f" {other} ", f" {here} ")
                 break
 
 
@@ -145,8 +153,15 @@ def one_variant_per_group(db, steps, maps):
     return [s for s in steps if not (s.get("class") and s.get("questId") in drop)]
 
 
+def prerequisites(db, q):
+    info = (db.quest(q) or {}) if db is not None else {}
+    return info.get("preQuestSingle") or [], info.get("preQuestGroup") or []
+
+
 def own_class_quests(steps, area, before, db=None):
-    """Keep only the class quests for the zone's own races, close to home."""
+    """Keep only the class quests for the zone's own races, close to home. A chain
+    that starts at home is followed to its end, wherever it leads (Call of Fire,
+    The Shade of Elura, Veteran Uzzek)."""
     races, maps = HOME[area]
     if db is not None:
         home_spots(db, steps, maps)
@@ -155,13 +170,28 @@ def own_class_quests(steps, area, before, db=None):
     for s in steps:
         if s.get("class") and s.get("questId") and s["questId"] not in before:
             by_quest.setdefault(s["questId"], []).append(s)
+    from_home = {q for q, ss in by_quest.items() if any(x["action"] == "ACCEPT" and x["zoneMapId"] in maps for x in ss)}
+    grown = True
+    while grown:
+        grown = False
+        for q in by_quest:
+            if q in from_home:
+                continue
+            single, group = prerequisites(db, q)
+            pre = [x for x in single + group if x in by_quest]
+            if pre and all(x in from_home for x in group if x in by_quest) and \
+                    any(x in from_home for x in pre):
+                from_home.add(q)
+                grown = True
     drop = set()
     for q, ss in by_quest.items():
         r = next((x.get("race") for x in ss if x.get("race")), None)
         if r:
             if not set(r) & set(races):
                 drop.add(q)
-        elif any(x["zoneMapId"] not in maps for x in ss):
+            elif q in (getattr(db, "fcq_quests", None) or ()) and q not in from_home:
+                drop.add(q)                # Forever's own, for this race but started elsewhere
+        elif q not in from_home and any(x["zoneMapId"] not in maps for x in ss):
             drop.add(q)
     # Keep chains whole: a quest whose prerequisite was dropped goes too.
     return [s for s in steps if not (s.get("class") and s.get("questId") in drop)], drop
@@ -177,15 +207,25 @@ def plan(db, faction, area):
     before = {s.get("questId") for s in steps if s.get("questId")}
     # Up to 13: class quests that need level 12 (Tome of Divinity) are left out by
     # the campaign too, so the starter takes them.
-    steps, added, _ = br.insert_class_quests(db, faction, steps, (1, 13), set(), set(), min_quest_level=0)
+    home = [area] + [db.map_to_area[m] for m in sorted(HOME[area][1]) if db.map_to_area.get(m) not in (None, area)]
+    steps, added, _ = br.insert_class_quests(db, faction, steps, (1, 13), set(), set(), min_quest_level=0,
+                                             prefer_areas=home)
     steps, dropped = own_class_quests(steps, area, before, db)
     steps = after_class_gates(db, steps)
     steps = inherit_races(db, steps)
-    # Follow-ups of dropped quests can't be done either.
+    # Follow-ups of dropped quests can't be done either (a quest that any one of
+    # several variants opens stays while one of them is left).
+    in_route = {s["questId"] for s in steps if s.get("questId")}
+
+    def orphaned(q):
+        single, group = prerequisites(db, q)
+        if any(p in dropped for p in group):
+            return True
+        return bool(single) and any(p in dropped for p in single) and \
+            not any(p in in_route and p not in dropped for p in single)
     while True:
         orphans = {s["questId"] for s in steps if s.get("class") and s.get("questId") and s["action"] == "ACCEPT"
-                   and any(p in dropped for p in ((db.quest(s["questId"]) or {}).get("preQuestSingle") or [])
-                           + ((db.quest(s["questId"]) or {}).get("preQuestGroup") or []))}
+                   and orphaned(s["questId"])}
         if not orphans:
             break
         dropped |= orphans
@@ -204,6 +244,7 @@ def main():
     db = qd.DB(args.questiedb)
     db.att_data = att_dungeons.load()
     att_dungeons.inject(db, db.att_data)
+    forever_class_quests.inject(db)
     out = pathlib.Path(args.out)
     for fname, gid, title, faction, area, nxt in STARTERS:
         steps, p = plan(db, faction, area)

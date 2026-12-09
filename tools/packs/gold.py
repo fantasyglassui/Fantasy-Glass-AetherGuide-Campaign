@@ -11,6 +11,13 @@ For each level range, one guide per faction:
 - a last stop at your capital's bank, next to the auction house, to sell or
   store what you farmed.
 
+Also (4.0):
+- a neutral auction house guide per faction (Booty Bay, Gadgetzan, Everlook:
+  auctioneer positions from QuestieDB), for /ag prices trade;
+- Plan.lua: what the gold planners (/ag spend, /ag bagplan, GoldPlanner.lua)
+  read: what pays off at each level, and the bags worth buying with where to
+  get them. No prices: those come from the player's own scans.
+
 Every spot is a real spawn point from the data. Prices change from realm to
 realm, so the notes say what sells, not for how much.
 
@@ -26,7 +33,7 @@ from common import qd
 ADDON = "AetherGuide_Gold"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/gold.py"
-PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.0.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.1.0"
 CATEGORY = "Gold maker"
 
 # (levels, cloth item, cloth mob levels, extra items, extra mob levels, what the extra is)
@@ -40,8 +47,10 @@ BRACKETS = [
 CLOTH_SELLS = {
     2589: "Linen sells to tailors and to players leveling First Aid.",
     2592: "Wool sells to tailors and First Aid levelers; Heavy Wool Bandages sell well too.",
-    4306: "Silk is wanted by tailors from 125 to 200 and for Silk Bandages.",
-    4338: "Mageweave goes to tailors leveling to 250 and to Mageweave Bandages.",
+    # Forever moved the tailoring bolts down (AllTheThings' Forever skill export: Bolt of Silk
+    # Cloth 100, Bolt of Mageweave 140, Bolt of Runecloth 210; Classic had 125, 175 and 250).
+    4306: "Silk is wanted by tailors from about 100 to 190 and for Silk Bandages.",
+    4338: "Mageweave goes to tailors from about 140 until Runecloth takes over near 210, and to Mageweave Bandages.",
     14047: "Runecloth sells to tailors, and the cloth quartermasters in the capitals take stacks for reputation.",
 }
 EXTRA_SELLS = {
@@ -51,6 +60,27 @@ EXTRA_SELLS = {
 }
 BANKERS = {"Alliance": [(1519, "Stormwind"), (1537, "Ironforge"), (1657, "Darnassus")],
            "Horde": [(1637, "Orgrimmar"), (1497, "the Undercity"), (1638, "Thunder Bluff")]}
+
+# Neutral auction houses: (area, town), auctioneers found in QuestieDB.
+NEUTRAL_AH = {"Alliance": [(33, "Booty Bay"), (440, "Gadgetzan"), (618, "Everlook")],
+              "Horde": [(440, "Gadgetzan"), (33, "Booty Bay"), (618, "Everlook")]}
+AUCTIONEER_FLAG = 4096
+# Bags tailors make (sold at the auction house) and general-goods bags (vendors).
+TAILOR_BAGS = ["Linen Bag", "Red Linen Bag", "Woolen Bag", "Green Woolen Bag", "Red Woolen Bag", "Small Silk Pack",
+               "Green Silk Pack", "Black Silk Pack", "Mageweave Bag", "Red Mageweave Bag", "Runecloth Bag"]
+VENDOR_BAGS = ["Small Brown Pouch", "Brown Leather Satchel", "Heavy Brown Bag", "Huge Brown Sack"]
+# What pays off at each level, for /ag spend: advice only, priced in game.
+SPEND_PLAN = [
+    ("bags_low", 5, 24, 2, "Bags: bigger bags mean fewer trips to sell. Tailors' cloth bags are the usual buy.",
+     ["Linen Bag", "Woolen Bag", "Small Brown Pouch", "Brown Leather Satchel"]),
+    ("bags_mid", 25, 44, 2, "Bags: swap your smallest bag for a bigger one when you can.",
+     ["Woolen Bag", "Small Silk Pack", "Mageweave Bag", "Heavy Brown Bag"]),
+    ("bags_high", 45, 60, 2, "Bags: the bigger cloth bags (Mageweave, Runecloth) are worth it now; /ag bagplan compares sizes and prices.",
+     ["Mageweave Bag", "Runecloth Bag", "Huge Brown Sack"]),
+    ("weapon", 10, 60, 3, "A weapon upgrade from the auction house before armor: it changes your damage most.", []),
+    ("mount", 40, 60, 4, "No mount yet? It's the biggest buy while leveling: save for it before other gear.", []),
+    ("first_aid", 5, 60, 5, "Keep bandages: cheap healing between fights saves time eating.", []),
+]
 
 
 class Gold(P.Pack):
@@ -120,6 +150,56 @@ class Gold(P.Pack):
                  "repeatable": True, "protected": True}
         return guide, steps
 
+    def neutral_guide(self, faction):
+        steps = []
+        for area, town in NEUTRAL_AH[faction]:
+            names = []
+            for nid, n in sorted(self.db.npcs.items()):
+                pts = (n.get("npcFlags") or 0) & AUCTIONEER_FLAG and self.db.spawns("npc", nid).get(area)
+                if pts:
+                    names.append((nid, n["name"], pts[0]))
+            if not names:
+                self.log.append(f"no auctioneer in {town}")
+                continue
+            nid, name, pt = names[0]
+            first = not steps
+            note = (f"{name} runs the neutral auction house in {town}: both factions buy and sell here. "
+                    f"Browse it to note its prices, then type /ag prices trade to see what sells better here "
+                    f"or on the other faction's house. The neutral house takes a bigger cut of each sale.")
+            if first:
+                note = ("Neutral auction trading: scan your own auction house first, and the other faction's "
+                        "with an alt if you have one (prices are saved for your account). " + note)
+            steps.append(self.step("TRAVEL", area, pt[0], pt[1], radius=15, optional=True, note=note))
+        side = "alliance" if faction == "Alliance" else "horde"
+        return ({"id": f"gold_neutral_{side}", "title": "Gold: neutral auction houses", "category": CATEGORY,
+                 "faction": faction, "minLevel": 10, "maxLevel": 60, "pack": PACK_ID, "repeatable": True,
+                 "protected": True}, steps)
+
+    def item_id(self, name):
+        ids = sorted(i for i, it in self.db.items.items() if it.get("name") == name)
+        if not ids:
+            raise KeyError(f"item not in QuestieDB: {name}")
+        return ids[0]
+
+    def plan_lua(self):
+        out = ["-- AetherGuide_Gold/Plan.lua", f"-- Generated by {GEN}. Edit the generator, not this file.",
+               "-- What the gold planners read (/ag spend, /ag bagplan). Prices come from your own scans.",
+               "if not AetherGuide or not AetherGuide.RegisterPackData then return end", "",
+               'AetherGuide:RegisterPackData("spendPlan", {']
+        for key, lo, hi, order, text, items in SPEND_PLAN:
+            ids = ", ".join(str(self.item_id(n)) for n in items)
+            out.append(f"    {key} = {{ minLevel = {lo}, maxLevel = {hi}, order = {order}, text = {C.lua_val(text)}, "
+                       f"items = {{ {ids} }} }},")
+        out += ["})", "", 'AetherGuide:RegisterPackData("bags", {']
+        for n in TAILOR_BAGS:
+            out.append(f"    [{self.item_id(n)}] = {{ name = {C.lua_val(n)}, where = "
+                       f"{C.lua_val('Made by tailors: look at the auction house.')} }},")
+        for n in VENDOR_BAGS:
+            out.append(f"    [{self.item_id(n)}] = {{ name = {C.lua_val(n)}, where = "
+                       f"{C.lua_val('Sold by general goods vendors.')} }},")
+        out += ["})", ""]
+        return "\n".join(out)
+
     def build(self):
         for faction in ("Alliance", "Horde"):
             guides = []
@@ -127,6 +207,7 @@ class Gold(P.Pack):
                 g = self.bracket_guide(faction, *b)
                 if g:
                     guides.append(g)
+            guides.append(self.neutral_guide(faction))
             self.files[f"Gold_{faction}.lua"] = guides
 
     def write(self):
@@ -141,12 +222,13 @@ class Gold(P.Pack):
                 f"    version = {C.lua_val(PACK_VERSION)},", '    kind = "pack",', f"    addon = {C.lua_val(ADDON)},",
                 "    routeSchema = 2,", "    guides = {"] + [f"        {C.lua_val(i)}," for i in ids] + ["    },", "})", ""]
         (FOLDER / "Pack.lua").write_text("\n".join(pack))
+        (FOLDER / "Plan.lua").write_text(self.plan_lua())
         toc = ["## Interface: 16001", "## Title: AetherGuide - Gold maker",
-               "## Notes: Farms that pay at each level range, and where to sell what you farm.",
+               "## Notes: Farms that pay at each level range, where to sell what you farm, neutral auction trading and gold planners.",
                "## Author: Jon", f"## Version: {PACK_VERSION}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
                "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
                "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling",
-               ""] + list(self.files) + ["Pack.lua", ""]
+               ""] + list(self.files) + ["Plan.lua", "Pack.lua", ""]
         (FOLDER / f"{ADDON}.toc").write_text("\n".join(toc))
         (FOLDER / "THIRD_PARTY_NOTICES.txt").write_text(
             "AetherGuide Gold maker pack: third-party data\n\n"

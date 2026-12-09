@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import packlib as pl  # noqa: E402
 
-PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.0.0", "kind": "pack",
+PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_Explorer", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Explorer"
 CATEGORY = "Explorer and achievements"
@@ -83,6 +83,12 @@ def build(att_root):
     estimated = lua_positions((pathlib.Path(att_root) / ESTIMATED).read_text())
     zones = zone_areas(att_root, att_world.UIMAP)
     report, files = [], []
+    places = {}
+    for m, zname, areas in zones:
+        for aid, aname in areas:
+            pt = (harvested.get(aid) or {}).get(m) or (estimated.get(aid) or {}).get(m)
+            if pt:
+                places.setdefault(m, []).append((aid, round(pt[0], 1), round(pt[1], 1), aname))
     for faction in ("Alliance", "Horde"):
         enemy = CAPITALS["Horde" if faction == "Alliance" else "Alliance"]
         guides = []
@@ -126,10 +132,30 @@ def build(att_root):
                             "repeatable": False, "protected": True}, steps))
             report.append(f"{faction} {title}: {len(members)} zones, {len(steps) - 1} areas")
         files.append((f"Explorer_{faction}.lua", guides))
-    return files, report
+    return files, report, places
 
 
-def write_pack(files):
+def places_lua(places, notes):
+    """Places.lua: each zone's exploration areas (for the engine's unexplored
+    areas on the world map, roadmap #189) and a short note per zone (#190).
+    Older engines without these calls skip the file."""
+    out = ["if not AetherGuide.RegisterExplorationAreas then return end", ""]
+    for m in sorted(places):
+        rows = ", ".join("{ area = %d, x = %s, y = %s, name = %s }" % (a, x, y, pl.val(n)) for a, x, y, n in places[m])
+        out.append(f"AetherGuide:RegisterExplorationAreas({m}, {{ {rows} }})")
+    out += ["", "AetherGuide:RegisterPlaceNotes({"]
+    out += [f"    [{m}] = {pl.val(notes[m])}," for m in sorted(notes)]
+    out.append("})")
+    return "\n".join(out)
+
+
+def load_notes():
+    import json
+    data = json.loads((pl.ROOT / "tools" / "data" / "explorer_lore.json").read_text())
+    return {int(k): v for k, v in data["notes"].items()}
+
+
+def write_pack(files, places=None):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/explorer.py"
     ids, names = [], []
@@ -138,25 +164,49 @@ def write_pack(files):
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
         names.append(fname)
+    if places is not None:
+        (OUT / "Places.lua").write_text(pl.file_header(f"{FOLDER}/Places.lua", gen) + places_lua(places, load_notes()) + "\n")
+        names.append("Places.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Explorer and achievements",
-           "## Notes: Every area of every zone in short loops, for the exploration achievements.",
+           "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
-           "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
+           "## X-AetherGuide-MinEngine: 30000", "## X-AetherGuide-Places: 1", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
     (OUT / f"{FOLDER}.toc").write_text("\n".join(toc + names + ["Pack.lua"]) + "\n")
     (OUT / "THIRD_PARTY_NOTICES.txt").write_text(
         "AetherGuide Explorer and achievements pack: third-party data\n\n"
         "The exploration areas of each zone and their positions come from\n"
-        "AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
+        "AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n\n"
+        "The zone history notes in Places.lua are AetherGuide's own writing.\n\n"
+        "The zone completionist guides are built from facts in the QuestieDB database\n"
+        "(https://github.com/Questie/Questie: quest IDs, givers and positions), used with\n"
+        "the Questie team's permission. Questie's name and logo are theirs; this add-on\n"
+        "isn't made or endorsed by the Questie team. Some quest giver positions come from\n"
+        "AllTheThings' contributor database (MIT licence).\n\n"
+        "The Forever completionist guides (Forever's new zones) are built from\n"
+        "AllTheThings' contributor database (MIT licence): quest IDs, givers, their\n"
+        "positions, levels and chains.\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--att", required=True)
+    ap.add_argument("--questiedb", required=True, help="for the zone completionist guides")
+    ap.add_argument("--att-world", required=True, help="tools/data/att_world.json, for the zone completionist guides")
     args = ap.parse_args()
-    files, report = build(args.att)
-    write_pack(files)
+    files, report, places = build(args.att)
+    import completionist
+    import corrections
+    import questdata as qd
+    import forever_completionist
+    db = qd.DB(args.questiedb)
+    att_world = corrections.load_att_world(args.att_world)["quests"]
+    files += completionist.build_files(db, att_world, report)
+    files += forever_completionist.build_files(db, report, att_world)
+    import secret_quests
+    files += secret_quests.build_files(db, att_world, report)
+    write_pack(files, places)
     for line in report:
         print(line)
 

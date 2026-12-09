@@ -50,7 +50,7 @@ AetherGuide:RegisterGuide({
     repeatable = true,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1434, x = 42.35, y = 22.22, radius = 30, note = "Farm Silk Cloth in Stranglethorn Vale. Silk is wanted by tailors from 125 to 200 and for Silk Bandages. Also good: Desolace. Stop 1 of 4: Venture Co. Geologist and Jungle Thunderer drop Silk Cloth here." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 42.35, y = 22.22, radius = 30, note = "Farm Silk Cloth in Stranglethorn Vale. Silk is wanted by tailors from about 100 to 190 and for Silk Bandages. Also good: Desolace. Stop 1 of 4: Venture Co. Geologist and Jungle Thunderer drop Silk Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 45.53, y = 36.55, radius = 30, note = "Stop 2 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Silk Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 24.57, y = 10.65, radius = 30, note = "Stop 3 of 4: Bloodscalp Mystic and Bloodscalp Scout drop Silk Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 46.43, y = 7.87, radius = 30, note = "Stop 4 of 4: Kurzen Medicine Man and Kurzen Jungle Fighter drop Silk Cloth here. Go round again until your bags are full." },
@@ -73,7 +73,7 @@ AetherGuide:RegisterGuide({
     repeatable = true,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1434, x = 44.49, y = 40.9, radius = 30, note = "Farm Mageweave Cloth in Stranglethorn Vale. Mageweave goes to tailors leveling to 250 and to Mageweave Bandages. Also good: Feralas. Stop 1 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Mageweave Cloth here." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 44.49, y = 40.9, radius = 30, note = "Farm Mageweave Cloth in Stranglethorn Vale. Mageweave goes to tailors from about 140 until Runecloth takes over near 210, and to Mageweave Bandages. Also good: Feralas. Stop 1 of 4: Skullsplitter Warrior and Skullsplitter Axe Thrower drop Mageweave Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 26.94, y = 63.7, radius = 30, note = "Stop 2 of 4: Naga Explorer and Bloodsail Mage drop Mageweave Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 30.1, y = 87.5, radius = 30, note = "Stop 3 of 4: Bloodsail Deckhand and Bloodsail Sea Dog drop Mageweave Cloth here." },
         { action = "TRAVEL", zoneMapId = 1434, x = 40.29, y = 82.04, radius = 30, note = "Stop 4 of 4: Skymane Gorilla and Jaguero Stalker drop Mageweave Cloth here. Go round again until your bags are full." },
@@ -105,5 +105,22 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1448, x = 40.47, y = 42.17, radius = 30, note = "Stop 3 of 4: Entropic Beast and Entropic Horror here." },
         { action = "TRAVEL", zoneMapId = 1448, x = 42.68, y = 17.98, radius = 30, note = "Stop 4 of 4: Jadefire Trickster and Jadefire Hellcaller here. Go round again while they keep dropping." },
         { action = "TRAVEL", zoneMapId = 1454, x = 49.58, y = 69.12, radius = 20, note = "Sell what you farmed at the auction house in Orgrimmar, next to the bank (Karus the banker stands here), or bank it for later. Sell grey items to any vendor on the way." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "gold_neutral_horde",
+    title = "Gold: neutral auction houses",
+    category = "Gold maker",
+    faction = "Horde",
+    minLevel = 10,
+    maxLevel = 60,
+    pack = "gold",
+    repeatable = true,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1446, x = 51.96, y = 29.65, radius = 15, optional = true, note = "Neutral auction trading: scan your own auction house first, and the other faction's with an alt if you have one (prices are saved for your account). Auctioneer Beardo runs the neutral auction house in Gadgetzan: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.78, y = 77.05, radius = 15, optional = true, note = "Auctioneer Kresky runs the neutral auction house in Booty Bay: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
+        { action = "TRAVEL", zoneMapId = 1452, x = 61.45, y = 37.2, radius = 15, optional = true, note = "Auctioneer Grizzlin runs the neutral auction house in Everlook: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
     },
 })

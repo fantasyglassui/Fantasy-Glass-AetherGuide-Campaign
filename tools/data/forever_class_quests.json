@@ -1,0 +1,7433 @@
+{
+ "source": "AllTheThings contributor database (MIT licence), https://github.com/ATTWoWAddon/AllTheThings",
+ "rule": "An AllTheThings class quest that QuestieDB's Forever data doesn't have is kept when AllTheThings marks it, or the zone or header it is filed under, as added in Forever 1.60.1 (TIMELINE.ADDED_1_60_1); it isn't a hidden tracking entry (Completed by spell, <NYI>, REUSE ME, (Before 2015), (Original: ...), .hqt files); it isn't a profession quest (requireSkill); and it isn't repeatable unless a kept quest needs it. A kept quest is routed when it has a quest giver with a position (AllTheThings' or QuestieDB's) and its prerequisites can be had.",
+ "quests": {
+  "76156": {
+   "id": 76156,
+   "name": "Stalk With The Earthmother 1/3",
+   "classes": [
+    "WARRIOR",
+    "SHAMAN",
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/mulgore.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 4,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 205729,
+   "giverName": "Boarton Shadetotem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     39.6,
+     65.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/5 Seaforium Mining Charge",
+     "point": null
+    }
+   ]
+  },
+  "76160": {
+   "id": 76160,
+   "name": "Stalk With The Earthmother 2/3",
+   "classes": [
+    "WARRIOR",
+    "SHAMAN",
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/mulgore.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 4,
+   "pre": [
+    76156
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 205729,
+   "giverName": "Boarton Shadetotem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     39.6,
+     65.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Pine Salve",
+     "point": null
+    }
+   ]
+  },
+  "76240": {
+   "id": 76240,
+   "name": "Stalk With The Earthmother 3/3",
+   "classes": [
+    "WARRIOR",
+    "SHAMAN",
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/mulgore.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 4,
+   "pre": [
+    76160
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 205729,
+   "giverName": "Boarton Shadetotem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     39.6,
+     65.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Fish Chunks",
+     "point": null
+    }
+   ]
+  },
+  "78088": {
+   "id": 78088,
+   "name": "A Strange Artifact",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/darkshore.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 409289,
+   "startObjectName": "Strange Orb",
+   "points": [
+    [
+     1439,
+     56.2,
+     26.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "78089": {
+   "id": 78089,
+   "name": "Advice From Stormwind",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/ashenvale.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [
+    78088
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3663,
+   "giverName": "Delgren the Purifier",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1440,
+     26.2,
+     38.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "78090": {
+   "id": 78090,
+   "name": "A Second Opinion",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [
+    78089
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5492,
+   "giverName": "Katherine the Pure",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     37.4,
+     32.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "78091": {
+   "id": 78091,
+   "name": "Earning Your Salt",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [
+    78090
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5495,
+   "giverName": "Ursula Deline",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     26.2,
+     77.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/14 Summoner's Salt",
+     "point": null
+    }
+   ]
+  },
+  "78092": {
+   "id": 78092,
+   "name": "It Must Be Destroyed",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [
+    78091
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5495,
+   "giverName": "Ursula Deline",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     26.2,
+     77.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/12 Mote of Mannoroth",
+     "point": null
+    }
+   ]
+  },
+  "78093": {
+   "id": 78093,
+   "name": "Return to Delgren",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/ashenvale.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 22,
+   "pre": [
+    78092
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 409315,
+   "startObjectName": "Shattered Orb",
+   "points": [
+    [
+     1440,
+     89.4,
+     77.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "78261": {
+   "id": 78261,
+   "name": "The Horn of Xelthos (1/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 410369,
+   "startObjectName": "Dead Drop",
+   "points": [
+    [
+     1421,
+     47.1,
+     71.1
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Horn of Xelthos",
+     "point": null
+    },
+    {
+     "text": "Find Veenix",
+     "point": [
+      1442,
+      58.2,
+      51.6
+     ]
+    }
+   ]
+  },
+  "78270": {
+   "id": 78270,
+   "name": "Goblin Lockpicks",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/kalimdor/stonetalon mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4086,
+   "giverName": "Veenix",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1442,
+     58.2,
+     51.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Venture Co. Work Order",
+     "point": null
+    }
+   ]
+  },
+  "78307": {
+   "id": 78307,
+   "name": "The Horn of Xelthos (2/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": null,
+   "pre": [
+    78261
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 410369,
+   "startObjectName": "Dead Drop",
+   "points": [
+    [
+     1421,
+     47.1,
+     71.1
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "78676": {
+   "id": 78676,
+   "name": "The Eye of Bhossca (1/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 25,
+   "pre": [
+    78307
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 410369,
+   "startObjectName": "Dead Drop",
+   "points": [
+    [
+     1421,
+     47.1,
+     71.1
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Eye of Bhossca",
+     "point": null
+    }
+   ]
+  },
+  "78699": {
+   "id": 78699,
+   "name": "The Eye of Bhossca (2/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 25,
+   "pre": [
+    78676
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 410369,
+   "startObjectName": "Dead Drop",
+   "points": [
+    [
+     1421,
+     47.1,
+     71.1
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "79358": {
+   "id": 79358,
+   "name": "Storm, Earth, and Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 30,
+   "pre": [
+    96264
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259023,
+   "giverName": "Veyric Thunderhame",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     59.8,
+     27.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/5 Twisted Fire Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Earth Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Air Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Water Totem",
+     "point": null
+    }
+   ]
+  },
+  "79360": {
+   "id": 79360,
+   "name": "Elemental Aid",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [
+    1531,
+    1532,
+    96136
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4722,
+   "giverName": "Rau Cliffrunner",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1441,
+     46.0,
+     51.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Tattered Note",
+     "point": null
+    }
+   ]
+  },
+  "79361": {
+   "id": 79361,
+   "name": "Storm, Earth, and Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [
+    79364
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5905,
+   "giverName": "Prate Cloudseer",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1441,
+     53.6,
+     42.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/5 Twisted Fire Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Earth Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Air Totem",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Twisted Water Totem",
+     "point": null
+    }
+   ]
+  },
+  "79364": {
+   "id": 79364,
+   "name": "Eyes on the Sky",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [
+    79360
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4722,
+   "giverName": "Rau Cliffrunner",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1441,
+     46.0,
+     51.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "79365": {
+   "id": 79365,
+   "name": "With Wind Beneath Your Wings",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 6176,
+   "giverName": "Bath'rah the Windwatcher",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     80.4,
+     63.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "79366": {
+   "id": 79366,
+   "name": "Heed My Call",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [
+    79361
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4722,
+   "giverName": "Rau Cliffrunner",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1441,
+     46.0,
+     51.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Eye of the Tempest",
+     "point": [
+      1441,
+      54.0,
+      41.2
+     ]
+    }
+   ]
+  },
+  "79442": {
+   "id": 79442,
+   "name": "The Tempest's Weapons",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "ORC",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [
+    79366
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4722,
+   "giverName": "Rau Cliffrunner",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1441,
+     46.0,
+     51.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "79939": {
+   "id": 79939,
+   "name": "The Broken Hammer",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/desolace.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    96438
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 423703,
+   "startObjectName": "Broken Warhammer",
+   "points": [
+    [
+     1443,
+     52.7,
+     84.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Torn Letter",
+     "point": null
+    }
+   ]
+  },
+  "79940": {
+   "id": 79940,
+   "name": "A Lost Brother",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    79939
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5492,
+   "giverName": "Katherine the Pure",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     37.4,
+     32.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Speak with Katherine and Learn More",
+     "point": null
+    }
+   ]
+  },
+  "79945": {
+   "id": 79945,
+   "name": "Orders from the Grand Crusader",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    79940
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Report back to Katherine the Pure",
+     "point": [
+      1453,
+      37.4,
+      32.0
+     ]
+    }
+   ]
+  },
+  "79946": {
+   "id": 79946,
+   "name": "A Brother In Need",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "dungeons & raids/scarlet monastery.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    79945
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5492,
+   "giverName": "Katherine the Pure",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     37.4,
+     32.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Learn more about Aeonas from Katherine",
+     "point": null
+    },
+    {
+     "text": "0/1 Find Aeonas in the Scarlet Monastery",
+     "point": null
+    }
+   ]
+  },
+  "79963": {
+   "id": 79963,
+   "name": "By The Light's Grace",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "dungeons & raids/scarlet monastery.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    79946
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 217996,
+   "giverName": "Aeonas",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Heal Aeonas",
+     "point": null
+    }
+   ]
+  },
+  "79970": {
+   "id": 79970,
+   "name": "Aeonas the Vindicated",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "dungeons & raids/scarlet monastery.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [
+    79963
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 217996,
+   "giverName": "Aeonas",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Meet Aeonas at the Cathedral of Light in Stormwind",
+     "point": [
+      1453,
+      48.6,
+      49.2
+     ]
+    }
+   ]
+  },
+  "80411": {
+   "id": 80411,
+   "name": "The Talisman of Kazdor",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    80526
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 6707,
+   "giverName": "Fahrad",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     84.4,
+     80.3
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Talisman of Kazdor",
+     "point": null
+    }
+   ]
+  },
+  "80453": {
+   "id": 80453,
+   "name": "Best Laid Plans",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    80411
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 6707,
+   "giverName": "Fahrad",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     84.4,
+     80.3
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "80454": {
+   "id": 80454,
+   "name": "One Last Drop",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    80453
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 6777,
+   "giverName": "Zan Shivsproket",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     86.0,
+     80.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "80455": {
+   "id": 80455,
+   "name": "Biding Our Time",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    80454
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 410369,
+   "startObjectName": "Dead Drop",
+   "points": [
+    [
+     1421,
+     47.1,
+     71.1
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "80526": {
+   "id": 80526,
+   "name": "Fool Me Twice",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 6707,
+   "giverName": "Fahrad",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     84.4,
+     80.3
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "81790": {
+   "id": 81790,
+   "name": "Materials of Significance",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/felwood.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 44,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 221636,
+   "giverName": "Gregory",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1448,
+     44.6,
+     52.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/3 Fiery Infernal Core",
+     "point": [
+      1448,
+      42.8,
+      43.6
+     ]
+    },
+    {
+     "text": "collect:0/1 Shimmering Grave Dust",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Triple-Brewed Molten Lager",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Symbol of Faith",
+     "point": null
+    }
+   ]
+  },
+  "81885": {
+   "id": 81885,
+   "name": "The Ritual",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/felwood.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 44,
+   "pre": [
+    81790
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 221587,
+   "giverName": "Aeonas the Vindicated",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1448,
+     45.0,
+     52.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Complete the Ritual",
+     "point": [
+      1448,
+      44.6,
+      52.0
+     ]
+    }
+   ]
+  },
+  "81900": {
+   "id": 81900,
+   "name": "The Burning Beast",
+   "classes": [
+    "WARRIOR",
+    "HUNTER",
+    "DRUID"
+   ],
+   "file": "zones/eastern kingdoms/blasted lands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 441061,
+   "startObjectName": "Weathered Etching",
+   "points": [
+    [
+     1427,
+     14.5,
+     36.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [],
+   "classFrom": 81917
+  },
+  "81917": {
+   "id": 81917,
+   "name": "Chains That Bind",
+   "classes": [
+    "WARRIOR",
+    "HUNTER",
+    "DRUID"
+   ],
+   "file": "zones/eastern kingdoms/blasted lands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    81900
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 7506,
+   "giverName": "Bloodmage Lynnore",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1419,
+     50.6,
+     14.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/5 Infernal Chain Link",
+     "point": null
+    }
+   ]
+  },
+  "81919": {
+   "id": 81919,
+   "name": "Brought to Heel",
+   "classes": [
+    "HUNTER",
+    "DRUID"
+   ],
+   "file": "zones/eastern kingdoms/blasted lands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 45,
+   "pre": [
+    81917
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 7506,
+   "giverName": "Bloodmage Lynnore",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1419,
+     50.6,
+     14.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Fel Lifeblood",
+     "point": null
+    }
+   ]
+  },
+  "81924": {
+   "id": 81924,
+   "name": "Wisdom of the Guardians",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/feralas.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 40,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 221985,
+   "giverName": "Tyrisius",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1444,
+     57.2,
+     69.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Guardian of Feralas",
+     "point": [
+      1444,
+      58.6,
+      52.2
+     ]
+    },
+    {
+     "text": "Guardian of the Hinterlands",
+     "point": [
+      1425,
+      66.2,
+      53.1
+     ]
+    },
+    {
+     "text": "Guardian of Azshara",
+     "point": [
+      1447,
+      34.6,
+      49.0
+     ]
+    }
+   ]
+  },
+  "81944": {
+   "id": 81944,
+   "name": "A Newly Discovered Purpose...",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/felwood.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 44,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 214529,
+   "giverName": "Brave Stonetorch",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1424,
+     67.4,
+     14.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Symbol of Faith",
+     "point": null
+    }
+   ]
+  },
+  "82084": {
+   "id": 82084,
+   "name": "A Lesson in Literacy",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 42,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Pristine Owlbeast Quill",
+     "point": null
+    },
+    {
+     "text": "collect:0/5 Zukk'ash Resin",
+     "point": null
+    },
+    {
+     "text": "collect:0/8 Farraki Papyrus",
+     "point": null
+    }
+   ]
+  },
+  "82135": {
+   "id": 82135,
+   "name": "The Price of Hope",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/kalimdor/felwood.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 44,
+   "pre": [
+    81885
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 221587,
+   "giverName": "Aeonas the Vindicated",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1448,
+     45.0,
+     52.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Withered Protector slain",
+     "point": null
+    }
+   ]
+  },
+  "90789": {
+   "id": 90789,
+   "name": "Scalebeard",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/kalimdor/azshara.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 60,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 8379,
+   "giverName": "Archmage Xylem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1447,
+     29.2,
+     40.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Prismatic Shell",
+     "point": null
+    }
+   ]
+  },
+  "90902": {
+   "id": 90902,
+   "name": "Rediscovering the Light",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    91282
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 244808,
+   "giverName": "Aramis Hammerhand",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     31.0,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/5 Injured Deathguard healed",
+     "point": null
+    }
+   ]
+  },
+  "91208": {
+   "id": 91208,
+   "name": "Coming to Terms",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 4,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 244808,
+   "giverName": "Aramis Hammerhand",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     31.0,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Offer aid to the Frightened Paladin",
+     "point": [
+      1420,
+      27.7,
+      63.8
+     ]
+    }
+   ]
+  },
+  "91209": {
+   "id": 91209,
+   "name": "Continue Your Training",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 4,
+   "pre": [
+    91208
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 244808,
+   "giverName": "Aramis Hammerhand",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     31.0,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Report to Shari Stilwell",
+     "point": [
+      1420,
+      60.3,
+      52.7
+     ]
+    }
+   ]
+  },
+  "91282": {
+   "id": 91282,
+   "name": "A Second Home",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 8,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246152,
+   "giverName": "Shari Stilwell",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     60.25,
+     52.63
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "91285": {
+   "id": 91285,
+   "name": "Murlocs at the Gates",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 7,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246349,
+   "giverName": "Breton Samuels",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     21.85,
+     45.31
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Vile Fin Attacker",
+     "point": null
+    },
+    {
+     "text": "Vile Fin Seer",
+     "point": null
+    }
+   ]
+  },
+  "91294": {
+   "id": 91294,
+   "name": "Touring the Grounds",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 8,
+   "pre": [
+    91285
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246349,
+   "giverName": "Breton Samuels",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     21.8,
+     45.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Speak with Hilda the Breaker",
+     "point": [
+      1420,
+      22.0,
+      47.2
+     ]
+    },
+    {
+     "text": "Speak with Jorin Croge",
+     "point": [
+      1420,
+      22.6,
+      44.8
+     ]
+    },
+    {
+     "text": "Speak with Ander Solliden",
+     "point": [
+      1420,
+      22.2,
+      49.4
+     ]
+    },
+    {
+     "text": "Speak with Danitha Morr",
+     "point": [
+      1420,
+      22.0,
+      44.6
+     ]
+    }
+   ]
+  },
+  "91316": {
+   "id": 91316,
+   "name": "Making Repairs",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 8,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246393,
+   "giverName": "Jorin Croge",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.65,
+     44.77
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/12 Sturdy Lumber",
+     "point": null
+    }
+   ]
+  },
+  "91317": {
+   "id": 91317,
+   "name": "The Tarnished",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 9,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.05,
+     44.7
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/8 Tarnished Drudge slain",
+     "point": null
+    },
+    {
+     "text": "0/6 Tarnished Zealot slain",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Rudolph Gelhardt's Head",
+     "point": null
+    }
+   ]
+  },
+  "91858": {
+   "id": 91858,
+   "name": "Diplomatic Incident",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.05,
+     44.7
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "91859": {
+   "id": 91859,
+   "name": "A Curious Pair",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [
+    91858
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 248840,
+   "giverName": "Trevan Rol",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     43.4,
+     41.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "91860": {
+   "id": 91860,
+   "name": "A Grim Fate",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [
+    91859
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259611,
+   "giverName": "Deathguard Baldren",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     45.6,
+     41.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "91861": {
+   "id": 91861,
+   "name": "Into Fenris Keep",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [
+    91860
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 566037,
+   "startObjectName": "Charred Remains",
+   "points": [
+    [
+     1421,
+     65.0,
+     34.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "91862": {
+   "id": 91862,
+   "name": "Lumina Windsinger",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 248755,
+   "giverName": "Lumina Windsinger",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     64.0,
+     34.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Fenris Isle Key",
+     "point": null
+    }
+   ]
+  },
+  "92466": {
+   "id": 92466,
+   "name": "Call of Earth",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 3,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    1516,
+    1519
+   ],
+   "giver": 251374,
+   "giverName": "Windshaper Boro",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.8,
+     23.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92467": {
+   "id": 92467,
+   "name": "Call of Earth",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 3,
+   "pre": [
+    92466
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251374,
+   "giverName": "Windshaper Boro",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.8,
+     23.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92468": {
+   "id": 92468,
+   "name": "Call of Earth",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 3,
+   "pre": [
+    92467
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251166,
+   "giverName": "Minor Manifestation of Earth",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     49.6,
+     24.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92479": {
+   "id": 92479,
+   "name": "A Scribbled Letter",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 197,
+   "giverName": "Marshal McBride",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     48.9,
+     41.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92481": {
+   "id": 92481,
+   "name": "A Student of the Arcane",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92482": {
+   "id": 92482,
+   "name": "The Way of the Hunter",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92483": {
+   "id": 92483,
+   "name": "At Home in the Shadows",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92484": {
+   "id": 92484,
+   "name": "Embracing the Elements",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92485": {
+   "id": 92485,
+   "name": "A Student of Nature",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "92532": {
+   "id": 92532,
+   "name": "The Warrior's Path",
+   "classes": [
+    "WARRIOR"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 2,
+   "pre": [
+    92461
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251361,
+   "giverName": "Rorian the Dayseeker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     42.1,
+     23.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "93030": {
+   "id": 93030,
+   "name": "The Knight of Mourning",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "ORC",
+    "UNDEAD",
+    "TAUREN",
+    "TROLL",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 50,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 276110,
+   "giverName": "Knight of Mourning",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     17.6,
+     67.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [],
+   "classFrom": 99187
+  },
+  "93791": {
+   "id": 93791,
+   "name": "Speak with Belann",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252373,
+   "giverName": "Anathamaas Aetherwind",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     65.8,
+     80.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "93797": {
+   "id": 93797,
+   "name": "Boughs in the Wind",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    93791
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 256507,
+   "giverName": "Belann Windwood",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     62.8,
+     77.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94003": {
+   "id": 94003,
+   "name": "The Skybreaker Bulwark",
+   "classes": [
+    "WARRIOR"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252377,
+   "giverName": "Seena Skybreaker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     59.8,
+     72.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94006": {
+   "id": 94006,
+   "name": "The Great Ursera Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252359,
+   "giverName": "Lotheluum Starbreeze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     64.0,
+     75.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94007": {
+   "id": 94007,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 254084,
+   "giverName": "Elayaa Easewind",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     45.2,
+     44.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94013": {
+   "id": 94013,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94979
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252389,
+   "giverName": "Quel'ana Quickgale",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     59.6,
+     72.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94050": {
+   "id": 94050,
+   "name": "Training the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94013
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252389,
+   "giverName": "Quel'ana Quickgale",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     59.6,
+     72.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94373": {
+   "id": 94373,
+   "name": "Call of Earth (1/3)",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 4,
+   "pre": [
+    98581,
+    96243
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257446,
+   "giverName": "Teo Hammerstorm",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     28.8,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/2 Frostmane Bear Pendant",
+     "point": null
+    }
+   ]
+  },
+  "94374": {
+   "id": 94374,
+   "name": "Call of Earth (2/3)",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 4,
+   "pre": [
+    94373
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257446,
+   "giverName": "Teo Hammerstorm",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     28.8,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94375": {
+   "id": 94375,
+   "name": "Call of Earth (3/3)",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 4,
+   "pre": [
+    94374
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5891,
+   "giverName": "Minor Manifestation of Earth",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     24.9,
+     61.9
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94427": {
+   "id": 94427,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.05,
+     44.7
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94434": {
+   "id": 94434,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257648,
+   "giverName": "Tanis Alderwood",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1458,
+     65.6,
+     37.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94435": {
+   "id": 94435,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257648,
+   "giverName": "Tanis Alderwood",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1458,
+     65.6,
+     37.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94436": {
+   "id": 94436,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [
+    94435
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.05,
+     44.7
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Speak with Deathguard Billmuth at Tyr's Watch.",
+     "point": [
+      1420,
+      22.0,
+      44.6
+     ]
+    }
+   ]
+  },
+  "94438": {
+   "id": 94438,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [
+    94436
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257655,
+   "giverName": "Deathguard Billmuth",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Take the Symbol of Life and use it to resurrect Deathguard Falgan at Venomweb Vale.",
+     "point": [
+      1420,
+      86.64,
+      47.63
+     ]
+    }
+   ]
+  },
+  "94440": {
+   "id": 94440,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [
+    94438
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257663,
+   "giverName": "Deathguard Falgan",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     86.64,
+     47.63
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Scarlet Crusade Attack Plans",
+     "point": null
+    }
+   ]
+  },
+  "94441": {
+   "id": 94441,
+   "name": "A Lesson in Divinity",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 12,
+   "pre": [
+    94440
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257655,
+   "giverName": "Deathguard Billmuth",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     21.95,
+     44.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94449": {
+   "id": 94449,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [
+    258098,
+    258113
+   ],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.14,
+     13.52
+    ],
+    [
+     1426,
+     47.58,
+     51.95
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94465": {
+   "id": 94465,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94449
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257597,
+   "giverName": "Bruegs Kindleborn",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     87.94,
+     44.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94466": {
+   "id": 94466,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94465
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257808,
+   "giverName": "Braldir Ashmantle",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1432,
+     32.17,
+     65.97
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Fire Tar",
+     "point": null
+    },
+    {
+     "text": "Reagent Pouch",
+     "point": null
+    }
+   ]
+  },
+  "94467": {
+   "id": 94467,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94466
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 257808,
+   "giverName": "Braldir Ashmantle",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1432,
+     32.17,
+     65.97
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Glowing Ember",
+     "point": null
+    }
+   ]
+  },
+  "94468": {
+   "id": 94468,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94467
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 61934,
+   "startObjectName": "Brazier of the Dormant Flame",
+   "points": [
+    [
+     1432,
+     31.79,
+     64.52
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94494": {
+   "id": 94494,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258098,
+   "giverName": "Eldrun Stormbreaker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.2,
+     12.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94495": {
+   "id": 94495,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258043,
+   "giverName": "Norric Lochthane",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1432,
+     41.78,
+     18.9
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94497": {
+   "id": 94497,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/wetlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94495
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258203,
+   "giverName": "Hervdana Saegrund",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1437,
+     65.73,
+     76.43
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Full Brown Waterskin",
+     "point": null
+    }
+   ]
+  },
+  "94499": {
+   "id": 94499,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/wetlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94497
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258203,
+   "giverName": "Hervdana Saegrund",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1437,
+     65.73,
+     76.43
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Full Red Waterskin",
+     "point": null
+    }
+   ]
+  },
+  "94500": {
+   "id": 94500,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/wetlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94499
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258203,
+   "giverName": "Hervdana Saegrund",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1437,
+     65.73,
+     76.43
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Full Blue Waterskin",
+     "point": null
+    }
+   ]
+  },
+  "94501": {
+   "id": 94501,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/wetlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94500
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258203,
+   "giverName": "Hervdana Saegrund",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1437,
+     65.73,
+     76.43
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94502": {
+   "id": 94502,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94501
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258043,
+   "giverName": "Norric Lochthane",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1432,
+     41.78,
+     18.9
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Corrupt Manifestation's Bracers",
+     "point": null
+    }
+   ]
+  },
+  "94503": {
+   "id": 94503,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/westfall.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    94502
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 619896,
+   "startObjectName": "Forgotten Shrine",
+   "points": [
+    [
+     1436,
+     45.6,
+     59.9
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94505": {
+   "id": 94505,
+   "name": "Call of Water",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5895,
+   "giverName": "Minor Manifestation of Water",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     38.65,
+     44.58
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94638": {
+   "id": 94638,
+   "name": "Strength and Mercy",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    92840
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 255853,
+   "giverName": "Urs'endris",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     69.8,
+     61.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Ur'endra slain",
+     "point": [
+      2521,
+      53.9,
+      65.3
+     ]
+    }
+   ]
+  },
+  "94773": {
+   "id": 94773,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94775,
+    94777,
+    94778
+   ],
+   "giver": 376,
+   "giverName": "High Priestess Laurena",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     38.8,
+     26.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94774": {
+   "id": 94774,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 377,
+   "giverName": "Priestess Josetta",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     43.28,
+     65.72
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94775": {
+   "id": 94775,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/kalimdor/teldrassil.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94773,
+    94777,
+    94778
+   ],
+   "giver": 3600,
+   "giverName": "Laurna Morninglight",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1438,
+     55.4,
+     56.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94776": {
+   "id": 94776,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94777": {
+   "id": 94777,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94773,
+    94775,
+    94778
+   ],
+   "giver": 11397,
+   "giverName": "Nara Meideros",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     20.4,
+     50.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94778": {
+   "id": 94778,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94773,
+    94775,
+    94777
+   ],
+   "giver": 11406,
+   "giverName": "High Priest Rohan",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     23.6,
+     7.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94779": {
+   "id": 94779,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94789": {
+   "id": 94789,
+   "name": "Call of Air",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 30,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258098,
+   "giverName": "Eldrun Stormbreaker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.2,
+     12.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94792": {
+   "id": 94792,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251507,
+   "giverName": "Josephine Carson",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     41.14,
+     66.32
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Rockhide Boar",
+     "point": null
+    }
+   ]
+  },
+  "94793": {
+   "id": 94793,
+   "name": "Training the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94864
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251507,
+   "giverName": "Josephine Carson",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     41.14,
+     66.32
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94817": {
+   "id": 94817,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94821,
+    94822,
+    94823,
+    94825,
+    94826
+   ],
+   "giver": 258785,
+   "giverName": "High Priestess Mims",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     24.8,
+     9.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94818": {
+   "id": 94818,
+   "name": "Contingency Plan",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94819,
+    94820
+   ],
+   "giver": 258785,
+   "giverName": "High Priestess Mims",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     24.8,
+     9.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94819": {
+   "id": 94819,
+   "name": "Contingency Plan",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94818,
+    94820
+   ],
+   "giver": 376,
+   "giverName": "High Priestess Laurena",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     38.8,
+     26.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94821": {
+   "id": 94821,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94817,
+    94822,
+    94823,
+    94825,
+    94826
+   ],
+   "giver": 376,
+   "giverName": "High Priestess Laurena",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     38.8,
+     26.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94822": {
+   "id": 94822,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94817,
+    94821,
+    94823,
+    94825,
+    94826
+   ],
+   "giver": 377,
+   "giverName": "Priestess Josetta",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     43.4,
+     65.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94823": {
+   "id": 94823,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/kalimdor/teldrassil.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [
+    94817,
+    94821,
+    94822,
+    94825,
+    94826
+   ],
+   "giver": 3600,
+   "giverName": "Laurna Morninglight",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1438,
+     55.4,
+     56.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94824": {
+   "id": 94824,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 1226,
+   "giverName": "Maxan Anvol",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     47.34,
+     52.19
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94863": {
+   "id": 94863,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94792
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251507,
+   "giverName": "Josephine Carson",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     41.14,
+     66.32
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Gray Forest Wolf",
+     "point": null
+    }
+   ]
+  },
+  "94864": {
+   "id": 94864,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/eastern kingdoms/elwynn forest.lua",
+   "races": [
+    "HUMAN",
+    "DWARF",
+    "NIGHTELF",
+    "GNOME",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94863
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 251507,
+   "giverName": "Josephine Carson",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1429,
+     41.14,
+     66.32
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Young Forest Bear",
+     "point": null
+    }
+   ]
+  },
+  "94911": {
+   "id": 94911,
+   "name": "Child of Nature",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/mulgore.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259118,
+   "giverName": "Muln Earthfury",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1412,
+     33.4,
+     22.5
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94912": {
+   "id": 94912,
+   "name": "Child of Nature",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 270459,
+   "giverName": "Alfina Nightgaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     11.8,
+     56.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94913": {
+   "id": 94913,
+   "name": "Moonglade",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3033,
+   "giverName": "Turak Runetotem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     76.4,
+     27.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94914": {
+   "id": 94914,
+   "name": "Moonglade",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5504,
+   "giverName": "Sheldras Moontree",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     21.0,
+     55.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94971": {
+   "id": 94971,
+   "name": "A Paladin's Steed",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 40,
+   "pre": [
+    97022
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94978": {
+   "id": 94978,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252389,
+   "giverName": "Quel'ana Quickgale",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     59.6,
+     72.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "94979": {
+   "id": 94979,
+   "name": "Taming the Beast",
+   "classes": [
+    "HUNTER"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    94978
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252389,
+   "giverName": "Quel'ana Quickgale",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     59.6,
+     72.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "95034": {
+   "id": 95034,
+   "name": "The Debt",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259620,
+   "giverName": "Lumina Windsinger",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     43.2,
+     41.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Speak with Lumina Windsinger",
+     "point": [
+      1421,
+      43.2,
+      41.0
+     ]
+    }
+   ]
+  },
+  "95036": {
+   "id": 95036,
+   "name": "A Moon-Kissed Blade",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [
+    95034
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259620,
+   "giverName": "Lumina Windsinger",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     43.2,
+     41.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Trevan's Weapon Notes",
+     "point": [
+      1421,
+      43.4,
+      41.0
+     ]
+    },
+    {
+     "text": "collect:0/1 Whitestone Oak Lumber",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Enchanted Silver Ingot",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Corrupted Kor Gem",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Purified Kor Gem",
+     "point": null
+    }
+   ]
+  },
+  "95111": {
+   "id": 95111,
+   "name": "An Underrated Talent",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [
+    95036
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 248840,
+   "giverName": "Trevan Rol",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     43.4,
+     41.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "95125": {
+   "id": 95125,
+   "name": "Ott's Masterwork",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [
+    95111
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3539,
+   "giverName": "Ott",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1424,
+     60.4,
+     26.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "95126": {
+   "id": 95126,
+   "name": "The Moonsilver Blade",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [
+    95125
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3539,
+   "giverName": "Ott",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1424,
+     60.4,
+     26.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "95140": {
+   "id": 95140,
+   "name": "Old Fire-Eye",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [
+    95126
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259620,
+   "giverName": "Lumina Windsinger",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     43.2,
+     41.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Old Fire-Eye slain",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Moonsilver Blade",
+     "point": null
+    }
+   ]
+  },
+  "95751": {
+   "id": 95751,
+   "name": "Odd Totems",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/tanaris.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 45,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [],
+   "racesFrom": "chain"
+  },
+  "95753": {
+   "id": 95753,
+   "name": "Challenge of the Desert Wolf",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/tanaris.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 37,
+   "pre": [
+    95751
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 222856,
+   "giverName": "Odd Totem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1446,
+     43.0,
+     41.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "95803": {
+   "id": 95803,
+   "name": "A Token of Good Faith",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 9,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.05,
+     44.7
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96016": {
+   "id": 96016,
+   "name": "The Tempest's Weapons",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 30,
+   "pre": [
+    96135
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259023,
+   "giverName": "Veyric Thunderhame",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     59.8,
+     27.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96135": {
+   "id": 96135,
+   "name": "Heed My Call",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 30,
+   "pre": [
+    79358
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259023,
+   "giverName": "Veyric Thunderhame",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     59.8,
+     27.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Eye of the Tempest",
+     "point": [
+      1441,
+      34.6,
+      42.6
+     ]
+    }
+   ]
+  },
+  "96136": {
+   "id": 96136,
+   "name": "Call of Air [Skyborne]",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/thousand needles.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 30,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259119,
+   "giverName": "Alaana Stormwalker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1412,
+     33.4,
+     22.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96204": {
+   "id": 96204,
+   "name": "The Windshaper's Wrath",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 18,
+   "pre": [
+    91862
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 248755,
+   "giverName": "Lumina Windsinger",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1421,
+     65.4,
+     32.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96243": {
+   "id": 96243,
+   "name": "Call of Earth",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 4,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [
+    258098,
+    258113
+   ],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.2,
+     12.2
+    ],
+    [
+     1426,
+     47.4,
+     52.0
+    ]
+   ],
+   "breadcrumb": true,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96264": {
+   "id": 96264,
+   "name": "Elemental Aid",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 30,
+   "pre": [
+    94789
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 259023,
+   "giverName": "Veyric Thunderhame",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     59.8,
+     27.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Tattered Note",
+     "point": null
+    }
+   ]
+  },
+  "96438": {
+   "id": 96438,
+   "name": "Battle at the Mannoroc Coven",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5492,
+   "giverName": "Katherine the Pure",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     37.4,
+     32.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96449": {
+   "id": 96449,
+   "name": "Aeonas's Secret Refuge",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/wetlands.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 35,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3179,
+   "giverName": "Harold Riggs",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1437,
+     8.0,
+     58.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96476": {
+   "id": 96476,
+   "name": "In Search of Aeonas",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "races": [
+    "HUMAN",
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 45,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5492,
+   "giverName": "Katherine the Pure",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1453,
+     37.4,
+     32.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96779": {
+   "id": 96779,
+   "name": "Syndicate Sabotage",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 13085,
+   "giverName": "Myrokos Silentform",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     85.0,
+     80.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/1 Lord Tomas slain",
+     "point": [
+      1424,
+      77.2,
+      43.9
+     ]
+    }
+   ]
+  },
+  "96781": {
+   "id": 96781,
+   "name": "What's the Big Idea?",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 13085,
+   "giverName": "Myrokos Silentform",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     85.0,
+     80.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Barton's Scouting Report",
+     "point": null
+    }
+   ]
+  },
+  "96782": {
+   "id": 96782,
+   "name": "Covert Extraction",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [
+    96781
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 13085,
+   "giverName": "Myrokos Silentform",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     85.0,
+     80.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Blade of House Perenolde",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Royal Aegis of Perenolde",
+     "point": null
+    }
+   ]
+  },
+  "96783": {
+   "id": 96783,
+   "name": "A Way In",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/alterac mountains.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 13085,
+   "giverName": "Myrokos Silentform",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1416,
+     85.0,
+     80.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96784": {
+   "id": 96784,
+   "name": "Master of Disguise",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [
+    96783
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": 656157,
+   "startObjectName": "Syndicate Footlocker",
+   "points": [
+    [
+     1417,
+     32.2,
+     26.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "96785": {
+   "id": 96785,
+   "name": "Ain't No Telling",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 266847,
+   "giverName": "Anastasia Miller",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     26.8,
+     64.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Stolen Funds",
+     "point": [
+      1417,
+      29.4,
+      64.9
+     ]
+    }
+   ]
+  },
+  "96786": {
+   "id": 96786,
+   "name": "The Syndicate Sting",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": "zones/eastern kingdoms/arathi highlands.lua",
+   "races": null,
+   "factions": null,
+   "minLevel": 24,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 266847,
+   "giverName": "Anastasia Miller",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1417,
+     26.8,
+     64.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Intercepted Shipment",
+     "point": [
+      1417,
+      15.5,
+      43.0
+     ]
+    },
+    {
+     "text": "collect:0/1 Syndicate Uniform",
+     "point": null
+    }
+   ]
+  },
+  "97022": {
+   "id": 97022,
+   "name": "Report to Danitha",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - undercity.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 40,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 260093,
+   "giverName": "Garen Largo",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1458,
+     47.6,
+     14.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97168": {
+   "id": 97168,
+   "name": "Material Assistance",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 58,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258098,
+   "giverName": "Eldrun Stormbreaker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.4,
+     13.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Azerothian Diamond",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Pristine Black Diamond",
+     "point": null
+    }
+   ]
+  },
+  "97169": {
+   "id": 97169,
+   "name": "The Darkreaver Menace",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "dungeons & raids/scholomance.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 58,
+   "pre": [
+    97168
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 258098,
+   "giverName": "Eldrun Stormbreaker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1455,
+     47.4,
+     13.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Darkreaver's Head",
+     "point": null
+    }
+   ]
+  },
+  "97174": {
+   "id": 97174,
+   "name": "A Worthy Endeavor",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246344,
+   "giverName": "Alodan the Hopeful",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     21.8,
+     45.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97175": {
+   "id": 97175,
+   "name": "Due Sacrifice",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97174
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97176": {
+   "id": 97176,
+   "name": "Exorcising Terrordale",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97177
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "0/25 Terrordale Spirit slain",
+     "point": [
+      1423,
+      13.8,
+      32.2
+     ]
+    }
+   ]
+  },
+  "97177": {
+   "id": 97177,
+   "name": "Acts of Mercy",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97175
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 5994,
+   "giverName": "Zayus",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1454,
+     35.2,
+     87.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97178": {
+   "id": 97178,
+   "name": "Ott of Tarren Mill",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [],
+   "racesFrom": "chain"
+  },
+  "97179": {
+   "id": 97179,
+   "name": "Collection of Goods",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97178
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3539,
+   "giverName": "Ott",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1424,
+     60.4,
+     26.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/5 Stratholme Holy Water",
+     "point": null
+    },
+    {
+     "text": "collect:0/10 Arthas' Tears",
+     "point": null
+    },
+    {
+     "text": "collect:0/40 Runecloth",
+     "point": null
+    },
+    {
+     "text": "collect:0/6 Arcanite Bar",
+     "point": null
+    }
+   ]
+  },
+  "97180": {
+   "id": 97180,
+   "name": "Ott's Finest Work",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/hillsbrad foothills.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97179
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3539,
+   "giverName": "Ott",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1424,
+     60.4,
+     26.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97182": {
+   "id": 97182,
+   "name": "An Offering of Vengeance",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97176
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Manna-Enriched Horse Feed",
+     "point": null
+    }
+   ]
+  },
+  "97183": {
+   "id": 97183,
+   "name": "Blessed Arcanite Barding",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": null,
+   "giverName": null,
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97184": {
+   "id": 97184,
+   "name": "The Divination Scryer",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97183
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97185": {
+   "id": 97185,
+   "name": "Justice and Retribution",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "dungeons & raids/scholomance.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 60,
+   "pre": [
+    97184
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 246378,
+   "giverName": "Danitha Morr",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     22.0,
+     44.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Spirit of Retribution",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Blessed Arcanite Barding",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Charger's Lost Soul",
+     "point": null
+    },
+    {
+     "text": "collect:0/1 Divination Scryer",
+     "point": null
+    }
+   ]
+  },
+  "97186": {
+   "id": 97186,
+   "name": "Manna-Enriched Horse Feed",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11878,
+   "giverName": "Nathanos Blightcaller",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1423,
+     22.2,
+     63.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97243": {
+   "id": 97243,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 252382,
+   "giverName": "Sessaria Skystride",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     58.2,
+     78.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97244": {
+   "id": 97244,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    97243
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 268592,
+   "giverName": "Olariaan Swiftburn",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     51.2,
+     86.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97245": {
+   "id": 97245,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    97244
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 268592,
+   "giverName": "Olariaan Swiftburn",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     51.2,
+     86.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "97257": {
+   "id": 97257,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/zephras isle.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [
+    97245
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 268592,
+   "giverName": "Olariaan Swiftburn",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     2521,
+     51.2,
+     86.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98340": {
+   "id": 98340,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "TAUREN"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3033,
+   "giverName": "Turak Runetotem",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     76.4,
+     27.6
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98341": {
+   "id": 98341,
+   "name": "The Great Windborne Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    98340
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11802,
+   "giverName": "Dendrite Starblaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     56.2,
+     30.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98342": {
+   "id": 98342,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "TAUREN"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11957,
+   "giverName": "Great Cat Spirit",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     58.39,
+     73.52
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Relic of the Fang",
+     "point": null
+    },
+    {
+     "text": "Relic of the Claw",
+     "point": null
+    },
+    {
+     "text": "Relic of the Silent Shadow",
+     "point": null
+    }
+   ]
+  },
+  "98362": {
+   "id": 98362,
+   "name": "To Thunder Bluff",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "TAUREN",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11802,
+   "giverName": "Dendrite Starblaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     56.21,
+     30.64
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98393": {
+   "id": 98393,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "NIGHTELF",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 4217,
+   "giverName": "Mathrengyl Bearwalker",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1457,
+     35.2,
+     8.0
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98394": {
+   "id": 98394,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "NIGHTELF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11802,
+   "giverName": "Dendrite Starblaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     56.21,
+     30.64
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98396": {
+   "id": 98396,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "NIGHTELF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    98394
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11957,
+   "giverName": "Great Cat Spirit",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     58.39,
+     73.52
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Relic of the Fang",
+     "point": null
+    },
+    {
+     "text": "Relic of the Claw",
+     "point": null
+    },
+    {
+     "text": "Relic of the Silent Shadow",
+     "point": null
+    }
+   ]
+  },
+  "98397": {
+   "id": 98397,
+   "name": "To Darnassus",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "NIGHTELF",
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11802,
+   "giverName": "Dendrite Starblaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     56.21,
+     30.64
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98404": {
+   "id": 98404,
+   "name": "The Great Windborne Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE",
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Alliance",
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 272054,
+   "giverName": "Avatar of Saeyleenan",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     44.0,
+     73.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "Relic of the Fang",
+     "point": null
+    },
+    {
+     "text": "Relic of the Claw",
+     "point": null
+    },
+    {
+     "text": "Relic of the Silent Shadow",
+     "point": null
+    }
+   ],
+   "classFrom": 98738
+  },
+  "98405": {
+   "id": 98405,
+   "name": "The Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "TAUREN"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11802,
+   "giverName": "Dendrite Starblaze",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     56.21,
+     30.64
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98517": {
+   "id": 98517,
+   "name": "Call of Fire",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/kalimdor/1 - thunder bluff.lua",
+   "races": [
+    "SKYBORNE_HORDE"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 10,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3032,
+   "giverName": "Beram Skychaser",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1456,
+     22.8,
+     19.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Torch of the Dormant Flame",
+     "point": null
+    }
+   ]
+  },
+  "98574": {
+   "id": 98574,
+   "name": "Hallowed Memorandum",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "GNOME"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": null,
+   "pre": [
+    179
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 658,
+   "giverName": "Sten Stoutarm",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     29.9,
+     71.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98575": {
+   "id": 98575,
+   "name": "Tainted Tablet",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/kalimdor/durotar.lua",
+   "races": [
+    "TROLL"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3143,
+   "giverName": "Gornek",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1411,
+     42.06,
+     68.33
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98576": {
+   "id": 98576,
+   "name": "Glyphic Parchment",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "zones/kalimdor/durotar.lua",
+   "races": [
+    "ORC"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 3143,
+   "giverName": "Gornek",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1411,
+     42.06,
+     68.33
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98581": {
+   "id": 98581,
+   "name": "Archaic Rune",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "races": [
+    "DWARF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": null,
+   "pre": [
+    179
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 658,
+   "giverName": "Sten Stoutarm",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1426,
+     29.9,
+     71.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98601": {
+   "id": 98601,
+   "name": "A Difficult Path",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": null,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 1569,
+   "giverName": "Shadow Priest Sarvis",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     30.8,
+     66.2
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98731": {
+   "id": 98731,
+   "name": "Blessings of the Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "NIGHTELF"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11957,
+   "giverName": "Great Cat Spirit",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     54.5,
+     74.8
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98738": {
+   "id": 98738,
+   "name": "Blessings of the Great Windborne Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "SKYBORNE_ALLIANCE"
+   ],
+   "factions": [
+    "Alliance"
+   ],
+   "minLevel": 20,
+   "pre": [
+    98404
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 272054,
+   "giverName": "Avatar of Saeyleenan",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     44.0,
+     73.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "98739": {
+   "id": 98739,
+   "name": "Blessings of the Great Cat Spirit",
+   "classes": [
+    "DRUID"
+   ],
+   "file": "zones/kalimdor/moonglade.lua",
+   "races": [
+    "TAUREN"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 20,
+   "pre": [],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 11957,
+   "giverName": "Great Cat Spirit",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1450,
+     58.39,
+     73.52
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": []
+  },
+  "99187": {
+   "id": 99187,
+   "name": "The Reliquary of Tyr",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/tirisfal glades.lua",
+   "races": [
+    "UNDEAD"
+   ],
+   "factions": [
+    "Horde"
+   ],
+   "minLevel": 50,
+   "pre": [
+    93030
+   ],
+   "preNeeded": null,
+   "altQuests": [],
+   "giver": 276110,
+   "giverName": "Knight of Mourning",
+   "givers": [],
+   "startObject": null,
+   "startObjectName": null,
+   "points": [
+    [
+     1420,
+     17.6,
+     67.4
+    ]
+   ],
+   "breadcrumb": false,
+   "repeatable": false,
+   "objectives": [
+    {
+     "text": "collect:0/1 Reliquary of Tyr",
+     "point": null
+    }
+   ]
+  }
+ },
+ "excluded": [
+  {
+   "id": 97286,
+   "name": "Research Access",
+   "classes": [
+    "MAGE"
+   ],
+   "file": "expansion features/library books.lua",
+   "reason": "library research entry, not a quest anyone gives"
+  },
+  {
+   "id": 7670,
+   "name": "Lord Grayson Shadowbreaker [Ironforge]",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 95042,
+   "name": "Seeking the Kor Gem",
+   "classes": [
+    "PALADIN"
+   ],
+   "file": "zones/eastern kingdoms/silverpine forest.lua",
+   "reason": "repeatable, and no chain needs it"
+  },
+  {
+   "id": 5640,
+   "name": "Desperate Prayer",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/kalimdor/1 - darnassus.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 5659,
+   "name": "<NYI> Touch of Weakness",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - undercity.lua",
+   "reason": "hidden tracking entry, not a quest players see"
+  },
+  {
+   "id": 5678,
+   "name": "Arcane Feedback [Stormwind City]",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/kalimdor/1 - darnassus.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 94820,
+   "name": "Contingency Plan",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "reason": "AllTheThings marks it created but never added on Forever"
+  },
+  {
+   "id": 94825,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "reason": "AllTheThings marks it created but never added on Forever"
+  },
+  {
+   "id": 94826,
+   "name": "Confounding Flash",
+   "classes": [
+    "PRIEST"
+   ],
+   "file": "zones/eastern kingdoms/1 - ironforge.lua",
+   "reason": "AllTheThings marks it created but never added on Forever"
+  },
+  {
+   "id": 78682,
+   "name": "Completed by spell 427781 \"S03 - Rogue 35 Quest Reward\"; seen on a level 45 rogue, trigger point unknown",
+   "classes": [
+    "ROGUE"
+   ],
+   "file": ".hqt/hidden quest triggers.lua",
+   "reason": "hidden tracking entry, not a quest players see"
+  },
+  {
+   "id": 7668,
+   "name": "The Darkreaver Menace (Original: 1.4 till 1.7 only)",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "dungeons & raids/scholomance.lua",
+   "reason": "hidden tracking entry, not a quest players see"
+  },
+  {
+   "id": 7669,
+   "name": "Again Into the Great Ossuary",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "dungeons & raids/scholomance.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 8259,
+   "name": "A More Fitting Reward (Post 1.7, Phase 4)",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "dungeons & raids/scholomance.lua",
+   "reason": "hidden tracking entry, not a quest players see"
+  },
+  {
+   "id": 94472,
+   "name": "Earth Sapta",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "reason": "repeatable, and no chain needs it"
+  },
+  {
+   "id": 94473,
+   "name": "Fire Sapta",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "reason": "repeatable, and no chain needs it"
+  },
+  {
+   "id": 94616,
+   "name": "Water Sapta",
+   "classes": [
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/loch modan.lua",
+   "reason": "repeatable, and no chain needs it"
+  },
+  {
+   "id": 65593,
+   "name": "Hearts of the Lovers",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/eastern kingdoms/1 - undercity.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65597,
+   "name": "The Binding (Incubus) [Undercity]",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/eastern kingdoms/1 - undercity.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65601,
+   "name": "Love Hurts",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/kalimdor/1 - orgrimmar.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65602,
+   "name": "What Is Love?",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65603,
+   "name": "The Binding (Incubus) [Stormwind City]",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/eastern kingdoms/1 - stormwind city.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65604,
+   "name": "The Binding (Incubus) [Orgrimmar]",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/kalimdor/1 - orgrimmar.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 65610,
+   "name": "Wish You Were Here",
+   "classes": [
+    "WARLOCK"
+   ],
+   "file": "zones/kalimdor/1 - orgrimmar.lua",
+   "reason": "no Forever timeline in AllTheThings (a classic or Classic Era quest) and QuestieDB's Forever data doesn't have it"
+  },
+  {
+   "id": 95217,
+   "name": "The Quarry's Smith",
+   "classes": [
+    "WARRIOR",
+    "PALADIN",
+    "SHAMAN"
+   ],
+   "file": "zones/eastern kingdoms/dun morogh.lua",
+   "reason": "profession quest (needs a skill)"
+  }
+ ],
+ "notRouted": [
+  {
+   "id": 78261,
+   "name": "The Horn of Xelthos (1/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "reason": "no level in AllTheThings, nor for its chain or its giver's other quests"
+  },
+  {
+   "id": 78307,
+   "name": "The Horn of Xelthos (2/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "reason": "no level in AllTheThings, nor for its chain or its giver's other quests"
+  },
+  {
+   "id": 78676,
+   "name": "The Eye of Bhossca (1/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "reason": "needs [78307], which can't be had"
+  },
+  {
+   "id": 78699,
+   "name": "The Eye of Bhossca (2/2)",
+   "classes": [
+    "ROGUE"
+   ],
+   "reason": "needs [78676], which can't be had"
+  },
+  {
+   "id": 79945,
+   "name": "Orders from the Grand Crusader",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 79946,
+   "name": "A Brother In Need",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "needs [79945], which can't be had"
+  },
+  {
+   "id": 79963,
+   "name": "By The Light's Grace",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "no position for its quest giver"
+  },
+  {
+   "id": 79970,
+   "name": "Aeonas the Vindicated",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "no position for its quest giver"
+  },
+  {
+   "id": 82084,
+   "name": "A Lesson in Literacy",
+   "classes": [
+    "MAGE"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 94776,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 94779,
+   "name": "Divine Grace",
+   "classes": [
+    "PRIEST"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 95751,
+   "name": "Odd Totems",
+   "classes": [
+    "SHAMAN"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 95753,
+   "name": "Challenge of the Desert Wolf",
+   "classes": [
+    "SHAMAN"
+   ],
+   "reason": "needs [95751], which can't be had"
+  },
+  {
+   "id": 97182,
+   "name": "An Offering of Vengeance",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 97183,
+   "name": "Blessed Arcanite Barding",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "AllTheThings doesn't say who or what gives it"
+  },
+  {
+   "id": 97184,
+   "name": "The Divination Scryer",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "needs [97183], which can't be had"
+  },
+  {
+   "id": 97185,
+   "name": "Justice and Retribution",
+   "classes": [
+    "PALADIN"
+   ],
+   "reason": "needs [97184], which can't be had"
+  }
+ ]
+}

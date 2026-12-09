@@ -1,0 +1,926 @@
+{
+ "dungeon_alcaz_prison": {
+  "have": false,
+  "map": 1416,
+  "what": "The way into Alcaz Prison",
+  "x": 15.4,
+  "y": 73.8
+ },
+ "dungeon_blackfathom_deeps": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into Blackfathom Deeps",
+  "x": 50.8,
+  "y": 5.6
+ },
+ "dungeon_blackmaw_hold": {
+  "have": false,
+  "map": 1447,
+  "what": "The way into Blackmaw Hold",
+  "x": 41.4,
+  "y": 20.0
+ },
+ "dungeon_blackrock_depths": {
+  "have": false,
+  "map": 1427,
+  "what": "The way into Blackrock Depths",
+  "x": 34.8,
+  "y": 85.3
+ },
+ "dungeon_blackrock_spire": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into Blackrock Spire",
+  "x": 43.5,
+  "y": 52.6
+ },
+ "dungeon_city_of_dalaran": {
+  "have": false,
+  "map": 1424,
+  "what": "The way into City of Dalaran",
+  "x": 48.3,
+  "y": 60.1
+ },
+ "dungeon_dire_maul": {
+  "have": false,
+  "map": 1444,
+  "what": "The way into Dire Maul",
+  "x": 76.9,
+  "y": 37.4
+ },
+ "dungeon_excavation_site_wetlands": {
+  "have": false,
+  "map": 1433,
+  "what": "The way into Excavation Site: Wetlands",
+  "x": 25.8,
+  "y": 46.4
+ },
+ "dungeon_gnomeregan": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into Gnomeregan",
+  "x": 67.9,
+  "y": 46.1
+ },
+ "dungeon_krol_dok_stronghold": {
+  "have": false,
+  "map": 2548,
+  "what": "The way into Krol'dok Stronghold",
+  "x": 66.6,
+  "y": 81.0
+ },
+ "dungeon_maraudon": {
+  "have": false,
+  "map": 1443,
+  "what": "The way into Maraudon",
+  "x": 63.8,
+  "y": 10.7
+ },
+ "dungeon_ragefire_chasm": {
+  "have": false,
+  "map": 1458,
+  "what": "The way into Ragefire Chasm",
+  "x": 56.2,
+  "y": 92.2
+ },
+ "dungeon_razorfen_downs": {
+  "have": false,
+  "map": 1458,
+  "what": "The way into Razorfen Downs",
+  "x": 74.0,
+  "y": 33.3
+ },
+ "dungeon_razorfen_kraul": {
+  "have": false,
+  "map": 1453,
+  "what": "The way into Razorfen Kraul",
+  "x": 64.6,
+  "y": 37.2
+ },
+ "dungeon_ruins_of_lordaeron": {
+  "have": false,
+  "map": 1458,
+  "what": "The way into Ruins of Lordaeron",
+  "x": 57.8,
+  "y": 89.8
+ },
+ "dungeon_scarlet_monastery": {
+  "have": false,
+  "map": 1441,
+  "what": "The way into Scarlet Monastery",
+  "x": 78.3,
+  "y": 75.7
+ },
+ "dungeon_scholomance": {
+  "have": false,
+  "map": 1422,
+  "what": "The way into Scholomance",
+  "x": 43.5,
+  "y": 83.7
+ },
+ "dungeon_shadowfang_keep": {
+  "have": false,
+  "map": 1413,
+  "what": "The way into Shadowfang Keep",
+  "x": 49.3,
+  "y": 57.2
+ },
+ "dungeon_stratholme": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into Stratholme",
+  "x": 43.5,
+  "y": 52.6
+ },
+ "dungeon_the_deadmines": {
+  "have": false,
+  "map": 1453,
+  "what": "The way into The Deadmines",
+  "x": 62.6,
+  "y": 34.1
+ },
+ "dungeon_the_drowned_city": {
+  "have": false,
+  "map": 1434,
+  "what": "The way into The Drowned City",
+  "x": 26.9,
+  "y": 77.2
+ },
+ "dungeon_the_hall_of_thanes": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into The Hall of Thanes",
+  "x": 33.2,
+  "y": 47.8
+ },
+ "dungeon_the_shaper_s_terrace": {
+  "have": false,
+  "map": 1455,
+  "what": "The way into The Shaper's Terrace",
+  "x": 71.5,
+  "y": 15.7
+ },
+ "dungeon_the_stockade": {
+  "have": false,
+  "map": 1433,
+  "what": "The way into The Stockade",
+  "x": 21.2,
+  "y": 46.6
+ },
+ "dungeon_the_temple_of_atal_hakkar": {
+  "have": false,
+  "map": 1425,
+  "what": "The way into The Temple of Atal'Hakkar",
+  "x": 33.8,
+  "y": 75.2
+ },
+ "dungeon_uldaman": {
+  "have": false,
+  "map": 1445,
+  "what": "The way into Uldaman",
+  "x": 46.1,
+  "y": 57.1
+ },
+ "dungeon_wailing_caverns": {
+  "have": false,
+  "map": 1413,
+  "what": "The way into Wailing Caverns",
+  "x": 46.0,
+  "y": 35.7
+ },
+ "dungeon_zul_farrak": {
+  "have": false,
+  "map": 1445,
+  "what": "The way into Zul'Farrak",
+  "x": 46.1,
+  "y": 57.1
+ },
+ "object_138492": {
+  "have": false,
+  "map": 1417,
+  "what": "Shards of Myzrael (a quest starts here)",
+  "x": 62.5,
+  "y": 33.7
+ },
+ "object_142071": {
+  "have": false,
+  "map": 1446,
+  "what": "Egg-O-Matic (a quest starts here)",
+  "x": 52.4,
+  "y": 27.0
+ },
+ "object_142127": {
+  "have": false,
+  "map": 1425,
+  "what": "Rin'ji's Secret (a quest starts here)",
+  "x": 86.3,
+  "y": 59.0
+ },
+ "object_142151": {
+  "have": false,
+  "map": 1437,
+  "what": "Sealed Barrel (a quest starts here)",
+  "x": 13.6,
+  "y": 38.2
+ },
+ "object_142179": {
+  "have": false,
+  "map": 1444,
+  "what": "Solarsal Gazebo (a quest starts here)",
+  "x": 26.3,
+  "y": 52.3
+ },
+ "object_142195": {
+  "have": false,
+  "map": 1444,
+  "what": "Woodpaw Battle Map (a quest starts here)",
+  "x": 71.6,
+  "y": 55.9
+ },
+ "object_149502": {
+  "have": false,
+  "map": 1427,
+  "what": "Hoard of the Black Dragonflight (a quest starts here)",
+  "x": 38.9,
+  "y": 39.0
+ },
+ "object_150075": {
+  "have": false,
+  "map": 1446,
+  "what": "Wanted Poster (a quest starts here)",
+  "x": 51.8,
+  "y": 27.0
+ },
+ "object_1561": {
+  "have": false,
+  "map": 1453,
+  "what": "Sealed Crate (a quest starts here)",
+  "x": 42.5,
+  "y": 72.0
+ },
+ "object_1593": {
+  "have": false,
+  "map": 1421,
+  "what": "Corpse Laden Boat (a quest starts here)",
+  "x": 58.4,
+  "y": 34.9
+ },
+ "object_1609": {
+  "have": false,
+  "map": 1437,
+  "what": "Dragonmaw Catapult (a quest starts here)",
+  "x": 47.5,
+  "y": 47.0
+ },
+ "object_161504": {
+  "have": false,
+  "map": 1449,
+  "what": "A Small Pack (a quest starts here)",
+  "x": 63.1,
+  "y": 69.1
+ },
+ "object_161505": {
+  "have": false,
+  "map": 1449,
+  "what": "A Wrecked Raft (a quest starts here)",
+  "x": 63.0,
+  "y": 68.6
+ },
+ "object_1627": {
+  "have": false,
+  "map": 1421,
+  "what": "Dalaran Crate (a quest starts here)",
+  "x": 49.9,
+  "y": 60.3
+ },
+ "object_164867": {
+  "have": false,
+  "map": 1418,
+  "what": "WANTED (a quest starts here)",
+  "x": 3.7,
+  "y": 47.4
+ },
+ "object_164868": {
+  "have": false,
+  "map": 1418,
+  "what": "KILL ON SIGHT (a quest starts here)",
+  "x": 3.9,
+  "y": 46.7
+ },
+ "object_164909": {
+  "have": false,
+  "map": 1444,
+  "what": "Wrecked Row Boat (a quest starts here)",
+  "x": 45.4,
+  "y": 65.0
+ },
+ "object_164953": {
+  "have": false,
+  "map": 1444,
+  "what": "Large Leather Backpacks (a quest starts here)",
+  "x": 73.3,
+  "y": 56.3
+ },
+ "object_164954": {
+  "have": false,
+  "map": 1444,
+  "what": "Zukk'ash Pod (a quest starts here)",
+  "x": 72.1,
+  "y": 63.7
+ },
+ "object_17182": {
+  "have": false,
+  "map": 1439,
+  "what": "Buzzbox 827 (a quest starts here)",
+  "x": 36.6,
+  "y": 46.3
+ },
+ "object_17183": {
+  "have": false,
+  "map": 1439,
+  "what": "Buzzbox 411 (a quest starts here)",
+  "x": 42.0,
+  "y": 28.6
+ },
+ "object_17184": {
+  "have": false,
+  "map": 1439,
+  "what": "Buzzbox 323 (a quest starts here)",
+  "x": 51.3,
+  "y": 24.6
+ },
+ "object_173265": {
+  "have": false,
+  "map": 1427,
+  "what": "Wooden Outhouse (a quest starts here)",
+  "x": 65.6,
+  "y": 62.2
+ },
+ "object_174682": {
+  "have": false,
+  "map": 1449,
+  "what": "Beware of Pterrordax (a quest starts here)",
+  "x": 43.5,
+  "y": 8.4
+ },
+ "object_175226": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Creature (a quest starts here)",
+  "x": 36.0,
+  "y": 70.9
+ },
+ "object_175227": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Creature (a quest starts here)",
+  "x": 32.7,
+  "y": 80.8
+ },
+ "object_175230": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Creature (a quest starts here)",
+  "x": 31.3,
+  "y": 87.4
+ },
+ "object_175233": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Creature (a quest starts here)",
+  "x": 41.9,
+  "y": 31.5
+ },
+ "object_175320": {
+  "have": false,
+  "map": 1439,
+  "what": "WANTED: Murkdeep! (a quest starts here)",
+  "x": 37.2,
+  "y": 44.2
+ },
+ "object_175524": {
+  "have": false,
+  "map": 1439,
+  "what": "Mysterious Red Crystal (a quest starts here)",
+  "x": 47.3,
+  "y": 48.7
+ },
+ "object_175586": {
+  "have": false,
+  "map": 1452,
+  "what": "Jaron's Wagon (a quest starts here)",
+  "x": 61.4,
+  "y": 60.7
+ },
+ "object_175587": {
+  "have": false,
+  "map": 1452,
+  "what": "Damaged Crate (a quest starts here)",
+  "x": 59.0,
+  "y": 59.8
+ },
+ "object_175704": {
+  "have": false,
+  "map": 1427,
+  "what": "Singed Letter (a quest starts here)",
+  "x": 74.5,
+  "y": 19.3
+ },
+ "object_175894": {
+  "have": false,
+  "map": 1422,
+  "what": "Janice's Parcel (a quest starts here)",
+  "x": 38.7,
+  "y": 55.2
+ },
+ "object_175924": {
+  "have": false,
+  "map": 1422,
+  "what": "Locked Cabinet (a quest starts here)",
+  "x": 47.4,
+  "y": 49.6
+ },
+ "object_175926": {
+  "have": false,
+  "map": 1422,
+  "what": "Mrs. Dalson's Diary (a quest starts here)",
+  "x": 47.8,
+  "y": 50.7
+ },
+ "object_176115": {
+  "have": false,
+  "map": 1441,
+  "what": "Wanted Poster - Arnak Grimtotem (a quest starts here)",
+  "x": 46.0,
+  "y": 50.9
+ },
+ "object_176190": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Turtle (a quest starts here)",
+  "x": 37.1,
+  "y": 62.2
+ },
+ "object_176191": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Turtle (a quest starts here)",
+  "x": 31.2,
+  "y": 85.6
+ },
+ "object_176196": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Turtle (a quest starts here)",
+  "x": 53.1,
+  "y": 18.1
+ },
+ "object_176197": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Turtle (a quest starts here)",
+  "x": 44.2,
+  "y": 20.6
+ },
+ "object_176198": {
+  "have": false,
+  "map": 1439,
+  "what": "Beached Sea Turtle (a quest starts here)",
+  "x": 31.7,
+  "y": 83.7
+ },
+ "object_1763": {
+  "have": false,
+  "map": 1424,
+  "what": "WANTED (a quest starts here)",
+  "x": 62.6,
+  "y": 20.8
+ },
+ "object_177667": {
+  "have": false,
+  "map": 1423,
+  "what": "Torn Scroll (a quest starts here)",
+  "x": 22.9,
+  "y": 73.0
+ },
+ "object_177787": {
+  "have": false,
+  "map": 1443,
+  "what": "Rackmore's Log (a quest starts here)",
+  "x": 36.1,
+  "y": 30.4
+ },
+ "object_177904": {
+  "have": false,
+  "map": 1442,
+  "what": "Wanted Poster: Besseleth (a quest starts here)",
+  "x": 59.1,
+  "y": 75.7
+ },
+ "object_179827": {
+  "have": false,
+  "map": 1427,
+  "what": "Wanted/Missing/Lost & Found (a quest starts here)",
+  "x": 37.6,
+  "y": 26.5
+ },
+ "object_179913": {
+  "have": false,
+  "map": 1425,
+  "what": "Call to Arms! (a quest starts here)",
+  "x": 79.1,
+  "y": 79.0
+ },
+ "object_186420": {
+  "have": false,
+  "map": 1416,
+  "what": "Syndicate Documents (a quest starts here)",
+  "x": 47.9,
+  "y": 82.2
+ },
+ "object_187273": {
+  "have": false,
+  "map": 1445,
+  "what": "Suspicious Hoofprint (a quest starts here)",
+  "x": 29.7,
+  "y": 47.6
+ },
+ "object_19024": {
+  "have": false,
+  "map": 1440,
+  "what": "Hidden Shrine (a quest starts here)",
+  "x": 56.4,
+  "y": 49.2
+ },
+ "object_2008": {
+  "have": false,
+  "map": 1424,
+  "what": "Dangerous! (a quest starts here)",
+  "x": 62.6,
+  "y": 19.7
+ },
+ "object_2076": {
+  "have": false,
+  "map": 1434,
+  "what": "Bubbling Cauldron (a quest starts here)",
+  "x": 32.2,
+  "y": 27.6
+ },
+ "object_2083": {
+  "have": false,
+  "map": 1434,
+  "what": "Bloodsail Correspondence (a quest starts here)",
+  "x": 27.3,
+  "y": 69.5
+ },
+ "object_20985": {
+  "have": false,
+  "map": 1445,
+  "what": "Loose Dirt (a quest starts here)",
+  "x": 55.4,
+  "y": 25.9
+ },
+ "object_20992": {
+  "have": false,
+  "map": 1445,
+  "what": "Black Shield (a quest starts here)",
+  "x": 29.6,
+  "y": 48.6
+ },
+ "object_21042": {
+  "have": false,
+  "map": 1445,
+  "what": "Theramore Guard Badge (a quest starts here)",
+  "x": 29.8,
+  "y": 48.2
+ },
+ "object_257": {
+  "have": false,
+  "map": 1432,
+  "what": "Suspicious Barrel (a quest starts here)",
+  "x": 56.0,
+  "y": 13.2
+ },
+ "object_259": {
+  "have": false,
+  "map": 1437,
+  "what": "Half-buried Barrel (a quest starts here)",
+  "x": 13.9,
+  "y": 34.8
+ },
+ "object_261": {
+  "have": false,
+  "map": 1437,
+  "what": "Damaged Crate (a quest starts here)",
+  "x": 13.5,
+  "y": 41.4
+ },
+ "object_2652": {
+  "have": false,
+  "map": 1437,
+  "what": "Ebenezer Rustlocke's Corpse (a quest starts here)",
+  "x": 51.3,
+  "y": 8.0
+ },
+ "object_2688": {
+  "have": false,
+  "map": 1417,
+  "what": "Keystone (a quest starts here)",
+  "x": 36.1,
+  "y": 58.1
+ },
+ "object_2701": {
+  "have": false,
+  "map": 1417,
+  "what": "Iridescent Shards (a quest starts here)",
+  "x": 84.3,
+  "y": 30.9
+ },
+ "object_2702": {
+  "have": false,
+  "map": 1417,
+  "what": "Stone of Inner Binding (a quest starts here)",
+  "x": 36.2,
+  "y": 57.4
+ },
+ "object_2703": {
+  "have": false,
+  "map": 1417,
+  "what": "Trollbane's Tomb (a quest starts here)",
+  "x": 28.9,
+  "y": 59.6
+ },
+ "object_2713": {
+  "have": false,
+  "map": 1417,
+  "what": "Wanted Board (a quest starts here)",
+  "x": 46.0,
+  "y": 47.8
+ },
+ "object_2734": {
+  "have": false,
+  "map": 1437,
+  "what": "Waterlogged Chest (a quest starts here)",
+  "x": 12.1,
+  "y": 64.2
+ },
+ "object_2868": {
+  "have": false,
+  "map": 1418,
+  "what": "Crumpled Map (a quest starts here)",
+  "x": 53.0,
+  "y": 33.9
+ },
+ "object_287": {
+  "have": false,
+  "map": 1434,
+  "what": "Bookie Herod's Records (a quest starts here)",
+  "x": 43.7,
+  "y": 9.4
+ },
+ "object_288": {
+  "have": false,
+  "map": 1434,
+  "what": "Bookie Herod's Strongbox (a quest starts here)",
+  "x": 49.6,
+  "y": 7.6
+ },
+ "object_3643": {
+  "have": false,
+  "map": 1436,
+  "what": "Old Footlocker (a quest starts here)",
+  "x": 41.5,
+  "y": 66.7
+ },
+ "object_3972": {
+  "have": false,
+  "map": 1413,
+  "what": "WANTED (a quest starts here)",
+  "x": 62.6,
+  "y": 37.5
+ },
+ "object_4141": {
+  "have": false,
+  "map": 1413,
+  "what": "Control Console (a quest starts here)",
+  "x": 52.4,
+  "y": 11.7
+ },
+ "object_50961": {
+  "have": false,
+  "map": 1443,
+  "what": "Malem Chest (a quest starts here)",
+  "x": 56.5,
+  "y": 17.8
+ },
+ "object_577959": {
+  "have": false,
+  "map": 2652,
+  "what": "Shen'dralar Pylon (a quest starts here)",
+  "x": 43.5,
+  "y": 34.1
+ },
+ "object_59": {
+  "have": false,
+  "map": 1431,
+  "what": "Mound of loose dirt (a quest starts here)",
+  "x": 49.9,
+  "y": 77.7
+ },
+ "object_628948": {
+  "have": false,
+  "map": 2548,
+  "what": "WANTED! (a quest starts here)",
+  "x": 78.5,
+  "y": 53.9
+ },
+ "object_629761": {
+  "have": false,
+  "map": 2548,
+  "what": "Painted Hide (a quest starts here)",
+  "x": 72.3,
+  "y": 61.8
+ },
+ "object_630887": {
+  "have": false,
+  "map": 1434,
+  "what": "Venture Co. Ledger (a quest starts here)",
+  "x": 42.7,
+  "y": 18.5
+ },
+ "object_645164": {
+  "have": false,
+  "map": 2548,
+  "what": "WANTED! (a quest starts here)",
+  "x": 59.5,
+  "y": 47.0
+ },
+ "object_645166": {
+  "have": false,
+  "map": 2548,
+  "what": "WANTED! (a quest starts here)",
+  "x": 65.6,
+  "y": 80.8
+ },
+ "object_650234": {
+  "have": false,
+  "map": 2482,
+  "what": "Loose Cog (a quest starts here)",
+  "x": 75.3,
+  "y": 77.4
+ },
+ "object_651262": {
+  "have": false,
+  "map": 2482,
+  "what": "Unmarked Grave (a quest starts here)",
+  "x": 22.5,
+  "y": 48.8
+ },
+ "object_651409": {
+  "have": false,
+  "map": 2482,
+  "what": "Corrupted Growth (a quest starts here)",
+  "x": 48.5,
+  "y": 56.3
+ },
+ "object_652449": {
+  "have": false,
+  "map": 2482,
+  "what": "Bone Pile (a quest starts here)",
+  "x": 40.7,
+  "y": 80.3
+ },
+ "object_654121": {
+  "have": false,
+  "map": 2482,
+  "what": "Embroidered Scabbard (a quest starts here)",
+  "x": 8.8,
+  "y": 46.5
+ },
+ "object_656786": {
+  "have": false,
+  "map": 2482,
+  "what": "Troll Remains (a quest starts here)",
+  "x": 61.5,
+  "y": 41.5
+ },
+ "object_656789": {
+  "have": false,
+  "map": 1443,
+  "what": "Lost Shipping Crate (a quest starts here)",
+  "x": 64.6,
+  "y": 10.3
+ },
+ "object_656815": {
+  "have": false,
+  "map": 2482,
+  "what": "Old Wardrobe (a quest starts here)",
+  "x": 33.3,
+  "y": 41.0
+ },
+ "object_658115": {
+  "have": false,
+  "map": 1443,
+  "what": "Lost Shipping Crate (a quest starts here)",
+  "x": 23.4,
+  "y": 72.6
+ },
+ "object_658116": {
+  "have": false,
+  "map": 1434,
+  "what": "Lost Shipping Crate (a quest starts here)",
+  "x": 38.0,
+  "y": 3.0
+ },
+ "object_707245": {
+  "have": false,
+  "map": 2548,
+  "what": "Wanted (a quest starts here)",
+  "x": 65.9,
+  "y": 81.1
+ },
+ "object_707249": {
+  "have": false,
+  "map": 2548,
+  "what": "Wanted (a quest starts here)",
+  "x": 59.6,
+  "y": 46.9
+ },
+ "object_710894": {
+  "have": false,
+  "map": 2482,
+  "what": "Bookshelf (a quest starts here)",
+  "x": 76.9,
+  "y": 35.4
+ },
+ "quest_1140_1": {
+  "have": false,
+  "map": 1440,
+  "what": "Free the Highborne soul in Night Run (quest objective)",
+  "x": 66.6,
+  "y": 57.0
+ },
+ "quest_2988_1": {
+  "have": false,
+  "map": 1425,
+  "what": "Check First Cage (quest objective)",
+  "x": 23.1,
+  "y": 58.8
+ },
+ "quest_2988_2": {
+  "have": false,
+  "map": 1425,
+  "what": "Check Second Cage (quest objective)",
+  "x": 23.1,
+  "y": 58.8
+ },
+ "quest_3463_1": {
+  "have": false,
+  "map": 1427,
+  "what": "Western Tower Ablaze (quest objective)",
+  "x": 35.7,
+  "y": 60.7
+ },
+ "quest_3463_2": {
+  "have": false,
+  "map": 1427,
+  "what": "Southern Tower Ablaze (quest objective)",
+  "x": 44.0,
+  "y": 60.9
+ },
+ "quest_3463_4": {
+  "have": false,
+  "map": 1427,
+  "what": "Northern Tower Ablaze (quest objective)",
+  "x": 33.3,
+  "y": 54.5
+ },
+ "quest_498_1": {
+  "have": false,
+  "map": 1424,
+  "what": "Rescue Drull (quest objective)",
+  "x": 75.3,
+  "y": 41.5
+ },
+ "quest_553_1": {
+  "have": false,
+  "map": 1424,
+  "what": "Flame of Azel charged (quest objective)",
+  "x": 44.0,
+  "y": 26.6
+ },
+ "quest_553_2": {
+  "have": false,
+  "map": 1424,
+  "what": "Flame of Veraz charged (quest objective)",
+  "x": 44.0,
+  "y": 26.6
+ },
+ "quest_953_1": {
+  "have": false,
+  "map": 1439,
+  "what": "Read the Lay of Ameth'Aran (quest objective)",
+  "x": 43.3,
+  "y": 58.7
+ }
+}

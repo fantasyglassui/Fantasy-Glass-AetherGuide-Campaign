@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import att_dungeons  # noqa: E402
+import forever_class_quests  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
 import corrections  # noqa: E402
@@ -37,6 +38,10 @@ CITIES = {"Alliance": [1519, 1537, 1657], "Horde": [1637, 1638, 1497]}
 # Monastery 30-46, Uldaman 41-51, Maraudon 46-55, Sunken Temple 50-60, Dire
 # Maul 54+; Riverglades about 35-45; Mount Hyjal from 54 (AllTheThings).
 ENDGAME_PART1 = [(357, 50), (405, 51), (440, 51), (47, 53), (490, 54), (361, 55), (16, 55), (8, 55), (618, 56)]
+# Alliance has fewer quests in these zones than Horde and ran out at 53, with
+# 3-4 hours of level-up stops: each zone takes quests one level higher.
+ENDGAME_PART1_ALLIANCE = [(357, 51), (405, 52), (440, 52), (47, 54), (490, 55), (361, 56), (16, 56), (8, 56),
+                          (618, 57)]
 # A second way through 48-55, east of the Kalimdor default: the Hinterlands, then
 # the Searing Gorge, Burning Steppes and Blasted Lands.
 ENDGAME_CHOICE = dict(group="48-55", text="Where to level from 48 to 55", options=[
@@ -56,16 +61,23 @@ SHADOWFORGE_KEY = [3801, 3802]
 THIN = " (fewer quests, more grinding)"
 GUIDES = {
     "Alliance": [
-        dict(id="campaign_alliance_westfall_12_20", title="Westfall & Redridge (12-20)",
-             areas=[40, 44], levels=(12, 20), extra=[12], carry_in=[109], dungeons=["The Hall of Thanes"],
+        # Westfall and Redridge, then the boat from Menethil to Auberdine: Darkshore's
+        # quests take the character to 21-22, and Ashenvale (the next part) is next door.
+        dict(id="campaign_alliance_westfall_12_20", title="Westfall, Redridge & Darkshore (12-20)",
+             visits=[(40, 99), (44, 99), (148, 99)], levels=(12, 20), extra=[12], carry_in=[109],
+             dungeons=["The Hall of Thanes"],
              choices=dict(group="12-20", text="Where to level from 12 to 20", options=[
-                 dict(id="westfall", text="Westfall and Redridge"),
-                 dict(id="darkshore", text="Darkshore", areas=[148], extra=[141, 331]),
+                 dict(id="westfall", text="Westfall, Redridge and Darkshore"),
+                 dict(id="darkshore", text="Darkshore only", areas=[148], extra=[141, 331]),
                  dict(id="lochmodan", text="Loch Modan and the Wetlands", visits=[(38, 20), (11, 22)],
                       extra=[1, 12]),
              ])),
-        dict(id="campaign_alliance_duskwood_20_30", title="Duskwood, Wetlands & Ashenvale (20-30)",
-             areas=[10, 11, 331], levels=(20, 30), extra=[44, 40, 12, 38, 148],
+        # Ashenvale first: most of Duskwood's quests are 25-30. Ashenvale's later
+        # quests (24-32) wait for a second visit at the end, back through the Wetlands
+        # (the Menethil boat), which keeps more quests than one pass through each zone.
+        dict(id="campaign_alliance_duskwood_20_30", title="Ashenvale, Wetlands & Duskwood (20-30)",
+             visits=[(331, 99), (11, 99), (10, 99), (11, 99), (331, 99)], levels=(20, 30),
+             extra=[44, 40, 12, 38, 148],
              dungeons=["Excavation Site: Wetlands"]),
         dict(id="campaign_alliance_stv_30_37", title="Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",
              visits=[(1, 34), (405, 36), (33, 38), (45, 39)],
@@ -76,6 +88,11 @@ GUIDES = {
                  dict(id="hillsbrad", text="Thousand Needles, Hillsbrad, Alterac and Arathi" + THIN,
                       visits=[(400, 34), (267, 35), (36, 37), (45, 39)]),
              ])),
+        # Shen'dralas' quests are all level 35 and up (AllTheThings): right after the
+        # 30-37 part, before the Riverglades. At 48 they were grey.
+        dict(id="campaign_alliance_shendralas_48", title="Shen'dralas (37)",
+             new_zone="Shen'dralas", levels=(36, 38), rep_quests=True,
+             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (36-42)",
              new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Ride north through Redridge and take the new fork east before the Burning Steppes "
@@ -83,11 +100,8 @@ GUIDES = {
         dict(id="campaign_alliance_scarlet_42_48", title="Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",
              visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 38, 400]),
-        dict(id="campaign_alliance_shendralas_48", title="Shen'dralas (48)",
-             new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
-             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_alliance_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
-             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
+             visits=ENDGAME_PART1_ALLIANCE, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
              choices=ENDGAME_CHOICE),
         dict(id="campaign_alliance_hyjal_55_60", title="Mount Hyjal (54-60)",
@@ -113,6 +127,11 @@ GUIDES = {
                  dict(id="hillsbrad", text="Hillsbrad, Alterac, Arathi and Dustwallow" + THIN,
                       visits=[(267, 34), (36, 36), (45, 38), (15, 39)]),
              ])),
+        # Shen'dralas' quests are all level 35 and up (AllTheThings): right after the
+        # 30-37 part, before the Riverglades. At 48 they were grey.
+        dict(id="campaign_horde_shendralas_48", title="Shen'dralas (37)",
+             new_zone="Shen'dralas", levels=(36, 38), rep_quests=True,
+             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (36-42)",
              new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Take the new road east off northern Redridge, or the ship from Tanaris to Powderfuse "
@@ -120,9 +139,6 @@ GUIDES = {
         dict(id="campaign_horde_scarlet_42_48", title="Scarlet Monastery, Badlands, Swamp, Stranglethorn & Dustwallow (42-48)",
              visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 17, 400]),
-        dict(id="campaign_horde_shendralas_48", title="Shen'dralas (48)",
-             new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
-             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_horde_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
              visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 215],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
@@ -506,6 +522,7 @@ def main():
     db = qd.DB(args.questiedb)
     db.att_data = att_dungeons.load()
     att_dungeons.inject(db, db.att_data)
+    forever_class_quests.inject(db)
     new_zones = corrections.load_new_zones()
     for faction in ("Alliance", "Horde"):
         text, summary = build_faction(db, faction, args.starter, new_zones)

@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: AetherGuide - Forever extras
-## Notes: Waylaid Crates, Craftsman's Writs and library books for WoW: Forever.
+## Notes: Waylaid Crates, Craftsman's Writs and library books for WoW: Forever, with writ and crate planners.
 ## Author: Jon
-## Version: 1.0.0
+## Version: 1.1.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 20006
@@ -14,4 +14,5 @@
 WaylaidCrates.lua
 CraftsmansWrits.lua
 LibraryBooks.lua
+Planner.lua
 Pack.lua

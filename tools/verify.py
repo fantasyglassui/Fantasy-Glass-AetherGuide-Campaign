@@ -308,6 +308,13 @@ def check_path_against_db(g, option, steps, db, faction, done, problems):
         area = db.map_to_area.get(s["zoneMapId"])
         near = min((math.hypot(p[0] - s["x"], p[1] - s["y"])
                     for k, e in givers for p in (db.spawns(k, e).get(area) or [])), default=None)
+        if near is None:
+            # An NPC QuestieDB has no spawn for (one a quest summons, like the
+            # Minor Manifestation of Water): the routes use AllTheThings' position.
+            import build_route
+            att = build_route.att_giver_points(db)
+            near = min((math.hypot(att[e][1] - s["x"], att[e][2] - s["y"])
+                        for k, e in givers if k == "npc" and e in att and att[e][0] == area), default=None)
         # NPCs only met inside a dungeon have no map position; the step points
         # at the entrance and its note says so.
         inside = " inside " in (s.get("note") or "") and any(not db.spawns(k, e) for k, e in givers)
@@ -357,6 +364,8 @@ def main():
         import att_dungeons
         db = qd.DB(args.questiedb)
         att_dungeons.inject(db)
+        import forever_class_quests
+        forever_class_quests.inject(db)
     problems += layout.check()
     if db:
         problems += corrections.check(db)

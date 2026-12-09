@@ -3,7 +3,7 @@
 The download service (worker/src/content.js in the engine repo) does the same
 in JavaScript; this copy is for tests and for building a zip by hand.
 
-    python3 tools/stitch_content.py dist/content-parts-3.6.1 out.zip campaign AetherGuide_Gold
+    python3 tools/stitch_content.py dist/content-parts-4.0.0 out.zip campaign AetherGuide_Gold
 """
 import json
 import pathlib
