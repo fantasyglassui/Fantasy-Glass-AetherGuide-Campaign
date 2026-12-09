@@ -20,6 +20,10 @@ bash tests/check.sh                                                  # compiles 
 cd ../Fantasy-Glass-AetherGuide && lua5.1 tests/simulate.lua ../Fantasy-Glass-AetherGuide-Campaign/packs/<AddonFolder>/*.lua
 ```
 
+The simulator plays guides for both factions as each (rows marked "(Horde)"), and dungeon
+walkthroughs twice: as a character with none of the quests they list from outside, and as one who
+brings them all ("(with its quests)").
+
 Packaging: each pack is its own add-on zip. `.pkgmeta` leaves `packs/` out of the campaign's zip, and on a release tag `.github/workflows/release.yml` runs `tools/package_packs.sh`, which zips `packs/<AddonFolder>/` as `<AddonFolder>-v<Version>.zip` (the version from the pack's TOC, the folder at the top of the zip) and attaches it to the same release. That's the name the download service looks for. When a pack changes, bump `## Version` in its TOC and the `version` in its `RegisterPack` call together (the verifiers check they match).
 
 ## Endgame pack (`AetherGuide_Endgame`, id `endgame`)
@@ -102,7 +106,13 @@ What's in it:
   usual boss order and what to watch out for; the others are one step per quest objective that's
   done inside, in boss order, on the dungeon's instance map. The first step is always one inside, so
   the engine's zone suggestion offers the walkthrough when you enter the dungeon, not while you quest
-  in the zone outside. QuestieDB has no positions inside dungeons, so these
+  in the zone outside. Players bring most of these quests from their route; the engine
+  (4.0) passes a walkthrough's objective or turn-in for a quest you don't have, and brings it back
+  if you pick the quest up later (an item that drops inside). A quest given inside has its
+  objectives and turn-in after its pickup. When a quest has objectives outside the dungeon too (or
+  items you buy or craft), the step names the one it covers (`objective`), so it's done when that
+  part is, not when the whole quest is. Quests nothing in the game offers (unused copies such as
+  1318, beside 7703) are left out. `verify_dungeons_classes.py` checks all three. QuestieDB has no positions inside dungeons, so these
   steps carry the map ID and `gameWaypoint` but no coordinates, and the note says where (which boss,
   or which creatures). Quests picked up or handed in inside get ACCEPT and TURNIN steps there.
   Each guide also lists `bosses` (name, NPC ID when the data has one, where), `tips`, `instanceId`

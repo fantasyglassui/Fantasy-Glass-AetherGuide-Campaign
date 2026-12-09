@@ -368,20 +368,25 @@ class Dungeons:
             end_in = [e for e in ends if self.only_inside(*e, areas)]
             if not (inside_objs or start_in or end_in):
                 continue
+            if not db.starters(qid):
+                continue      # nothing in the game offers it (an unused copy, such as 1318 beside 7703)
             filt = self.quest_filters(qid)
             if filt is None:
                 continue
             base = dict(zoneMapId=inst_map, gameWaypoint=True, dungeon=name, **filt)
             qn = q["name"]
-            last_pos = 0
+            last_pos = accept_pos = 0
             if start_in and len(start_in) == len(starts):
                 pos, _ = where(start_in)
                 giver = db.name(*start_in[0])
                 entries.append((pos, 0, dict(action="ACCEPT", questId=qid, **base,
                                              note=f"Accept {qn} from {giver} inside {name}.")))
-                last_pos = pos
+                last_pos = accept_pos = pos
             for kind, text, otype, slot, src in inside_objs:
                 pos, txt = where(src)
+                # A quest given inside is done after its pickup, even when the objective
+                # itself has no boss to place it by (Unfinished Gordok Business).
+                pos = max(pos, accept_pos)
                 if kind == "kill":
                     what = f"kill {txt}" if pos else f"kill {text} inside"
                 elif kind == "collect":
@@ -391,7 +396,9 @@ class Dungeons:
                 else:
                     what = text[0].lower() + text[1:] + (f" (at {txt})" if pos else "")
                 step = dict(action="COMPLETE", questId=qid, **base, note=f"{qn}: {what}.")
-                if len(inside_objs) > 1 and otype:
+                # The step covers only what's done inside: a quest with other objectives
+                # (found outside, or crafted) isn't ready for turn-in here.
+                if len(objs) > 1 and otype:
                     step["objective"], step["objectiveType"], step["objectiveSlot"] = text, otype, slot
                 tip = next((t for t in notes.get("boss_tips", {}).get(text, [])), None)
                 if tip:
@@ -418,10 +425,6 @@ class Dungeons:
                                       x=round(pt[1], 1), y=round(pt[2], 1), **filt,
                                       note=f"After {name}: turn in {db.quest(qid)['name']} to {db.name(kind, eid)}."))
                     break
-        seen = set()
-        for s in steps:                       # a COMPLETE never comes before its inside ACCEPT
-            if s["action"] == "ACCEPT":
-                seen.add(s["questId"])
         order = " > ".join(b[0] for b in boss_list)
         z, x, y = entr[0]
         head = dict(action="TRAVEL", zoneMapId=db.area_to_map[z], x=round(x, 1), y=round(y, 1), radius=40,
