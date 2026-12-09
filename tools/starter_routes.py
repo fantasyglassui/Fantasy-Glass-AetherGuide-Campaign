@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import att_dungeons  # noqa: E402
+import forever_class_quests  # noqa: E402
 import build_route as br  # noqa: E402
 import generate as gen  # noqa: E402
 import questdata as qd  # noqa: E402
@@ -188,6 +189,8 @@ def own_class_quests(steps, area, before, db=None):
         if r:
             if not set(r) & set(races):
                 drop.add(q)
+            elif q in (getattr(db, "fcq_quests", None) or ()) and q not in from_home:
+                drop.add(q)                # Forever's own, for this race but started elsewhere
         elif q not in from_home and any(x["zoneMapId"] not in maps for x in ss):
             drop.add(q)
     # Keep chains whole: a quest whose prerequisite was dropped goes too.
@@ -241,6 +244,7 @@ def main():
     db = qd.DB(args.questiedb)
     db.att_data = att_dungeons.load()
     att_dungeons.inject(db, db.att_data)
+    forever_class_quests.inject(db)
     out = pathlib.Path(args.out)
     for fname, gid, title, faction, area, nxt in STARTERS:
         steps, p = plan(db, faction, area)

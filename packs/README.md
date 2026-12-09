@@ -114,10 +114,15 @@ What's in it:
   faction (`kind = "class"`, every step has `class = ...`). Only class quests and talents, no trainer
   visits or level waits. The first step (optional) says to pick a spec on the talent window or with
   `/ag spec`. Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
-  is placed by level; from level 12 on, each chain's pickup also says which campaign part it fits into
+  is placed by level, with Forever's own class quests from AllTheThings (`tools/forever_class_quests.py`,
+  see `tools/README.md`: Skyborne druids, Undead paladins, Dwarf shamans and the rest, race-filtered,
+  `race = { "Skyborne" }` for the Skyborne); from level 12 on, each chain's pickup also says which campaign part it fits into
   (`routeGuide` names that guide). The abilities worth knowing at a level ride on the first class
   quest of that level ("New around level N: ..."; levels without a class quest get none). Quests whose
-  NPCs the data has no position for are left out; the generator prints them.
+  NPCs the data has no position for are left out; the generator prints them. A class and faction
+  with no trainer QuestieDB knows (Horde paladins, Alliance shamans) still gets its guide when it has
+  quests. When none of a guide's quests is for some races, those races get a first step saying "No
+  class quests for your race in this guide yet."
   Each guide carries `talentBuilds`: 2-3 leveling builds per class from `talent_builds.py`
   (`{ id, name, default, picks }`, 51 picks, one per level from 10, each `"<Tree>: <Talent>"`), which
   the engine marks on the game's talent window. `talent_builds.py` holds the Classic talent trees

@@ -44,6 +44,8 @@ from talent_builds import BUILDS, validate  # noqa: E402
 SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
              "The next talent to take is marked there.")
 
+NO_QUESTS_LINE = "No class quests for your race in this guide yet."
+
 PACK_ID = "dungeons_classes"
 PACK_TITLE = "Dungeons and classes pack"
 PACK_VERSION = "1.2.0"
@@ -711,11 +713,13 @@ class ClassGuide:
         db, cls = self.db, self.cls
         chosen, skipped = self.candidates()
         tr = trainers(db, cls, self.faction)
-        if not tr:
-            self.report.append(f"  {cls} {self.faction}: no class trainer in the capitals, skipped")
+        if not tr and not chosen:
+            self.report.append(f"  {cls} {self.faction}: no class trainer in the capitals and no class quests, skipped")
             return None
-        tpt = tr[0][1]
-        tmap = db.area_to_map[tpt[0]]
+        # Forever's new pairs (Undead paladins, Dwarf shamans) have trainers QuestieDB doesn't
+        # know yet; their guide opens at the first quest instead.
+        tpt = tr[0][1] if tr else None
+        tmap = db.area_to_map[tpt[0]] if tr else None
         notes = CLASSES[cls]
 
         # Each quest's level: its own required level, or later if its prerequisites come later.
@@ -780,6 +784,13 @@ class ClassGuide:
         at = steps[0] if steps else dict(zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1))
         steps.insert(0, dict(action="CHECKLIST", zoneMapId=at["zoneMapId"], x=at["x"], y=at["y"],
                              **{"class": cls}, optional=True, note=SPEC_LINE))
+        # Races none of the quests are for see that first, rather than an empty guide.
+        for_all = any(s["action"] == "ACCEPT" and not s.get("race") for s in steps)
+        covered = {r for s in steps if s["action"] == "ACCEPT" for r in (s.get("race") or [])}
+        nobody = [] if for_all else [r for r in RACES[self.faction] + ["Skyborne"] if r not in covered]
+        if nobody:
+            steps.insert(0, dict(action="CHECKLIST", zoneMapId=at["zoneMapId"], x=at["x"], y=at["y"],
+                                 **{"class": cls}, race=nobody, optional=True, note=NO_QUESTS_LINE))
         add_requirements(db, self.faction, steps)
         gid = f"pack_dc_class_{cls.lower()}_{self.faction.lower()}"
         guide = dict(id=gid, title=f"{self.who}: talents and class quests",
@@ -826,11 +837,14 @@ class ClassGuide:
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
                 s["objectiveType"], s["objectiveSlot"] = self.p.objective_meta.get((qid, label[1]), (None, None))
+            if qid in db.fcq_quests and (qid, str(label)) in self.p.at_giver:
+                s["gameWaypoint"] = True       # Forever's own: ATT doesn't say where
             out.append(s)
+        end = br.turnin_fields(db, qid, head, *c["ender"])
+        if c["end_inside"]:
+            end["note"] = f"{head}turn in {q['name']} to {db.name(*c['ender'])} inside {c['end_inside']}."
         out.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
-                        y=round(c["end"][2], 1), **common,
-                        note=f"{head}turn in {q['name']} to {db.name(*c['ender'])}"
-                             + (f" inside {c['end_inside']}." if c["end_inside"] else ".")))
+                        y=round(c["end"][2], 1), **common, **end))
         if c["end_inside"]:
             out[-1]["dungeon"] = c["end_inside"]
         return out
@@ -895,6 +909,9 @@ def main():
     ids += extra_ids
 
     report.append("Class guides:")
+    # Forever's own class quests (AllTheThings), in QuestieDB's shape.
+    import forever_class_quests
+    forever_class_quests.inject(db)
     for cls in CLASSES:
         chunks = []
         for faction in FACTIONS:

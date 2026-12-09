@@ -207,6 +207,8 @@ def main():
     db = qd.DB(args.questiedb)
     import att_dungeons
     att_dungeons.inject(db)                # Forever's new-dungeon quests, as the generators see them
+    import forever_class_quests
+    forever_class_quests.inject(db)        # and Forever's own class quests
     for path in vr.route_files():
         guides = vr.load_guides(path)
         if guides[0].get("category") not in vr.CATEGORIES:

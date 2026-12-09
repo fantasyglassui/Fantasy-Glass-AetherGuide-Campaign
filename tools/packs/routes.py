@@ -336,6 +336,7 @@ def write(variant_cls, argv=None):
     db = qd.DB(args.questiedb)
     db.att_data = gen.att_dungeons.load()
     gen.att_dungeons.inject(db, db.att_data)
+    gen.forever_class_quests.inject(db)
     new_zones = gen.corrections.load_new_zones()
     v = variant_cls(db)
     out = {}

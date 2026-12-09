@@ -196,6 +196,8 @@ def check_facts(guides, args, problems):
         sys.path.insert(0, str(HERE.parent))
         import corrections
         att = {q["id"]: q for q in corrections.load_att_world(args.att_world)["quests"].values()}
+    import forever_class_quests as fcq
+    forever = fcq.load() if fcq.DATA.exists() else {}
     unchecked = set()
     roster_unchecked = []
     for g in guides:
@@ -221,6 +223,19 @@ def check_facts(guides, args, problems):
                     f = att[q].get("faction")
                     if s.get("faction") and f and f != s["faction"]:
                         problems.append(f"{where}: faction doesn't match")
+                    fc = forever.get(q)
+                    if fc and kind == "class":
+                        # Forever's own class quests (tools/forever_class_quests.py): class and races.
+                        classes = s["class"] if isinstance(s.get("class"), list) else [s.get("class")]
+                        if not set(classes) & set(fc["classes"]):
+                            problems.append(f"{where}: AllTheThings gives it to {fc['classes']}, not {classes}")
+                        want = {fcq.RACE_NAMES[r] for r in fc["races"] or [] if fcq.RACE_SIDE[r] == g["faction"]}
+                        if fc["races"] and not want:
+                            problems.append(f"{where}: no {g['faction']} race can take it")
+                        if s.get("race") and want and not set(s["race"]) <= want:
+                            problems.append(f"{where}: race {s['race']} wider than AllTheThings' {sorted(want)}")
+                        if fc["races"] and not s.get("race") and want != set(fcq.FACTION_RACES[g["faction"]]):
+                            problems.append(f"{where}: no race filter, but only {sorted(want)} can take it")
                     continue
                 if not att and s.get("dungeon") and g.get("kind") == "walkthrough" and not g.get("instanceId"):
                     unchecked.add(q)          # a new-dungeon quest; AllTheThings' import isn't here

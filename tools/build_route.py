@@ -448,7 +448,11 @@ class Planner:
             return None
         allowed = mask & fmask
         names = [n for bit, n in self.RACE_NAMES.items() if allowed & bit]
-        if allowed & ~sum(self.RACE_NAMES):        # Skyborne bits: no file name known yet
+        # Skyborne (bit 32 Alliance, 33 Horde): the engine matches "Skyborne" against
+        # any race file that starts with it (SkyborneAlliance, ...).
+        if allowed & ((1 << 32) | (1 << 33)):
+            names.append("Skyborne")
+        if allowed & ~(sum(self.RACE_NAMES) | (1 << 32) | (1 << 33)):
             return []
         return names
 
@@ -999,6 +1003,19 @@ TASK_NOTES = {
 }
 
 
+def turnin_fields(db, qid, head, kind, eid):
+    """The note (and gameWaypoint) of a class quest's TURNIN. Forever's own class quests
+    (forever_class_quests.py) have their turn-in worked out from the chain, so the
+    game's marker leads; with no follow-up, nobody knows who takes it."""
+    q = db.quest(qid)
+    if qid in (getattr(db, "fcq_end_unknown", None) or ()):
+        return {"gameWaypoint": True, "note": f"{head}turn in {q['name']}: the game's quest marker shows where."}
+    out = {"note": f"{head}turn in {q['name']} to {db.name(kind, eid)}."}
+    if qid in (getattr(db, "fcq_quests", None) or ()):
+        out["gameWaypoint"] = True
+    return out
+
+
 def insert_class_quests(db, faction, steps, level_range, done_before, class_done, min_quest_level=12,
                         prefer_areas=()):
     """Fit class quest chains into a planned route.
@@ -1115,10 +1132,12 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
                 s["objectiveType"], s["objectiveSlot"] = p.objective_meta.get((qid, label[1]), (None, None))
+            if (qid, str(label)) in p.at_giver and qid in (getattr(db, "fcq_quests", None) or ()):
+                s["gameWaypoint"] = True       # Forever's own: AllTheThings doesn't say where
             new.append(s)
         ek, ee = c["ends"][0]
         new.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
-                        y=round(c["end"][2], 1), **common, note=f"{head}turn in {q['name']} to {db.name(ek, ee)}."))
+                        y=round(c["end"][2], 1), **common, **turnin_fields(db, qid, head, ek, ee)))
         # Repeatable pickups that are there to use when you need them, not
         # steps everyone must do (Water Sapta, for a shaman's water totem).
         if qid in OPTIONAL_REPEATABLE:

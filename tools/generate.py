@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import att_dungeons  # noqa: E402
+import forever_class_quests  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
 import corrections  # noqa: E402
@@ -521,6 +522,7 @@ def main():
     db = qd.DB(args.questiedb)
     db.att_data = att_dungeons.load()
     att_dungeons.inject(db, db.att_data)
+    forever_class_quests.inject(db)
     new_zones = corrections.load_new_zones()
     for faction in ("Alliance", "Horde"):
         text, summary = build_faction(db, faction, args.starter, new_zones)

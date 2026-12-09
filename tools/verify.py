@@ -364,6 +364,8 @@ def main():
         import att_dungeons
         db = qd.DB(args.questiedb)
         att_dungeons.inject(db)
+        import forever_class_quests
+        forever_class_quests.inject(db)
     problems += layout.check()
     if db:
         problems += corrections.check(db)
