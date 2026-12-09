@@ -4,8 +4,9 @@ For each faction and level band (10-19 up to 50-60), two guides:
 - Bounties: every quest started from a WANTED poster (an object whose name
   starts with "Wanted" or "WANTED") or titled "Wanted: ...", that this faction
   can do in that band, with the quests that lead up to it.
-- Elite quests: quests outside dungeons and raids whose objectives are elite
-  monsters (QuestieDB's rank 1 or 2). Each step says the target, its level and
+- Elite quests: quests outside dungeons and raids with an objective only elite
+  monsters give (QuestieDB's rank 1 or 2). Class and profession quests are left
+  out (the class guides and the Professions pack have them). Each step says the target, its level and
   how many players it's meant for (3, or 5 for a monster 5+ levels over the
   quest), so the engine can offer a group message (/ag lfg).
 
@@ -47,24 +48,30 @@ def wanted_quests(db):
 
 
 def objective_npcs(db, qid):
-    """NPC IDs the quest's objectives name directly, or drop its objective items."""
+    """For each objective, the NPC IDs it names directly or that drop its item."""
     q = db.quest(qid) or {}
     objs = qd._seq(q["objectives"], 6) if q.get("objectives") else []
-    npcs = []
+    out = []
     for entry in (objs[0] if objs else None) or []:
-        npcs.append(entry[0] if isinstance(entry, list) else entry)
+        out.append([entry[0] if isinstance(entry, list) else entry])
     for entry in (objs[2] if len(objs) > 2 else None) or []:
         iid = entry[0] if isinstance(entry, list) else entry
-        npcs += (db.items.get(iid) or {}).get("npcDrops") or []
-    return npcs
+        out.append(list((db.items.get(iid) or {}).get("npcDrops") or []))
+    return out
 
 
 def elite_target(db, qid):
-    """(name, level) of the toughest elite objective monster, or None."""
+    """(name, level) of the toughest elite objective monster, or None. An
+    objective counts only when every monster for it is elite: Sharp Claws drop
+    from wolves and raptors all over the world, one of them Chieftain Nek'rosh,
+    so Barbaric Battlements isn't an elite quest."""
     best = None
-    for nid in objective_npcs(db, qid):
-        n = db.npcs.get(nid) or {}
-        if (n.get("rank") or 0) in ELITE_RANKS:
+    for npcs in objective_npcs(db, qid):
+        ranks = [((db.npcs.get(n) or {}).get("rank") or 0) for n in npcs]
+        if not npcs or not all(r in ELITE_RANKS for r in ranks):
+            continue
+        for nid in npcs:
+            n = db.npcs.get(nid) or {}
             lvl = n.get("maxLevel") or n.get("minLevel") or 0
             if not best or lvl > best[1]:
                 best = (n.get("name") or "elite", lvl)
@@ -90,7 +97,10 @@ def finish(db, faction, gid, title, steps, intro, lo, hi):
 def band_targets(db, r, faction, lo, hi, pick):
     out = []
     for qid, v in sorted(db.quests.items()):
-        if not db.faction_ok(qid, faction) or v["requiredClasses"] or (v["specialFlags"] or 0) & 1:
+        # Class and profession quests are in the class guides and the Professions pack
+        # (the zone completionist leaves them out the same way).
+        if not db.faction_ok(qid, faction) or v["requiredClasses"] or (v["specialFlags"] or 0) & 1 \
+                or v["requiredSkill"]:
             continue
         if not lo <= quest_level(v) <= hi or in_instance(db, qid) or not pick(qid):
             continue

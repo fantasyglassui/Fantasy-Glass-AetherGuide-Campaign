@@ -71,7 +71,7 @@ class Planner:
         self.point_override = {}                   # (kind, id) -> point, for NPCs only met inside a dungeon
         self.inside = {}                           # (kind, id) -> dungeon name, for turn-in notes
         self.inside_dungeon = {}                   # (kind, id) -> dungeon, where inside names a place instead
-        self.objective_meta = {}                   # (qid, objective name) -> (WoW objective type, slot among that type)
+        self.objective_meta = {}                   # (qid, objective name or str(label)) -> (WoW objective type, slot among that type)
         self.at_giver = set()                      # (qid, label): objectives with no known place, put at the giver
         self.lead_ins = self.dungeon_lead_ins()
         self.last_trained = {}                     # class -> level at the last trainer visit
@@ -143,6 +143,10 @@ class Planner:
                 out += [(area, p[0], p[1]) for p in (pts or []) if p and p[0] is not None]
         return out
 
+    def objective_slot(self, qid, label):
+        """(WoW objective type, slot among that type) for an objective target's label."""
+        return self.objective_meta.get((qid, str(label))) or self.objective_meta.get((qid, label[1]), (None, None))
+
     def objective_targets(self, qid):
         """List of (label, (area, x, y), elite) per objective, or None if one can't be placed."""
         q = self.db.quest(qid)
@@ -210,6 +214,9 @@ class Planner:
         def note_slot(label, kind, slot):
             if label[1]:
                 self.objective_meta[(qid, label[1])] = (kind, slot)
+                # By the whole label too: a quest can ask for items of the same name
+                # (The Nightmare's Corruption's four Fragments), each its own slot.
+                self.objective_meta[(qid, str(label))] = (kind, slot)
 
         for slot, entry in enumerate(objs[0] or [], 1):   # creatures
             cid = entry[0] if isinstance(entry, list) else entry
@@ -239,8 +246,9 @@ class Planner:
                      and self.entity_points(k, e)]
             named = plain or sources
             note_slot(("collect", item.get("name")), "item", item_slot)
-            if not place(("collect", item.get("name") or f"item {iid}",
-                          [self.db.name(k, e) for k, e in named[:2]]), sources):
+            label = ("collect", item.get("name") or f"item {iid}", [self.db.name(k, e) for k, e in named[:2]])
+            note_slot(label, "item", item_slot)
+            if not place(label, sources):
                 return None
         for entry in objs[4] or []:                       # kill credit
             ids = entry[0] if isinstance(entry, list) and isinstance(entry[0], list) else []
@@ -731,7 +739,7 @@ class Planner:
                         for i in here:
                             label = targets[i][0]
                             if label[0] in ("kill", "collect", "do") and label[1]:
-                                okind, oslot = self.objective_meta.get((qid, label[1]), (None, None))
+                                okind, oslot = self.objective_slot(qid, label)
                                 self.emit("COMPLETE", point, questId=qid, **self.qfields(cands[qid]),
                                           **({"gameWaypoint": True} if (qid, str(label)) in self.at_giver else {}),
                                           objective=label[1], objectiveType=okind, objectiveSlot=oslot,
@@ -1131,7 +1139,7 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
                      **common, note=head + (note or p.objective_note(qid, [(label, pt, False)])))
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
-                s["objectiveType"], s["objectiveSlot"] = p.objective_meta.get((qid, label[1]), (None, None))
+                s["objectiveType"], s["objectiveSlot"] = p.objective_slot(qid, label)
             if (qid, str(label)) in p.at_giver and qid in (getattr(db, "fcq_quests", None) or ()):
                 s["gameWaypoint"] = True       # Forever's own: AllTheThings doesn't say where
             new.append(s)

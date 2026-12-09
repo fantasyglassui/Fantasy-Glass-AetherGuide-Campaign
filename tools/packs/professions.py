@@ -376,13 +376,14 @@ class Pack:
         pts.sort(key=lambda p: (p[0] != near_area, p))
         return pts[0]
 
-    def densest_spot(self, sources, faction, home=None):
+    def densest_spot(self, sources, faction, home=None, elites=False):
         """Real spawn point at the middle of the busiest group of these sources'
-        spawns, in the quest's own zone if it has some, else the zone with most."""
+        spawns, in the quest's own zone if it has some, else the zone with most.
+        Elite monsters only count with elites=True (when nothing else has it)."""
         by_area = {}
         for kind, eid in sources:
             rec = (self.db.npcs if kind == "npc" else self.db.objects).get(eid) or {}
-            if kind == "npc" and (rec.get("rank") or 0) in (1, 2):
+            if kind == "npc" and (rec.get("rank") or 0) in (1, 2) and not elites:
                 continue
             for area, x, y in C.spawn_list(self.db, kind, eid):
                 if area in C.ZONES and C.safe_for(area, faction):
@@ -393,6 +394,17 @@ class Pack:
         best = C.clusters(by_area[area], 5.0, 1, 1)
         rep = best[0][0]
         return area, rep[0], rep[1], sorted({p[2] for p in best[0][1]})
+
+    def dungeon_spot(self, sources):
+        """(entrance area, x, y, ids, dungeon name) when the sources are only met
+        inside a dungeon (Shadow Hunter Vosh'gajin, Blackrock Spire)."""
+        for kind, eid in sources:
+            for area in sorted(self.db.spawn_areas(kind, eid)):
+                d = self.db.dungeon_area.get(area)
+                if d and self.db.dungeons[d][3]:
+                    z, x, y = self.db.dungeons[d][3][0]
+                    return z, round(x, 2), round(y, 2), [eid], self.db.dungeons[d][0]
+        return None
 
     def quest_steps(self, qid, faction, prof=None, optional=None, giver_note=None):
         """ACCEPT, COMPLETE and TURNIN steps for a quest, or None if it can't be placed."""
@@ -454,10 +466,21 @@ class Pack:
             sources = [("npc", n) for n in item.get("npcDrops") or []] + \
                       [("object", o) for o in item.get("objectDrops") or []]
             spot = self.densest_spot(sources, faction, home) if sources else None
-            if spot:
+            elite = False
+            if not spot and sources:
+                # Only elites drop it (Worn Dragonscale, from the dragons' guards).
+                spot = self.densest_spot(sources, faction, home, elites=True)
+                elite = bool(spot)
+            if not spot and sources:
+                spot = self.dungeon_spot(sources)
+            if spot and len(spot) > 4:
+                who = C.name_list([db.name(k, e) for k, e in sources[:2]])
+                targets.append((spot, f"collect {iname} from {who} inside {spot[4]}", iname, "item", slot))
+            elif spot:
                 who = C.name_list([db.name("npc" if any(k == "npc" and e == i for k, e in sources) else "object", i)
                                    for i in spot[3][:2]])
-                targets.append((spot, f"collect {iname} from {who}", iname, "item", slot))
+                targets.append((spot, f"collect {iname} from {who}" + (" (elite: bring a group)" if elite else ""),
+                                iname, "item", slot))
             elif iid == q.get("sourceItemId"):
                 continue
             else:
@@ -470,6 +493,7 @@ class Pack:
             return None
         for i, (spot, text, oname, otype, slot) in enumerate(targets):
             s = self.step("COMPLETE", spot[0], spot[1], spot[2], questId=qid, **fields,
+                          dungeon=spot[4] if len(spot) > 4 else None,
                           note=f"{name}: {text[0].upper() + text[1:]}.")
             if len(targets) > 1:
                 s["objective"], s["objectiveType"], s["objectiveSlot"] = oname, otype, slot
