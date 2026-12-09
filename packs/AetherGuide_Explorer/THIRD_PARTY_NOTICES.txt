@@ -3,6 +3,8 @@ AetherGuide Explorer and achievements pack: third-party data
 The exploration areas of each zone and their positions come from
 AllTheThings' Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).
 
+The zone history notes in Places.lua are AetherGuide's own writing.
+
 The zone completionist guides are built from facts in the QuestieDB database
 (https://github.com/Questie/Questie: quest IDs, givers and positions), used with
 the Questie team's permission. Questie's name and logo are theirs; this add-on

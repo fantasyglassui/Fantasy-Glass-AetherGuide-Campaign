@@ -150,6 +150,10 @@ Every quest in Forever's new zones: the Riverglades, Shen'dralas and Mount Hyjal
 
 Left out: class quests and repeatable hand-ins. Zephras Isle has no guide here: its quests are Skyborne only and the free starter guide does all of them.
 
+## Places: unexplored areas and zone notes (4.0, part of Explorer and achievements, 1.2.0)
+
+`tools/packs/explorer.py` also writes `AetherGuide_Explorer/Places.lua`: each zone's exploration areas with a point inside each (the same AllTheThings positions the explore guides use) through `AetherGuide:RegisterExplorationAreas(uiMapID, {...})`, and a short history note per zone through `AetherGuide:RegisterPlaceNotes({...})`. The notes are our own writing, in `tools/data/explorer_lore.json` (never copy text from the game or websites). Forever's new zones have no note yet: their story is Forever's own. The pack's `.toc` says `## X-AetherGuide-Places: 1`, so the engine (`Places.lua`, 4.0) loads the pack when it needs the data: the world map marks areas you haven't explored (the game says which you have), and entering a zone the first time shows its note, read aloud if the player wants. Older engines skip the file.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
