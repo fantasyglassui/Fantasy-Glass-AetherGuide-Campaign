@@ -324,7 +324,8 @@ def tribute_guide(db, guides, chest, report):
     ]
     guide = dict(id=TRIBUTE_ID, title="Dire Maul tribute run", category="Dungeon walkthroughs", faction="Both",
                  minLevel=dm.get("minLevel"), maxLevel=dm.get("maxLevel"), pack="dungeons_classes", kind="walkthrough",
-                 dungeon="Dire Maul", instanceId=dm["instanceId"], mapIds=dm["mapIds"], entrance=e, protected=True,
+                 dungeon="Dire Maul", instanceId=dm["instanceId"], mapIds=dm["mapIds"],
+                 entrance=dict(zoneMapId=e["zoneMapId"], x=e["x"], y=e["y"]), protected=True,
                  bosses=[{k: b.get(k) for k in ("name", "npcId", "encounterId", "where")} for b in bosses],
                  tips=[dict(text=t) for t in TRIBUTE["tips"] + [note_chest]])
     report.append(f"  Dire Maul tribute run: {len(steps)} steps, {len(chest)} chest items")

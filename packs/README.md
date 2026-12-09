@@ -75,8 +75,8 @@ Not in QuestieDB, so written into the generator as the game's rules: the skill e
 
 Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.0.0. Generator
 `tools/packs/dungeons_classes.py`; our own words are in `tools/packs/dungeons_classes_dungeons.py`
-(boss order, where each boss is, tips) and `tools/packs/dungeons_classes_classes.py` (abilities and
-talent builds).
+(boss order, where each boss is, tips), `tools/packs/dungeons_classes_classes.py` (abilities) and
+`tools/packs/talent_builds.py` (talent trees and leveling builds).
 
 What's in it:
 
@@ -93,13 +93,20 @@ What's in it:
   Forever's new dungeons come from the AllTheThings import (`tools/att_world.py`, PR #8): the data
   has their quests and entrances but no boss lists or instance maps, so those walkthroughs only list
   the quests, on the entrance zone's map.
-- **Class guides** (`Class_<Class>.lua`): one per class and faction (`kind = "class"`, every step has
-  `class = ...`). For every even level: a "reach level N" step, then a TRAIN step at a capital trainer
-  with the abilities worth knowing at that level and where to put talent points (a leveling build
-  written by us). Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
+- **Class guides** (`Class_<Class>.lua`, "<Class>: talents and class quests"): one per class and
+  faction (`kind = "class"`, every step has `class = ...`). Only class quests and talents, no trainer
+  visits or level waits. The first step (optional) says to pick a spec on the talent window or with
+  `/ag spec`. Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
   is placed by level; from level 12 on, each chain's pickup also says which campaign part it fits into
-  (`routeGuide` names that guide). Quests whose NPCs the data has no position for are left out; the
-  generator prints them.
+  (`routeGuide` names that guide). The abilities worth knowing at a level ride on the first class
+  quest of that level ("New around level N: ..."; levels without a class quest get none). Quests whose
+  NPCs the data has no position for are left out; the generator prints them.
+  Each guide carries `talentBuilds`: 2-3 leveling builds per class from `talent_builds.py`
+  (`{ id, name, default, picks }`, 51 picks, one per level from 10, each `"<Tree>: <Talent>"`), which
+  the engine marks on the game's talent window. `talent_builds.py` holds the Classic talent trees
+  (tier, max rank, required talent) and `validate()`; the generator stops if a build breaks a tree
+  rule, and `tests/talent_builds_test.py` (run by `tests/check.sh`) checks them all. Run
+  `python3 tools/packs/talent_builds.py` to list the builds and their point split.
 - **Dungeon extras (4.0)** (`DungeonExtras.lua`, from `tools/packs/dungeons_classes_dungeon_extras.py`,
   which `dungeons_classes.py` calls when `--att` is given): `AetherGuide.DungeonExtras` with each
   walkthrough's boss and trash drops (uncommon and better gear, read from AllTheThings' dungeon files by

@@ -8,15 +8,16 @@ Writes:
   Dungeons.lua          one walkthrough guide (guide.kind = "walkthrough") per classic dungeon
   Dungeons_Forever.lua  short walkthroughs for Forever's new dungeons (from AllTheThings' data,
                         only when --att-world points at the import from tools/att_world.py)
-  Class_<Class>.lua     one class guide per class and faction: when to train, the abilities that
-                        matter, a leveling talent build and every class quest chain
+  Class_<Class>.lua     one class guide per class and faction: every class quest chain (with the
+                        abilities that matter on the first quest of their level) and the leveling
+                        talent builds (talent_builds.py) the talent window marks
   Pack.lua              AetherGuide:RegisterPack for the guides above
 
 Facts (quest IDs, NPC IDs, coordinates, instance and map IDs) come from QuestieDB's
 Forever data (and AllTheThings' for the new dungeons). Positions inside dungeons
 aren't in the data, so steps inside a dungeon carry only its instance map ID.
 The words (boss order, tips, ability notes, talent builds) are our own, in
-dungeons_classes_dungeons.py and dungeons_classes_classes.py.
+dungeons_classes_dungeons.py, dungeons_classes_classes.py and talent_builds.py.
 """
 import argparse
 import json
@@ -35,9 +36,13 @@ import corrections  # noqa: E402
 import layout  # noqa: E402
 import questdata as qd  # noqa: E402
 import verify as campaign_verify  # noqa: E402
-from dungeons_classes_classes import CLASSES, TRAIN_LINE  # noqa: E402
+from dungeons_classes_classes import CLASSES  # noqa: E402
 from dungeons_classes_dungeons import DUNGEONS  # noqa: E402
 import dungeons_classes_dungeon_extras as dungeon_extras  # noqa: E402
+from talent_builds import BUILDS, validate  # noqa: E402
+
+SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
+             "The next talent to take is marked there.")
 
 PACK_ID = "dungeons_classes"
 PACK_TITLE = "Dungeons and classes pack"
@@ -709,8 +714,7 @@ class ClassGuide:
         if not tr:
             self.report.append(f"  {cls} {self.faction}: no class trainer in the capitals, skipped")
             return None
-        tname, tpt = tr[0]
-        others = sorted({CITY_NAMES[t[1][0]] for t in tr[1:]} - {CITY_NAMES[tpt[0]]})
+        tpt = tr[0][1]
         tmap = db.area_to_map[tpt[0]]
         notes = CLASSES[cls]
 
@@ -757,42 +761,31 @@ class ClassGuide:
                 ordered.extend(pending)
                 break
 
-        steps = []
         by_block = {}
         for qid in ordered:
             by_block.setdefault(block[qid], []).append(qid)
-        talents = notes["talents"]
-        for lv in range(2, 61, 2):
-            if lv > 2:
-                steps.append(dict(action="GRIND", zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1), level=lv,
-                                  **{"class": cls},
-                                  note=f"{self.who}: reach level {lv}. Keep following your leveling route; "
-                                       "this guide waits here until then."))
-            lines = []
-            new = notes["abilities"].get(lv) or notes["abilities"].get(lv - 1)
-            if lv == 2:
-                lines.append(TRAIN_LINE.format(cls=self.who))
-            if new:
-                lines.append("New: " + new)
-            tal = [t for a, b, t in talents if a <= lv and b >= lv - 1]
-            if tal:
-                lines.append("Talents: " + " ".join(tal))
-            where = f"{tname} in {CITY_NAMES[tpt[0]]}" + (f" (or any {self.who} trainer, such as in "
-                                                         f"{' or '.join(others)})" if others else
-                                                         f" (or any {self.who} trainer)")
-            # A checklist you confirm with Next: closing a trainer window doesn't
-            # show you learned these spells.
-            steps.append(dict(action="CHECKLIST", zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1),
-                              **{"class": cls}, optional=True,
-                              note=(f"{self.who} level {lv}: train with {where}. " + " ".join(lines)).strip()))
-            for qid in by_block.get(lv, []):
+        # Class quests only, in level order: no trainer visits and no level waits. The
+        # abilities worth knowing ride on the first class quest of their level block.
+        steps = []
+        for lv in sorted(by_block):
+            first = len(steps)
+            for qid in by_block[lv]:
                 steps += self.quest_steps(qid, chosen[qid], anchors[qid])
+            new = notes["abilities"].get(lv) or notes["abilities"].get(lv - 1)
+            if new and len(steps) > first:
+                steps[first]["note"] += f" New around level {lv}: {new}"
+        problems = [f"{b['id']}: {p}" for b in BUILDS[cls] for p in validate(cls, b)]
+        if problems:
+            raise SystemExit(f"{cls} talent builds don't fit the trees:\n  " + "\n  ".join(problems))
+        at = steps[0] if steps else dict(zoneMapId=tmap, x=round(tpt[1], 1), y=round(tpt[2], 1))
+        steps.insert(0, dict(action="CHECKLIST", zoneMapId=at["zoneMapId"], x=at["x"], y=at["y"],
+                             **{"class": cls}, optional=True, note=SPEC_LINE))
         add_requirements(db, self.faction, steps)
         gid = f"pack_dc_class_{cls.lower()}_{self.faction.lower()}"
-        guide = dict(id=gid, title=f"{self.who}: training, talents and class quests",
+        guide = dict(id=gid, title=f"{self.who}: talents and class quests",
                      category="Class guides", faction=self.faction, minLevel=1, maxLevel=60, pack=PACK_ID,
                      kind="class", protected=True, **{"class": cls},
-                     talents=[dict(fromLevel=a, toLevel=b, text=t) for a, b, t in talents])
+                     talentBuilds=BUILDS[cls])
         self.report.append(f"  {cls} {self.faction}: {len(chosen)} quests, {len(steps)} steps, "
                            f"{len(skipped)} left out")
         for s in skipped:
@@ -908,9 +901,9 @@ def main():
             r = ClassGuide(db, cls, faction, args.starter, report).build()
             if r:
                 ids.append(r[0]["id"])
-                chunks.append(guide_lua(r[0], r[1], extra=("talents",)))
+                chunks.append(guide_lua(r[0], r[1], extra=("talentBuilds",)))
         name = f"Class_{qd.CLASS_NAMES[cls]}.lua"
-        (out / name).write_text(file_header(name, f"{qd.CLASS_NAMES[cls]}: training, talents and class quests.")
+        (out / name).write_text(file_header(name, f"{qd.CLASS_NAMES[cls]}: talents and class quests.")
                                 + "\n\n".join(chunks) + "\n")
         files.append(name)
 
@@ -924,7 +917,7 @@ def main():
                                   + "-- " + pack)
     files.append("Pack.lua")
     toc = (f"## Interface: 16001\n## Title: AetherGuide - {PACK_TITLE}\n"
-           "## Notes: Dungeon walkthroughs and class guides (training, talents, class quests) for AetherGuide.\n"
+           "## Notes: Dungeon walkthroughs and class guides (talents and class quests) for AetherGuide.\n"
            f"## Author: Jon\n## Version: {PACK_VERSION}\n## Dependencies: AetherGuide\n## X-Part-Of: AetherGuide\n"
            "## X-AetherGuide-MinEngine: 20006\n## LoadOnDemand: 1\n## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon\n\n"
            "## Category: Quests & Leveling\n\n" + "\n".join(files) + "\n")

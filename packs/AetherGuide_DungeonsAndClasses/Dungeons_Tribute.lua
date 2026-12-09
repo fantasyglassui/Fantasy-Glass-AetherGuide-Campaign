@@ -15,7 +15,7 @@ AetherGuide:RegisterGuide({
     dungeon = "Dire Maul",
     instanceId = 429,
     mapIds = { 234 },
-    entrance = { y = 45.1, x = 59.2, zoneMapId = 1444 },
+    entrance = { zoneMapId = 1444, x = 59.2, y = 45.1 },
     protected = true,
     bosses = {
         { name = "Guard Mol'dar", npcId = 14326, encounterId = 362, where = "North: at the gate" },
