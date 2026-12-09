@@ -20,6 +20,15 @@ Guides, one set per faction:
   in Silithus, from AllTheThings' quests (giver and tower positions).
 - Battleground plans (4.0, Plans.lua): a simple plan per battleground by role,
   in our own words; the engine shows it when you enter (/ag plan).
+- Darkspear Islands (1.2.0), WoW: Forever's own battleground from level 30:
+  its quests in the bracket guides (The Battle for Darkspear Islands! in the
+  Barrens and the Marks of Honor hand-in at each level band), a reputation
+  guide per faction (Darkspear Raiders or Theramore Expeditionary Force: the
+  quartermaster's wares, Friendly wares behind a rep filter, the exalted
+  achievement) and a plan. All from AllTheThings' Forever file and DB2 tables,
+  and QuestieDB's zone tables (instance id, place names); QuestieDB has none of
+  its quests. Not in the data: reputation amounts, quest rewards, the care
+  package quests' givers and which copy of each hand-in repeats.
 
     python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
@@ -35,7 +44,7 @@ import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 from endgame import blocked_by_raid, plain_quest  # noqa: E402
 
-PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.1.0", "kind": "pack",
+PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_Battlegrounds", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Battlegrounds"
 CATEGORY = "Battlegrounds"
@@ -68,7 +77,7 @@ def finish(db, faction, gid, title, steps, intro, lo, hi):
             "minLevel": lo, "maxLevel": hi, "protected": True}, steps
 
 
-def bg_quest_guides(db, faction, att_world, report):
+def bg_quest_guides(db, faction, att_world, report, di=None):
     out = []
     for lo, hi in BRACKETS:
         r = pl.Router(db, faction, att_world=att_world)
@@ -84,16 +93,21 @@ def bg_quest_guides(db, faction, att_world, report):
             if r.info(qid) is None:
                 continue                                  # no giver or objective we can place
             targets.append(qid)
-        if not targets:
+        extra = darkspear_steps(db, di, faction, lo, hi) if di else []
+        if not targets and not extra:
             report.append(f"{faction} {lo}-{hi}: no battleground quests")
             continue
-        order = r.closure(targets)
-        steps = r.route(order)
+        order = r.closure(targets) if targets else []
+        steps = r.route(order) if order else []
         report.append(f"{faction} BG quests {lo}-{hi}: {len(order)} quests, {len(steps)} steps; "
-                      f"left out {sorted(r.skipped) or 'none'}")
+                      f"left out {sorted(r.skipped) or 'none'}"
+                      + (f"; {DI}: {len([s for s in extra if s['action'] == 'ACCEPT'])} quests" if extra else ""))
+        if extra:
+            steps += [darkspear_queue_step(di, faction, extra)] + extra
         if not steps:
             continue
-        bgs = sorted({BG_AREAS[db.quest(q)["zoneOrSort"]] for q in order if (db.quest(q)["zoneOrSort"] or 0) in BG_AREAS})
+        bgs = sorted({BG_AREAS[db.quest(q)["zoneOrSort"]] for q in order if (db.quest(q)["zoneOrSort"] or 0) in BG_AREAS}
+                     | ({DI} if extra else set()))
         out.append(finish(db, faction, f"bg_{slug(faction)}_quests_{lo}_{hi}", f"Battleground quests ({lo}-{hi})",
                           steps, f"Battleground quests for {lo}-{hi} ({pl_names(bgs)}). Join a battleground "
                                  f"from the battlemasters in your capital; these quests give experience and "
@@ -328,6 +342,220 @@ def world_pvp_guide(db, faction, att_world, att_root, report):
                   "here.", 53, 60)
 
 
+# -- Darkspear Islands (1.2.0) -------------------------------------------------
+# WoW: Forever's own battleground, from level 30. QuestieDB has none of it, so
+# everything comes from AllTheThings' Forever file for it (quests, givers and
+# positions, factions, quartermasters and their wares, the achievement) and the
+# DB2 tables ATT ships (achievement text, statistics, quest objective trees),
+# plus QuestieDB's zone tables for its instance id and place names. Read as
+# text; nothing is executed.
+DI = "Darkspear Islands"
+DI_FILE = ".contrib/.db/forever/pvp/battlegrounds/darkspear islands.lua"
+DI_WAGO = ".contrib/.db/forever/.config/.wago/"
+DI_MARK = 274895
+# Where the hand-in givers (Horde Warbringer, Alliance Brigadier General) are
+# met in these guides: the spot nearest the Barrens givers. The others are named.
+DI_MARK_MAP = {"Alliance": 1440, "Horde": 1413}
+MAP_NAMES = {1413: "the Barrens", 1416: "Alterac Mountains", 1417: "Arathi Highlands", 1440: "Ashenvale",
+             1453: "Stormwind", 1454: "Orgrimmar", 1455: "Ironforge", 1456: "Thunder Bluff", 1457: "Darnassus",
+             1458: "the Undercity"}
+
+
+def lua_block(text, start):
+    """Text inside the { } that opens at or after `start`."""
+    i = text.index("{", start) + 1
+    depth, j = 1, i
+    while depth and j < len(text):
+        depth += {"{": 1, "}": -1}.get(text[j], 0)
+        j += 1
+    return text[i:j - 1]
+
+
+def plural(name):
+    return re.sub(r"\bMark of\b", "Marks of", name)
+
+
+def di_name(name):
+    name = re.sub(r"\s*\[Level \d+\]", "", name)
+    return re.sub(r"\s*\((Alliance|Horde)\)", "", name).strip()
+
+
+def di_side(body):
+    m = re.search(r"races\s*=\s*(HORDE|ALLIANCE)_ONLY", body)
+    return m and m.group(1).title()
+
+
+def di_point(text):
+    import att_world as AW
+    m = re.search(r"coord\s*=\s*\{\s*([\d.]+),\s*([\d.]+),\s*MAP\.([A-Z_]+)", text)
+    return m and AW.UIMAP.get(m.group(3)) and (AW.UIMAP[m.group(3)], float(m.group(1)), float(m.group(2)))
+
+
+def load_darkspear(att_root, qdb_root):
+    """Everything the guides say about Darkspear Islands, from the data."""
+    sys.path.insert(0, str(pl.ROOT / "tools"))
+    import csv
+    root = pathlib.Path(att_root)
+    text = (root / DI_FILE).read_text()
+    di = {"quests": [], "vendors": {}, "factions": {}, "achievements": {}, "places": [], "bases": None,
+          "stats": [], "objectives": set(), "mark": None, "instanceId": None, "premier": 0}
+    for m in re.finditer(r"\bq\((\d+),\s*\{\s*--\s*([^\n]+)", text):
+        body = lua_block(text, m.start())
+        lvl = re.search(r"lvl\s*=\s*(?:\{\s*(\d+),\s*(\d+)\s*\}|(\d+))", body)
+        lo, hi = (int(lvl.group(1)), int(lvl.group(2))) if lvl and lvl.group(1) else ((int(lvl.group(3)),) * 2 if lvl else (None, None))
+        qg = re.search(r"qg\s*=\s*(\d+),\s*--\s*([^\n]+)", body)
+        cost = re.search(r'cost\s*=\s*\{\s*\{\s*"i",\s*(\d+),\s*(\d+)', body)
+        obj = re.findall(r"objective\(\d+\),\s*--\s*(?:0/1\s*)?([^\n]+)", body)
+        turnin = re.search(r"Turned in to ([^.\n]+?) at ([^.\n]+)\.", body)
+        di["quests"].append({"id": int(m.group(1)), "name": di_name(m.group(2)), "lo": lo, "hi": hi,
+                             "side": di_side(body), "giver": qg and int(qg.group(1)),
+                             "giverName": qg and qg.group(2).strip(), "point": di_point(body),
+                             "cost": cost and (int(cost.group(1)), int(cost.group(2))),
+                             "repeatable": "repeatable = true" in body, "objectives": [o.strip() for o in obj],
+                             "turnin": turnin and (turnin.group(1).strip(), turnin.group(2).strip())})
+    for m in re.finditer(r"\bn\((\d+),\s*\{\s*--\s*([^<\n]+)<([^>\n]+)>", text):
+        body = lua_block(text, m.start())
+        items, seen = [], set()
+        for im in re.finditer(r"\bi\((\d+)(?:,\s*\{\s*--\s*([^\n]+)\n\s*minReputation\s*=\s*\{\s*\d+,\s*([A-Z]+)"
+                              r"|\),\s*--\s*([^\n]+))", body):
+            name = (im.group(2) or im.group(4)).strip()
+            if name not in seen:
+                seen.add(name)
+                items.append((name, im.group(3) and im.group(3).title()))
+        di["vendors"][di_side(body)] = {"id": int(m.group(1)), "name": m.group(2).strip(),
+                                        "title": m.group(3).strip(), "point": di_point(body), "items": items}
+    for m in re.finditer(r"\bfaction\((\d+),\s*\{\s*--\s*([^\n]+)", text):
+        di["factions"][di_side(lua_block(text, m.start()))] = (int(m.group(1)), m.group(2).strip())
+    mark = re.search(r"\bi\(%d\),\s*--\s*([^\n]+)" % DI_MARK, text)
+    di["mark"] = mark and mark.group(1).strip()
+    achs = {int(m.group(1)): di_side(lua_block(text, m.start()))
+            for m in re.finditer(r"\bach\((\d+),\s*\{", text)}
+    with open(next(root.glob(DI_WAGO + "Achievement.*.csv")), newline="") as f:
+        for row in csv.DictReader(f):
+            aid = int(row["ID"])
+            if aid in achs:
+                di["achievements"][achs[aid]] = (row["Title_lang"], row["Description_lang"], row["Reward_lang"])
+            elif row["Title_lang"].startswith(DI + " ") and row["Category"] == "153":
+                di["stats"].append(row["Title_lang"][len(DI) + 1:])     # battleground statistics
+    with open(next(root.glob(DI_WAGO + "CriteriaTree.*.csv")), newline="") as f:
+        for row in csv.DictReader(f):
+            d = row["Description_lang"]
+            b = re.search(r"Win %s while controlling all (\w+) bases" % DI, d)
+            if b:
+                di["bases"] = b.group(1)
+            if d.startswith("Win in " + DI):
+                di["objectives"].add("win")
+    zones = pathlib.Path(qdb_root) / "support/Forever/Zones"
+    inst = re.search(r"\[(\d+)\]\s*=\s*\d+,\s*--\s*%s\s*$" % DI, (zones / "instanceIdToAreaId.lua").read_text(), re.M)
+    di["instanceId"] = inst and int(inst.group(1))
+    di["places"] = re.findall(r"--\s*([^\n]+?)\s*->\s*%s\s*$" % DI, (zones / "areaIdToUiMapId.lua").read_text(), re.M)
+    premier = (root / ".contrib/.db/forever/pvp/premier gear.lua").read_text()
+    di["premier"] = sorted({int(n) for n in re.findall(r'\{\s*"i",\s*%d,\s*(\d+)\s*\}' % DI_MARK, premier)})
+    return di
+
+
+def di_mark_giver(db, faction, giver):
+    pts = C_spawns(db, giver)
+    pick = next((p for p in pts if p[0] == DI_MARK_MAP[faction]), pts[0] if pts else None)
+    others = sorted({MAP_NAMES.get(p[0]) for p in pts if p[0] != pick[0] and MAP_NAMES.get(p[0])}) if pick else []
+    return pick, others
+
+
+def darkspear_steps(db, di, faction, lo, hi):
+    """The Darkspear Islands quests a faction can do in a bracket."""
+    qs = [q for q in di["quests"] if q["side"] == faction and q["lo"] and q["giver"] and q["lo"] <= hi and q["hi"] >= lo]
+    battle = [q for q in qs if q["point"] and not q["cost"]]
+    marks = {}
+    for q in qs:
+        if q["cost"]:
+            marks.setdefault((q["name"], q["lo"]), q)        # the first of each same-named pair
+    steps = []
+    for q in battle:
+        x = {"zoneMapId": q["point"][0], "x": q["point"][1], "y": q["point"][2]}
+        win = "win a battle in Darkspear Islands" if "win" in di["objectives"] else "do what the quest log asks in Darkspear Islands"
+        steps.append(dict(action="ACCEPT", questId=q["id"], minLevel=q["lo"], **x,
+                          note=f"Accept {q['name']} from {q['giverName']} in the Barrens (levels {q['lo']}-{q['hi']})."))
+        steps.append(dict(action="COMPLETE", questId=q["id"], gameWaypoint=True, **x,
+                          note=f"{q['name']}: {win}. Your quest log has the details."))
+        steps.append(dict(action="TURNIN", questId=q["id"], gameWaypoint=True, **x,
+                          note=f"Turn in {q['name']} to {q['giverName']}."))
+    for q in marks.values():
+        pick, others = di_mark_giver(db, faction, q["giver"])
+        if not pick:
+            continue
+        x = {"zoneMapId": pick[0], "x": pick[1], "y": pick[2]}
+        where = f" There's one in {pl_names(others)} too." if others else ""
+        n = q["cost"][1]
+        spare = (f" Spare marks: premier PvP gear costs {pl_names([str(c) for c in di['premier']])} "
+                 f"{plural(di['mark'])} with honor points.") if di["premier"] else ""
+        steps.append(dict(action="ACCEPT", questId=q["id"], minLevel=q["lo"], **x,
+                          note=f"Accept {q['name']} from the {q['giverName']} in {MAP_NAMES[pick[0]]}.{where}"))
+        steps.append(dict(action="COMPLETE", questId=q["id"], gameWaypoint=True, **x,
+                          note=f"{q['name']}: bring {n} {plural(di['mark'])}. You get them from Darkspear Islands battles."
+                               + spare))
+        steps.append(dict(action="TURNIN", questId=q["id"], **x, note=f"Turn in {q['name']} to the {q['giverName']}."))
+    return steps
+
+
+def darkspear_queue_step(di, faction, steps):
+    first = steps[0]
+    return {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"], "radius": 60,
+            "optional": True,
+            "note": f"{DI} is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the "
+                    f"other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests."}
+
+
+def darkspear_rep_guide(db, di, faction, report):
+    if faction not in di["factions"] or faction not in di["vendors"]:
+        report.append(f"{faction} {DI} reputation: no faction or quartermaster in the data, left out")
+        return None
+    fid, fname = di["factions"][faction]
+    v = di["vendors"][faction]
+    z, x, y = v["point"]
+    goal = {"factionId": fid, "standing": 8}
+    role = v["title"]                                 # "Darkspear Raiders Quartermaster" -> "... quartermaster"
+    if role.startswith(fname):
+        role = fname + role[len(fname):].lower()
+    friendly = [n for n, need in v["items"] if need == "Friendly"]
+    rest = [n for n, need in v["items"] if not need]
+    steps = [{"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+              "note": f"{v['name']}, the {role}, sells the {fname} rewards: {pl_names(rest)}. "
+                      f"The item tooltip says the standing each one needs."}]
+    if friendly:
+        steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+                      "rep": {"factionId": fid, "standing": 5},
+                      "note": f"You're Friendly with the {fname}: {v['name']} now sells you {pl_names(friendly)}."})
+    givers = {q["giverName"]: q["point"] for q in di["quests"]
+              if q["side"] == faction and q["point"] and not q["cost"] and q["giverName"]}
+    for name, (gz, gx, gy) in givers.items():
+        steps.append({"action": "TRAVEL", "zoneMapId": gz, "x": gx, "y": gy, "radius": 30, "optional": True,
+                      "note": f"{name} gives The Battle for {DI}! at levels "
+                              f"{pl_names(sorted({str(q['lo']) for q in di['quests'] if q['giverName'] == name}))}. Each one is in the "
+                              f"Battleground quests guide for your bracket."})
+    for q in di["quests"]:
+        if q["turnin"] and q["objectives"] and not q["giver"]:
+            npc, place = q["turnin"]
+            gp = next((p for n, p in givers.items() if n == npc), None)
+            if gp:                                     # only where the turn-in NPC is this faction's
+                steps.append({"action": "TRAVEL", "zoneMapId": gp[0], "x": gp[1], "y": gp[2], "radius": 30,
+                              "optional": True,
+                              "note": f"{q['name']} (level {q['lo']}): {q['objectives'][0][0].lower() + q['objectives'][0][1:]}. "
+                                      f"It's turned in to {npc} at {place}; the data doesn't say yet who gives it."})
+    ach = di["achievements"].get(faction)
+    if ach:
+        title, desc, reward = ach
+        steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+                      "rep": {"factionId": fid, "standing": 8},
+                      "note": f"Exalted with the {fname}: that's the achievement {title} (reward: {reward[:1].lower() + reward[1:].rstrip('.')})."})
+    for st in steps:
+        st["repGoal"] = goal
+    report.append(f"{faction} {DI} reputation: {len(steps)} steps, {len(v['items'])} wares")
+    return finish(db, faction, f"bg_{slug(faction)}_darkspear_reputation", f"{DI} reputation ({fname})", steps,
+                  f"The {fname} are the {faction} side of {DI}: what their quartermaster sells, where their quests are and what "
+                  f"exalted gives. The data doesn't say how much reputation a battle or quest gives; the bar under "
+                  f"each step shows how far you are.", 30, 60)
+
+
 # Our own words: simple plans that hold whatever the realm.
 PLANS = [
     ("Warsong Gulch", 489, [
@@ -355,9 +583,33 @@ PLANS = [
 ]
 
 
-def plans_lua():
+def darkspear_plan(di):
+    """Darkspear Islands' plan: what the data shows, plus the general base tips."""
+    if not di or not di["instanceId"]:
+        return None
+    bases = f"{di['bases']} bases" if di["bases"] else "bases"
+    counts = [s for s in di["stats"] if s in ("bases assaulted", "bases defended", "flags captured")]
+    everyone = (f"Darkspear Islands is fought over {bases}. Holding three is a strong position; don't chase "
+                f"the last one and lose two.")
+    if counts:
+        everyone += f" The game keeps count of {pl_names(counts)}."
+    roles = [("Everyone", everyone),
+             ("Healer", "Stay with the group heading for a base and fight near your own banner."),
+             ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
+             ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]
+    if di["places"]:
+        roles.append(("Map", f"The island's places: {pl_names(di['places'])}."))
+    if di["mark"]:
+        roles.append(("Hand-ins", f"Keep your {plural(di['mark'])}: the Horde Warbringer and the Alliance Brigadier "
+                                  f"General take them for a quest at each bracket, and premier PvP gear costs "
+                                  f"them too."))
+    return (DI, di["instanceId"], roles)
+
+
+def plans_lua(di=None):
     lines = ["if not AetherGuide or not AetherGuide.RegisterBattlegroundPlan then return end", ""]
-    for name, iid, roles in PLANS:
+    extra = darkspear_plan(di)
+    for name, iid, roles in PLANS + ([extra] if extra else []):
         lines.append("AetherGuide:RegisterBattlegroundPlan({")
         lines.append(f"    name = {pl.val(name)}, instanceId = {iid},")
         lines.append("    roles = {")
@@ -368,7 +620,7 @@ def plans_lua():
     return "\n".join(lines)
 
 
-def write_pack(guides_by_file):
+def write_pack(guides_by_file, di=None):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/battlegrounds.py"
     ids, files = [], []
@@ -378,12 +630,12 @@ def write_pack(guides_by_file):
         ids += [g["id"] for g, _ in guides]
         files.append(fname)
     (OUT / "Plans.lua").write_text(f"-- {FOLDER}/Plans.lua\n-- Generated by {gen}. Edit the generator, not this file.\n"
-                                   + plans_lua() + "\n")
+                                   + plans_lua(di) + "\n")
     files.append("Plans.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Battlegrounds",
            "## Notes: Battleground quests for each bracket, the best quest rewards to wear at 19, 29 and 39, "
-           "Alterac Valley reputation, world PvP and battleground plans.",
+           "Alterac Valley and Darkspear Islands reputation, world PvP and battleground plans.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1", "## X-AetherGuide-BattlegroundPlans: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -394,9 +646,11 @@ def write_pack(guides_by_file):
         "built from facts in the QuestieDB database (quest IDs, givers and positions,\n"
         "quest rewards), used with the Questie team's permission. Questie's name and\n"
         "logo are theirs; this add-on isn't made or endorsed by the Questie team.\n\n"
-        "Item slots, armour types, quality and item levels, the world PvP quests\n"
-        "and the Alterac Valley supply officers' wares come from AllTheThings'\n"
-        "Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
+        "Item slots, armour types, quality and item levels, the world PvP quests,\n"
+        "the Alterac Valley supply officers' wares and everything about Darkspear\n"
+        "Islands (quests, quartermasters, reputation, achievement) come from\n"
+        "AllTheThings' Forever data (MIT licence,\n"
+        "https://github.com/ATTWoWAddon/AllTheThings).\n")
 
 
 def main():
@@ -408,13 +662,15 @@ def main():
     db = qd.DB(args.questiedb)
     att = pl.load_att_items(args.att)
     att_world = corrections.load_att_world(args.att_world)["quests"]
+    di = load_darkspear(args.att, args.questiedb)
     report, files = [], []
     for faction in ("Alliance", "Horde"):
-        guides = bg_quest_guides(db, faction, att_world, report) + twink_guides(db, att, faction, att_world, report)
+        guides = bg_quest_guides(db, faction, att_world, report, di) + twink_guides(db, att, faction, att_world, report)
         guides += [g for g in (av_rep_guide(db, faction, att_world, args.att, report),
-                               world_pvp_guide(db, faction, att_world, args.att, report)) if g]
+                               world_pvp_guide(db, faction, att_world, args.att, report),
+                               darkspear_rep_guide(db, di, faction, report)) if g]
         files.append((f"Battlegrounds_{faction}.lua", guides))
-    write_pack(files)
+    write_pack(files, di)
     for line in report:
         print(line)
 

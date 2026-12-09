@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: AetherGuide - Battlegrounds
-## Notes: Battleground quests for each bracket, the best quest rewards to wear at 19, 29 and 39, Alterac Valley reputation, world PvP and battleground plans.
+## Notes: Battleground quests for each bracket, the best quest rewards to wear at 19, 29 and 39, Alterac Valley and Darkspear Islands reputation, world PvP and battleground plans.
 ## Author: Jon
-## Version: 1.1.0
+## Version: 1.2.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000

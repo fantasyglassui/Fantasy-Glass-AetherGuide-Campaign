@@ -51,7 +51,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 39,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 73.4, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 30-39 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 73.4, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 30-39 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8264, zoneMapId = 1417, x = 73.4, y = 29.7, minLevel = 35, excl = { 8263, 8265 }, note = "Accept Defiler's Standard Care Package from Rutherford Twing." },
         { action = "TURNIN", questId = 8264, zoneMapId = 1417, x = 73.4, y = 29.7, note = "Turn in Defiler's Standard Care Package to Rutherford Twing." },
         { action = "ACCEPT", questId = 8427, zoneMapId = 1456, x = 56.0, y = 76.7, minLevel = 30, note = "Accept Battle of Warsong Gulch from Horde Warbringer." },
@@ -60,6 +60,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8436, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Conquering Arathi Basin: Collect Arathi Basin Mark of Honor." },
         { action = "TURNIN", questId = 8427, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Battle of Warsong Gulch to Horde Warbringer." },
         { action = "TURNIN", questId = 8436, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Conquering Arathi Basin to Horde Warbringer." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98906, zoneMapId = 1413, x = 65.0, y = 34.8, minLevel = 30, note = "Accept The Battle for Darkspear Islands! from Nizook Boof in the Barrens (levels 30-39)." },
+        { action = "COMPLETE", questId = 98906, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98906, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Nizook Boof." },
+        { action = "ACCEPT", questId = 98887, zoneMapId = 1413, x = 46.71, y = 8.68, minLevel = 30, note = "Accept Conflict at Darkspear Islands from the Horde Warbringer in the Barrens. There's one in Alterac Mountains, Arathi Highlands, Orgrimmar, Thunder Bluff and the Undercity too." },
+        { action = "COMPLETE", questId = 98887, zoneMapId = 1413, x = 46.71, y = 8.68, gameWaypoint = true, note = "Conflict at Darkspear Islands: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98887, zoneMapId = 1413, x = 46.71, y = 8.68, note = "Turn in Conflict at Darkspear Islands to the Horde Warbringer." },
     },
 })
 
@@ -73,7 +80,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 49,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 73.4, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 40-49 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 73.4, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 40-49 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8265, zoneMapId = 1417, x = 73.4, y = 29.7, minLevel = 45, excl = { 8263, 8264 }, note = "Accept Defiler's Advanced Care Package from Rutherford Twing." },
         { action = "TURNIN", questId = 8265, zoneMapId = 1417, x = 73.4, y = 29.7, note = "Turn in Defiler's Advanced Care Package to Rutherford Twing." },
         { action = "ACCEPT", questId = 8428, zoneMapId = 1456, x = 56.0, y = 76.7, minLevel = 40, note = "Accept Battle of Warsong Gulch from Horde Warbringer." },
@@ -82,6 +89,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8437, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Conquering Arathi Basin: Collect Arathi Basin Mark of Honor." },
         { action = "TURNIN", questId = 8428, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Battle of Warsong Gulch to Horde Warbringer." },
         { action = "TURNIN", questId = 8437, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Conquering Arathi Basin to Horde Warbringer." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98907, zoneMapId = 1413, x = 65.0, y = 34.8, minLevel = 40, note = "Accept The Battle for Darkspear Islands! from Nizook Boof in the Barrens (levels 40-49)." },
+        { action = "COMPLETE", questId = 98907, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98907, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Nizook Boof." },
+        { action = "ACCEPT", questId = 98889, zoneMapId = 1413, x = 46.71, y = 8.68, minLevel = 40, note = "Accept Conflict at Darkspear Islands from the Horde Warbringer in the Barrens. There's one in Alterac Mountains, Arathi Highlands, Orgrimmar, Thunder Bluff and the Undercity too." },
+        { action = "COMPLETE", questId = 98889, zoneMapId = 1413, x = 46.71, y = 8.68, gameWaypoint = true, note = "Conflict at Darkspear Islands: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98889, zoneMapId = 1413, x = 46.71, y = 8.68, note = "Turn in Conflict at Darkspear Islands to the Horde Warbringer." },
     },
 })
 
@@ -95,7 +109,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 59,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1416, x = 65.5, y = 55.1, radius = 60, optional = true, note = "Battleground quests for 50-59 (Alterac Valley, Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1416, x = 65.5, y = 55.1, radius = 60, optional = true, note = "Battleground quests for 50-59 (Alterac Valley, Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 7101, zoneMapId = 1416, x = 65.5, y = 55.1, minLevel = 51, note = "Accept Towers and Bunkers from Corporal Teeka Bloodsnarl." },
         { action = "ACCEPT", questId = 7124, zoneMapId = 1416, x = 65.5, y = 55.1, minLevel = 51, note = "Accept Capture a Mine from Corporal Teeka Bloodsnarl." },
         { action = "COMPLETE", questId = 7101, zoneMapId = 1416, x = 65.5, y = 55.1, note = "Towers and Bunkers: Tower Captured." },
@@ -147,6 +161,13 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 8429, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Battle of Warsong Gulch to Horde Warbringer." },
         { action = "TURNIN", questId = 8438, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Conquering Arathi Basin to Horde Warbringer." },
         { action = "TURNIN", questId = 7241, zoneMapId = 1416, x = 62.3, y = 58.9, note = "Turn in In Defense of Frostwolf to Warmaster Laggrond." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, minLevel = 50, note = "Accept The Battle for Darkspear Islands! from Nizook Boof in the Barrens (levels 50-60)." },
+        { action = "COMPLETE", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Nizook Boof." },
+        { action = "ACCEPT", questId = 98891, zoneMapId = 1413, x = 46.71, y = 8.68, minLevel = 50, note = "Accept Conflict at Darkspear Islands from the Horde Warbringer in the Barrens. There's one in Alterac Mountains, Arathi Highlands, Orgrimmar, Thunder Bluff and the Undercity too." },
+        { action = "COMPLETE", questId = 98891, zoneMapId = 1413, x = 46.71, y = 8.68, gameWaypoint = true, note = "Conflict at Darkspear Islands: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98891, zoneMapId = 1413, x = 46.71, y = 8.68, note = "Turn in Conflict at Darkspear Islands to the Horde Warbringer." },
     },
 })
 
@@ -160,7 +181,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 73.2, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 60-60 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 73.2, y = 29.7, radius = 60, optional = true, note = "Battleground quests for 60-60 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8121, zoneMapId = 1417, x = 73.2, y = 29.7, minLevel = 60, note = "Accept Take Four Bases from Deathmaster Dwire." },
         { action = "ACCEPT", questId = 8122, zoneMapId = 1417, x = 73.2, y = 29.7, minLevel = 60, note = "Accept Take Five Bases from Deathmaster Dwire." },
         { action = "COMPLETE", questId = 8121, zoneMapId = 1417, x = 73.2, y = 29.7, note = "Take Four Bases: Do the task in your quest log, then come back." },
@@ -173,6 +194,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8439, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Conquering Arathi Basin: Collect Arathi Basin Mark of Honor." },
         { action = "TURNIN", questId = 8430, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Battle of Warsong Gulch to Horde Warbringer." },
         { action = "TURNIN", questId = 8439, zoneMapId = 1456, x = 56.0, y = 76.7, note = "Turn in Conquering Arathi Basin to Horde Warbringer." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, minLevel = 50, note = "Accept The Battle for Darkspear Islands! from Nizook Boof in the Barrens (levels 50-60)." },
+        { action = "COMPLETE", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98908, zoneMapId = 1413, x = 65.0, y = 34.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Nizook Boof." },
+        { action = "ACCEPT", questId = 98893, zoneMapId = 1413, x = 46.71, y = 8.68, minLevel = 60, note = "Accept Conflict at Darkspear Islands from the Horde Warbringer in the Barrens. There's one in Alterac Mountains, Arathi Highlands, Orgrimmar, Thunder Bluff and the Undercity too." },
+        { action = "COMPLETE", questId = 98893, zoneMapId = 1413, x = 46.71, y = 8.68, gameWaypoint = true, note = "Conflict at Darkspear Islands: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98893, zoneMapId = 1413, x = 46.71, y = 8.68, note = "Turn in Conflict at Darkspear Islands to the Horde Warbringer." },
     },
 })
 
@@ -1005,5 +1033,24 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 9422, zoneMapId = 1451, x = 50.8, y = 69.5, minLevel = 55, note = "Accept Scouring the Desert from General Kirika." },
         { action = "COMPLETE", questId = 9422, zoneMapId = 1451, x = 50.8, y = 69.5, note = "Scouring the Desert: pick up Silithyst from the geysers and mounds around Silithus and carry it back to your side's camp. Players from the other side can take it from you if you die." },
         { action = "TURNIN", questId = 9422, zoneMapId = 1451, x = 50.8, y = 69.5, gameWaypoint = true, note = "Turn in Scouring the Desert to General Kirika." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "bg_horde_darkspear_reputation",
+    title = "Darkspear Islands reputation (Darkspear Raiders)",
+    category = "Battlegrounds",
+    pack = "battlegrounds",
+    faction = "Horde",
+    minLevel = 30,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.4, radius = 60, optional = true, note = "The Darkspear Raiders are the Horde side of Darkspear Islands: what their quartermaster sells, where their quests are and what exalted gives. The data doesn't say how much reputation a battle or quest gives; the bar under each step shows how far you are." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.4, radius = 30, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "Creeg Bothunk, the Darkspear Raiders quartermaster, sells the Darkspear Raiders rewards: Darkspear Voodoo Seal, Relentless Raider's Seal, Darkspear Raider's Cloak, Insurgent's Band, Darkspear Signet, Darkspear Warding Pendant, Darkspear Raider's Reaper, Darkspear Insurgent's Spellblade, Tome of the Darkspear Prophecy, Darkspear Skirmisher's Bludgeon, Raider Gauntlets, Raider Handwraps, Raider Gloves, Raider Handguards, Darkspear Shoulderpads, Darkspear Shoulders, Darkspear Pauldrons, Darkspear Epaulets, Darkspear Mantle, Darkspear Spaulders and Darkspear Shoulderguards. The item tooltip says the standing each one needs." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.4, radius = 30, rep = { factionId = 2798, standing = 5 }, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "You're Friendly with the Darkspear Raiders: Creeg Bothunk now sells you Darkspear Islands Enriched Ration, Darkspear Islands Field Ration, Darkspear Islands Iron Ration, Darkspear Islands Mageweave Bandage, Darkspear Islands Runecloth Bandage and Darkspear Islands Silk Bandage." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 30, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "Nizook Boof gives The Battle for Darkspear Islands! at levels 30, 40 and 50. Each one is in the Battleground quests guide for your bracket." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.8, radius = 30, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "Conquering the Island (level 50): win Darkspear Islands while controlling at least three bases. It's turned in to Nizook Boof at The Merchant Coast; the data doesn't say yet who gives it." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.4, radius = 30, rep = { factionId = 2798, standing = 8 }, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "Exalted with the Darkspear Raiders: that's the achievement Master of Darkspear Islands (reward: earn 1 Legacy Point)." },
     },
 })

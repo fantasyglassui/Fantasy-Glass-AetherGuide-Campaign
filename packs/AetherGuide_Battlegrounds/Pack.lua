@@ -5,10 +5,10 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "battlegrounds",
     title = "Battlegrounds",
-    version = "1.1.0",
+    version = "1.2.0",
     kind = "pack",
     addon = "AetherGuide_Battlegrounds",
     routeSchema = 2,
     author = "Fantasy Glass UI",
-    guides = { "bg_alliance_quests_10_19", "bg_alliance_quests_20_29", "bg_alliance_quests_30_39", "bg_alliance_quests_40_49", "bg_alliance_quests_50_59", "bg_alliance_quests_60_60", "bg_alliance_gear_19", "bg_alliance_gear_29", "bg_alliance_gear_39", "bg_alliance_av_reputation", "bg_alliance_world_pvp", "bg_horde_quests_10_19", "bg_horde_quests_20_29", "bg_horde_quests_30_39", "bg_horde_quests_40_49", "bg_horde_quests_50_59", "bg_horde_quests_60_60", "bg_horde_gear_19", "bg_horde_gear_29", "bg_horde_gear_39", "bg_horde_av_reputation", "bg_horde_world_pvp" },
+    guides = { "bg_alliance_quests_10_19", "bg_alliance_quests_20_29", "bg_alliance_quests_30_39", "bg_alliance_quests_40_49", "bg_alliance_quests_50_59", "bg_alliance_quests_60_60", "bg_alliance_gear_19", "bg_alliance_gear_29", "bg_alliance_gear_39", "bg_alliance_av_reputation", "bg_alliance_world_pvp", "bg_alliance_darkspear_reputation", "bg_horde_quests_10_19", "bg_horde_quests_20_29", "bg_horde_quests_30_39", "bg_horde_quests_40_49", "bg_horde_quests_50_59", "bg_horde_quests_60_60", "bg_horde_gear_19", "bg_horde_gear_29", "bg_horde_gear_39", "bg_horde_av_reputation", "bg_horde_world_pvp", "bg_horde_darkspear_reputation" },
 })

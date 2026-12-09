@@ -31,3 +31,14 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Hand-ins", text = "Pick up armor scraps, supplies and medals as you go: they're the reputation hand-ins in the Alterac Valley reputation guide." },
     },
 })
+AetherGuide:RegisterBattlegroundPlan({
+    name = "Darkspear Islands", instanceId = 2997,
+    roles = {
+        { role = "Everyone", text = "Darkspear Islands is fought over four bases. Holding three is a strong position; don't chase the last one and lose two. The game keeps count of bases assaulted, bases defended and flags captured." },
+        { role = "Healer", text = "Stay with the group heading for a base and fight near your own banner." },
+        { role = "Defender", text = "Stay at a base you hold, even when it's quiet, and call out attackers early." },
+        { role = "Attacker", text = "Move together. Take a base, leave a defender, and go to the next one as a group." },
+        { role = "Map", text = "The island's places: Ruins, Camp, Shipwreck Cove and Abandoned Tower." },
+        { role = "Hand-ins", text = "Keep your Darkspear Islands Marks of Honor: the Horde Warbringer and the Alliance Brigadier General take them for a quest at each bracket, and premier PvP gear costs them too." },
+    },
+})
