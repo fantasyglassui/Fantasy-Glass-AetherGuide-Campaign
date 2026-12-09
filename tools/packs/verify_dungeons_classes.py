@@ -9,7 +9,7 @@ Without --questiedb it checks structure only (runs in CI):
   - every step has a known action, a map ID, coordinates in range (or gameWaypoint on a
     quest step inside a dungeon, where the data has no positions), GRIND has a level
   - quest steps come in order: a COMPLETE or TURNIN only after its ACCEPT, unless the quest
-    is picked up outside the guide (walkthroughs)
+    is picked up outside the guide (walkthroughs; one they give inside comes after that pickup)
   - no other guide add-on is named in the text
 
 With --questiedb it also checks the facts against the database:
@@ -18,7 +18,10 @@ With --questiedb it also checks the facts against the database:
   - class guides: each pickup's prerequisites are turned in earlier in the guide or on the
     free or campaign routes; ACCEPT and TURNIN coordinates are within 1% of the map from where
     the quest giver stands (quests started from an item are exempt)
-  - walkthroughs: map IDs, instance ID and entrance match the dungeon data, and boss NPC IDs exist
+  - walkthroughs: map IDs, instance ID and entrance match the dungeon data, and boss NPC IDs exist;
+    every quest is offered by something (an NPC, object or item); an objective step for a quest
+    with more than one objective names the one it covers (the rest may be outside or crafted,
+    so the quest isn't ready to hand in there)
 
 Usage: python3 tools/packs/verify_dungeons_classes.py [--questiedb PATH] [--starter PATH] [--att-world PATH]
 """
@@ -157,6 +160,8 @@ def check_structure(guides, packs, problems):
             if a not in VALID:
                 problems.append(f"{where}: bad action {a}")
             if s.get("action") == "BOSS" and s.get("bossIndex") and g.get("kind") == "walkthrough":
+                if not 1 <= s["bossIndex"] <= len(g.get("bosses") or []):
+                    problems.append(f"{where}: bossIndex {s['bossIndex']} isn't one of the guide's bosses")
                 continue   # done when that boss dies; no position (the engine refuses one)
             if (not isinstance(s.get("zoneMapId"), int) or s["zoneMapId"] <= 0) and not no_position(s):
                 problems.append(f"{where}: missing map ID")
@@ -182,6 +187,10 @@ def check_structure(guides, packs, problems):
                 accepted.add(q)
             elif a in ("COMPLETE", "TURNIN") and kind == "class" and q not in accepted:
                 problems.append(f"{where}: {a} {q} before it was accepted")
+            elif a in ("COMPLETE", "TURNIN") and kind == "walkthrough" and q not in accepted \
+                    and any(t.get("action") == "ACCEPT" and t.get("questId") == q for t in g["steps"][i:]):
+                # Picked up inside: the walkthrough passes its steps until you have it.
+                problems.append(f"{where}: {a} {q} comes before the walkthrough's own pickup")
         for t in texts:
             if OTHER_ADDONS.search(t):
                 problems.append(f"{gid}: names another add-on: {t[:80]}")
@@ -260,6 +269,19 @@ def check_facts(guides, args, problems):
                     problems.append(f"{where}: needs all of {group} turned in first")
             if a == "TURNIN":
                 done.add(q)
+            if kind == "walkthrough":
+                if not db.starters(q):
+                    problems.append(f"{where}: nothing in the game offers this quest")
+                o = quest["objectives"] or []
+                o = qd._seq(o, 6) if o else [None] * 6
+                count = sum(len(x or []) for x in (o[0], o[1], o[2], o[4]))
+                # A step that names everything the quest needs ("bring A, B and C") covers it all.
+                names = [db.name(k, e[0] if isinstance(e, list) else e) for k, x in (("npc", o[0]), ("object", o[1]))
+                         for e in (x or [])]
+                names += [(db.items.get(e[0] if isinstance(e, list) else e) or {}).get("name") or "?" for e in (o[2] or [])]
+                whole = len(names) == count and all(n in (s.get("note") or "") for n in names)
+                if a == "COMPLETE" and count > 1 and not s.get("objective") and not whole:
+                    problems.append(f"{where}: {count} objectives but the step doesn't say which it covers")
             if kind == "class_extra" and s.get("gameWaypoint"):
                 continue   # AllTheThings' position or a dungeon entrance: the game's marker leads
             if a in ("ACCEPT", "TURNIN") and s.get("x") is not None and not s.get("item"):
