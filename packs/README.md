@@ -203,6 +203,16 @@ python3 tools/packs/group.py --questiedb ../QuestieDB --starter ../Fantasy-Glass
 
 The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together, in the campaign's `AetherGuide_Campaign_Group` family: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. Players switch to it with the "Leveling with friends" setting (`Group.lua`, `/ag group on|off`), which swaps each `campaign_*` guide for its `group_*` twin. In 3.0 this was the paid Group and duo pack. Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/group_test.lua`.
 
+## Gold, treasure and Forever extras planners (4.0)
+
+Free updates that pair pack data with engine features (engine 4.0: `PackData.lua`, `AuctionPrices.lua`, `VendorStock.lua`, `CraftProfit.lua`, `RareWatch.lua`, `GoldPlanner.lua`, `ForeverPlanner.lua`). A pack hands data over with `AetherGuide:RegisterPackData(kind, table)`; prices, stock, restock and respawn times are never in the data: the engine learns them in game (auction pages the player browses, vendors they talk to, rares they see), saved per account.
+
+- **Gold maker 1.1.0** (`gold.py`): a "Gold: neutral auction houses" guide per faction (Booty Bay, Gadgetzan, Everlook auctioneers from QuestieDB, by the auctioneer NPC flag) for `/ag prices trade`, and `Plan.lua` (`spendPlan`: what pays off at each level, advice only; `bags`: tailor-made and general-goods bags with where to get them) for `/ag spend` and `/ag bagplan`. `/ag prices` and `/ag crafts` need no pack data.
+- **Treasure and rare hunter 1.2.0** (`treasure.py`): `Drops.lua` (`rareDrops`: each rare's drops from AllTheThings) for `/ag want` alerts, and "Vendor treasures" guides per continent and faction (`Vendors_*.lua`, ids `treasure_vendors_<faction>_<ek|k|new>`): every vendor AllTheThings marks with an `isLimited` item; each step's `item` is the best of them, and the engine shows its last seen stock and learned restock under the step. Learned rare timers and guild sightings (`/ag raretimes`) need no pack data, but guild sharing only runs between players who have this pack.
+- **Forever extras 1.1.0** (`forever_extras.py`): `Planner.lua` (`writs`: item, count, customer and position, rank, coin pouch; `crates`: each label's sealed crate and Merchant's Favor) for `/ag writs` and `/ag crates`. A crate's fill cost is learned when the player seals one.
+
+Not built: class-by-class solo dungeon farms (#138). Nothing in QuestieDB or AllTheThings says which class can solo what or what a run earns; `/ag farmrecord` and `/ag farms` already compare farms a player has run.
+
 ## The other 3.0 packs
 
 Each has its generator in `tools/packs/` (see the docstring at the top for what it builds and from which data):
