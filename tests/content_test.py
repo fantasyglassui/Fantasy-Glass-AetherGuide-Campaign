@@ -50,4 +50,17 @@ try:
     check(all(e["length"] > 0 for x in j["modules"] for e in x["entries"]), "every part has bytes")
 finally:
     shutil.rmtree(tmp)
+
+
+def test_class_guides_have_no_training_and_carry_builds():
+    files = sorted((ROOT / "packs" / "AetherGuide_DungeonsAndClasses").glob("Class_*.lua"))
+    check(len(files) == 9, f"nine class guide files ({len(files)})")
+    for f in files:
+        s = f.read_text()
+        check("train with" not in s and 'action = "GRIND"' not in s, f"{f.name}: no trainer visits or level waits")
+        check("talents and class quests" in s and "talentBuilds = {" in s, f"{f.name}: new title and talent builds")
+        check("training, talents" not in s, f"{f.name}: no old title")
+
+
+test_class_guides_have_no_training_and_carry_builds()
 sys.exit(fail)

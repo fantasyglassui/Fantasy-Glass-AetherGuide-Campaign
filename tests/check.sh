@@ -107,6 +107,10 @@ fi
 # stitches into each buyer's folder build, and stitched zips are whole.
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/content_test.py; then fail=1; fi
+  # Talent builds for the class guides fit the talent trees (tools/packs/talent_builds.py).
+  if ! python3 tests/talent_builds_test.py >/dev/null; then
+    echo "TALENTS: python3 tests/talent_builds_test.py fails"; fail=1
+  fi
 fi
 
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
