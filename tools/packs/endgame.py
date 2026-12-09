@@ -29,9 +29,11 @@ import packlib as pl  # noqa: E402
 import build_new_zones as bnz  # noqa: E402
 import build_route as br  # noqa: E402
 import corrections  # noqa: E402
+import dungeons_classes as dc  # noqa: E402
+import endgame_guides as eg  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.1.0", "kind": "pack", "addon": "AetherGuide_Endgame",
+PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.2.0", "kind": "pack", "addon": "AetherGuide_Endgame",
         "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Endgame"
 CATEGORY = "Endgame pack"
@@ -51,7 +53,12 @@ ATTUNEMENTS = [
     ("scholomance_key", "Scholomance key", {"Both": ["The Key to Scholomance"]},
      "The chain to the Skeleton Key that opens Scholomance in the Western Plaguelands. Part of it is done "
      "in the plaguelands and needs a group for the elite steps."),
+    ("ubrs_key", "Upper Blackrock Spire key", {"Both": ["Seal of Ascension"]},
+     "The Seal of Ascension, the key to Upper Blackrock Spire: three gems from Lower Blackrock Spire, then "
+     "the seal is forged with Emberstrife's blood. Bring a group for Blackrock Spire."),
 ]
+# Keys to dungeons, not raids: the raid readiness score and attunement tracker leave them out.
+DUNGEON_KEYS = {"scholomance_key", "ubrs_key"}
 REPS = [(529, "Argent Dawn"), (576, "Timbermaw Hold"), (609, "Cenarion Circle"), (59, "Thorium Brotherhood")]
 RANKS = {"FRIENDLY": "Friendly", "HONORED": "Honored", "REVERED": "Revered", "EXALTED": "Exalted"}
 
@@ -114,8 +121,11 @@ def attunement_guides(db, faction, att_world, report, used):
         steps = r.route(order)
         used |= set(order)
         report.append(f"{faction} {key}: {len(order)} quests, {len(steps)} steps; left out {r.skipped or 'none'}")
-        out.append(finish(db, faction, f"endgame_{slug(faction)}_{key}", title, steps,
-                          f"{title}: {intro}", level=min(db.quest(q)["requiredLevel"] or 60 for q in order)))
+        g, steps = finish(db, faction, f"endgame_{slug(faction)}_{key}", title, steps,
+                          f"{title}: {intro}", level=min(db.quest(q)["requiredLevel"] or 60 for q in order))
+        if key in DUNGEON_KEYS:
+            g["purpose"] = "dungeon_key"
+        out.append((g, steps))
     return out
 
 
@@ -379,7 +389,8 @@ def raid_prep_guide(db, att, faction, att_world, report):
 # final step that's done when you reach the standing you set with /ag endgame).
 PURPOSES = [("_rep_", "reputation"), ("_hyjal_60", "zone_progression"), ("_raid_prep", "raid_preparation"),
             ("_gear", "gearing"), ("", "attunement")]
-REP_FACTIONS = {"argent_dawn": 529, "timbermaw_hold": 576, "cenarion_circle": 609, "thorium_brotherhood": 59}
+REP_FACTIONS = {"argent_dawn": 529, "timbermaw_hold": 576, "cenarion_circle": 609, "thorium_brotherhood": 59,
+                "zandalar_tribe": 270}
 REP_TARGET_NOTE = ("Reach your selected reputation standing. Use /ag endgame to set a target; "
                    "repeat the listed hand-ins as needed.")
 
@@ -387,7 +398,7 @@ REP_TARGET_NOTE = ("Reach your selected reputation standing. Use /ag endgame to 
 def progression(guide, steps):
     gid = guide["id"]
     guide["kind"] = "endgame"
-    guide["purpose"] = next(p for key, p in PURPOSES if key in gid)
+    guide["purpose"] = guide.get("purpose") or next(p for key, p in PURPOSES if key in gid)
     guide["autoSelect"] = False
     raid_prep = guide["purpose"] == "raid_preparation"
     for s in steps:
@@ -411,7 +422,7 @@ def write_pack(guides_by_file):
     ids = []
     files = []
     for fname, guides in guides_by_file:
-        body = "\n\n".join(pl.guide_lua(g, s) for g, s in guides)
+        body = "\n\n".join(eg.guide_lua(g, s) for g, s in guides)
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
         files.append(fname)
@@ -451,7 +462,20 @@ def main():
         guides += rep_guides(db, faction, att_world, report)
         guides.append(hyjal_guide(db, att, args.att, faction, report))
         guides.append(raid_prep_guide(db, att, faction, att_world, report))
-        files.append((f"{faction}_Endgame.lua", [progression(g, s) for g, s in guides]))
+        # 4.0
+        guides.append(eg.heads_guide(db, faction, att_world, report))
+        guides.append(eg.zandalar_guide(db, faction, report))
+        guides.append(eg.war_effort_guide(db, faction, report))
+        guides = [progression(g, s) for g, s in guides]
+        guides.append(eg.plan_guide(faction, guides, report))
+        files.append((f"{faction}_Endgame.lua", guides))
+    # 4.0: guides for both factions.
+    raids, loot = eg.raid_guides(db, att, args.att, dc.instance_ids(db, args.questiedb), report)
+    both = [progression(*eg.world_boss_guide(db, att, args.att, report))]
+    both += [progression(g, s) for g, s in eg.key_guides(db, report)]
+    both.append(progression(*eg.tier_guide(db, att, args.att, loot, report)))
+    files.append(("Raids.lua", raids))
+    files.append(("Both_Endgame.lua", both))
     write_pack(files)
     for line in report:
         print(line)

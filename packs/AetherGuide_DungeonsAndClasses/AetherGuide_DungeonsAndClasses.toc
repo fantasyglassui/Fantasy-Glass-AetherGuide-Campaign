@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: AetherGuide - Dungeons and classes pack
-## Notes: Dungeon walkthroughs and class guides (training, talents, class quests) for AetherGuide.
+## Notes: Dungeon walkthroughs and class guides (talents and class quests) for AetherGuide.
 ## Author: Jon
 ## Version: 1.1.0
 ## Dependencies: AetherGuide
@@ -15,6 +15,8 @@ Dungeons.lua
 Dungeons_Forever.lua
 DungeonFloorData.lua
 DungeonLootData.lua
+DungeonExtras.lua
+Dungeons_Tribute.lua
 Class_Warrior.lua
 Class_Paladin.lua
 Class_Hunter.lua
@@ -24,4 +26,10 @@ Class_Shaman.lua
 Class_Mage.lua
 Class_Warlock.lua
 Class_Druid.lua
+ClassEpic.lua
+ClassGrind.lua
+ClassPets.lua
+ClassWeapons.lua
+ClassServices.lua
+ClassEscapes.lua
 Pack.lua

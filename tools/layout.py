@@ -43,8 +43,9 @@ ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore", "group")
 # minimumEngine: the engine's version number doesn't say whether it loads families
 # on demand, so EngineCheck.lua tests for the functions instead.
 # What the campaign's own add-on (the repo root) loads: the engine check, the
-# catalog, the "Leveling with friends" setting for the group routes, and short sessions.
-ROOT_FILES = ["EngineCheck.lua", "Manifest.lua", "Group.lua", "ShortSessions.lua"]
+# catalog, the "Leveling with friends" setting for the group routes, short sessions
+# and the route data (grinding spots, quest chains, pictures; tools/route_data.py).
+ROOT_FILES = ["EngineCheck.lua", "Manifest.lua", "Group.lua", "ShortSessions.lua", "RouteData.lua"]
 
 PACK_ID = "campaign"
 PACK_TITLE = "Complete Campaign (12-60)"

@@ -15,6 +15,13 @@ Guides, one set per faction:
   monsters (a farm spot where the droppers are thickest). Pets come from
   AllTheThings' item export (companion pets); vendors, quests and drops from
   QuestieDB.
+- Other races' mounts (4.0): exalted with another home city of your faction.
+  For each city: its cloth donations (QuestieDB's quests and reputation), the
+  repeatable runecloth hand-in where the data has one, and the mount vendor.
+  Every step has repGoal, so the engine shows the reputation bar; your own
+  race's city is left out (race filter).
+- Drop luck (4.0): pet drop stops carry luck = { itemId, mobIds } so the
+  engine counts your attempts (/ag luck). No drop chances: the data has none.
 
     python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
@@ -30,7 +37,7 @@ import packlib as pl  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.0.0", "kind": "pack",
+PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.1.0", "kind": "pack",
         "addon": "AetherGuide_MountsPets", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_MountsPets"
 CATEGORY = "Mounts and pets"
@@ -192,6 +199,8 @@ def pet_guide(db, att, faction, att_world, report):
                 mobs = C.name_list(sorted({db.name("npc", n) for n in droppers})[:3])
                 steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map[area], "x": rep[0], "y": rep[1],
                               "radius": 40, "optional": True,
+                              "luck": {"itemId": iid, "name": name, "mobIds": sorted(droppers)[:12],
+                                       "rare": len(droppers) == 1 or any((db.npcs.get(n) or {}).get("rank") in (2, 4) for n in droppers)},
                               "note": f"{name} is a rare drop from {mobs} here in {C.zone_name(area)}. "
                                       f"Farm them if you want it; it can take a while."})
     r = pl.Router(db, faction, att_world=att_world)
@@ -212,6 +221,105 @@ def pet_guide(db, att, faction, att_world, report):
              "faction": faction, "minLevel": 1, "maxLevel": 60, "protected": True}, steps)
 
 
+# The home city of each race's mounts, by the vendor who sells them (vendor NPC,
+# city reputation id, the race whose home it is). Game rule, not in the data.
+CITY_MOUNTS = {"Alliance": [(384, 72, "Stormwind", "Human"), (1261, 47, "Ironforge", "Dwarf"),
+                            (4730, 69, "Darnassus", "NightElf"), (7955, 54, "Gnomeregan Exiles", "Gnome")],
+               "Horde": [(3362, 76, "Orgrimmar", "Orc"), (7952, 530, "Darkspear Trolls", "Troll"),
+                         (4731, 68, "Undercity", "Scourge"), (3685, 81, "Thunder Bluff", "Tauren")]}
+FACTION_RACES = {"Alliance": ["Human", "Dwarf", "NightElf", "Gnome", "Skyborne"],
+                 "Horde": ["Orc", "Troll", "Scourge", "Tauren", "Skyborne"]}
+
+
+def other_mounts_guide(db, att, faction, att_world, report):
+    steps = []
+    for vendor, fid, city, race in CITY_MOUNTS[faction]:
+        races = [r for r in FACTION_RACES[faction] if r != race]
+        goal = {"factionId": fid, "standing": 8}
+        r = pl.Router(db, faction, att_world=att_world)
+        once, repeat = [], []
+        for q, v in sorted(db.quests.items()):
+            if not (v["name"] or "").startswith(("A Donation of ", "Additional Runecloth")):
+                continue
+            if not any(f == fid for f, _ in v["reputationReward"] or []) or r.info(q) is None:
+                continue
+            (repeat if (v["specialFlags"] or 0) & 1 else once).append(q)
+        amount = {q: next(a for f, a in db.quest(q)["reputationReward"] if f == fid) for q in once + repeat}
+        order = r.closure(once)
+        part = r.route(order, extra_notes={("TURNIN", q): f"{amount[q]} {city} reputation." for q in order})
+        pl.add_requirements(db, faction, part)
+        for q in repeat:
+            info = r.info(q)
+            z, x, y = info["ends"][0]["point"]
+            part.append({"action": "TRAVEL", "zoneMapId": db.area_to_map.get(z, z), "x": x, "y": y, "radius": 20,
+                         "optional": True,
+                         "note": f"{db.quest(q)['name']}: a hand-in you can repeat for {amount[q]} {city} reputation "
+                                 f"each, the way to exalted once the donations are done."})
+        pts = [(db.area_to_map[a], x, y) for a, x, y in C.spawn_list(db, "npc", vendor) if a in db.area_to_map]
+        mounts = [pl.item_name(db, att, i) for i, a in sorted(att.items())
+                  if a.get("class") == 15 and a.get("subclass") == 5 and vendor in ((db.items.get(i) or {}).get("vendors") or [])]
+        if pts and mounts:
+            z, x, y = pts[0]
+            part.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 20, "optional": True,
+                         "note": f"At exalted with {city}: {db.name('npc', vendor)} sells {C.name_list(mounts[:6])}. "
+                                 f"You need riding skill too."})
+        if not part:
+            report.append(f"{faction} {city} mounts: nothing we can place")
+            continue
+        part.insert(0, {"action": "TRAVEL", "zoneMapId": part[0]["zoneMapId"], "x": part[0]["x"], "y": part[0]["y"],
+                        "radius": 60, "optional": True,
+                        "note": f"{city} to exalted for its mounts. Cloth donations are the cheapest way: one of "
+                                f"each cloth, then the repeatable hand-in."})
+        for st in part:
+            st["repGoal"] = goal
+            st["race"] = races
+        report.append(f"{faction} {city} mounts: {len(order)} donations, {len(repeat)} repeatable, {len(part)} steps")
+        steps += part
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    return ({"id": f"mounts_{slug(faction)}_other_races", "title": "Other races' mounts", "category": CATEGORY,
+             "pack": PACK["id"], "faction": faction, "minLevel": 12, "maxLevel": 60, "protected": True}, steps)
+
+
+def rare_mounts_guide(db, att, faction, report):
+    """Mounts that drop from dungeon and raid bosses: a stop at the entrance, with the luck counter."""
+    steps = []
+    for iid, a in sorted(att.items()):
+        if a.get("class") != 15 or a.get("subclass") != 5:
+            continue
+        it = db.items.get(iid) or {}
+        droppers = [n for n in it.get("npcDrops") or [] if n in db.npcs and n not in (it.get("vendors") or [])
+                    and not (db.npcs[n].get("npcFlags") or 0) & 128 and n not in (13218, 13216)]
+        areas = {(db.npcs[n].get("zoneID") or 0) for n in droppers}
+        dungeons = {db.dungeon_area[a] for a in areas if a in db.dungeon_area}
+        if not droppers or len(dungeons) != 1:
+            continue
+        d = dungeons.pop()
+        name_d, _, _, locs = db.dungeons[d][:4]
+        locs = [(db.area_to_map[z], x, y) for z, x, y in locs if z in db.area_to_map]
+        if not locs:
+            continue
+        z, x, y = locs[0]
+        name = pl.item_name(db, att, iid)
+        mobs = C.name_list(sorted({db.name("npc", n) for n in droppers})[:3])
+        steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 40, "optional": True,
+                      "dungeon": name_d,
+                      "luck": {"itemId": iid, "name": name, "mobIds": sorted(droppers)[:12]},
+                      "note": f"{name}: a rare drop from {mobs} in {name_d}. Your attempts are counted (/ag luck)."})
+    report.append(f"{faction} rare mounts: {len(steps)} steps")
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    first = steps[0]
+    steps.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
+                     "radius": 60, "optional": True,
+                     "note": "Rare mount drops: where each one drops. AetherGuide counts your attempts on each "
+                             "(/ag luck); the data has no drop chances, so none are given."})
+    return ({"id": f"mounts_{slug(faction)}_rare_drops", "title": "Rare mount drops", "category": CATEGORY,
+             "pack": PACK["id"], "faction": faction, "minLevel": 58, "maxLevel": 60, "protected": True}, steps)
+
+
 def write_pack(files):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/mounts_pets.py"
@@ -223,7 +331,7 @@ def write_pack(files):
         names.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Mounts and pets",
-           "## Notes: Your first and epic mount quests, class mounts, and companion pets.",
+           "## Notes: Your first and epic mount quests, class mounts, other races' mounts, and companion pets.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -262,6 +370,12 @@ def main():
             if g:
                 guides.append(g)
         guides += class_mount_guides(db, faction, aw, report)
+        g = rare_mounts_guide(db, att, faction, report)
+        if g:
+            guides.append(g)
+        g = other_mounts_guide(db, att, faction, aw, report)
+        if g:
+            guides.append(g)
         g = pet_guide(db, att, faction, aw, report)
         if g:
             guides.append(g)

@@ -5,10 +5,10 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "mounts_pets",
     title = "Mounts and pets",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_MountsPets",
     routeSchema = 2,
     author = "Fantasy Glass UI",
-    guides = { "mounts_alliance_40", "mounts_alliance_60", "mounts_alliance_warlock_felsteed", "pets_alliance", "mounts_horde_40", "mounts_horde_60", "mounts_horde_warlock_felsteed", "pets_horde" },
+    guides = { "mounts_alliance_40", "mounts_alliance_60", "mounts_alliance_warlock_felsteed", "mounts_alliance_rare_drops", "mounts_alliance_other_races", "pets_alliance", "mounts_horde_40", "mounts_horde_60", "mounts_horde_warlock_felsteed", "mounts_horde_rare_drops", "mounts_horde_other_races", "pets_horde" },
 })

@@ -52,7 +52,7 @@ cd AllTheThings && git sparse-checkout set --no-cone '/LICENSE' '/.contrib/.db/f
 cd - && python3 -I tools/att_import.py --att ../AllTheThings --out tools/data/new_zones.json
 ```
 
-The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate.
+The importer reads ATT's Lua files as text; nothing in them is executed. ATT records each quest's giver and position, minimum level and chain, but not the turn-in NPC or where objectives are, so `build_new_zones.py` routes these zones hub by hub: turn-ins go to the next quest's giver when a chain continues (otherwise back to the giver), and objective steps point at the area where the quest was given (WoW: Forever doesn't give add-ons quest objective markers; steps keep `gameWaypoint` in case it ever does). Quests that need a centaur clan's reputation (much of Shen'dralas) come after the main route through the zone, in a section per clan, with every step marked `rep` (see below). Re-run the import when ATT updates, then regenerate. The Explorer pack's Forever completionist guides (`tools/packs/forever_completionist.py`) use the same import and router, so regenerate that pack too.
 
 ### Forever's new dungeons
 
@@ -266,16 +266,30 @@ python3 tools/packs/alt.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
-python3 tools/packs/professions.py --questiedb $Q
+python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
 python3 tools/class_walkthroughs.py
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
+python3 tools/route_data.py --questiedb $Q
 ```
 
 The last two add the class quest walkthroughs (below) to what the generators wrote.
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
+
+## Route data for the 4.0 features
+
+```
+python3 tools/route_data.py --questiedb ../QuestieDB           # writes RouteData.lua
+python3 tools/route_data.py --questiedb ../QuestieDB --check   # tests/check.sh runs this with QUESTIEDB set
+```
+
+`RouteData.lua` (in the campaign's root add-on, so every route family has it) hands the engine's 4.0 route features their data through `AetherGuide:RegisterRouteData` (engine `RouteData.lua`); on an older engine it does nothing. Run it last, after the route files: it reads them.
+
+- **Grinding spots** (engine `GrindSpots.lua`, `/ag grind`): in every zone the routes visit, QuestieDB spawn points of hostile or neutral normal-rank monsters (no elites, rares, bosses, quest givers, vendors or critters) on a 5-map-unit grid; a cell is a spot with at least 8 spawn points of monsters within 3 levels and no elite or rare spawn in it, at the middle of those spawns; the busiest 3 per map and level are kept. QuestieDB has no respawn times, so a spot is only as good as its spawn count; the engine learns each class's real XP an hour at each spot while players grind there.
+- **Quest chains** (engine `QuestChains.lua`, `/ag chain`): route quests linked by QuestieDB's prerequisites and `nextQuestInChain`, four or more together, ordered so each quest follows what it needs; named after the last quest.
+- **Tricky-spot pictures** (engine `SpotPictures.lua`, `/ag picture`): the engine shows a picture for a step when this add-on has one. Pictures go in `Art/Spots/<key>.tga` (256x128, a power-of-two size the game can load); `tools/data/spot_pictures.json` holds an optional hint line per key (`{"dungeon_wailing_caverns": "..."}`, only things checked in game). The keys the routes can use, with the map and position of each spot, are in `tools/data/spot_pictures_wanted.json` (dungeon entrances, objects a quest starts from, objectives that are objects); `"have"` says which have art. None are made yet: they have to be screenshots from the game. In game, `/ag picture key` prints the keys of the current step.
 
 ## Packaging
 

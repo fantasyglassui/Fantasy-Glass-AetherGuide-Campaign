@@ -71,10 +71,18 @@ def _base(note, name):
     return (m.group(1) + (m.group(2) or "")) if m else note
 
 
+ABILITIES = re.compile(r" New around level \d+: .*$")
+
+
 def _append(note, text, name):
+    # The class guides end a quest's accept note with the abilities new at its level
+    # ("New around level 10: ..."): keep that last, after the walkthrough.
+    m = ABILITIES.search(note)
+    tail = m.group(0) if m else ""
+    note = note[:m.start()] if m else note
     if not text:
-        return _base(note, name)
-    return _base(note, name).rstrip() + " " + text
+        return _base(note, name) + tail
+    return _base(note, name).rstrip() + " " + text + tail
 
 
 def apply_step(step):
