@@ -76,7 +76,7 @@ SPEND_PLAN = [
     ("bags_high", 45, 60, 2, "Bags: the bigger cloth bags (Mageweave, Runecloth) are worth it now; /ag bagplan compares sizes and prices.",
      ["Mageweave Bag", "Runecloth Bag", "Huge Brown Sack"]),
     ("weapon", 10, 60, 3, "A weapon upgrade from the auction house before armor: it changes your damage most.", []),
-    ("mount", 30, 60, 4, "No mount yet? It's the biggest buy while leveling: save for it before other gear.", []),
+    ("mount", 40, 60, 4, "No mount yet? It's the biggest buy while leveling: save for it before other gear.", []),
     ("first_aid", 5, 60, 5, "Keep bandages: cheap healing between fights saves time eating.", []),
 ]
 
