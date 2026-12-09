@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 or not AetherGuide.RegisterPa
 AetherGuide:RegisterPack({
     id = "forever_extras",
     title = "Forever extras",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_ForeverExtras",
     routeSchema = 2,

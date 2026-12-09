@@ -107,3 +107,20 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1457, x = 39.39, y = 42.44, radius = 20, note = "Sell what you farmed at the auction house in Darnassus, next to the bank (Idriana the banker stands here), or bank it for later. Sell grey items to any vendor on the way." },
     },
 })
+
+AetherGuide:RegisterGuide({
+    id = "gold_neutral_alliance",
+    title = "Gold: neutral auction houses",
+    category = "Gold maker",
+    faction = "Alliance",
+    minLevel = 10,
+    maxLevel = 60,
+    pack = "gold",
+    repeatable = true,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.78, y = 77.05, radius = 15, optional = true, note = "Neutral auction trading: scan your own auction house first, and the other faction's with an alt if you have one (prices are saved for your account). Auctioneer Kresky runs the neutral auction house in Booty Bay: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
+        { action = "TRAVEL", zoneMapId = 1446, x = 51.96, y = 29.65, radius = 15, optional = true, note = "Auctioneer Beardo runs the neutral auction house in Gadgetzan: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
+        { action = "TRAVEL", zoneMapId = 1452, x = 61.45, y = 37.2, radius = 15, optional = true, note = "Auctioneer Grizzlin runs the neutral auction house in Everlook: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
+    },
+})
