@@ -1,6 +1,6 @@
 """The 4.0 parts of the Professions pack, built by tools/packs/professions.py.
 
-- Endgame crafts (one guide per rare or epic craft at level 55+): where the
+- Endgame crafts (one guide per profession; you pick the rare or epic craft at level 55+): where the
   recipe comes from (vendor, quest, the monsters or objects that drop it), the
   skill it needs, learning it and making it. The materials aren't in the data:
   the engine reads them from the game (the profession window or the recipe's
@@ -331,8 +331,11 @@ class More:
         return [{k: s[k] for k in C.STEP_ORDER if k in s} for s in out]
 
     def endgame_guides(self):
+        """One guide per profession; you pick the craft you want from its list
+        (a route choice), and the guide shows only that craft's steps."""
         guides = []
         for prof in GEAR_PROFS:
+            crafts = []
             for rid in self.recipe_items(prof):
                 made = self.crafted_by(rid)
                 if not made:
@@ -362,10 +365,22 @@ class More:
                                        note=f"Make {name}. The lines under this step list its materials (from your "
                                             f"profession window or the recipe), where each comes from and which "
                                             f"of your characters has them."))
-                guides.append((dict(id=f"professions_craft_{made}", title=name,
-                                    category=CAT_ENDGAME.format(prof=prof), faction="Both",
-                                    minLevel=mi.get("requiredLevel") or 55, maxLevel=60, pack="professions",
-                                    kind="profession", protected=True), steps))
+                crafts.append((name, made, mi.get("requiredLevel") or 55, steps))
+            if not crafts:
+                continue
+            crafts.sort(key=lambda c: c[0])
+            all_steps = []
+            for name, made, _, steps in crafts:
+                for st in steps:
+                    st["choice"] = f"c{made}"
+                    all_steps.append(st)
+            guides.append((dict(id=f"professions_endgame_{prof.lower()}", title=f"{prof}: endgame crafts",
+                                category=CAT_ENDGAME.format(prof=prof), faction="Both",
+                                minLevel=min(c[2] for c in crafts), maxLevel=60, pack="professions",
+                                kind="profession", protected=True,
+                                choices=[dict(group="craft", text="What you want to make",
+                                              options=[dict(id=f"c{made}", text=name) for name, made, _, _ in crafts])]),
+                           all_steps))
         return guides
 
     # ------------------------------------------------------------------

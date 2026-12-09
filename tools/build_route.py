@@ -1119,6 +1119,11 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
         ek, ee = c["ends"][0]
         new.append(dict(action="TURNIN", zoneMapId=db.area_to_map.get(c["end"][0]), x=round(c["end"][1], 1),
                         y=round(c["end"][2], 1), **common, note=f"{head}turn in {q['name']} to {db.name(ek, ee)}."))
+        # Repeatable pickups that are there to use when you need them, not
+        # steps everyone must do (Water Sapta, for a shaman's water totem).
+        if qid in OPTIONAL_REPEATABLE:
+            for st in new:
+                st["optional"] = True
         inserts.setdefault(at, []).extend(new)
 
     out = []
@@ -1126,3 +1131,6 @@ def insert_class_quests(db, faction, steps, level_range, done_before, class_done
         out.append(s)
         out.extend(inserts.get(j, []))
     return out, set(chosen), skipped
+
+
+OPTIONAL_REPEATABLE = {1103}
