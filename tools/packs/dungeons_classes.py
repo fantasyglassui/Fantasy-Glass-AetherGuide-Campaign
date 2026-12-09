@@ -38,6 +38,7 @@ import questdata as qd  # noqa: E402
 import verify as campaign_verify  # noqa: E402
 from dungeons_classes_classes import CLASSES  # noqa: E402
 from dungeons_classes_dungeons import DUNGEONS  # noqa: E402
+import dungeons_classes_dungeon_extras as dungeon_extras  # noqa: E402
 from talent_builds import BUILDS, validate  # noqa: E402
 
 SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
@@ -889,6 +890,9 @@ def main():
         if src.exists():
             (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
             files.append(name)
+    extra_files, extra_ids = dungeon_extras.write(out, db, args.att, report)
+    files += extra_files
+    ids += extra_ids
 
     report.append("Class guides:")
     for cls in CLASSES:

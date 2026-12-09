@@ -8,7 +8,8 @@ theirs; this add-on isn't made or endorsed by the Questie team.
 
 The walkthroughs for Forever's new dungeons use quest data (quest IDs and
 names, factions, races, classes and minimum levels) from the AllTheThings
-contributor database, https://github.com/ATTWoWAddon/AllTheThings, under the
+contributor database; the dungeon loot, dungeon set sources and item records
+in DungeonExtras.lua come from the same database, https://github.com/ATTWoWAddon/AllTheThings, under the
 MIT licence below.
 
 MIT License
