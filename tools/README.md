@@ -165,6 +165,21 @@ python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Sta
 
 The free starter routes are planned by `starter_routes.py`, which also adds their class quests up to level 12 (`build_route.insert_class_quests`), for the zone's own races. A class chain that starts in the zone or its capital is followed to its end wherever it leads (Call of Fire into the Barrens, The Shade of Elura into Darkshore, Veteran Uzzek, The Tome of Divinity); a quest started from an item an earlier quest gives (the Tome of Divinity) is picked up where that quest is handed in, and an objective found everywhere (Linen Cloth) is placed in the starting zone. Then run the walkthroughs and commit the result in the public repo; regenerate the campaign and its variants after, since they count the starter's quests as done. (`add_class_quests.py` is the older script that patched class quests into hand-written starter routes; don't run it on the generated ones.)
 
+### Forever's own class quests
+
+```
+python3 tools/forever_class_quests.py --att ../AllTheThings --questiedb ../QuestieDB
+```
+
+QuestieDB's Forever data has the classic class quests only. Forever added its own for its new race and class pairs (Skyborne druids, hunters, shamans and warriors, Undead paladins, Dwarf shamans, Gnome priests, Orc mages, Troll warlocks, Human hunters) and a few chains for every class; AllTheThings has them. This writes `tools/data/forever_class_quests.json`: the ones kept, the ones left out (`excluded`, with the reason, for checking by hand) and the kept ones that can't be routed yet (`notRouted`). The rule (also in the file):
+
+- kept: a class quest QuestieDB doesn't have, that AllTheThings marks (or the zone or header it's filed under) as added in Forever 1.60.1 (`TIMELINE.ADDED_1_60_1`);
+- left out: hidden tracking entries ("Completed by spell ...", "<NYI> ...", "REUSE ME", "(Before 2015)", "(Original: ...)", `.hqt` files), ones only created (`CREATED_1_60_1`) or removed, classic or Classic Era quests with no Forever timeline that QuestieDB's Forever data doesn't have either (the Incubus quests, Darnassus's Desperate Prayer), profession quests (`requireSkill`), library research entries, and repeatable ones no chain needs (the Saptas);
+- races: AllTheThings' (its race groups such as `HORDE_PALADINS` read from its `races.lua`; `SKYBORNE_ALLIANCE`/`SKYBORNE_HORDE` become the race name `Skyborne`, which the engine matches against any Skyborne race file); Zephras Isle's are for the Skyborne; a quest with no races takes its chain's; a prerequisite only other races can take is dropped (AllTheThings' The Great Windborne Cat Spirit lists the Tauren The Great Cat Spirit);
+- a quest without a class that a kept chain needs (The Great Windborne Cat Spirit, 98404) comes along for that class, as the class guides do with QuestieDB's.
+
+`forever_class_quests.inject(db)` adds them to the loaded QuestieDB data in its own shape (like `att_dungeons.py`), so the class guides, the campaign (`insert_class_quests`), its variants and the starter routes place them like any other class quest. Givers stand where QuestieDB has them, or at AllTheThings' position (a stand-in when QuestieDB has the NPC or object only on another map: the Brazier of the Dormant Flame is in Durotar there, Loch Modan here). Objectives go to the first spot AllTheThings gives, otherwise to the giver with `gameWaypoint`. AllTheThings doesn't record turn-ins: a quest goes to the next quest's giver when its chain continues, otherwise its turn-in says "the game's quest marker shows where"; both carry `gameWaypoint`. A quest with no level takes its prerequisites', else the lowest of its giver's other quests. `generate.py`, `starter_routes.py`, `routes.py` (speed, alt, hardcore, group), `dungeons_classes.py`, `estimate.py` and `verify.py` inject them. In the starter routes, they're only taken when they start in the zone or its capital (or follow a chain that does). Re-run the import when AllTheThings updates, then regenerate everything.
+
 To see which class quests nobody routes:
 
 ```
