@@ -26,3 +26,4 @@ ignore:
   - .release-packs
   - .release-content
   - tools
+  - docs
