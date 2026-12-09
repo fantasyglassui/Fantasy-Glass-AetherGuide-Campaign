@@ -168,15 +168,17 @@ def lua_val(v):
         return f"{v:.2f}".rstrip("0").rstrip(".")
     if isinstance(v, (list, tuple)):
         return "{ " + ", ".join(lua_val(x) for x in v) + " }"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {lua_val(x)}" for k, x in v.items()) + " }"
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "stepId", "recipeId", "loopStart", "eventQuests",
               "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count",
               "zoneMapId", "x", "y", "radius", "profession", "minSkill", "faction", "race", "minLevel",
-              "pre", "preNeed", "excl", "optional", "warn", "note"]
+              "pre", "preNeed", "excl", "optional", "warn", "class", "choice", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "pack", "kind",
-               "autoSelect", "repeatable", "protected"]
+               "autoSelect", "repeatable", "protected", "class", "choices"]
 
 
 def guide_lua(guide, steps):

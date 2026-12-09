@@ -213,6 +213,8 @@ def check_data(guides, db, problems):
         for i, s in enumerate(g["steps"], 1):
             a, q = s["action"], s.get("questId")
             where = f"{g['id']} #{i} ({a}{' ' + str(q) if q else ''})"
+            if no_position(s):
+                continue
             here = spots.get((s["zoneMapId"], round(s["x"], 2), round(s["y"], 2)), [])
             if not here:
                 problems.append(f"{where}: {s['x']}, {s['y']} on map {s['zoneMapId']} isn't a spawn point in the data")

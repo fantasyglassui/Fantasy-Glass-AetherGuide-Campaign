@@ -10,20 +10,32 @@ Guides, one set per faction:
   can get and wear at that level, from AllTheThings' item export (slot, armour
   type, quality, item level) and QuestieDB's quest rewards. Lead-in quests come
   along (Router.closure). The turn-ins name the reward.
+- Alterac Valley reputation (4.0): Stormpike Guard or Frostwolf Clan to
+  exalted. Every one-time Alterac Valley quest (planned with Router), then a
+  stop for each repeatable hand-in with the reputation QuestieDB gives for it,
+  the insignia quests at each standing (QuestieDB's minimum reputation), and
+  the supply officer with what AllTheThings lists for sale. Every step has
+  repGoal, so the engine shows the reputation bar.
+- World PvP objectives (4.0): the Eastern Plaguelands towers and the Silithyst
+  in Silithus, from AllTheThings' quests (giver and tower positions).
+- Battleground plans (4.0, Plans.lua): a simple plan per battleground by role,
+  in our own words; the engine shows it when you enter (/ag plan).
 
     python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
 import argparse
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import packlib as pl  # noqa: E402
+import common  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 from endgame import blocked_by_raid, plain_quest  # noqa: E402
 
-PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.0.0", "kind": "pack",
+PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.1.0", "kind": "pack",
         "addon": "AetherGuide_Battlegrounds", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Battlegrounds"
 CATEGORY = "Battlegrounds"
@@ -158,6 +170,204 @@ def twink_guides(db, att, faction, att_world, report):
     return out
 
 
+AV_FACTION = {"Alliance": (730, "Stormpike Guard"), "Horde": (729, "Frostwolf Clan")}
+AV_VENDOR = {"Alliance": 13216, "Horde": 13218}
+STANDING = {0: "Neutral", 3000: "Friendly", 9000: "Honored", 21000: "Revered", 42000: "Exalted"}
+AV_FILE = ".contrib/.db/forever/pvp/battlegrounds/alterac valley.lua"
+
+
+def standing_of(value):
+    """Standing index (4 Neutral .. 8 Exalted) and name for a reputation value."""
+    best = max(t for t in STANDING if t <= value)
+    return 4 + sorted(STANDING).index(best), STANDING[best]
+
+
+def rep_amount(v, fid):
+    for f, amount in v["reputationReward"] or []:
+        if f == fid:
+            return amount
+    return None
+
+
+def av_vendor_items(att_root, npc):
+    text = (pathlib.Path(att_root) / AV_FILE).read_text()
+    m = re.search(r"n\(%d,\s*\{[^\n]*\n(.*?)\n\t\t\t\}\)," % npc, text, re.S)
+    return re.findall(r"i\(\d+\),\s*--\s*([^\n]+)", m.group(1)) if m else []
+
+
+def av_rep_guide(db, faction, att_world, att_root, report):
+    fid, fname = AV_FACTION[faction]
+    goal = {"factionId": fid, "standing": 8}
+    r = pl.Router(db, faction, att_world=att_world)
+    once, repeat = [], []
+    for qid, v in sorted(db.quests.items()):
+        if v["zoneOrSort"] != 2597 or not db.faction_ok(qid, faction) or r.info(qid) is None:
+            continue
+        if rep_amount(v, fid) is None and not (v["requiredMinRep"] and v["requiredMinRep"][0] == fid):
+            continue
+        (repeat if (v["specialFlags"] or 0) & 1 else once).append(qid)
+    order = r.closure(once)
+    notes = {}
+    for q in order:
+        v = db.quest(q)
+        bits = []
+        if v["requiredMinRep"] and v["requiredMinRep"][0] == fid:
+            bits.append(f"needs {standing_of(v['requiredMinRep'][1])[1]} with the {fname}")
+        if rep_amount(v, fid):
+            bits.append(f"{rep_amount(v, fid)} reputation")
+        if bits:
+            notes[("TURNIN", q)] = q and (db.quest(q)["name"] + ": " + ", ".join(bits) + ".")
+    steps = r.route(order, extra_notes=notes)
+    pl.add_requirements(db, faction, steps)
+    for st in steps:
+        v = db.quest(st.get("questId") or 0) or {}
+        mr = v.get("requiredMinRep")
+        if mr and mr[0] == fid and st.get("questId"):
+            st["rep"] = {"factionId": fid, "standing": standing_of(mr[1])[0]}
+    for q in repeat:
+        info = r.info(q)
+        z, x, y = info["ends"][0]["point"]
+        z = db.area_to_map.get(z, z)
+        v = db.quest(q)
+        amount = rep_amount(v, fid)
+        steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+                      "note": f"Hand-in you can repeat: {v['name']} ({db.name('npc', info['ends'][0]['id'])}). "
+                              + (f"{amount} {fname} reputation each time." if amount else "")})
+    vendor = AV_VENDOR[faction]
+    pts = [p for p in C_spawns(db, vendor)]
+    items = av_vendor_items(att_root, vendor)
+    if pts and items:
+        z, x, y = pts[0]
+        steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+                      "note": f"{db.name('npc', vendor)}, the supply officer, sells the {fname} rewards: "
+                              + ", ".join(i.replace("(MOUNT!)", "(mount)").strip() for i in items[:12]) + ". The item tooltip says the standing "
+                              "each one needs."})
+    for st in steps:
+        st["repGoal"] = goal
+    report.append(f"{faction} AV reputation: {len(order)} one-time quests, {len(repeat)} repeatable hand-ins, "
+                  f"{len(steps)} steps")
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    return finish(db, faction, f"bg_{slug(faction)}_av_reputation", f"Alterac Valley reputation ({fname})", steps,
+                  f"{fname} to exalted: the one-time Alterac Valley quests first, then the hand-ins you can repeat "
+                  f"(armor scraps, supplies, medals and the like you collect in the battleground). The bar under "
+                  f"each step shows how far you are.", 51, 60)
+
+
+def C_spawns(db, npc):
+    out = []
+    for area, x, y in common.spawn_list(db, "npc", npc):
+        if area in db.area_to_map:
+            out.append((db.area_to_map[area], x, y))
+    return out
+
+
+WORLD_PVP_ATT = {"Alliance": [(9664, "zones/eastern kingdoms/eastern plaguelands.lua"),
+                              (9419, "zones/kalimdor/silithus.lua")],
+                 "Horde": [(9665, "zones/eastern kingdoms/eastern plaguelands.lua"),
+                           (9422, "zones/kalimdor/silithus.lua")]}
+
+
+def att_quest_body(att_root, path, qid):
+    text = (pathlib.Path(att_root) / ".contrib/.db/forever" / path).read_text()
+    m = re.search(r"\bq\(%d,\s*\{" % qid, text)
+    if not m:
+        return None
+    i, depth = m.end(), 1
+    while depth and i < len(text):
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    return text[m.end():i - 1]
+
+
+def world_pvp_guide(db, faction, att_world, att_root, report):
+    sys.path.insert(0, str(pl.ROOT / "tools"))
+    import att_world as AW
+    steps = []
+    for qid, path in WORLD_PVP_ATT[faction]:
+        q = att_world.get(str(qid))
+        body = att_quest_body(att_root, path, qid)
+        if not q or not body or not q["points"]:
+            report.append(f"{faction} world PvP: quest {qid} not in the data, left out")
+            continue
+        for pre in q["pre"]:
+            p = att_world.get(str(pre))
+            if p and p["points"]:
+                z, x, y = p["points"][0]
+                steps.append({"action": "ACCEPT", "questId": pre, "zoneMapId": z, "x": x, "y": y,
+                              "note": f"Accept {p['name']} from {p['giverName']}."})
+                steps.append({"action": "TURNIN", "questId": pre, "zoneMapId": q["points"][0][0], "x": q["points"][0][1],
+                              "y": q["points"][0][2], "gameWaypoint": True,
+                              "note": f"Turn in {p['name']} to {q['giverName']}."})
+        name = re.sub(r"\s*\[(ALLIANCE|HORDE)\]", "", q["name"])
+        z, x, y = q["points"][0]
+        steps.append({"action": "ACCEPT", "questId": qid, "zoneMapId": z, "x": x, "y": y,
+                      "note": f"Accept {name} from {q['giverName']}."})
+        objs = re.findall(r"objective\(\d+,\s*\{\s*--\s*([^\n]+)\n\s*coord\s*=\s*\{\s*([\d.]+),\s*([\d.]+),\s*MAP\.([A-Z_]+)", body)
+        for text, ox, oy, mp in objs:
+            m = AW.UIMAP.get(mp)
+            if m:
+                steps.append({"action": "COMPLETE", "questId": qid, "zoneMapId": m, "x": float(ox), "y": float(oy),
+                              "note": f"{text.strip()}: stand in the tower's area until the bar fills for your side. "
+                                      f"Players from the other side can take it back."})
+        if not objs:
+            steps.append({"action": "COMPLETE", "questId": qid, "zoneMapId": z, "x": x, "y": y,
+                          "note": f"{name}: pick up Silithyst from the geysers and mounds around Silithus and "
+                                  f"carry it back to your side's camp. Players from the other side can take it "
+                                  f"from you if you die."})
+        steps.append({"action": "TURNIN", "questId": qid, "zoneMapId": z, "x": x, "y": y, "gameWaypoint": True,
+                      "note": f"Turn in {name} to {q['giverName']}."})
+    report.append(f"{faction} world PvP: {len(steps)} steps")
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    return finish(db, faction, f"bg_{slug(faction)}_world_pvp", "World PvP objectives", steps,
+                  "World PvP: the Eastern Plaguelands towers and the Silithyst in Silithus. Expect players from "
+                  "the other side; go with a group. When it's busiest depends on your realm, so it isn't given "
+                  "here.", 53, 60)
+
+
+# Our own words: simple plans that hold whatever the realm.
+PLANS = [
+    ("Warsong Gulch", 489, [
+        ("Everyone", "First to three flag captures wins. Take the enemy flag from their base and bring it to "
+                     "yours while your own flag is at home."),
+        ("Flag carrier", "Take the flag home by the quickest safe path and wait in your flag room if your own "
+                         "flag is gone. Call out where you are."),
+        ("Healer", "Stay near your flag carrier and keep them alive; that matters more than anything else."),
+        ("Defender", "Two or three stay home. Stop the enemy carrier and say where they're heading."),
+        ("Attacker", "Clear the way for your carrier and kill the enemy carrier so your flag comes home.")]),
+    ("Arathi Basin", 529, [
+        ("Everyone", "Hold more bases than the other side. Three bases held is enough to win; don't chase a "
+                     "fifth and lose two."),
+        ("Healer", "Stay with the group heading for a base and fight near your own banner."),
+        ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
+        ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]),
+    ("Alterac Valley", 30, [
+        ("Everyone", "Kill the enemy general to win, or bring their reinforcements to zero. Towers and captains "
+                     "you take cost them reinforcements."),
+        ("Healer", "Stay behind the main group and keep the front alive at towers and the general."),
+        ("Defender", "Guard your own towers and graveyards; retaking one in time keeps it yours."),
+        ("Attacker", "Push with the group, burn towers on the way and take graveyards so you come back closer."),
+        ("Hand-ins", "Pick up armor scraps, supplies and medals as you go: they're the reputation hand-ins in "
+                     "the Alterac Valley reputation guide.")]),
+]
+
+
+def plans_lua():
+    lines = ["if not AetherGuide or not AetherGuide.RegisterBattlegroundPlan then return end", ""]
+    for name, iid, roles in PLANS:
+        lines.append("AetherGuide:RegisterBattlegroundPlan({")
+        lines.append(f"    name = {pl.val(name)}, instanceId = {iid},")
+        lines.append("    roles = {")
+        for role, text in roles:
+            lines.append(f"        {{ role = {pl.val(role)}, text = {pl.val(text)} }},")
+        lines.append("    },")
+        lines.append("})")
+    return "\n".join(lines)
+
+
 def write_pack(guides_by_file):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/battlegrounds.py"
@@ -167,11 +377,15 @@ def write_pack(guides_by_file):
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
         files.append(fname)
+    (OUT / "Plans.lua").write_text(f"-- {FOLDER}/Plans.lua\n-- Generated by {gen}. Edit the generator, not this file.\n"
+                                   + plans_lua() + "\n")
+    files.append("Plans.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Battlegrounds",
-           "## Notes: Battleground quests for each bracket, and the best quest rewards to wear at 19, 29 and 39.",
+           "## Notes: Battleground quests for each bracket, the best quest rewards to wear at 19, 29 and 39, "
+           "Alterac Valley reputation, world PvP and battleground plans.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
-           "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
+           "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1", "## X-AetherGuide-BattlegroundPlans: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
     (OUT / f"{FOLDER}.toc").write_text("\n".join(toc + files + ["Pack.lua"]) + "\n")
     (OUT / "THIRD_PARTY_NOTICES.txt").write_text(
@@ -180,8 +394,9 @@ def write_pack(guides_by_file):
         "built from facts in the QuestieDB database (quest IDs, givers and positions,\n"
         "quest rewards), used with the Questie team's permission. Questie's name and\n"
         "logo are theirs; this add-on isn't made or endorsed by the Questie team.\n\n"
-        "Item slots, armour types, quality and item levels come from AllTheThings'\n"
-        "item export (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
+        "Item slots, armour types, quality and item levels, the world PvP quests\n"
+        "and the Alterac Valley supply officers' wares come from AllTheThings'\n"
+        "Forever data (MIT licence, https://github.com/ATTWoWAddon/AllTheThings).\n")
 
 
 def main():
@@ -196,6 +411,8 @@ def main():
     report, files = [], []
     for faction in ("Alliance", "Horde"):
         guides = bg_quest_guides(db, faction, att_world, report) + twink_guides(db, att, faction, att_world, report)
+        guides += [g for g in (av_rep_guide(db, faction, att_world, args.att, report),
+                               world_pvp_guide(db, faction, att_world, args.att, report)) if g]
         files.append((f"Battlegrounds_{faction}.lua", guides))
     write_pack(files)
     for line in report:

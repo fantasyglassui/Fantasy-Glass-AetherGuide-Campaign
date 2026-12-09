@@ -5,10 +5,10 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "world_events",
     title = "World events",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_WorldEvents",
     routeSchema = 2,
     author = "Fantasy Glass UI",
-    guides = { "events_alliance_lunar_festival", "events_alliance_darkmoon_faire", "events_alliance_feast_of_the_winter_veil", "events_alliance_love_is_in_the_air", "events_alliance_midsummer_fire_festival", "events_alliance_hallow_s_end", "events_alliance_children_s_week", "events_alliance_stranglethorn_fishing_extravaganza", "events_alliance_harvest_festival", "events_alliance_scourge_invasion", "events_alliance_aq_war_effort", "events_alliance_elemental_invasions", "events_horde_lunar_festival", "events_horde_darkmoon_faire", "events_horde_feast_of_the_winter_veil", "events_horde_love_is_in_the_air", "events_horde_midsummer_fire_festival", "events_horde_hallow_s_end", "events_horde_children_s_week", "events_horde_stranglethorn_fishing_extravaganza", "events_horde_harvest_festival", "events_horde_scourge_invasion", "events_horde_aq_war_effort", "events_horde_elemental_invasions" },
+    guides = { "events_alliance_lunar_festival", "events_alliance_darkmoon_faire", "events_alliance_feast_of_the_winter_veil", "events_alliance_love_is_in_the_air", "events_alliance_midsummer_fire_festival", "events_alliance_hallow_s_end", "events_alliance_children_s_week", "events_alliance_stranglethorn_fishing_extravaganza", "events_alliance_harvest_festival", "events_alliance_scourge_invasion", "events_alliance_aq_war_effort", "events_alliance_darkmoon_decks", "events_alliance_elemental_invasions", "events_horde_lunar_festival", "events_horde_darkmoon_faire", "events_horde_feast_of_the_winter_veil", "events_horde_love_is_in_the_air", "events_horde_midsummer_fire_festival", "events_horde_hallow_s_end", "events_horde_children_s_week", "events_horde_stranglethorn_fishing_extravaganza", "events_horde_harvest_festival", "events_horde_scourge_invasion", "events_horde_aq_war_effort", "events_horde_darkmoon_decks", "events_horde_elemental_invasions" },
 })

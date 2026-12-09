@@ -1,11 +1,12 @@
 ## Interface: 16001
 ## Title: AetherGuide - Explorer and achievements
-## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone.
+## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.
 ## Author: Jon
-## Version: 1.1.0
+## Version: 1.2.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000
+## X-AetherGuide-Places: 1
 ## LoadOnDemand: 1
 ## IconTexture: Interface\AddOns\AetherGuide\Art\AetherGuideIcon
 
@@ -15,4 +16,9 @@ Explorer_Alliance.lua
 Explorer_Horde.lua
 Completionist_Alliance.lua
 Completionist_Horde.lua
+Completionist_Forever_Alliance.lua
+Completionist_Forever_Horde.lua
+Secret_Alliance.lua
+Secret_Horde.lua
+Places.lua
 Pack.lua

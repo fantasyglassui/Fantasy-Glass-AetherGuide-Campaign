@@ -7,6 +7,14 @@ their spot, rares at the spawn point nearest the loop with the others named.
 Levels come from QuestieDB where it knows the creature. Zones are grouped by
 continent and level, as in the Explorer pack.
 
+Also (4.0):
+- Drops.lua: which item each rare can drop (AllTheThings), for the engine's
+  wanted-drop alerts (/ag want, RareWatch.lua).
+- Vendor treasures: every vendor AllTheThings marks as selling something in
+  limited stock (isLimited), a loop per continent. How many are in stock and
+  how soon they come back is learned in game from your own visits
+  (VendorStock.lua); no restock time is written here.
+
     python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings
 """
 import argparse
@@ -20,11 +28,12 @@ import packlib as pl  # noqa: E402
 import explorer as X  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.1.0", "kind": "pack",
+PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_Treasure", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Treasure"
 CATEGORY = "Treasure and rare hunter"
 OUT = pl.ROOT / "packs" / FOLDER
+RARE_DROPS = {}  # npc -> [item IDs], filled by build()
 
 
 def section(text, name):
@@ -84,6 +93,9 @@ def build(db, att, att_root):
                 continue
             n = db.npcs.get(nid) or {}
             lvl = n.get("minLevel")
+            ids = sorted({int(i) for i in re.findall(r"\bi\((\d+)\)", body)})
+            if ids:
+                RARE_DROPS[nid] = sorted(set(RARE_DROPS.get(nid, [])) | set(ids))
             desc = re.search(r'description\s*=\s*"((?:[^"\\]|\\.)*)"', body)
             stops.append(((pts[0][1], pts[0][2]), "rare", name, drops(body, db, att), lvl, len(pts),
                           desc.group(1) if desc else None, pts))
@@ -133,6 +145,72 @@ def build(db, att, att_root):
     return files, report
 
 
+def vendor_guides(db, att, att_root, report):
+    """Vendors with limited-stock items (AllTheThings' isLimited), a loop per
+    continent and faction. Each step's item is the best of what that vendor
+    sells in limited stock; the engine notes its stock on your visits."""
+    sys.path.insert(0, str(pl.ROOT / "tools"))
+    import att_world
+    uimap = att_world.UIMAP
+    vendors = []
+    for f in sorted((pathlib.Path(att_root) / X.DB / "zones").rglob("*.lua")):
+        text = f.read_text()
+        m = re.search(r"maproot\((?:MAP\.(?:EASTERN_KINGDOMS|KALIMDOR),\s*)?MAP\.([A-Z_]+)", text)
+        if not m or m.group(1) not in uimap:
+            continue
+        zm = uimap[m.group(1)]
+        zname = re.sub(r"^\d+ - ", "", f.stem).title().replace("'S", "'s")
+        for nid, name, body in entries(section(text, "VENDORS"), "n"):
+            lim = []
+            for i in re.findall(r"\bi\((\d+),\s*\{[^{}]*isLimited\s*=\s*true", body):
+                if int(i) not in lim:
+                    lim.append(int(i))
+            pts = [p for p in points(body, uimap) if p[0] == zm]
+            if not lim or not pts:
+                continue
+            side = "Alliance" if "ALLIANCE_ONLY" in body else "Horde" if "HORDE_ONLY" in body else None
+            best = max(lim, key=lambda i: ((att.get(i) or {}).get("q", 0), -lim.index(i)))
+            vendors.append((zm, zname, (pts[0][1], pts[0][2]), nid, name.split(" <")[0], side, lim, best))
+    files = []
+    for faction in ("Alliance", "Horde"):
+        enemy = X.CAPITALS["Horde" if faction == "Alliance" else "Alliance"]
+        guides = []
+        for cont, key in (("Eastern Kingdoms", "ek"), ("Kalimdor", "k"), ("Forever's new zones", "new")):
+            mine = [v for v in vendors if v[5] in (None, faction) and v[0] not in enemy and
+                    ((v[0] in X.NEW_ZONES) if key == "new" else (v[0] not in X.NEW_ZONES and X.continent(v[0]) == cont))]
+            if not mine:
+                continue
+            steps = []
+            zones = sorted({v[0] for v in mine}, key=lambda z: (X.LEVELS.get(z, 99), z))
+            for zm in zones:
+                here = [v for v in mine if v[0] == zm]
+                for i, (pt, (v,)) in enumerate(C.tour([(v[2], [v]) for v in here])):
+                    what = C.name_list([pl.item_name(db, att, x) for x in v[6][:4]])
+                    more = f" and {len(v[6]) - 4} more" if len(v[6]) > 4 else ""
+                    note = (f"{v[4]} sells {what}{more} in limited stock. Talk to them: how many they have "
+                            f"is noted, and when they restock is learned from your visits (/ag stock).")
+                    if i == 0:
+                        note = f"{v[1]}: {len(here)} vendors. " + note
+                    steps.append({"action": "TRAVEL", "zoneMapId": zm, "x": round(pt[0], 1), "y": round(pt[1], 1),
+                                  "radius": 10, "optional": True, "item": v[7], "note": note})
+            title = f"Vendor treasures: {cont}"
+            guides.append(({"id": f"treasure_vendors_{faction.lower()}_{key}", "title": title, "category": CATEGORY,
+                            "pack": PACK["id"], "faction": faction, "minLevel": 1, "maxLevel": 60,
+                            "repeatable": True, "protected": True}, steps))
+            report.append(f"{faction} {title}: {len(mine)} vendors, {len(steps)} steps")
+        files.append((f"Vendors_{faction}.lua", guides))
+    return files
+
+
+def drops_lua():
+    rows = [f"    [{nid}] = {{ {', '.join(str(i) for i in ids)} }}," for nid, ids in sorted(RARE_DROPS.items())]
+    return ("-- AetherGuide_Treasure/Drops.lua\n"
+            "-- Generated by tools/packs/treasure.py from AllTheThings' Forever data. Edit the generator, not this file.\n"
+            "-- What each rare can drop, for wanted-drop alerts (/ag want).\n"
+            "if not AetherGuide or not AetherGuide.RegisterPackData then return end\n\n"
+            "AetherGuide:RegisterPackData(\"rareDrops\", {\n" + "\n".join(rows) + "\n})\n")
+
+
 def write_pack(files):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/treasure.py"
@@ -142,9 +220,11 @@ def write_pack(files):
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
         names.append(fname)
+    (OUT / "Drops.lua").write_text(drops_lua())
+    names.append("Drops.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Treasure and rare hunter",
-           "## Notes: Rare monsters and treasures in a loop for each zone, with what they drop; WANTED posters and elite quests by level.",
+           "## Notes: Rare monsters and treasures in a loop for each zone, with what they drop; WANTED posters and elite quests by level; vendors with limited-stock treasures.",
            "## Author: Jon", f"## Version: {PACK['version']}", "## Dependencies: AetherGuide", "## X-Part-Of: AetherGuide",
            "## X-AetherGuide-MinEngine: 30000", "## LoadOnDemand: 1",
            "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon", "", "## Category: Quests & Leveling", ""]
@@ -174,6 +254,7 @@ def main():
     import bounties
     import corrections
     files += bounties.build_files(db, corrections.load_att_world(args.att_world)["quests"], report)
+    files += vendor_guides(db, att, args.att, report)
     write_pack(files)
     for line in report:
         print(line)

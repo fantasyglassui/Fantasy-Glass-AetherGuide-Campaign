@@ -28,6 +28,15 @@ Level 60 guides, one set per faction (category "Endgame pack"):
 
 - **Raid attunements**: Onyxia's Lair (the Drakefire Amulet chain for each faction), Molten Core (Attunement to the Core plus Duke Hydraxis' Hydraxian Waterlords chain) and Blackwing Lair (Seal of Ascension, then Blackhand's Command). Whole chains, lead-ins included.
 - **Scholomance key** (1.1.0): the whole chain to The Key to Scholomance for each faction.
+- **Upper Blackrock Spire key** (1.2.0): the Seal of Ascension chain. The two dungeon keys have `purpose = "dungeon_key"`, so the raid readiness score and `/ag attunements` count raids only.
+- **Dungeon keys that drop** (1.2.0, `Both_Endgame.lua`): Dire Maul's Crescent Key and Gordok Inner Door Key (ACQUIRE at the entrance, dropped-by from QuestieDB), and the Mallet of Zul'Farrak (the Sacred Mallet from Qiaga the Keeper, used at the Altar of Zul where she stands; QuestieDB has no altar object, so both steps use her spawn).
+- **Raid walkthroughs** (1.2.0, `Raids.lua`, `kind = "walkthrough"`): Onyxia's Lair, Molten Core, Blackwing Lair, Zul'Gurub, Ruins and Temple of Ahn'Qiraj, Naxxramas. Boss order, where each boss is and tactics by role (`bosses[i].tactics = { all, tank, healer, damage }`) are our own words in `tools/packs/endgame_raids.py`; loot (`bosses[i].loot`) is read from AllTheThings' raid files. Only Onyxia's file is live in AllTheThings' Forever data: the rest are commented out (not confirmed in game), so those walkthroughs carry a tip saying the loot is the classic list. No encounter IDs (not in the data): kills are matched by NPC ID or encounter name. Temple of Ahn'Qiraj has no instance ID in QuestieDB; it's found by its map.
+- **World bosses** (1.2.0): Azuregos and Lord Kazzak at their QuestieDB spawns, the four Emerald Dragon portals at AllTheThings' classic spots (its Forever world boss file is commented out, so the guide says they aren't confirmed), with group size, tactics and epic drops. `worldBosses` lists the NPC IDs for the engine's sighting log; there are no respawn times in the data.
+- **Onyxia and Nefarian heads** (1.2.0): the hand-in chains for each faction. Nefarian has no spawn in QuestieDB, so his head's quest starts at the Blackwing Lair entrance (AllTheThings lists the head under Nefarian there). The turn-in notes say how to time the Rallying Cry buff (no durations: not in the data).
+- **Zandalar Tribe and Zul'Gurub** (1.2.0): Yojamba Isle, the coin, bijou and head hand-ins, the rewards each standing unlocks (`rep` filter from the quests' required standing) and Rin'wosho's patterns. Zanza the Restless has no outdoor spot in QuestieDB: his steps point at Yojamba Isle and say so. Reputation amounts aren't shown.
+- **Tier set collector** (1.2.0): tier 1 and 2 pieces per class (EQUIP steps), matched by set name in the raid loot lists and the client item table's armor slots. Tier 1 belts and bracers (random Molten Core drops) and the class token turn-ins (Ahn'Qiraj, Naxxramas) aren't in it yet.
+- **Ahn'Qiraj war effort** (1.2.0): every collector for your faction and what they take. Only useful while the server runs the event.
+- **Fresh 60** (1.2.0): a two-week plan, one CHECKLIST per day pointing at the other Endgame guides.
 - **Pre-raid gear quests**: quests at 55+ that reward rare or epic weapons or armor (item level 58+), leaving out anything that needs a raid kill, PvP or the dungeon set upgrade. Turn-ins name the rewards.
 - **Reputations**: Argent Dawn, Timbermaw Hold, Cenarion Circle and Thorium Brotherhood: every one-time quest that raises it, then optional stops at the NPCs who take repeatable hand-ins.
 - **Mount Hyjal at 60**: every Mount Hyjal quest from AllTheThings' data in hub order, with rare rewards named on the turn-ins, then the Barkskin Burrow and Guardians of Hyjal quartermasters with their reputation rewards as optional BUY steps.
@@ -43,7 +52,7 @@ python3 tools/packs/endgame.py --questiedb ../QuestieDB --att ../AllTheThings --
 
 Not in the data, so not in the pack (yet):
 
-- **Mount Hyjal daily quests.** Neither QuestieDB (no Hyjal quests at all) nor AllTheThings (no daily or repeatable flag on any Hyjal quest, and no reputation amounts) says which Hyjal quests are dailies or how much reputation each gives. The guide routes every Hyjal quest once; "Beads for Brerufa" (8 Deadwood Tribal Beads) looks like a hand-in but isn't marked repeatable. The two Hyjal reputations have no faction IDs in the data either, so those BUY steps say the standing they need in the note instead of a `rep` filter.
+- **Mount Hyjal daily quests.** Neither QuestieDB (no Hyjal quests at all) nor AllTheThings (no daily or repeatable flag on any Hyjal quest, and no reputation amounts) says which Hyjal quests are dailies or how much reputation each gives. Since 4.0 the engine learns both in game (QuestLearn.lua): the reputation each hand-in gave and whether the quest window calls it daily, shown on its steps. The guide routes every Hyjal quest once; "Beads for Brerufa" (8 Deadwood Tribal Beads) looks like a hand-in but isn't marked repeatable. The two Hyjal reputations have no faction IDs in the data either, so those BUY steps say the standing they need in the note instead of a `rep` filter.
 - Lothos Riftwaker and Vaelan have no position in either database: their steps point at the Blackrock Mountain entrance and say so.
 - QuestieDB has no auctioneers, so auction house items point at the city bank.
 
@@ -52,10 +61,10 @@ Not in the data, so not in the pack (yet):
 Generate with:
 
 ```
-python3 tools/packs/professions.py --questiedb ../QuestieDB
+python3 tools/packs/professions.py --questiedb ../QuestieDB --att ../AllTheThings
 ```
 
-It writes 39 guides in three categories:
+Version 1.1.0 (4.0). It writes 189 guides. The 1.0 ones, in three categories:
 
 - **Professions**: Mining, Herbalism, Skinning and First Aid (1-300), one guide per faction (`Professions_Alliance.lua`, `Professions_Horde.lua`). Each starts with the trainer (picked from NPC data by faction, nearest the first farm zone; Expert and Artisan in a capital) and the tool to buy (Mining Pick, Skinning Knife, from a vendor in the data), then one farm loop per skill range and a TRAIN step at each rank (Journeyman 50, Expert 125, Artisan 200).
   - Mining and Herbalism: the zone with the most spawns of the nodes for that range (among zones that suit the character level and are safe for the faction), and a loop through its busiest node spots.
@@ -69,14 +78,22 @@ It writes 39 guides in three categories:
 
 Steps use the 2.0 contract fields: `profession` on everything after the "learn it" step, and `minSkill` where a skill is required (quests that need a skill, taken from the quest data, and gathering route stops). Profession leveling loops don't carry `minSkill`: the engine passes over steps that don't apply, so a skill-gated farm step would be skipped instead of waited for.
 
+### Added in 1.1.0 (`tools/packs/professions_more.py`)
+
+- **Endgame crafts** (`EndgameCrafts.lua`, categories "Endgame crafts: Blacksmithing / Engineering / Leatherworking / Tailoring"): one guide per rare or epic craft worn from level 55 (119; quality and the recipe's spell from AllTheThings, the crafted item matched to the recipe by name). Steps: where the recipe comes from (BUY at a vendor, the quest and its lead-ins, a TRAVEL to the monsters or objects that drop it when eight or fewer kinds do), SKILL_TARGET for the skill the recipe needs (AllTheThings' skill requirements), LEARN_RECIPE (with the specialization it needs) and CRAFT. The materials aren't in either database, so the engine reads them from the game (the profession window or the recipe's tooltip) and lists each with where it comes from and which of your characters has it.
+- **Specializations** (`Specializations.lua`, "Specializations"): per faction, Armorsmith or Weaponsmith (with the three master weaponsmith quests as optional steps), Gnomish or Goblin Engineering (the first trainer quest that places for the faction, then the Pledge and Show Your Work), and Dragonscale, Elemental or Tribal Leatherworking, as a route choice (`guide.choices`, steps with `choice`). Quest items nobody sells or drops say to make them. Alchemy has no specialization quests in the data: its guide is the transmute recipes (vendors and drops, with the skill each needs), all optional.
+- **Recipe vendors** (`RecipeVendors.lua`, "Recipe vendors"): every recipe a friendly or neutral vendor sells, per profession (the six crafts and Cooking) and faction, in order of the skill it needs. Limited stock and restock times aren't in the data: the engine notes them at the merchant and shows them on the BUY step.
+- **Lockpicking** (`Lockpicking.lua`, Rogues, per faction): the footlockers and strongboxes AllTheThings lists with the skill they need (left out: ones for one race, ones that need a key, fewer than three spawns), one loop per skill band through the zone (safe for the faction) with most spawns, each ending in a `GATHER_LOOP` on the Lockpicking skill. The rules in the notes (Pick Lock at 16, skill up to five times your level) are the game's.
+- **`ProfessionData.lua`**: `AetherGuide:RegisterProfessionData({...})` for the engine's profession helpers: the 1-300 guides' recipes with reagents per craft (from `tools/offline_checks/CraftingSources.csv`), where every trade good and reagent comes from (vendors, objects, the three most common droppers), recipe vendors with what they sell, recipe items (spell, skill, what they make), world-drop recipes (more than eight kinds of monster), gathering node names and items with a cooldown (the Salt Shaker). No prices: the engine only shows prices the player has seen.
+
 Not in QuestieDB, so written into the generator as the game's rules: the skill each herb and ore needs, rank skill and level requirements, the skill each vendor recipe needs, and which zones' waters suit which fishing skill. Forever's new zones (Riverglades, Shen'dralas, Mount Hyjal) have no node spawns in the data yet, so they have no loops.
 
 ## Dungeons and classes pack
 
 Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.0.0. Generator
 `tools/packs/dungeons_classes.py`; our own words are in `tools/packs/dungeons_classes_dungeons.py`
-(boss order, where each boss is, tips) and `tools/packs/dungeons_classes_classes.py` (abilities and
-talent builds).
+(boss order, where each boss is, tips), `tools/packs/dungeons_classes_classes.py` (abilities) and
+`tools/packs/talent_builds.py` (talent trees and leveling builds).
 
 What's in it:
 
@@ -93,13 +110,34 @@ What's in it:
   Forever's new dungeons come from the AllTheThings import (`tools/att_world.py`, PR #8): the data
   has their quests and entrances but no boss lists or instance maps, so those walkthroughs only list
   the quests, on the entrance zone's map.
-- **Class guides** (`Class_<Class>.lua`): one per class and faction (`kind = "class"`, every step has
-  `class = ...`). For every even level: a "reach level N" step, then a TRAIN step at a capital trainer
-  with the abilities worth knowing at that level and where to put talent points (a leveling build
-  written by us). Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
+- **Class guides** (`Class_<Class>.lua`, "<Class>: talents and class quests"): one per class and
+  faction (`kind = "class"`, every step has `class = ...`). Only class quests and talents, no trainer
+  visits or level waits. The first step (optional) says to pick a spec on the talent window or with
+  `/ag spec`. Every class quest chain from QuestieDB's class quests (not raid or set-upgrade quests)
   is placed by level; from level 12 on, each chain's pickup also says which campaign part it fits into
-  (`routeGuide` names that guide). Quests whose NPCs the data has no position for are left out; the
-  generator prints them.
+  (`routeGuide` names that guide). The abilities worth knowing at a level ride on the first class
+  quest of that level ("New around level N: ..."; levels without a class quest get none). Quests whose
+  NPCs the data has no position for are left out; the generator prints them.
+  Each guide carries `talentBuilds`: 2-3 leveling builds per class from `talent_builds.py`
+  (`{ id, name, default, picks }`, 51 picks, one per level from 10, each `"<Tree>: <Talent>"`), which
+  the engine marks on the game's talent window. `talent_builds.py` holds the Classic talent trees
+  (tier, max rank, required talent) and `validate()`; the generator stops if a build breaks a tree
+  rule, and `tests/talent_builds_test.py` (run by `tests/check.sh`) checks them all. Run
+  `python3 tools/packs/talent_builds.py` to list the builds and their point split.
+- **Dungeon extras (4.0)** (`DungeonExtras.lua`, from `tools/packs/dungeons_classes_dungeon_extras.py`,
+  which `dungeons_classes.py` calls when `--att` is given): `AetherGuide.DungeonExtras` with each
+  walkthrough's boss and trash drops (uncommon and better gear, read from AllTheThings' dungeon files by
+  `tools/packs/att_loot.py`) and the item records the engine filters them by (quality, required level,
+  slot, armor or weapon type, class mask, from AllTheThings' copies of the client's item tables); the
+  dungeon set of each class and where each piece drops; boss role cards (tank, healer, damage), tank
+  notes and target clear times (our own words and targets, in `tools/packs/dungeons_classes_dungeon_notes.py`;
+  targets are 4/6/8 minutes a boss for gold/silver/bronze, rounded up to 5 minutes, at least 15). It
+  also adds the Gordok Tribute Chest to the loot panel. The engine's `DungeonGear.lua`, `DungeonSets.lua`,
+  `RoleCards.lua` and `SpeedChallenge.lua` read it.
+- **Dire Maul tribute run (4.0)** (`Dungeons_Tribute.lua`): a walkthrough of the North wing that kills
+  only King Gordok: the frost trap for Guard Slip'kik, the ogre suit for Captain Kromcrush, which guards to
+  leave alive, and Mizzle and the chest after the king. Its bosses are the North wing's; the chest's loot
+  shows in the loot panel.
 
 Generate (about five minutes):
 
@@ -109,6 +147,31 @@ python3 tools/packs/dungeons_classes.py --questiedb ../QuestieDB --starter ../Fa
 ```
 
 `--att` (the AllTheThings checkout, read as text) adds each boss's `encounterId` where AllTheThings' Forever dungeon files have it (85 of the classic bosses), so the engine can match bosses on non-English clients. Without it the bosses keep name and NPC ID only.
+
+Class extras (`tools/packs/class_extras.py`, our words in `tools/packs/class_extras_words.py`;
+`kind = "class_extra"`, category "Class guides", one set per faction). `dungeons_classes.py` calls its
+`write()`, and running it on its own (`--questiedb --att --att-world`, about two minutes) rewrites only
+its six files and adds them to `Pack.lua` and the TOC:
+
+- **Epic class quests** (`ClassEpic.lua`): Rhok'delar, Benediction, the Dreadsteed, the Charger
+  (Alliance) and Quel'Serrar, whole chains through `packlib.Router`. AllTheThings' Forever files fill
+  the gaps: the four demons for Stave of the Ancients, and the NPCs QuestieDB has no spawn for (Dreadsteed
+  Spirit and Ancient Equine Spirit in Dire Maul, Darkreaver's Fallen Charger in Scholomance) point at
+  the dungeon's entrance. Steps whose position isn't a QuestieDB spawn carry `gameWaypoint`.
+- **Grinding routes** (`ClassGrind.lua`): a GRIND step every two levels (10-60), at a spot from
+  QuestieDB's hostile spawns on your side or contested land. Mages from 22 get packs close together
+  (AoE); everyone else plenty of monsters spread out; hunters and warlocks a level higher.
+- **Hunter pets** (`ClassPets.lua`): for each rank of every pet ability, the lowest level beast that
+  teaches it (AllTheThings' beast training file, Forever's new abilities included), and the rare
+  tameable beasts. `guide.tameables` (NPC ID -> "Bite 3", ...) feeds the engine's tooltip line.
+  Not in the data: beasts' looks (skins), rare respawn times.
+- **Weapon skills** (`ClassWeapons.lua`): each weapon master (AllTheThings, with Forever's changes such
+  as rogue axes and druid polearms) per class, with `weaponSkills` and `npcId` on the step.
+- **Class services** (`ClassServices.lua`): Mage portals (portal trainer, Rune of Portals vendor),
+  Warlock summons, Rogue lockpicking (Thieves' Tools vendor), then each capital's bank. No prices:
+  the data has none.
+- **Hardcore escapes** (`ClassEscapes.lua`): each class's escapes by level, racial ones and potions;
+  `guide.escapes` (spell ID of rank 1, or item ID) feeds the engine's low-health hint.
 
 Check:
 
@@ -137,7 +200,26 @@ A free update to the Treasure and rare hunter pack (1.1.0). The guides are built
 
 ## Zone completionist (4.0, part of Explorer and achievements)
 
-A free update to the Explorer and achievements pack (1.1.0). The guides are built by `tools/packs/completionist.py`, which `tools/packs/explorer.py` calls (it needs `--questiedb` and `--att-world`), into `AetherGuide_Explorer/Completionist_Alliance.lua` and `Completionist_Horde.lua`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet, so they have no guide (they'd come from the AllTheThings import, roadmap idea "Forever completionist").
+A free update to the Explorer and achievements pack (1.1.0). The guides are built by `tools/packs/completionist.py`, which `tools/packs/explorer.py` calls (it needs `--questiedb` and `--att-world`), into `AetherGuide_Explorer/Completionist_Alliance.lua` and `Completionist_Horde.lua`. For each faction and zone, one guide with every quest QuestieDB files under that zone that the faction can do (no class quests, repeatable hand-ins or profession quests), with the quests leading up to them, planned nearest first. Zones with fewer than 8 quests for a faction get no guide. Guides sit under "Zone completionist: Kalimdor" or "...: Eastern Kingdoms" in the guide menu. Forever's new zones aren't in QuestieDB yet: they have their own guides (Forever completionist, below).
+
+## Forever completionist (4.0, part of Explorer and achievements, 1.2.0)
+
+Every quest in Forever's new zones: the Riverglades, Shen'dralas and Mount Hyjal. Built by `tools/packs/forever_completionist.py`, which `tools/packs/explorer.py` calls, into `AetherGuide_Explorer/Completionist_Forever_Alliance.lua` and `Completionist_Forever_Horde.lua`. The quests come from the AllTheThings import (`tools/data/new_zones.json` with corrections) and are planned hub by hub by `build_new_zones.ZoneRoute`, as the campaign does. One guide per zone and faction, under "Zone completionist: Forever's new zones", chained with `nextGuideId` (Riverglades, Shen'dralas, Mount Hyjal) so the three are one route. Next to what the campaign's parts have:
+
+- the Krol'dok Stronghold quests that start in the Riverglades (optional `dungeon` steps);
+- Shen'dralas' centaur clan quests, a section per clan after the main route, every step marked `rep` (`generate.rep_sections`);
+- quests that follow a prerequisite the route can't send you to (one in another zone, such as Rot and Regret or Stolen Power, or one with no giver position, which starts from something you find): planned as if it were done, every step optional, and the pickup says what has to be done first (`pre` on the step keeps it from being offered in game until it is);
+- a prerequisite of the other faction is dropped when the quest has others (Smuggler's Paradise follows either faction's trader quest); quests only the other faction can unlock are left out.
+
+Left out: class quests and repeatable hand-ins. Zephras Isle has no guide here: its quests are Skyborne only and the free starter guide does all of them.
+
+## Secret quests (4.0, part of Explorer and achievements, 1.2.0)
+
+Built by `tools/packs/secret_quests.py`, which `tools/packs/explorer.py` calls, into `AetherGuide_Explorer/Secret_Alliance.lua` and `Secret_Horde.lua`: quests no quest giver offers, the ones QuestieDB says start only from items or objects (a looted letter, a corpse, a footlocker). Per faction, one guide per continent and level band (1-29, 30-60), planned nearest first with the Router, lead-ins included, under "Secret quests". Left out: dungeon and raid quests, class, repeatable and profession quests, wanted posters (the Treasure pack's bounty guides have them) and item starts with no known monster or spot. Drop chances aren't in the data, so the notes don't give one.
+
+## Places: unexplored areas and zone notes (4.0, part of Explorer and achievements, 1.2.0)
+
+`tools/packs/explorer.py` also writes `AetherGuide_Explorer/Places.lua`: each zone's exploration areas with a point inside each (the same AllTheThings positions the explore guides use) through `AetherGuide:RegisterExplorationAreas(uiMapID, {...})`, and a short history note per zone through `AetherGuide:RegisterPlaceNotes({...})`. The notes are our own writing, in `tools/data/explorer_lore.json` (never copy text from the game or websites). Forever's new zones have no note yet: their story is Forever's own. The pack's `.toc` says `## X-AetherGuide-Places: 1`, so the engine (`Places.lua`, 4.0) loads the pack when it needs the data: the world map marks areas you haven't explored (the game says which you have), and entering a zone the first time shows its note, read aloud if the player wants. Older engines skip the file.
 
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
@@ -195,6 +277,12 @@ regenerate.
 
 Code only, no guides: `ShortSessions.lua` in the campaign's root add-on plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Off until the player turns on "Short sessions" in settings (Quests) or types `/ag short on`. In 3.0 this was the paid Short sessions pack (`AetherGuide_ShortSessions`). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
 
+4.0: the stops are tuned to the player's class when the engine has learned how fast that class really goes against the model (engine `ClassTime.lua`, `/ag eta`).
+
+## Route data (4.0, part of the campaign)
+
+Data only: `RouteData.lua` in the campaign's root add-on gives the engine's grinding spots, quest chain maps and tricky-spot pictures their data (`tools/route_data.py`, see `tools/README.md`). The other 4.0 route features (quest banking, back from a break, reward planner, rested XP plan, busy area detours, class time estimates) are engine features that read the routes and the game.
+
 ## Group routes (part of the campaign since 3.1)
 
 ```
@@ -202,6 +290,16 @@ python3 tools/packs/group.py --questiedb ../QuestieDB --starter ../Fantasy-Glass
 ```
 
 The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together, in the campaign's `AetherGuide_Campaign_Group` family: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. Players switch to it with the "Leveling with friends" setting (`Group.lua`, `/ag group on|off`), which swaps each `campaign_*` guide for its `group_*` twin. In 3.0 this was the paid Group and duo pack. Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/group_test.lua`.
+
+## Gold, treasure and Forever extras planners (4.0)
+
+Free updates that pair pack data with engine features (engine 4.0: `PackData.lua`, `AuctionPrices.lua`, `VendorStock.lua`, `CraftProfit.lua`, `RareWatch.lua`, `GoldPlanner.lua`, `ForeverPlanner.lua`). A pack hands data over with `AetherGuide:RegisterPackData(kind, table)`; prices, stock, restock and respawn times are never in the data: the engine learns them in game (auction pages the player browses, vendors they talk to, rares they see), saved per account.
+
+- **Gold maker 1.1.0** (`gold.py`): a "Gold: neutral auction houses" guide per faction (Booty Bay, Gadgetzan, Everlook auctioneers from QuestieDB, by the auctioneer NPC flag) for `/ag prices trade`, and `Plan.lua` (`spendPlan`: what pays off at each level, advice only; `bags`: tailor-made and general-goods bags with where to get them) for `/ag spend` and `/ag bagplan`. `/ag prices` and `/ag crafts` need no pack data.
+- **Treasure and rare hunter 1.2.0** (`treasure.py`): `Drops.lua` (`rareDrops`: each rare's drops from AllTheThings) for `/ag want` alerts, and "Vendor treasures" guides per continent and faction (`Vendors_*.lua`, ids `treasure_vendors_<faction>_<ek|k|new>`): every vendor AllTheThings marks with an `isLimited` item; each step's `item` is the best of them, and the engine shows its last seen stock and learned restock under the step. Learned rare timers and guild sightings (`/ag raretimes`) need no pack data, but guild sharing only runs between players who have this pack.
+- **Forever extras 1.1.0** (`forever_extras.py`): `Planner.lua` (`writs`: item, count, customer and position, rank, coin pouch; `crates`: each label's sealed crate and Merchant's Favor) for `/ag writs` and `/ag crates`. A crate's fill cost is learned when the player seals one.
+
+Not built: class-by-class solo dungeon farms (#138). Nothing in QuestieDB or AllTheThings says which class can solo what or what a run earns; `/ag farmrecord` and `/ag farms` already compare farms a player has run.
 
 ## The other 3.0 packs
 
@@ -215,6 +313,13 @@ Each has its generator in `tools/packs/` (see the docstring at the top for what 
 | Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings --questiedb ../QuestieDB --att-world tools/data/att_world.json` |
 | Treasure and rare hunter | `AetherGuide_Treasure` | `python3 tools/packs/treasure.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 | World events | `AetherGuide_WorldEvents` | `python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
+
+4.0 additions (each pack 1.1.0; the engine features they use are in AetherGuide 4.0 and older engines just ignore the new fields):
+
+- **Battlegrounds**: *Alterac Valley reputation* (Stormpike Guard or Frostwolf Clan to exalted: the one-time quests, a stop per repeatable hand-in with QuestieDB's reputation for it, the insignia quests at each standing with `rep` filters, and the supply officer's wares from AllTheThings; every step has `repGoal`, so the engine shows a reputation bar), *World PvP objectives* (the Eastern Plaguelands towers and the Silithyst quests from AllTheThings' Forever data; when they're busiest depends on the realm, so it isn't given), and `Plans.lua` (a plan per battleground by role, our own words, registered with `AetherGuide:RegisterBattlegroundPlan`; the TOC's `X-AetherGuide-BattlegroundPlans: 1` lets the engine load the pack when you enter a battleground, `/ag plan`). Not in the data: the standing each supply officer item needs (the game's tooltip says it) and world PvP quest rewards.
+- **World events**: event guides carry `eventTitle` and `rewards` (rare-or-better quest rewards and pets of the quests routed), which the engine's `/ag events` shows next to the game calendar's countdown; dates only ever come from the game's calendar. New *Darkmoon Faire decks* guide: each deck, where its Ace drops, the level range of the monsters the other cards drop from, the trinket and Darkmoon Faire reputation each gives (the Portals and Elementals decks give the most reputation), and the turn-in. Gold value isn't in the data.
+- **Mounts and pets**: *Other races' mounts* (each other home city of the faction to exalted: cloth donations, the repeatable runecloth hand-in, and the mount vendor; `repGoal` on every step, your own race's city left out; which vendor belongs to which city is written into the generator as a game rule) and *Rare mount drops* (bosses whose mounts drop, at the dungeon or raid entrance). Pet and mount drop stops carry `luck = { itemId, name, mobIds }` so the engine counts attempts and notes rare sightings (`/ag luck`). No drop chances or respawn times: the data has none, so the engine learns sightings as you play.
+- `packlib.py`: guides can now carry `repeatable`, `eventTitle` and `rewards`, steps `repGoal` and `luck` (before, `repeatable` on the event guides was dropped).
 
 All need engine 3.0 (`X-AetherGuide-MinEngine: 30000`). Known gaps, from the data: the Dreadsteed and Charger chains end inside dungeons with no turn-in position; Children's Week only covers adopting the orphan (the orphan's outings need the whistle and aren't routed), and Hallow's End leaves out the tricks and the quests the data can't place. Events drop only the quests they can't take to a hand-in, not the whole event. The engine matches the `Skyborne` race token against any race file starting with it, so it works whatever WoW: Forever calls the race; `/ag bug` shows the race file.
 

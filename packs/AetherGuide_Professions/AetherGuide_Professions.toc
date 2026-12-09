@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: AetherGuide - Professions pack
-## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing), herb and ore gathering loops, and the Stranglethorn fishing contest.
+## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing, crafting, Lockpicking), endgame crafts, specializations, recipe vendors, herb and ore gathering loops, and the Stranglethorn fishing contest.
 ## Author: Jon
-## Version: 1.0.0
+## Version: 1.1.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 20006
@@ -18,4 +18,9 @@ FishingCooking_Horde.lua
 FishingContest.lua
 GatheringRoutes.lua
 CraftingStarter.lua
+EndgameCrafts.lua
+Specializations.lua
+RecipeVendors.lua
+Lockpicking.lua
+ProfessionData.lua
 Pack.lua

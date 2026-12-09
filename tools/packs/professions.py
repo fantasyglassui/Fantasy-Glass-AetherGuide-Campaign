@@ -1,7 +1,7 @@
 """Generate the Professions pack (packs/AetherGuide_Professions).
 
 Usage:
-    python3 tools/packs/professions.py --questiedb PATH/TO/QuestieDB
+    python3 tools/packs/professions.py --questiedb PATH/TO/QuestieDB --att PATH/TO/AllTheThings
 
 What it builds, all from QuestieDB's Forever data:
 
@@ -29,11 +29,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.0.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.1.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
 CAT_PROF, CAT_ROUTES, CAT_FISH = "Professions", "Gathering routes", "Fishing and cooking"
+import professions_more as M  # noqa: E402  (4.0: endgame crafts, specializations, recipe vendors, lockpicking)
 # The engine needs 2.0 (engine 20006) for the profession step types (AdaptiveProgress.lua).
 MIN_ENGINE = 20006
 CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"]
@@ -216,8 +217,9 @@ VERB = {"Mining": "mine", "Herbalism": "pick"}
 
 
 class Pack:
-    def __init__(self, db):
+    def __init__(self, db, att=None):
         self.db = db
+        self.att = att
         self.files = {}           # file name -> [(guide, steps)]
         self.log = []             # what was left out, and why
         self._spawn_cache = {}
@@ -991,6 +993,12 @@ class Pack:
             "GatheringRoutes.lua": self.gathering_routes(),
             "CraftingStarter.lua": crafting_starters(),
         }
+        more = M.More(self, self.att)
+        self.more = more
+        self.files["EndgameCrafts.lua"] = more.endgame_guides()
+        self.files["Specializations.lua"] = more.spec_guides()
+        self.files["RecipeVendors.lua"] = more.vendor_guides()
+        self.files["Lockpicking.lua"] = more.lockpicking_guides()
         apply_adaptive(self.files)
         apply_guide_steps(self.files)
         for name, guides in self.files.items():
@@ -1019,11 +1027,13 @@ class Pack:
         pack += [f"        {C.lua_val(i)}," for i in ids]
         pack += ["    },", "})", ""]
         (FOLDER / "Pack.lua").write_text("\n".join(pack))
+        (FOLDER / "ProfessionData.lua").write_text(self.more.data_lua(NODE_SKILL))
         toc = [
             "## Interface: 16001",
             "## Title: AetherGuide - Professions pack",
-            "## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing), herb and ore "
-            "gathering loops, and the Stranglethorn fishing contest.",
+            "## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing, crafting, "
+            "Lockpicking), endgame crafts, specializations, recipe vendors, herb and ore gathering loops, and the "
+            "Stranglethorn fishing contest.",
             "## Author: Jon",
             f"## Version: {PACK_VERSION}",
             "## Dependencies: AetherGuide",
@@ -1034,7 +1044,7 @@ class Pack:
             "",
             "## Category: Quests & Leveling",
             "",
-        ] + list(self.files) + ["Pack.lua", ""]
+        ] + list(self.files) + ["ProfessionData.lua", "Pack.lua", ""]
         (FOLDER / f"{ADDON}.toc").write_text("\n".join(toc))
         return ids
 
@@ -1065,9 +1075,10 @@ def _add_requirements(db, faction, step):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questiedb", required=True)
+    ap.add_argument("--att", required=True, help="AllTheThings checkout (read as text)")
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
-    pack = Pack(db)
+    pack = Pack(db, M.ATT(args.att))
     pack.build()
     ids = pack.write()
     for name, guides in pack.files.items():
