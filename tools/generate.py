@@ -37,6 +37,10 @@ CITIES = {"Alliance": [1519, 1537, 1657], "Horde": [1637, 1638, 1497]}
 # Monastery 30-46, Uldaman 41-51, Maraudon 46-55, Sunken Temple 50-60, Dire
 # Maul 54+; Riverglades about 35-45; Mount Hyjal from 54 (AllTheThings).
 ENDGAME_PART1 = [(357, 50), (405, 51), (440, 51), (47, 53), (490, 54), (361, 55), (16, 55), (8, 55), (618, 56)]
+# Alliance has fewer quests in these zones than Horde and ran out at 53, with
+# 3-4 hours of level-up stops: each zone takes quests one level higher.
+ENDGAME_PART1_ALLIANCE = [(357, 51), (405, 52), (440, 52), (47, 54), (490, 55), (361, 56), (16, 56), (8, 56),
+                          (618, 57)]
 # A second way through 48-55, east of the Kalimdor default: the Hinterlands, then
 # the Searing Gorge, Burning Steppes and Blasted Lands.
 ENDGAME_CHOICE = dict(group="48-55", text="Where to level from 48 to 55", options=[
@@ -96,7 +100,7 @@ GUIDES = {
              visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 38, 400]),
         dict(id="campaign_alliance_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
-             visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
+             visits=ENDGAME_PART1_ALLIANCE, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
              choices=ENDGAME_CHOICE),
         dict(id="campaign_alliance_hyjal_55_60", title="Mount Hyjal (54-60)",
