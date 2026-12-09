@@ -52,10 +52,10 @@ Not in the data, so not in the pack (yet):
 Generate with:
 
 ```
-python3 tools/packs/professions.py --questiedb ../QuestieDB
+python3 tools/packs/professions.py --questiedb ../QuestieDB --att ../AllTheThings
 ```
 
-It writes 39 guides in three categories:
+Version 1.1.0 (4.0). It writes 189 guides. The 1.0 ones, in three categories:
 
 - **Professions**: Mining, Herbalism, Skinning and First Aid (1-300), one guide per faction (`Professions_Alliance.lua`, `Professions_Horde.lua`). Each starts with the trainer (picked from NPC data by faction, nearest the first farm zone; Expert and Artisan in a capital) and the tool to buy (Mining Pick, Skinning Knife, from a vendor in the data), then one farm loop per skill range and a TRAIN step at each rank (Journeyman 50, Expert 125, Artisan 200).
   - Mining and Herbalism: the zone with the most spawns of the nodes for that range (among zones that suit the character level and are safe for the faction), and a loop through its busiest node spots.
@@ -68,6 +68,14 @@ It writes 39 guides in three categories:
 - **Gathering routes** (`GatheringRoutes.lua`, `repeatable = true`, so the 2.0 engine walks the loop again from stop 1): ore and herb loops for gold and crafting, two zones per faction for each level band (10-20 up to 50-60). Up to 12 stops, ordered into a short closed loop (nearest neighbour then 2-opt) starting near the flight master. Each stop has `minSkill` set to the easiest node there, so stops you can't gather yet are passed over.
 
 Steps use the 2.0 contract fields: `profession` on everything after the "learn it" step, and `minSkill` where a skill is required (quests that need a skill, taken from the quest data, and gathering route stops). Profession leveling loops don't carry `minSkill`: the engine passes over steps that don't apply, so a skill-gated farm step would be skipped instead of waited for.
+
+### Added in 1.1.0 (`tools/packs/professions_more.py`)
+
+- **Endgame crafts** (`EndgameCrafts.lua`, categories "Endgame crafts: Blacksmithing / Engineering / Leatherworking / Tailoring"): one guide per rare or epic craft worn from level 55 (119; quality and the recipe's spell from AllTheThings, the crafted item matched to the recipe by name). Steps: where the recipe comes from (BUY at a vendor, the quest and its lead-ins, a TRAVEL to the monsters or objects that drop it when eight or fewer kinds do), SKILL_TARGET for the skill the recipe needs (AllTheThings' skill requirements), LEARN_RECIPE (with the specialization it needs) and CRAFT. The materials aren't in either database, so the engine reads them from the game (the profession window or the recipe's tooltip) and lists each with where it comes from and which of your characters has it.
+- **Specializations** (`Specializations.lua`, "Specializations"): per faction, Armorsmith or Weaponsmith (with the three master weaponsmith quests as optional steps), Gnomish or Goblin Engineering (the first trainer quest that places for the faction, then the Pledge and Show Your Work), and Dragonscale, Elemental or Tribal Leatherworking, as a route choice (`guide.choices`, steps with `choice`). Quest items nobody sells or drops say to make them. Alchemy has no specialization quests in the data: its guide is the transmute recipes (vendors and drops, with the skill each needs), all optional.
+- **Recipe vendors** (`RecipeVendors.lua`, "Recipe vendors"): every recipe a friendly or neutral vendor sells, per profession (the six crafts and Cooking) and faction, in order of the skill it needs. Limited stock and restock times aren't in the data: the engine notes them at the merchant and shows them on the BUY step.
+- **Lockpicking** (`Lockpicking.lua`, Rogues, per faction): the footlockers and strongboxes AllTheThings lists with the skill they need (left out: ones for one race, ones that need a key, fewer than three spawns), one loop per skill band through the zone (safe for the faction) with most spawns, each ending in a `GATHER_LOOP` on the Lockpicking skill. The rules in the notes (Pick Lock at 16, skill up to five times your level) are the game's.
+- **`ProfessionData.lua`**: `AetherGuide:RegisterProfessionData({...})` for the engine's profession helpers: the 1-300 guides' recipes with reagents per craft (from `tools/offline_checks/CraftingSources.csv`), where every trade good and reagent comes from (vendors, objects, the three most common droppers), recipe vendors with what they sell, recipe items (spell, skill, what they make), world-drop recipes (more than eight kinds of monster), gathering node names and items with a cooldown (the Salt Shaker). No prices: the engine only shows prices the player has seen.
 
 Not in QuestieDB, so written into the generator as the game's rules: the skill each herb and ore needs, rank skill and level requirements, the skill each vendor recipe needs, and which zones' waters suit which fishing skill. Forever's new zones (Riverglades, Shen'dralas, Mount Hyjal) have no node spawns in the data yet, so they have no loops.
 
