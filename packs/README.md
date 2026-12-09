@@ -195,6 +195,12 @@ regenerate.
 
 Code only, no guides: `ShortSessions.lua` in the campaign's root add-on plans an inn stop about an hour ahead (`/ag short <minutes>`) on whichever route the player is on, from the steps that apply to them and the tools/packs/estimate.py time model, and points at the inn when they reach it. Off until the player turns on "Short sessions" in settings (Quests) or types `/ag short on`. In 3.0 this was the paid Short sessions pack (`AetherGuide_ShortSessions`). Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/short_sessions_test.lua`.
 
+4.0: the stops are tuned to the player's class when the engine has learned how fast that class really goes against the model (engine `ClassTime.lua`, `/ag eta`).
+
+## Route data (4.0, part of the campaign)
+
+Data only: `RouteData.lua` in the campaign's root add-on gives the engine's grinding spots, quest chain maps and tricky-spot pictures their data (`tools/route_data.py`, see `tools/README.md`). The other 4.0 route features (quest banking, back from a break, reward planner, rested XP plan, busy area detours, class time estimates) are engine features that read the routes and the game.
+
 ## Group routes (part of the campaign since 3.1)
 
 ```

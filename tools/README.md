@@ -263,11 +263,25 @@ python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world 
 python3 tools/packs/forever_extras.py --questiedb $Q
 python3 tools/class_walkthroughs.py
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
+python3 tools/route_data.py --questiedb $Q
 ```
 
 The last two add the class quest walkthroughs (below) to what the generators wrote.
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
+
+## Route data for the 4.0 features
+
+```
+python3 tools/route_data.py --questiedb ../QuestieDB           # writes RouteData.lua
+python3 tools/route_data.py --questiedb ../QuestieDB --check   # tests/check.sh runs this with QUESTIEDB set
+```
+
+`RouteData.lua` (in the campaign's root add-on, so every route family has it) hands the engine's 4.0 route features their data through `AetherGuide:RegisterRouteData` (engine `RouteData.lua`); on an older engine it does nothing. Run it last, after the route files: it reads them.
+
+- **Grinding spots** (engine `GrindSpots.lua`, `/ag grind`): in every zone the routes visit, QuestieDB spawn points of hostile or neutral normal-rank monsters (no elites, rares, bosses, quest givers, vendors or critters) on a 5-map-unit grid; a cell is a spot with at least 8 spawn points of monsters within 3 levels and no elite or rare spawn in it, at the middle of those spawns; the busiest 3 per map and level are kept. QuestieDB has no respawn times, so a spot is only as good as its spawn count; the engine learns each class's real XP an hour at each spot while players grind there.
+- **Quest chains** (engine `QuestChains.lua`, `/ag chain`): route quests linked by QuestieDB's prerequisites and `nextQuestInChain`, four or more together, ordered so each quest follows what it needs; named after the last quest.
+- **Tricky-spot pictures** (engine `SpotPictures.lua`, `/ag picture`): the engine shows a picture for a step when this add-on has one. Pictures go in `Art/Spots/<key>.tga` (256x128, a power-of-two size the game can load); `tools/data/spot_pictures.json` holds an optional hint line per key (`{"dungeon_wailing_caverns": "..."}`, only things checked in game). The keys the routes can use, with the map and position of each spot, are in `tools/data/spot_pictures_wanted.json` (dungeon entrances, objects a quest starts from, objectives that are objects); `"have"` says which have art. None are made yet: they have to be screenshots from the game. In game, `/ag picture key` prints the keys of the current step.
 
 ## Packaging
 
