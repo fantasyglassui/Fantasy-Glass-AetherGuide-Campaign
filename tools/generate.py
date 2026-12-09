@@ -83,6 +83,11 @@ GUIDES = {
                  dict(id="hillsbrad", text="Thousand Needles, Hillsbrad, Alterac and Arathi" + THIN,
                       visits=[(400, 34), (267, 35), (36, 37), (45, 39)]),
              ])),
+        # Shen'dralas' quests are all level 35 and up (AllTheThings): right after the
+        # 30-37 part, before the Riverglades. At 48 they were grey.
+        dict(id="campaign_alliance_shendralas_48", title="Shen'dralas (37)",
+             new_zone="Shen'dralas", levels=(36, 38), rep_quests=True,
+             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_alliance_riverglades_37_42", title="The Riverglades (36-42)",
              new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Ride north through Redridge and take the new fork east before the Burning Steppes "
@@ -90,9 +95,6 @@ GUIDES = {
         dict(id="campaign_alliance_scarlet_42_48", title="Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",
              visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 38, 400]),
-        dict(id="campaign_alliance_shendralas_48", title="Shen'dralas (48)",
-             new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
-             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_alliance_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
              visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 36],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
@@ -120,6 +122,11 @@ GUIDES = {
                  dict(id="hillsbrad", text="Hillsbrad, Alterac, Arathi and Dustwallow" + THIN,
                       visits=[(267, 34), (36, 36), (45, 38), (15, 39)]),
              ])),
+        # Shen'dralas' quests are all level 35 and up (AllTheThings): right after the
+        # 30-37 part, before the Riverglades. At 48 they were grey.
+        dict(id="campaign_horde_shendralas_48", title="Shen'dralas (37)",
+             new_zone="Shen'dralas", levels=(36, 38), rep_quests=True,
+             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_horde_riverglades_37_42", title="The Riverglades (36-42)",
              new_zone="Riverglades", levels=(36, 42), dungeons=["Krol'dok Stronghold"],
              entry="Take the new road east off northern Redridge, or the ship from Tanaris to Powderfuse "
@@ -127,9 +134,6 @@ GUIDES = {
         dict(id="campaign_horde_scarlet_42_48", title="Scarlet Monastery, Badlands, Swamp, Stranglethorn & Dustwallow (42-48)",
              visits=[(85, 45), (3, 47), (8, 47), (33, 47), (15, 48), (440, 47), (357, 47)],
              levels=(42, 48), class_levels=(37, 48), extra=[267, 130, 36, 45, 17, 400]),
-        dict(id="campaign_horde_shendralas_48", title="Shen'dralas (48)",
-             new_zone="Shen'dralas", levels=(48, 49), rep_quests=True,
-             entry="Ride to southern Desolace and take the Valley of Bones south into Shen'dralas."),
         dict(id="campaign_horde_endgame_48_55", title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",
              visits=ENDGAME_PART1, levels=(48, 55), extra=[51, 46, 16, 4], dungeon_only=[15, 215],
              dungeons=["Alcaz Prison", "Blackmaw Hold"], include=SHADOWFORGE_KEY,
