@@ -22,7 +22,8 @@ With --questiedb it also checks each quest against the database:
     their guessed turn-ins must carry gameWaypoint, and a pickup from an item
     (item = <id>) must be at the entrance of the dungeon the item drops in
 
-Usage: python3 tools/verify.py [--questiedb PATH] [--starter PATH]
+Usage: python3 tools/verify.py [--questiedb PATH --starter PATH]
+(--starter: the engine repo or its AetherGuide_Starter folder; required with --questiedb)
 Exits non-zero if anything fails.
 """
 import argparse
@@ -353,9 +354,13 @@ def check_hardcore(name, guides, db, problems):
 
 def main():
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb")
-    ap.add_argument("--starter")
+    ap.add_argument("--starter", type=starter_dir.resolve)
     args = ap.parse_args()
+    if args.questiedb and not args.starter:
+        # Without the starter routes every quest they hand in looks missing.
+        ap.error("--questiedb needs --starter (the engine repo or its AetherGuide_Starter folder)")
     problems = []
     db = None
     if args.questiedb:

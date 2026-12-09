@@ -329,8 +329,9 @@ def write(variant_cls, argv=None):
     """Command line for a variant generator: plan both factions and write the files."""
     import argparse
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--starter", required=True)
+    ap.add_argument("--starter", type=starter_dir.resolve, required=True)
     ap.add_argument("--out", default=str(ROOT))
     args = ap.parse_args(argv)
     db = qd.DB(args.questiedb)
