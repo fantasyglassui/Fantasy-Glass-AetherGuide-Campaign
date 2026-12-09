@@ -111,8 +111,9 @@ NODE_SKILL = {
 }
 ORES = [k for k, v in NODE_SKILL.items() if k.endswith(("Vein", "Deposit"))]
 HERBS = [k for k in NODE_SKILL if k not in ORES]
-# (rank, skill needed, new cap, character level needed)
-RANKS = {"Apprentice": (1, 75, 1), "Journeyman": (50, 150, 10), "Expert": (125, 225, 20),
+# (rank, skill needed, new cap, character level needed). Levels 5/10/20/35 are Forever's
+# (AllTheThings .contrib/.db/forever/professions/*.lua, the rank spells' lvl).
+RANKS = {"Apprentice": (1, 75, 5), "Journeyman": (50, 150, 10), "Expert": (125, 225, 20),
          "Artisan": (200, 300, 35)}
 
 # Profession leveling plans. Each entry is either ("train", rank) or a farm
@@ -315,6 +316,8 @@ class Pack:
             text = (f"When your {prof} skill is {need} and you're level {lvl}, learn {rank} {prof} from "
                     f"{t['name']} in {self.where(t['area'])} (any {prof} trainer can teach it). "
                     f"It raises your skill cap to {cap}.")
+        if rank == "Apprentice":
+            extra = (extra + f" You need level {lvl}.").strip()
         s = self.step("TRAIN", t["area"], t["x"], t["y"], note=(text + (" " + extra if extra else "")).strip())
         if rank != "Apprentice":
             s["profession"] = prof

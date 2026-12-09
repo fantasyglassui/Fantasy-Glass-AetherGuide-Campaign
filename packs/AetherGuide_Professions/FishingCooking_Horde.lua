@@ -11,7 +11,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Cooking", zoneMapId = 1412, x = 44.92, y = 61.67, note = "Learn Cooking from Pyall Silentstride in Mulgore." },
+        { action = "LEARN_PROFESSION", skillName = "Cooking", zoneMapId = 1412, x = 44.92, y = 61.67, note = "Learn Cooking from Pyall Silentstride in Mulgore. You need level 5." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1412, x = 58.38, y = 64.57, radius = 30, profession = "Cooking", note = "Cooking 1-50 in Mulgore: collect Stringy Wolf Meat and Chunk of Boar Meat. Cook Charred Wolf Meat or Roasted Boar Meat (the trainer teaches both) until your skill is 50. Stop 1 of 4: Prairie Wolf Alpha and Prairie Stalker here." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1412, x = 39.99, y = 69.5, radius = 30, profession = "Cooking", note = "Stop 2 of 4: Prairie Wolf here." },
         { action = "TRAVEL", skillName = "Cooking", stageTarget = 50, zoneMapId = 1412, x = 39.81, y = 57.87, radius = 30, profession = "Cooking", note = "Stop 3 of 4: Prairie Wolf and Prairie Stalker here." },
@@ -84,7 +84,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Fishing", zoneMapId = 1420, x = 67.17, y = 50.99, note = "Learn Fishing from Clyde Kellen in Tirisfal Glades. You also need a Fishing Pole (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Fishing", zoneMapId = 1420, x = 67.17, y = 50.99, note = "Learn Fishing from Clyde Kellen in Tirisfal Glades. You also need a Fishing Pole (next step). You need level 5." },
         { action = "BUY", itemId = 6256, count = 1, zoneMapId = 1420, x = 61.03, y = 52.37, profession = "Fishing", note = "Buy a Fishing Pole from Abigail Shiel in Tirisfal Glades." },
         { action = "SKILL_TARGET", skillName = "Fishing", skillTarget = 75, zoneMapId = 1420, x = 67.17, y = 50.99, radius = 30, note = "Fishing 1-75: fish in the water by Clyde Kellen in Tirisfal Glades until your Fishing skill is 75. Fish here or at one of the next spots." },
         { action = "TRAVEL", zoneMapId = 1411, x = 53.25, y = 81.59, radius = 30, profession = "Fishing", optional = true, note = "Or: fish in the water by Lau'Tiki in Durotar until your Fishing skill is 75." },

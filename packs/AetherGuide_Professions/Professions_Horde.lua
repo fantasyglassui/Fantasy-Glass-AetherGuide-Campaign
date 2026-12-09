@@ -11,7 +11,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Mining", zoneMapId = 1411, x = 51.81, y = 40.88, note = "Learn Mining from Krunn in Durotar. You also need a Mining Pick in your bags (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Mining", zoneMapId = 1411, x = 51.81, y = 40.88, note = "Learn Mining from Krunn in Durotar. You also need a Mining Pick in your bags (next step). You need level 5." },
         { action = "BUY", itemId = 2901, count = 1, zoneMapId = 1411, x = 51.9, y = 41.14, profession = "Mining", note = "Buy a Mining Pick from Wuark in Durotar." },
         { action = "TRAVEL", skillName = "Mining", stageTarget = 65, zoneMapId = 1411, x = 39.57, y = 27.59, radius = 30, profession = "Mining", note = "Mining 1-65 in Durotar: follow this loop and mine every Copper Vein you pass. Also good: Silverpine Forest. Stop 1 of 8: Copper Vein spawn around here (22 spots)." },
         { action = "TRAVEL", skillName = "Mining", stageTarget = 65, zoneMapId = 1411, x = 42.81, y = 24.31, radius = 30, profession = "Mining", note = "Stop 2 of 8: Copper Vein spawn around here (7 spots)." },
@@ -77,7 +77,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Herbalism", zoneMapId = 1454, x = 55.62, y = 39.46, note = "Learn Herbalism from Jandi in Orgrimmar." },
+        { action = "LEARN_PROFESSION", skillName = "Herbalism", zoneMapId = 1454, x = 55.62, y = 39.46, note = "Learn Herbalism from Jandi in Orgrimmar. You need level 5." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1413, x = 51.37, y = 25.99, radius = 30, profession = "Herbalism", note = "Herbalism 1-50 in The Barrens: follow this loop and pick every Peacebloom, Silverleaf and Earthroot you pass. Also good: Durotar. Stop 1 of 8: Silverleaf and Peacebloom spawn around here (30 spots)." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1413, x = 42.76, y = 21.41, radius = 30, profession = "Herbalism", note = "Stop 2 of 8: Earthroot, Silverleaf and Peacebloom spawn around here (31 spots)." },
         { action = "TRAVEL", skillName = "Herbalism", stageTarget = 50, zoneMapId = 1413, x = 48.4, y = 13.73, radius = 30, profession = "Herbalism", note = "Stop 3 of 8: Peacebloom, Earthroot and Silverleaf spawn around here (15 spots)." },
@@ -158,7 +158,7 @@ AetherGuide:RegisterGuide({
     pack = "professions",
     protected = true,
     steps = {
-        { action = "LEARN_PROFESSION", skillName = "Skinning", zoneMapId = 1412, x = 44.97, y = 61.4, note = "Learn Skinning from Yonn Deepcut in Mulgore. You also need a Skinning Knife (next step)." },
+        { action = "LEARN_PROFESSION", skillName = "Skinning", zoneMapId = 1412, x = 44.97, y = 61.4, note = "Learn Skinning from Yonn Deepcut in Mulgore. You also need a Skinning Knife (next step). You need level 5." },
         { action = "BUY", itemId = 7005, count = 1, zoneMapId = 1412, x = 45.56, y = 61.73, profession = "Skinning", note = "Buy a Skinning Knife from Wunna Darkmane in Mulgore." },
         { action = "TRAVEL", skillName = "Skinning", stageTarget = 50, zoneMapId = 1412, x = 39.78, y = 70.25, radius = 30, profession = "Skinning", note = "Skinning 1-50 in Mulgore: kill and skin beasts of level 5-13 (Prairie Wolf, Flatland Prowler and Elder Plainstrider). At skill 1 you can skin beasts up to level 10; skin everything you kill. Also good: Durotar. Stop 1 of 5: Prairie Wolf and Adult Plainstrider here." },
         { action = "TRAVEL", skillName = "Skinning", stageTarget = 50, zoneMapId = 1412, x = 38.92, y = 59.63, radius = 30, profession = "Skinning", note = "Stop 2 of 5: Prairie Wolf and Adult Plainstrider here." },
