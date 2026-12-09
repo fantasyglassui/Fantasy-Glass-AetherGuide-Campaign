@@ -47,8 +47,10 @@ BRACKETS = [
 CLOTH_SELLS = {
     2589: "Linen sells to tailors and to players leveling First Aid.",
     2592: "Wool sells to tailors and First Aid levelers; Heavy Wool Bandages sell well too.",
-    4306: "Silk is wanted by tailors from 125 to 200 and for Silk Bandages.",
-    4338: "Mageweave goes to tailors leveling to 250 and to Mageweave Bandages.",
+    # Forever moved the tailoring bolts down (AllTheThings' Forever skill export: Bolt of Silk
+    # Cloth 100, Bolt of Mageweave 140, Bolt of Runecloth 210; Classic had 125, 175 and 250).
+    4306: "Silk is wanted by tailors from about 100 to 190 and for Silk Bandages.",
+    4338: "Mageweave goes to tailors from about 140 until Runecloth takes over near 210, and to Mageweave Bandages.",
     14047: "Runecloth sells to tailors, and the cloth quartermasters in the capitals take stacks for reputation.",
 }
 EXTRA_SELLS = {
