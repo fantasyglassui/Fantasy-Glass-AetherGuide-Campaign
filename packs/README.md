@@ -306,6 +306,11 @@ python3 tools/packs/group.py --questiedb ../QuestieDB --starter ../Fantasy-Glass
 
 The 12-60 campaign as a route variant (tools/packs/routes.py) for friends leveling together, in the campaign's `AetherGuide_Campaign_Group` family: group quests and dungeon quests on the route rather than optional, each with `groupSize` (3 for elite quests, 5 for dungeons) so the engine's `/ag lfg` can offer a message, level-up stops turned into dungeon runs, and flights and hearthstones between zones as in the speed route. Players switch to it with the "Leveling with friends" setting (`Group.lua`, `/ag group on|off`), which swaps each `campaign_*` guide for its `group_*` twin. In 3.0 this was the paid Group and duo pack. Test: `cd ../Fantasy-Glass-AetherGuide && lua5.1 ../Fantasy-Glass-AetherGuide-Campaign/tests/group_test.lua`.
 
+
+## Duo, hardcore duo, healer, melee, caster, PvP realm and quiet routes (part of the campaign since 4.1)
+
+Seven more 12-60 route variants (tools/packs/routes.py), each its own load-on-demand family: `AetherGuide_Campaign_Duo` (`duo.py`), `_Hardcoreduo` (`hardcore_duo.py`), `_Healer` (`healer.py`), `_Melee` and `_Caster` (`style.py`), `_Pvp` (`pvp.py`) and `_Quiet` (`quiet.py`). Their rules are in [tools/README.md](../tools/README.md#duo-hardcore-duo-and-healer-routes-41). Players pick them in the guide menu; nothing switches to them by itself. The PvP realm and quiet routes pair with the engine's busy-zone line (`ZoneCrowds.lua`, setting "Learn when zones are busy"), which learns busy hours from nameplates in game.
+
 ## Gold, treasure and Forever extras planners (4.0)
 
 Free updates that pair pack data with engine features (engine 4.0: `PackData.lua`, `AuctionPrices.lua`, `VendorStock.lua`, `CraftProfit.lua`, `RareWatch.lua`, `GoldPlanner.lua`, `ForeverPlanner.lua`). A pack hands data over with `AetherGuide:RegisterPackData(kind, table)`; prices, stock, restock and respawn times are never in the data: the engine learns them in game (auction pages the player browses, vendors they talk to, rares they see), saved per account.

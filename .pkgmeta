@@ -15,6 +15,13 @@ move-folders:
   AetherGuide_Campaign/AetherGuide_Campaign_Hardcore: AetherGuide_Campaign_Hardcore
   AetherGuide_Campaign/AetherGuide_Campaign_Group: AetherGuide_Campaign_Group
   AetherGuide_Campaign/AetherGuide_Campaign_Dungeon: AetherGuide_Campaign_Dungeon
+  AetherGuide_Campaign/AetherGuide_Campaign_Duo: AetherGuide_Campaign_Duo
+  AetherGuide_Campaign/AetherGuide_Campaign_Hardcoreduo: AetherGuide_Campaign_Hardcoreduo
+  AetherGuide_Campaign/AetherGuide_Campaign_Healer: AetherGuide_Campaign_Healer
+  AetherGuide_Campaign/AetherGuide_Campaign_Melee: AetherGuide_Campaign_Melee
+  AetherGuide_Campaign/AetherGuide_Campaign_Caster: AetherGuide_Campaign_Caster
+  AetherGuide_Campaign/AetherGuide_Campaign_Pvp: AetherGuide_Campaign_Pvp
+  AetherGuide_Campaign/AetherGuide_Campaign_Quiet: AetherGuide_Campaign_Quiet
 
 ignore:
   - .github
