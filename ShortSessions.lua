@@ -41,6 +41,14 @@ function SS.ActionMinutes(step)
     return 1.5
 end
 
+-- AetherGuide 4.0 learns how fast your class really goes against this model
+-- (ClassTime.lua); with it, session stops are tuned to your class.
+function SS.ClassFactor()
+    local CT = Engine.ClassTime
+    local f = CT and CT.Factor and CT:Factor()
+    return tonumber(f) or 1
+end
+
 -- Running speed in yards a second: on foot, mounted from 40.
 local function Speed(level) return (level or 1) >= 40 and 11 or 7 end
 local PATH = 1.3       -- paths aren't straight lines
@@ -125,7 +133,7 @@ function SS:Plan()
     for _, i in ipairs(upcoming) do
         local step = guide.steps[i]
         local w = World(step)
-        total = total + self.TravelMinutes(prev, w, level, jumped) + self.ActionMinutes(step)
+        total = total + (self.TravelMinutes(prev, w, level, jumped) + self.ActionMinutes(step)) * self.ClassFactor()
         jumped = step.action == "FLY" and not step.learn or (step.action == "HEARTH" and step.hearth ~= "SET")
         if w then prev = w end
         local inn = self:InnNear(step)
