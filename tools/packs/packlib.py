@@ -491,9 +491,10 @@ class Router:
 STEP_ORDER = ["action", "factionId", "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count", "item",
               "itemName", "object", "objectName",
               "zoneMapId", "x", "y", "level", "hearth", "radius", "class", "race", "faction", "rep", "dungeon",
-              "groupSize", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "excl", "warn", "note"]
+              "groupSize", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "excl", "warn", "repGoal", "luck",
+              "note"]
 GUIDE_ORDER = ["id", "title", "category", "pack", "kind", "purpose", "reputationFactionId", "autoSelect", "faction", "minLevel", "maxLevel", "nextGuideId",
-               "protected"]
+               "protected", "repeatable", "eventTitle", "rewards"]
 
 
 def val(v):

@@ -11,6 +11,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Lunar Festival",
     steps = {
         { action = "TRAVEL", zoneMapId = 1427, x = 34.8, y = 85.3, radius = 60, optional = true, note = "Lunar Festival: Honor the elders across Azeroth for Coins of Ancestry. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8619, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, note = "Dungeon (Blackrock Depths): Accept Morndeep the Elder from Elder Morndeep inside Blackrock Depths." },
@@ -168,6 +170,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Darkmoon Faire",
     steps = {
         { action = "TRAVEL", zoneMapId = 1429, x = 43.6, y = 70.8, radius = 60, optional = true, note = "Darkmoon Faire: Turn in faire tickets and decks while the faire is in town. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 7881, zoneMapId = 1429, x = 43.6, y = 70.8, note = "Accept Carnival Boots from Chronos." },
@@ -269,6 +273,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Feast of the Winter Veil",
     steps = {
         { action = "TRAVEL", zoneMapId = 1454, x = 53.3, y = 66.5, radius = 60, optional = true, note = "Feast of the Winter Veil: Winter Veil quests and gifts. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 6961, zoneMapId = 1454, x = 53.3, y = 66.5, minLevel = 10, note = "Accept Great-father Winter is Here! from Kaymard Copperpinch." },
@@ -325,6 +331,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Love is in the Air",
     steps = {
         { action = "TRAVEL", zoneMapId = 1454, x = 51.3, y = 70.2, radius = 60, optional = true, note = "Love is in the Air: Love is in the Air quests. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8900, zoneMapId = 1454, x = 51.3, y = 70.2, excl = { 8901, 8902 }, note = "Accept Dearest Elenia, from Orok Deathbane." },
@@ -360,6 +368,9 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Midsummer Fire Festival",
+    rewards = { { id = 23083, name = "Captured Flame" } },
     steps = {
         { action = "TRAVEL", zoneMapId = 1453, x = 49.4, y = 71.9, radius = 60, optional = true, note = "Midsummer Fire Festival: Honor the flames and the bonfires. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 9322, zoneMapId = 1453, x = 49.4, y = 71.9, minLevel = 50, note = "Accept Wild Fires in Kalimdor from Festival Flamekeeper." },
@@ -417,6 +428,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Hallow's End",
     steps = {
         { action = "TRAVEL", zoneMapId = 1420, x = 55.6, y = 69.9, radius = 60, optional = true, note = "Hallow's End: Hallow's End quests and tricks. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 1657, zoneMapId = 1420, x = 55.6, y = 69.9, minLevel = 25, note = "Accept Stinking Up Southshore from Darkcaller Yanka." },
@@ -441,6 +454,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Children's Week",
     steps = {
         { action = "TRAVEL", zoneMapId = 1454, x = 70.7, y = 25.2, radius = 60, optional = true, note = "Children's Week: Adopt an orphan and show them around. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 172, zoneMapId = 1454, x = 70.7, y = 25.2, minLevel = 10, note = "Accept Children's Week from Orphan Matron Battlewail." },
@@ -457,6 +472,9 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Stranglethorn Fishing Extravaganza",
+    rewards = { { id = 19970, name = "Arcanite Fishing Pole" }, { id = 19979, name = "Hook of the Master Angler" } },
     steps = {
         { action = "TRAVEL", zoneMapId = 1434, x = 27.4, y = 76.9, radius = 60, optional = true, note = "Stranglethorn Fishing Extravaganza: The Sunday fishing contest in Stranglethorn. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8193, zoneMapId = 1434, x = 27.4, y = 76.9, minLevel = 60, note = "Accept Master Angler from Riggle Bassbait." },
@@ -486,6 +504,8 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "Harvest Festival",
     steps = {
         { action = "TRAVEL", zoneMapId = 1411, x = 46.1, y = 13.8, radius = 60, optional = true, note = "Harvest Festival: Harvest Festival quests. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8150, zoneMapId = 1411, x = 46.1, y = 13.8, minLevel = 30, note = "Accept Honoring a Hero from Javnir Nashak." },
@@ -503,6 +523,9 @@ AetherGuide:RegisterGuide({
     minLevel = 55,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "The Scourge Invasion",
+    rewards = { { id = 23078, name = "Gauntlets of Undead Slaying" }, { id = 23081, name = "Handwraps of Undead Slaying" }, { id = 23082, name = "Handguards of Undead Slaying" }, { id = 23084, name = "Gloves of Undead Cleansing" } },
     steps = {
         { action = "TRAVEL", zoneMapId = 1423, x = 71.2, y = 50.6, radius = 60, optional = true, note = "The Scourge Invasion: While the Scourge invade, the Argent Dawn hand out quests and rewards for Necrotic Runes. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 9085, zoneMapId = 1423, x = 71.2, y = 50.6, minLevel = 55, note = "Accept Shadows of Doom from Commander Thomas Helleran." },
@@ -547,6 +570,8 @@ AetherGuide:RegisterGuide({
     minLevel = 55,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
+    eventTitle = "The Ahn'Qiraj War Effort",
     steps = {
         { action = "TRAVEL", zoneMapId = 1454, x = 31.6, y = 66.7, radius = 60, optional = true, note = "The Ahn'Qiraj War Effort: The war effort hand-ins, while your realm gathers supplies for the gates of Ahn'Qiraj. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8532, zoneMapId = 1454, x = 31.6, y = 66.7, minLevel = 54, note = "Accept The Horde Needs Copper Bars! from Miner Cromwell." },
@@ -645,6 +670,31 @@ AetherGuide:RegisterGuide({
 })
 
 AetherGuide:RegisterGuide({
+    id = "events_horde_darkmoon_decks",
+    title = "Darkmoon Faire decks",
+    category = "World events",
+    pack = "world_events",
+    faction = "Horde",
+    minLevel = 1,
+    maxLevel = 60,
+    protected = true,
+    repeatable = true,
+    eventTitle = "Darkmoon Faire",
+    rewards = { { id = 19288, name = "Darkmoon Card: Blue Dragon" }, { id = 19290, name = "Darkmoon Card: Twisting Nether" }, { id = 19287, name = "Darkmoon Card: Heroism" }, { id = 19289, name = "Darkmoon Card: Maelstrom" } },
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1412, x = 37.42, y = 44.99, radius = 60, optional = true, note = "Darkmoon Faire decks: every card, where it comes from and what each deck pays. For reputation, Darkmoon Portals Deck and Darkmoon Elementals Deck pay best (350 each). For gold, check what each trinket sells for on your realm's auction house. Decks can be turned in only while the faire is in town (/ag events)." },
+        { action = "ACCEPT", questId = 7907, item = 19228, itemName = "Beasts Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, note = "Beasts Deck: collect the Ace to Eight of Beasts, then right-click the Ace to make the deck; the Ace drops from The Beast (Blackrock Spire); the other cards drop now and then from monsters level 48-63; it gives Darkmoon Card: Blue Dragon and 150 Darkmoon Faire reputation." },
+        { action = "TURNIN", questId = 7907, item = 19228, itemName = "Beasts Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, gameWaypoint = true, note = "Turn in Darkmoon Beast Deck to Professor Thaddeus Paleo at the Darkmoon Faire (here in Mulgore, or in Elwynn Forest when the faire is there)." },
+        { action = "ACCEPT", questId = 7927, item = 19277, itemName = "Portals Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, note = "Portals Deck: collect the Ace to Eight of Portals, then right-click the Ace to make the deck; the Ace drops from Darkmaster Gandling; the other cards drop now and then from monsters level 48-62; it gives Darkmoon Card: Twisting Nether and 350 Darkmoon Faire reputation." },
+        { action = "TURNIN", questId = 7927, item = 19277, itemName = "Portals Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, gameWaypoint = true, note = "Turn in Darkmoon Portals Deck to Professor Thaddeus Paleo at the Darkmoon Faire (here in Mulgore, or in Elwynn Forest when the faire is there)." },
+        { action = "ACCEPT", questId = 7928, item = 19257, itemName = "Warlords Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, note = "Warlords Deck: collect the Ace to Eight of Warlords, then right-click the Ace to make the deck; the Ace drops from King Gordok (Dire Maul); the other cards drop now and then from monsters level 48-63; it gives Darkmoon Card: Heroism and 150 Darkmoon Faire reputation." },
+        { action = "TURNIN", questId = 7928, item = 19257, itemName = "Warlords Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, gameWaypoint = true, note = "Turn in Darkmoon Warlords Deck to Professor Thaddeus Paleo at the Darkmoon Faire (here in Mulgore, or in Elwynn Forest when the faire is there)." },
+        { action = "ACCEPT", questId = 7929, item = 19267, itemName = "Elementals Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, note = "Elementals Deck: collect the Ace to Eight of Elementals, then right-click the Ace to make the deck; the Ace drops from Lord Incendius (Blackrock Depths), Hydrospawn (Dire Maul) and The Windreaver (Silithus); the other cards drop now and then from monsters level 48-63; it gives Darkmoon Card: Maelstrom and 350 Darkmoon Faire reputation." },
+        { action = "TURNIN", questId = 7929, item = 19267, itemName = "Elementals Deck", zoneMapId = 1412, x = 37.42, y = 44.99, optional = true, gameWaypoint = true, note = "Turn in Darkmoon Elementals Deck to Professor Thaddeus Paleo at the Darkmoon Faire (here in Mulgore, or in Elwynn Forest when the faire is there)." },
+    },
+})
+
+AetherGuide:RegisterGuide({
     id = "events_horde_elemental_invasions",
     title = "Elemental Invasions",
     category = "World events",
@@ -653,6 +703,7 @@ AetherGuide:RegisterGuide({
     minLevel = 58,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1447, x = 72.6, y = 20.0, radius = 60, optional = true, note = "Elemental Invasions: every few days elementals break into Azshara, Un'Goro Crater, Winterspring and Silithus. Each zone's invasion ends with a boss: here's where each one appears." },
         { action = "TRAVEL", zoneMapId = 1447, x = 72.6, y = 20.0, radius = 60, optional = true, note = "Avalanchion, an invasion boss (drops Avalanchion's Stony Hide, Hardened Stone Band). 5 spawn points around here; it only appears during an invasion. Bring a raid group." },
