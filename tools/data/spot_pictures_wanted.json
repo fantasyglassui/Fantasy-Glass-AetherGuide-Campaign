@@ -141,10 +141,10 @@
  },
  "dungeon_the_drowned_city": {
   "have": false,
-  "map": 1416,
+  "map": 1434,
   "what": "The way into The Drowned City",
-  "x": 15.4,
-  "y": 74.0
+  "x": 26.9,
+  "y": 77.2
  },
  "dungeon_the_hall_of_thanes": {
   "have": false,
@@ -162,10 +162,10 @@
  },
  "dungeon_the_stockade": {
   "have": false,
-  "map": 1431,
+  "map": 1433,
   "what": "The way into The Stockade",
-  "x": 71.9,
-  "y": 47.8
+  "x": 21.2,
+  "y": 46.6
  },
  "dungeon_the_temple_of_atal_hakkar": {
   "have": false,
@@ -355,6 +355,13 @@
   "what": "Wooden Outhouse (a quest starts here)",
   "x": 65.6,
   "y": 62.2
+ },
+ "object_174682": {
+  "have": false,
+  "map": 1449,
+  "what": "Beware of Pterrordax (a quest starts here)",
+  "x": 43.5,
+  "y": 8.4
  },
  "object_175226": {
   "have": false,
@@ -608,6 +615,13 @@
   "x": 13.5,
   "y": 41.4
  },
+ "object_2652": {
+  "have": false,
+  "map": 1437,
+  "what": "Ebenezer Rustlocke's Corpse (a quest starts here)",
+  "x": 51.3,
+  "y": 8.0
+ },
  "object_2688": {
   "have": false,
   "map": 1417,
@@ -838,6 +852,13 @@
   "what": "Bookshelf (a quest starts here)",
   "x": 76.9,
   "y": 35.4
+ },
+ "quest_1140_1": {
+  "have": false,
+  "map": 1440,
+  "what": "Free the Highborne soul in Night Run (quest objective)",
+  "x": 66.6,
+  "y": 57.0
  },
  "quest_2988_1": {
   "have": false,
