@@ -51,7 +51,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 39,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 46.0, y = 45.2, radius = 60, optional = true, note = "Battleground quests for 30-39 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 46.0, y = 45.2, radius = 60, optional = true, note = "Battleground quests for 30-39 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8261, zoneMapId = 1417, x = 46.0, y = 45.2, minLevel = 35, excl = { 8260, 8262 }, note = "Accept Arathor Standard Care Package from Samuel Hawke." },
         { action = "TURNIN", questId = 8261, zoneMapId = 1417, x = 46.0, y = 45.2, note = "Turn in Arathor Standard Care Package to Samuel Hawke." },
         { action = "ACCEPT", questId = 8393, zoneMapId = 1453, x = 81.2, y = 38.5, minLevel = 30, note = "Accept Claiming Arathi Basin from Alliance Brigadier General." },
@@ -60,6 +60,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8400, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Fight for Warsong Gulch: Collect Warsong Gulch Mark of Honor." },
         { action = "TURNIN", questId = 8393, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Claiming Arathi Basin to Alliance Brigadier General." },
         { action = "TURNIN", questId = 8400, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Fight for Warsong Gulch to Alliance Brigadier General." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98903, zoneMapId = 1413, x = 63.4, y = 58.8, minLevel = 30, note = "Accept The Battle for Darkspear Islands! from Brelinda McFarry in the Barrens (levels 30-39)." },
+        { action = "COMPLETE", questId = 98903, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98903, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Brelinda McFarry." },
+        { action = "ACCEPT", questId = 98895, zoneMapId = 1440, x = 61.94, y = 83.83, minLevel = 30, note = "Accept Darkspear Islands Clash from the Alliance Brigadier General in Ashenvale. There's one in Alterac Mountains, Arathi Highlands, Darnassus, Ironforge and Stormwind too." },
+        { action = "COMPLETE", questId = 98895, zoneMapId = 1440, x = 61.94, y = 83.83, gameWaypoint = true, note = "Darkspear Islands Clash: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98895, zoneMapId = 1440, x = 61.94, y = 83.83, note = "Turn in Darkspear Islands Clash to the Alliance Brigadier General." },
     },
 })
 
@@ -73,7 +80,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 49,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 46.0, y = 45.2, radius = 60, optional = true, note = "Battleground quests for 40-49 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 46.0, y = 45.2, radius = 60, optional = true, note = "Battleground quests for 40-49 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8262, zoneMapId = 1417, x = 46.0, y = 45.2, minLevel = 45, excl = { 8260, 8261 }, note = "Accept Arathor Advanced Care Package from Samuel Hawke." },
         { action = "TURNIN", questId = 8262, zoneMapId = 1417, x = 46.0, y = 45.2, note = "Turn in Arathor Advanced Care Package to Samuel Hawke." },
         { action = "ACCEPT", questId = 8394, zoneMapId = 1453, x = 81.2, y = 38.5, minLevel = 40, note = "Accept Claiming Arathi Basin from Alliance Brigadier General." },
@@ -82,6 +89,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8401, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Fight for Warsong Gulch: Collect Warsong Gulch Mark of Honor." },
         { action = "TURNIN", questId = 8394, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Claiming Arathi Basin to Alliance Brigadier General." },
         { action = "TURNIN", questId = 8401, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Fight for Warsong Gulch to Alliance Brigadier General." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98904, zoneMapId = 1413, x = 63.4, y = 58.8, minLevel = 40, note = "Accept The Battle for Darkspear Islands! from Brelinda McFarry in the Barrens (levels 40-49)." },
+        { action = "COMPLETE", questId = 98904, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98904, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Brelinda McFarry." },
+        { action = "ACCEPT", questId = 98897, zoneMapId = 1440, x = 61.94, y = 83.83, minLevel = 40, note = "Accept Darkspear Islands Clash from the Alliance Brigadier General in Ashenvale. There's one in Alterac Mountains, Arathi Highlands, Darnassus, Ironforge and Stormwind too." },
+        { action = "COMPLETE", questId = 98897, zoneMapId = 1440, x = 61.94, y = 83.83, gameWaypoint = true, note = "Darkspear Islands Clash: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98897, zoneMapId = 1440, x = 61.94, y = 83.83, note = "Turn in Darkspear Islands Clash to the Alliance Brigadier General." },
     },
 })
 
@@ -95,7 +109,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 59,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1416, x = 36.8, y = 77.2, radius = 60, optional = true, note = "Battleground quests for 50-59 (Alterac Valley, Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1416, x = 36.8, y = 77.2, radius = 60, optional = true, note = "Battleground quests for 50-59 (Alterac Valley, Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 7102, zoneMapId = 1416, x = 36.8, y = 77.2, minLevel = 51, note = "Accept Towers and Bunkers from Sergeant Durgen Stormpike." },
         { action = "ACCEPT", questId = 7122, zoneMapId = 1416, x = 36.8, y = 77.2, minLevel = 51, note = "Accept Capture a Mine from Sergeant Durgen Stormpike." },
         { action = "COMPLETE", questId = 7102, zoneMapId = 1416, x = 36.8, y = 77.2, note = "Towers and Bunkers: Banner Destroyed." },
@@ -144,6 +158,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8402, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Fight for Warsong Gulch: Collect Warsong Gulch Mark of Honor." },
         { action = "TURNIN", questId = 8395, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Claiming Arathi Basin to Alliance Brigadier General." },
         { action = "TURNIN", questId = 8402, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Fight for Warsong Gulch to Alliance Brigadier General." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, minLevel = 50, note = "Accept The Battle for Darkspear Islands! from Brelinda McFarry in the Barrens (levels 50-60)." },
+        { action = "COMPLETE", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Brelinda McFarry." },
+        { action = "ACCEPT", questId = 98899, zoneMapId = 1440, x = 61.94, y = 83.83, minLevel = 50, note = "Accept Darkspear Islands Clash from the Alliance Brigadier General in Ashenvale. There's one in Alterac Mountains, Arathi Highlands, Darnassus, Ironforge and Stormwind too." },
+        { action = "COMPLETE", questId = 98899, zoneMapId = 1440, x = 61.94, y = 83.83, gameWaypoint = true, note = "Darkspear Islands Clash: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98899, zoneMapId = 1440, x = 61.94, y = 83.83, note = "Turn in Darkspear Islands Clash to the Alliance Brigadier General." },
     },
 })
 
@@ -157,7 +178,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1417, x = 45.8, y = 45.5, radius = 60, optional = true, note = "Battleground quests for 60-60 (Arathi Basin and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
+        { action = "TRAVEL", zoneMapId = 1417, x = 45.8, y = 45.5, radius = 60, optional = true, note = "Battleground quests for 60-60 (Arathi Basin, Darkspear Islands and Warsong Gulch). Join a battleground from the battlemasters in your capital; these quests give experience and honor for what you'd do there anyway." },
         { action = "ACCEPT", questId = 8114, zoneMapId = 1417, x = 45.8, y = 45.5, minLevel = 60, note = "Accept Control Four Bases from Field Marshal Oslight." },
         { action = "ACCEPT", questId = 8115, zoneMapId = 1417, x = 45.8, y = 45.5, minLevel = 60, note = "Accept Control Five Bases from Field Marshal Oslight." },
         { action = "COMPLETE", questId = 8114, zoneMapId = 1417, x = 45.8, y = 45.5, note = "Control Four Bases: Do the task in your quest log, then come back." },
@@ -170,6 +191,13 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8403, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Fight for Warsong Gulch: Collect Warsong Gulch Mark of Honor." },
         { action = "TURNIN", questId = 8396, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Claiming Arathi Basin to Alliance Brigadier General." },
         { action = "TURNIN", questId = 8403, zoneMapId = 1453, x = 81.2, y = 38.5, note = "Turn in Fight for Warsong Gulch to Alliance Brigadier General." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.8, radius = 60, optional = true, note = "Darkspear Islands is WoW: Forever's own battleground, open from level 30. Queue for it the way you join the other battlegrounds. Each level band (30, 40, 50 and 60) has its own copy of these quests." },
+        { action = "ACCEPT", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, minLevel = 50, note = "Accept The Battle for Darkspear Islands! from Brelinda McFarry in the Barrens (levels 50-60)." },
+        { action = "COMPLETE", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "The Battle for Darkspear Islands!: win a battle in Darkspear Islands. Your quest log has the details." },
+        { action = "TURNIN", questId = 98905, zoneMapId = 1413, x = 63.4, y = 58.8, gameWaypoint = true, note = "Turn in The Battle for Darkspear Islands! to Brelinda McFarry." },
+        { action = "ACCEPT", questId = 98901, zoneMapId = 1440, x = 61.94, y = 83.83, minLevel = 60, note = "Accept Darkspear Islands Clash from the Alliance Brigadier General in Ashenvale. There's one in Alterac Mountains, Arathi Highlands, Darnassus, Ironforge and Stormwind too." },
+        { action = "COMPLETE", questId = 98901, zoneMapId = 1440, x = 61.94, y = 83.83, gameWaypoint = true, note = "Darkspear Islands Clash: bring 3 Darkspear Islands Marks of Honor. You get them from Darkspear Islands battles. Spare marks: premier PvP gear costs 10 Darkspear Islands Marks of Honor with honor points." },
+        { action = "TURNIN", questId = 98901, zoneMapId = 1440, x = 61.94, y = 83.83, note = "Turn in Darkspear Islands Clash to the Alliance Brigadier General." },
     },
 })
 
@@ -1289,5 +1317,23 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 9419, zoneMapId = 1451, x = 33.3, y = 51.1, minLevel = 55, pre = { 9415 }, preNeed = 1, note = "Accept Scouring the Desert from Marshal Bluewall." },
         { action = "COMPLETE", questId = 9419, zoneMapId = 1451, x = 33.3, y = 51.1, note = "Scouring the Desert: pick up Silithyst from the geysers and mounds around Silithus and carry it back to your side's camp. Players from the other side can take it from you if you die." },
         { action = "TURNIN", questId = 9419, zoneMapId = 1451, x = 33.3, y = 51.1, gameWaypoint = true, note = "Turn in Scouring the Desert to Marshal Bluewall." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "bg_alliance_darkspear_reputation",
+    title = "Darkspear Islands reputation (Theramore Expeditionary Force)",
+    category = "Battlegrounds",
+    pack = "battlegrounds",
+    faction = "Alliance",
+    minLevel = 30,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.6, radius = 60, optional = true, note = "The Theramore Expeditionary Force are the Alliance side of Darkspear Islands: what their quartermaster sells, where their quests are and what exalted gives. The data doesn't say how much reputation a battle or quest gives; the bar under each step shows how far you are." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.6, radius = 30, optional = true, repGoal = { factionId = 2799, standing = 8 }, note = "Bryanna Embreeze, the Theramore Expeditionary Force quartermaster, sells the Theramore Expeditionary Force rewards: Enriched Seal, Volunteer's Lucky Seal, Expeditionary's Cape, Theramore Signet, Militant's Band, Seal of the Expedition, Rebels' Rugged Reaper, Clever Expeditionary's Spellblade, Insurgent's Manifesto, Guerrilla's Jagged Mace, Theramore Gauntlets, Theramore Handwraps, Theramore Gloves, Theramore Handguards, Theramore Shoulderpads, Theramore Shoulders, Theramore Pauldrons, Theramore Epaulets, Theramore Mantle, Theramore Spaulders and Theramore Shoulderguards. The item tooltip says the standing each one needs." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.6, radius = 30, rep = { factionId = 2799, standing = 5 }, optional = true, repGoal = { factionId = 2799, standing = 8 }, note = "You're Friendly with the Theramore Expeditionary Force: Bryanna Embreeze now sells you Darkspear Islands Enriched Ration, Darkspear Islands Field Ration, Darkspear Islands Iron Ration, Darkspear Islands Mageweave Bandage, Darkspear Islands Runecloth Bandage and Darkspear Islands Silk Bandage." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.8, radius = 30, optional = true, repGoal = { factionId = 2799, standing = 8 }, note = "Brelinda McFarry gives The Battle for Darkspear Islands! at levels 30, 40 and 50. Each one is in the Battleground quests guide for your bracket." },
+        { action = "TRAVEL", zoneMapId = 1413, x = 63.4, y = 58.6, radius = 30, rep = { factionId = 2799, standing = 8 }, optional = true, repGoal = { factionId = 2799, standing = 8 }, note = "Exalted with the Theramore Expeditionary Force: that's the achievement Master of Darkspear Islands (reward: earn 1 Legacy Point)." },
     },
 })

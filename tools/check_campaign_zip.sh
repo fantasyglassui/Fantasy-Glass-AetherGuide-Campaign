@@ -10,6 +10,8 @@
 set -euo pipefail
 zip="${1:?usage: tools/check_campaign_zip.sh ZIP}"
 want="AetherGuide_Campaign AetherGuide_Campaign_Alt AetherGuide_Campaign_Campaign AetherGuide_Campaign_Dungeon AetherGuide_Campaign_Group AetherGuide_Campaign_Hardcore AetherGuide_Campaign_Speed"
+# 4.1 routes-41b families (sorted in with the rest).
+want="$(tr ' ' '\n' <<< "$want AetherGuide_Campaign_Caster AetherGuide_Campaign_Duo AetherGuide_Campaign_Hardcoreduo AetherGuide_Campaign_Healer AetherGuide_Campaign_Melee AetherGuide_Campaign_Pvp AetherGuide_Campaign_Quiet" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
 entries="$(unzip -Z1 "$zip")"
 top="$(sed 's|/.*||' <<< "$entries" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
 echo "$(basename "$zip"): $top"

@@ -15,6 +15,12 @@ The campaign ships as seven add-on folders in one zip (`tools/layout.py` says wh
 | `AetherGuide_Campaign_Hardcore/` | `Hardcore_Alliance.lua`, `Hardcore_Horde.lua` | on demand (`hardcore`) |
 | `AetherGuide_Campaign_Group/` | `Group_Alliance.lua`, `Group_Horde.lua` (`tools/packs/group.py`) | on demand (`group`) |
 | `AetherGuide_Campaign_Dungeon/` | `Alliance_Dungeon_Quests.lua`, `Horde_Dungeon_Quests.lua` | on demand (`dungeon`) |
+| `AetherGuide_Campaign_Duo/` | `Duo_Alliance.lua`, `Duo_Horde.lua` (`tools/packs/duo.py`) | on demand (`duo`) |
+| `AetherGuide_Campaign_Hardcoreduo/` | `HardcoreDuo_Alliance.lua`, `HardcoreDuo_Horde.lua` (`tools/packs/hardcore_duo.py`) | on demand (`hardcoreduo`) |
+| `AetherGuide_Campaign_Healer/` | `Healer_Alliance.lua`, `Healer_Horde.lua` (`tools/packs/healer.py`) | on demand (`healer`) |
+| `AetherGuide_Campaign_Melee/`, `AetherGuide_Campaign_Caster/` | `Melee_*.lua`, `Caster_*.lua` (`tools/packs/style.py`) | on demand (`melee`, `caster`) |
+| `AetherGuide_Campaign_Pvp/` | `PvP_Alliance.lua`, `PvP_Horde.lua` (`tools/packs/pvp.py`) | on demand (`pvp`) |
+| `AetherGuide_Campaign_Quiet/` | `Quiet_Alliance.lua`, `Quiet_Horde.lua` (`tools/packs/quiet.py`) | on demand (`quiet`) |
 
 `Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families` and `routeSchema` (no `minimumEngine`: `EngineCheck.lua` tests for `EnsureGuideLoaded` and `LoadCampaignCatalog` instead of a version number). AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
 
@@ -260,6 +266,33 @@ Everything in the alt route, plus:
 3. **Warnings** (`warn = "..."`) on the step that sends you to a danger spot: hostile elites (level at most 3 under yours) or rares (your level or higher) within 5 map units, kill or loot monsters 2 or more levels over you, and dungeon objectives. The same warning isn't repeated on the next step. New zones have no monster data yet, so their first step says so instead.
 4. Dungeon quests stay optional, as in the campaign, with a warning.
 
+### Duo, hardcore duo and healer routes (4.1)
+
+QuestieDB has no suggested group size, so these go by the levels of the elites a group quest needs (QuestieDB NPC levels and ranks), against the quest's own level.
+
+- **Duo route** (`duo.py`, guide ids `duo_*`): the campaign for two, tuned for a strong pair (a tank and a healer). A group quest whose elites are at most 1 level over the quest, with no boss, is on the route (not optional) with `groupSize = 2` and counts in full in the level model; one whose elites are 2-4 over stays optional with `groupSize = 3`, 5 or more over with `groupSize = 5`. Forever's new zones have no monster levels: their group quests stay optional with `groupSize = 3`. Dungeon quests stay optional with `groupSize = 5`. The first step says which pairs are strong (a general rule).
+- **Hardcore duo route** (`hardcore_duo.py`, `hardcoreduo_*`): the hardcore-safe route's rules, except that a group quest comes back when every elite it needs is a plain elite (rank 1: no rare elites or bosses) at or under the quest's level and it isn't an escort; then it's on the route with `groupSize = 2`, a warning, and `minLevel` at the elites' top level (instead of the quest's level minus 2). `verify.py` checks every pickup against these rules.
+- **Healer route** (`healer.py`, `healer_*`): the campaign with group quest timing. In each zone visit (on each path through the route choices), the group quests' objectives move to just after the last group quest pickup of the visit, as long as each is still handed in after them, and the first says how many there are and which: one group for all of them. Group quests get `groupSize` (3, or 5 for elites 5 or more levels over the quest), dungeon quests 5, and level-up stops become dungeon runs (`routes.FastTravel`). The first step has a few general healer tips.
+
+### Melee and caster routes (4.1)
+
+`style.py` writes both (`melee_*`, `caster_*`; `--only melee` or `--only caster` for one). Each is the speed route, plus the slower quests the speed route drops when they reward gear for that style (QuestieDB items' `questRewards`, class and subclass), with whatever leads to them:
+
+- melee: one- and two-handed axes, maces and swords, polearms, fist weapons; mail, plate and shields;
+- caster: staves and wands; cloth.
+
+Daggers, ranged weapons and leather suit both or neither, so they don't count. Every turn-in with such a reward names up to two of them ("Rewards for melee: ...").
+
+### PvP realm and quiet routes (4.1)
+
+QuestieDB has no player counts and nothing about times of day, so neither route says anything about busy hours. The engine's `ZoneCrowds.lua` learns those in game (players seen on nameplates, by zone and hour) and says so under the step. What the routes use (`contested.py`):
+
+- **Quests per faction in a zone at your levels** (a part's level range, 2 either side), not counting class, profession or repeatable quests: quests given there by an NPC friendly to that faction alone, plus quests from NPCs both factions use, objects, or filed under the zone, only where that faction has a flight master or innkeeper of its own in the zone.
+- **Route choices**: the option whose zones have the fewest of the other faction's quests for each of yours becomes the default, when it's at least 0.15 fewer than the campaign's default (`SWITCH_MARGIN`); the old default stays as an option, and the option with the fewest is marked in the path picker. Today that moves the Alliance 48-55 part to the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands (Horde: 57 quests there against 169 in the Kalimdor zones). The PvP realm and quiet routes make the same pick: the players you share each quest with grow with (both factions' quests) / (yours) = 1 + that ratio.
+- **PvP realm route** (`pvp.py`, `pvp_*`): a warning on the first step in a zone in each part when the other faction has 5 or more quests there at your levels (with both counts), and on steps within 6 map units of one of the other faction's flight masters or innkeepers (its town; not in a neutral town, where an innkeeper both factions use stands nearby).
+- **Cost**: by the time model the Alliance PvP realm and quiet routes take about 95.5 hours to 60, against about 84 for the campaign's other variants: the eastern 48-55 option has fewer quests and more level-up stops. The Kalimdor option is still in the path picker. Horde's picks don't change (about 84 hours).
+- **Quiet route** (`quiet.py`, `quiet_*`): objectives whose monsters or object have a single spawn point in QuestieDB (a named monster) say so on their step: when it's busy, players queue for them.
+
 ### Checks
 
 `python3 tools/verify.py` checks every 12-60 route file (the campaign, speed, alt and hardcore families): that `Manifest.lua` and the family TOCs are up to date, structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/AetherGuide_Campaign_*/*.lua`.
@@ -279,6 +312,12 @@ python3 tools/generate.py --questiedb $Q --starter $S
 python3 tools/packs/speed.py --questiedb $Q --starter $S
 python3 tools/packs/alt.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore.py --questiedb $Q --starter $S
+python3 tools/packs/duo.py --questiedb $Q --starter $S
+python3 tools/packs/hardcore_duo.py --questiedb $Q --starter $S
+python3 tools/packs/healer.py --questiedb $Q --starter $S
+python3 tools/packs/style.py --questiedb $Q --starter $S
+python3 tools/packs/pvp.py --questiedb $Q --starter $S
+python3 tools/packs/quiet.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q --att $ATT
