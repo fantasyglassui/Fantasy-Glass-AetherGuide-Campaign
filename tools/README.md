@@ -258,7 +258,7 @@ python3 tools/packs/alt.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
-python3 tools/packs/professions.py --questiedb $Q
+python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
 python3 tools/class_walkthroughs.py
