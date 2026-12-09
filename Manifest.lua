@@ -23,7 +23,7 @@ local guides={
     ["campaign_alliance_scarlet_42_48"]={title="Scarlet Monastery, Badlands, Stranglethorn & Dustwallow (42-48)",category="Complete Campaign (12-60)",faction="Alliance",minLevel=42,maxLevel=48},
     ["campaign_alliance_shendralas_48"]={title="Shen'dralas (48)",category="Complete Campaign (12-60)",faction="Alliance",minLevel=48,maxLevel=49},
     ["campaign_alliance_stv_30_37"]={title="Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",category="Complete Campaign (12-60)",faction="Alliance",minLevel=30,maxLevel=37},
-    ["campaign_alliance_westfall_12_20"]={title="Westfall & Redridge (12-20)",category="Complete Campaign (12-60)",faction="Alliance",minLevel=12,maxLevel=20},
+    ["campaign_alliance_westfall_12_20"]={title="Westfall, Redridge & Darkshore (12-20)",category="Complete Campaign (12-60)",faction="Alliance",minLevel=12,maxLevel=20},
     ["campaign_horde_barrens_12_20"]={title="The Barrens (12-20)",category="Complete Campaign (12-60)",faction="Horde",minLevel=12,maxLevel=20},
     ["campaign_horde_endgame_48_55"]={title="Feralas, Maraudon, Tanaris, Sunken Temple & Winterspring (48-55)",category="Complete Campaign (12-60)",faction="Horde",minLevel=48,maxLevel=55},
     ["campaign_horde_finish_60"]={title="Plaguelands, Dire Maul & Silithus (60)",category="Complete Campaign (12-60)",faction="Horde",minLevel=55,maxLevel=60},

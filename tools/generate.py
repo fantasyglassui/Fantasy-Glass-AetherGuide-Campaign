@@ -56,11 +56,14 @@ SHADOWFORGE_KEY = [3801, 3802]
 THIN = " (fewer quests, more grinding)"
 GUIDES = {
     "Alliance": [
-        dict(id="campaign_alliance_westfall_12_20", title="Westfall & Redridge (12-20)",
-             areas=[40, 44], levels=(12, 20), extra=[12], carry_in=[109], dungeons=["The Hall of Thanes"],
+        # Westfall and Redridge, then the boat from Menethil to Auberdine: Darkshore's
+        # quests take the character to 21-22, and Ashenvale (the next part) is next door.
+        dict(id="campaign_alliance_westfall_12_20", title="Westfall, Redridge & Darkshore (12-20)",
+             visits=[(40, 99), (44, 99), (148, 99)], levels=(12, 20), extra=[12], carry_in=[109],
+             dungeons=["The Hall of Thanes"],
              choices=dict(group="12-20", text="Where to level from 12 to 20", options=[
-                 dict(id="westfall", text="Westfall and Redridge"),
-                 dict(id="darkshore", text="Darkshore", areas=[148], extra=[141, 331]),
+                 dict(id="westfall", text="Westfall, Redridge and Darkshore"),
+                 dict(id="darkshore", text="Darkshore only", areas=[148], extra=[141, 331]),
                  dict(id="lochmodan", text="Loch Modan and the Wetlands", visits=[(38, 20), (11, 22)],
                       extra=[1, 12]),
              ])),
