@@ -598,7 +598,7 @@ AetherGuide:RegisterRouteData({
         { name = "Rise of the Silithid", quests = { 992, 82, 10, 110, 113, 32, 162 } },
         { name = "Aquatic Form", quests = { 26, 28, 30, 31 } },
         { name = "Aquatic Form", quests = { 27, 29, 272, 5061 } },
-        { name = "Call of Water", quests = { 1528, 1529, 2985, 2986, 1530, 1535, 1536, 1534, 220, 63 } },
+        { name = "Call of Water", quests = { 1528, 1529, 2985, 2986, 1530, 1535, 1536, 1534, 220, 63, 100, 96, 1103 } },
         { name = "The Defias Brotherhood", quests = { 65, 132, 135, 141, 142, 155, 214, 166 } },
         { name = "The Legend of Stalvan", quests = { 66, 67, 68, 69, 70, 72, 74, 75, 78 } },
         { name = "Armed and Ready", quests = { 95, 230, 262, 265, 266, 453, 268, 323, 269, 270, 321, 324, 526, 322, 325 } },
