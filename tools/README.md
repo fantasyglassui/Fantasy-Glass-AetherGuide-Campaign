@@ -226,6 +226,8 @@ python3 tools/verify.py                                   # structure only (runs
 python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 ```
 
+`--starter` is the engine repo or its `AetherGuide_Starter` folder (every tool's `--starter` takes either, and stops on a folder without the starter routes); `--questiedb` needs it, since the campaign counts the starter routes' quests as done.
+
 Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
 
 ## Route variants: speed, alt and hardcore-safe
@@ -308,6 +310,8 @@ After a change to the tools or the data, regenerate every file from its generato
 ```
 Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
 python3 tools/starter_routes.py --questiedb $Q --out $S
+python3 tools/starter_zephras.py --att $ATT --out $S/Skyborne_ZephrasIsle.lua
+python3 tools/packs/skyborne.py --att $ATT --att-world $AW --out $S
 python3 tools/generate.py --questiedb $Q --starter $S
 python3 tools/packs/speed.py --questiedb $Q --starter $S
 python3 tools/packs/alt.py --questiedb $Q --starter $S
@@ -318,17 +322,34 @@ python3 tools/packs/healer.py --questiedb $Q --starter $S
 python3 tools/packs/style.py --questiedb $Q --starter $S
 python3 tools/packs/pvp.py --questiedb $Q --starter $S
 python3 tools/packs/quiet.py --questiedb $Q --starter $S
+python3 tools/packs/group.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
+python3 tools/packs/gold.py --questiedb $Q
+python3 tools/packs/battlegrounds.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/mounts_pets.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/explorer.py --att $ATT --questiedb $Q --att-world $AW
+python3 tools/packs/treasure.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/events.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/class_walkthroughs.py
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 python3 tools/route_data.py --questiedb $Q
 ```
 
-The last two add the class quest walkthroughs (below) to what the generators wrote.
+The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to what the generators wrote. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
+
+### Checks against the data
+
+CI has no QuestieDB or AllTheThings checkout, so it runs the structure checks only. Before committing generated files, run the checks against the data locally:
+
+```
+ENGINE=../Fantasy-Glass-AetherGuide QUESTIEDB=../QuestieDB ATT=../AllTheThings bash tests/check.sh
+```
+
+With ENGINE and QUESTIEDB set (ATT is optional), `tests/check.sh` also runs `tools/verify.py --questiedb` (every route family), `tools/packs/verify_dungeons_classes.py --questiedb`, `tools/packs/verify_packs.py --questiedb`, `tools/quest_names.py --check`, `tools/route_data.py --check` and the guide audit. Then run the engine's simulator on every route family, the starter routes and every pack (0 stuck).
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
 

@@ -211,7 +211,7 @@ SIM_CLASS=MAGE SIM_RACE_ALLIANCE=Gnome SIM_RACE_HORDE=Troll lua5.1 tests/simulat
 A free update to the Treasure and rare hunter pack (1.1.0). The guides are built by `tools/packs/bounties.py`, which `tools/packs/treasure.py` calls (it needs `--att-world`), into `AetherGuide_Treasure/Bounties_Alliance.lua` and `Bounties_Horde.lua`. Two guides per level band (10-19 up to 50-60):
 
 - **Bounties**: every quest started from a WANTED poster (an object whose name starts with "Wanted") or titled "Wanted: ...", with the quests leading up to it. Bounties on elite monsters say so on the pickup.
-- **Elite quests**: quests outside dungeons, raids and battlegrounds whose objective monsters (or the monsters dropping their objective items) are elite in QuestieDB (rank 1 or 2). Pickups and objectives carry `groupSize` (3, or 5 when the monster is 5+ levels over the quest) and objectives a `warn` naming the monster and its level.
+- **Elite quests**: quests outside dungeons, raids and battlegrounds with an objective only elite monsters give (every monster named for it, or dropping its item, is rank 1 or 2 in QuestieDB: one elite among many wolves that drop Sharp Claws doesn't count). Class and profession quests are left out (the class guides and the Professions pack have them). Pickups and objectives carry `groupSize` (3, or 5 when the monster is 5+ levels over the quest) and objectives a `warn` naming the monster and its level.
 
 ## Zone completionist (4.0, part of Explorer and achievements)
 
