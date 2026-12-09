@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 or not AetherGuide.RegisterPa
 AetherGuide:RegisterPack({
     id = "gold",
     title = "Gold maker",
-    version = "1.0.0",
+    version = "1.1.0",
     kind = "pack",
     addon = "AetherGuide_Gold",
     routeSchema = 2,
@@ -15,10 +15,12 @@ AetherGuide:RegisterPack({
         "gold_alliance_30_40",
         "gold_alliance_40_50",
         "gold_alliance_50_60",
+        "gold_neutral_alliance",
         "gold_horde_10_20",
         "gold_horde_20_30",
         "gold_horde_30_40",
         "gold_horde_40_50",
         "gold_horde_50_60",
+        "gold_neutral_horde",
     },
 })
