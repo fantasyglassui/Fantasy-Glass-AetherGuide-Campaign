@@ -8,7 +8,7 @@ if AetherGuide.RegisterPack then
     AetherGuide:RegisterPack({
         id = "dungeons_classes",
         title = "Dungeons and classes pack",
-        version = "1.1.0",
+        version = "1.2.0",
         kind = "pack",
         addon = "AetherGuide_DungeonsAndClasses",
         routeSchema = 2,

@@ -46,7 +46,7 @@ SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
 
 PACK_ID = "dungeons_classes"
 PACK_TITLE = "Dungeons and classes pack"
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.2.0"
 ADDON = "AetherGuide_DungeonsAndClasses"
 OUT = ROOT / "packs" / ADDON
 
