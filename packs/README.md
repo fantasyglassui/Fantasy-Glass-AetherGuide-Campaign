@@ -140,6 +140,31 @@ python3 tools/packs/dungeons_classes.py --questiedb ../QuestieDB --starter ../Fa
 
 `--att` (the AllTheThings checkout, read as text) adds each boss's `encounterId` where AllTheThings' Forever dungeon files have it (85 of the classic bosses), so the engine can match bosses on non-English clients. Without it the bosses keep name and NPC ID only.
 
+Class extras (`tools/packs/class_extras.py`, our words in `tools/packs/class_extras_words.py`;
+`kind = "class_extra"`, category "Class guides", one set per faction). `dungeons_classes.py` calls its
+`write()`, and running it on its own (`--questiedb --att --att-world`, about two minutes) rewrites only
+its six files and adds them to `Pack.lua` and the TOC:
+
+- **Epic class quests** (`ClassEpic.lua`): Rhok'delar, Benediction, the Dreadsteed, the Charger
+  (Alliance) and Quel'Serrar, whole chains through `packlib.Router`. AllTheThings' Forever files fill
+  the gaps: the four demons for Stave of the Ancients, and the NPCs QuestieDB has no spawn for (Dreadsteed
+  Spirit and Ancient Equine Spirit in Dire Maul, Darkreaver's Fallen Charger in Scholomance) point at
+  the dungeon's entrance. Steps whose position isn't a QuestieDB spawn carry `gameWaypoint`.
+- **Grinding routes** (`ClassGrind.lua`): a GRIND step every two levels (10-60), at a spot from
+  QuestieDB's hostile spawns on your side or contested land. Mages from 22 get packs close together
+  (AoE); everyone else plenty of monsters spread out; hunters and warlocks a level higher.
+- **Hunter pets** (`ClassPets.lua`): for each rank of every pet ability, the lowest level beast that
+  teaches it (AllTheThings' beast training file, Forever's new abilities included), and the rare
+  tameable beasts. `guide.tameables` (NPC ID -> "Bite 3", ...) feeds the engine's tooltip line.
+  Not in the data: beasts' looks (skins), rare respawn times.
+- **Weapon skills** (`ClassWeapons.lua`): each weapon master (AllTheThings, with Forever's changes such
+  as rogue axes and druid polearms) per class, with `weaponSkills` and `npcId` on the step.
+- **Class services** (`ClassServices.lua`): Mage portals (portal trainer, Rune of Portals vendor),
+  Warlock summons, Rogue lockpicking (Thieves' Tools vendor), then each capital's bank. No prices:
+  the data has none.
+- **Hardcore escapes** (`ClassEscapes.lua`): each class's escapes by level, racial ones and potions;
+  `guide.escapes` (spell ID of rank 1, or item ID) feeds the engine's low-health hint.
+
 Check:
 
 ```

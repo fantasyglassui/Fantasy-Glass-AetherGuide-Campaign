@@ -26,4 +26,10 @@ Class_Shaman.lua
 Class_Mage.lua
 Class_Warlock.lua
 Class_Druid.lua
+ClassEpic.lua
+ClassGrind.lua
+ClassPets.lua
+ClassWeapons.lua
+ClassServices.lua
+ClassEscapes.lua
 Pack.lua
