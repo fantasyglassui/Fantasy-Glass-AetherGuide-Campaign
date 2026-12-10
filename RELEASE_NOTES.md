@@ -1,50 +1,73 @@
-# AetherGuide Campaign 4.0.0
+# AetherGuide Campaign 4.5.0
 
-Needs AetherGuide 4.0.0, the free add-on. On an older one, you're asked to update it first.
+Works with AetherGuide 4.0 or newer, the free add-on. Update it to 4.5 for zone tips, /ag review, busy zones, starting at your level and the new pack helpers.
 
-* A faster route to 60 (about 83.6 hours for Alliance, was 91.2): 12-20 adds Darkshore from Auberdine, 20-30 starts in Ashenvale and reaches Duskwood at the right level, Shen'dralas comes at 37, and 48-55 no longer runs out of quests. Horde: Shen'dralas at 37.
-* Endgame 1.2.0: raid walkthroughs (Onyxia, Molten Core, Blackwing Lair, Zul'Gurub, both Ahn'Qiraj raids), the Zandalar Tribe, keys for Upper Blackrock Spire and Dire Maul, the fresh 60 plan, tier sets, the Onyxia and Nefarian heads, world bosses and Mount Hyjal dailies.
-* Professions 1.1.0: guides for rare and epic crafts (one per profession: pick what you want to make), specializations, rare recipes, Lockpicking, gathering heat maps, recipe vendors, and leveling for your alts. Learning a profession says you need level 5, as in Forever.
-* Forever extras 1.1.0: a writ optimizer and a crate value planner.
-* Grinding spots, quest chains and the class quests that were missing, including Call of Water.
-* Forever's own class quests (Skyborne druids, hunters and shamans, and new ones for every class) are in the campaign, for the races that can take them.
+### Nine new ways to level
+
+* **Duo** and **Hardcore duo:** the campaign for two players. Elite quests a pair can handle are on the route; harder ones say how many players they need.
+* **Healer:** each zone's group quests come together, with a note on when to look for a group, and level-up stops are dungeon runs.
+* **PvP realm:** takes the zones where the other faction has the fewest quests at your levels, and warns you before contested zones and enemy towns.
+* **Quiet:** picks the zones where fewer players share each quest, and marks objectives with only one spawn point.
+* **Dungeon leveling:** level mostly by running dungeons, picking up each dungeon's quests before you go in.
+* **No-grind:** quests only, with no "reach level N" stops. About 89 hours to 60.
+* **Mining** and **Herbalism:** the campaign with your gathering profession worked in, reaching 300 skill by about level 50.
+
+### Better routes
+
+* **Speed:** quest item buttons, pull plans where objectives sit close together, and split times for each zone ("Route split times").
+* **Hardcore:** danger spots named at the start of each zone, safe grinding spots at level-up stops, and pull advice on risky kill steps.
+* **Alt:** each part starts with the trade goods its quests ask for, so your bank alt can send them ahead.
+* **Group:** advice for raid-sized groups (split into parties of five and start in different areas).
+* **Zone tips:** when you pick up a quest, a line says how to save time with it in that zone (`/ag zonetips`).
+* **What went wrong:** `/ag review` compares your time in each zone with the route's estimate and says where you lost the most time and why.
+* **Start at your level:** starting late or coming from another guide starts where the route fits your level, keeping the quests already in your log.
+* Fixed text in about 70 steps, and elite bounty steps say again which quest to take and from whom.
 
 ### Free updates for pack owners
 
-**Dungeons and classes 1.2.0**
+**Dungeons and classes 1.3.0**
 
-* Class guides are now talents and class quests only: no more trainer stops. Pick a spec (three per class) and the talent window marks your next talent in order.
-* New class guides: epic class quests (Rhok'delar, Benediction, Dreadsteed, Charger, Quel'Serrar), hunter pet taming, weapon skills and where to learn them, class services, a Hardcore escape guide, and a grinding route for each class.
-* Dungeons: a Dire Maul tribute run, boss cards for tanks, healers and damage, tank pull plans, dungeon set lists, and the data for the loot wishlist and speed medals.
-* The level 10-12 class quests that leave the starting zone, and the shaman Call of Water chain.
-* Forever's own class quests are in the class guides, for the races that can take them (a Skyborne druid gets 22 instead of 8). New class guides for Horde paladins and Alliance shamans.
-* Dungeon walkthroughs no longer wait on quests you don't have; with no quests left they show the next boss to clear. 24 steps that waited for quests finished outside the dungeon now wait only for the part inside.
+* A class trial guide for each class's first 20 levels, rotation cards (`/ag rotation`) and ready-made macros (`/ag macros`).
+* Every class quest lists its rewards before you start it, and each spec's build says whether it's for tanking, healing or damage.
+* Dungeon master notes from 58: what you can solo at 60 and which bosses are worth killing (`/ag master`).
 
-**Explorer 1.2.0**
+**Endgame 1.3.0**
 
-* Forever completionist: every quest in the Riverglades, Shen'dralas and Mount Hyjal, for both factions.
-* Secret quests that start from an item or an object, unexplored areas on the world map, and notes for each zone.
+* Hydraxian Waterlords reputation guide, and a reputation planner (`/ag reps`).
+* Pre-raid gear planner (`/ag preraid`), raid role checklists (`/ag raidcheck`), a consumables planner (`/ag consumables`) and a loot council helper (`/ag council`).
 
-**Treasure 1.2.0**
+**Professions 1.3.0**
 
-* Vendors with limited stock, rare timers learned as you play, wanted-drop alerts, and rare sightings shared with your guild.
+* Enchanting by slot, Engineering schematics by what they make, and First Aid with Forever's skill levels.
+* What to disenchant before each Enchanting stage, gold an hour on gathering routes (`/ag routegold`) and crafting queues (`/ag craftqueue`).
+* The Horde quest Barbaric Battlements is in the Blacksmithing guide.
 
-**Gold 1.1.0**
+**Gold 1.3.0**
 
-* Neutral auction house trading, a gold spending plan by level, and the data for crafting profit and the bag planner.
-* Prices come only from the auction pages you browse.
-* Saving for your first mount starts at level 40, Forever's riding level, and the tailoring notes use Forever's cloth levels (Silk from 100, Mageweave from 140, Runecloth from 210).
+* Your first mount costs 100 gold at 40 (90 at Honored), and your epic mount's cost is in the spending plan from 55.
+* Questing for gold at 60, flips between auction houses (`/ag prices flip`) and a 30-minute daily gold loop.
 
-**Battlegrounds 1.1.0**
+**Explorer 1.3.0**
 
-* Alterac Valley reputation steps with a reputation bar, plans for Warsong Gulch, Arathi Basin and Alterac Valley, and Eastern Plaguelands towers and Silithyst routes.
+* Skyborne after the journey, 13 lore chains in story order, world secrets on your map (`/ag secrets`), and a deep dive for each Forever zone.
 
-**Mounts and pets 1.1.0**
+**Treasure 1.3.0**
 
-* Other races' mounts: where to buy them and the reputation you need.
-* Rare companion farms, with respawn times learned from your own sightings, and drop luck counts.
+* Chest loops for 33 zones, rare alerts across zones (`/ag rarewatch`), and Forever's new zones in the treasure loop.
 
-**World events 1.1.0**
+**Battlegrounds 1.3.0**
 
-* Darkmoon Faire decks, and countdowns to each event from the game calendar.
-* Event quest routes start over each year.
+* Darkspear Islands: its battleground quests, a reputation guide and a plan.
+* Premade plans for a group of ten (`/ag plan premade`) and objective drills.
+
+**Mounts and pets 1.2.0**
+
+* Matching looks while leveling (four real item sets), the epic mount's cost, and rare mount farm routes with an attempt counter.
+
+**Forever extras 1.2.0**
+
+* Crate farm loops for every level band from 10 to 60.
+
+**World events 1.2.0**
+
+* Speed routes for the Lunar Festival, the Darkmoon Faire, the Midsummer Fire Festival and the Horde war effort.
