@@ -18,7 +18,7 @@
 | excl | 0 |
 | reqlevel | 0 |
 | vague | 0 |
-| split | 137 |
+| split | 136 |
 
 Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
@@ -27,13 +27,12 @@ Known, looked at by hand (tools/audit/known.json):
 - stray 109 (14 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
 
 ## AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua
-9 guides, 4073 steps, 6 findings.
-- **split** (6)
+9 guides, 4073 steps, 5 findings.
+- **split** (5)
   - campaign_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
   - campaign_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
   - campaign_alliance_westfall_12_20 #552: COMPLETE 96394 and COMPLETE 96395 (#564) are side by side, with a walk away between
   - campaign_alliance_westfall_12_20 #553: COMPLETE 96403 and COMPLETE 96395 (#564) are side by side, with a walk away between
-  - campaign_alliance_stv_30_37 #465: COMPLETE 684 and COMPLETE 682 (#472) are side by side, with a walk away between
   - campaign_alliance_endgame_48_55 #594: COMPLETE 8419 and COMPLETE 8420 (#597) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua

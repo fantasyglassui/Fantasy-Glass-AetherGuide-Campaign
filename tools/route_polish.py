@@ -24,12 +24,14 @@ way in and out of the zone doesn't change. Steps of different route choices,
 reputation sections, level-up stops, training, flights and hearths end a run.
 """
 import math
+import os
 import sys
 import pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "packs"))
 import estimate  # noqa: E402
 import zone_regroup  # noqa: E402
+import objective_group  # noqa: E402
 
 MOVABLE = {"ACCEPT", "COMPLETE", "TURNIN"}
 MAX_BLOCK = 3
@@ -154,12 +156,14 @@ def improve(seq, before, after, order):
     return seq
 
 
-def polish(db, parts, start_level=12, regroup=True):
+def polish(db, parts, start_level=12, regroup=True, group=True):
     """parts: [(guide, steps)] for one faction, in route order. Returns new parts, and
     the map units of walking saved. Short visits to a zone move into another visit
     to it first (zone_regroup.py; regroup=False leaves them). The model character's
     level is followed along the default path, so a run is checked at the level it
-    starts at."""
+    starts at. Last, objective steps a few map units apart but split by a walk away
+    go next to each other where that shortens the walk (objective_group.py;
+    group=False leaves them)."""
     if regroup:
         parts, _, _ = zone_regroup.regroup(db, parts, start_level)
     clock = estimate.Clock(db, level=start_level)
@@ -197,4 +201,10 @@ def polish(db, parts, start_level=12, regroup=True):
                 clock.step(steps[i])
             i += 1
         out.append((g, steps))
+    if group:
+        log = []
+        out, _, _ = objective_group.group(db, out, start_level, log=log)
+        if os.environ.get("AG_GROUP_LOG"):
+            for line in log:
+                print("  objective_group:", *line, file=sys.stderr)
     return out, saved

@@ -156,5 +156,12 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# Nearby objectives done together (objective_group.py).
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/objective_group_test.py >/dev/null; then
+    echo "OBJECTIVE GROUP: python3 tests/objective_group_test.py fails"; fail=1
+  fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail
