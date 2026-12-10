@@ -1,6 +1,6 @@
 # Guide audit
 
-746 guides, 145944 steps in 98 files.
+748 guides, 145996 steps in 98 files.
 
 | Kind | Found |
 | --- | --- |
@@ -178,13 +178,13 @@ Known, looked at by hand (tools/audit/known.json):
 1 guides, 10 steps, 0 findings.
 
 ## packs/AetherGuide_Endgame/Alliance_Endgame.lua
-16 guides, 1114 steps, 0 findings.
+17 guides, 1141 steps, 0 findings.
 
 ## packs/AetherGuide_Endgame/Both_Endgame.lua
 4 guides, 136 steps, 0 findings.
 
 ## packs/AetherGuide_Endgame/Horde_Endgame.lua
-16 guides, 1105 steps, 0 findings.
+17 guides, 1130 steps, 0 findings.
 
 ## packs/AetherGuide_Endgame/Raids.lua
 7 guides, 66 steps, 0 findings.

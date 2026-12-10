@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Endgame pack
 ## Notes: Level 60 guides for AetherGuide: raid attunements, pre-raid gear, reputations, Mount Hyjal and raid prep.
 ## Author: Jon
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## LoadOnDemand: 1

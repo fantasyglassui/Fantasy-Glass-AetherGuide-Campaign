@@ -25,8 +25,9 @@ from endgame_raids import DRAGON_PORTALS, RAIDS, UNCONFIRMED_NOTE, WORLD_BOSSES
 
 ATT_RAIDS = ".contrib/.db/forever/dungeons & raids"
 CATEGORY = "Endgame pack"
-STEP_ORDER = pl.STEP_ORDER[:-2] + ["bossIndex", "stepId", "npcId"] + pl.STEP_ORDER[-2:]
-EXTRA_GUIDE_KEYS = ["dungeon", "instanceId", "mapIds", "entrance", "bosses", "tips", "worldBosses", "raidSize"]
+STEP_ORDER = pl.STEP_ORDER[:-2] + ["bossIndex", "stepId", "npcId", "repTurnins"] + pl.STEP_ORDER[-2:]
+EXTRA_GUIDE_KEYS = ["dungeon", "instanceId", "mapIds", "entrance", "bosses", "tips", "worldBosses", "raidSize",
+                    "repQuests"]
 STANDING = {3000: "Friendly", 9000: "Honored", 21000: "Revered", 42000: "Exalted"}   # requiredMinRep values
 STANDING_NUM = {"Friendly": 5, "Honored": 6, "Revered": 7, "Exalted": 8}             # the engine's 1-8
 ZANDALAR = 270
