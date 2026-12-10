@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "mounts_pets",
     title = "Mounts and pets",
-    version = "1.1.0",
+    version = "1.1.1",
     kind = "pack",
     addon = "AetherGuide_MountsPets",
     routeSchema = 2,

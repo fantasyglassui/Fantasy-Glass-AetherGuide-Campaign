@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Gold maker
 ## Notes: Farms that pay at each level range, where to sell what you farm, neutral auction trading and gold planners.
 ## Author: Jon
-## Version: 1.1.0
+## Version: 1.2.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000
