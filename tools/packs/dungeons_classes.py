@@ -69,6 +69,13 @@ def ordinal(n):
 
 
 # --------------------------------------------------------------------------- Lua output
+def lua_key(k):
+    """A table key: bare when it's a Lua name, else ["..."]."""
+    if isinstance(k, str) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", k):
+        return k
+    return "[" + lua_val(k) + "]"
+
+
 def lua_val(v, indent="    "):
     if isinstance(v, bool):
         return "true" if v else "false"
@@ -77,7 +84,7 @@ def lua_val(v, indent="    "):
     if isinstance(v, (list, tuple)):
         return "{ " + ", ".join(lua_val(x, indent) for x in v) + " }"
     if isinstance(v, dict):
-        return "{ " + ", ".join(f"{k} = {lua_val(x, indent)}" for k, x in v.items() if x is not None) + " }"
+        return "{ " + ", ".join(f"{lua_key(k)} = {lua_val(x, indent)}" for k, x in v.items() if x is not None) + " }"
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
 
@@ -86,6 +93,22 @@ STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot"
               "preNeed", "excl", "routeGuide", "bossIndex", "stepId", "warn", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "kind", "class", "dungeon",
                "instanceId", "encounterRoster", "mapIds", "entrance", "protected"]
+
+
+TALENT_WHY = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "talent_why.json").read_text(encoding="utf-8"))
+
+
+def builds_with_why(cls):
+    """The class's builds, each with why = { [pick] = "why it's taken" } for its talents (5.0 #95)."""
+    why = TALENT_WHY.get(cls, {})
+    out = []
+    for b in BUILDS[cls]:
+        b = dict(b)
+        lines = {p: why[p] for p in dict.fromkeys(b.get("picks") or []) if p in why}
+        if lines:
+            b["why"] = lines
+        out.append(b)
+    return out
 
 
 def guide_lua(guide, steps, extra=()):
@@ -806,7 +829,7 @@ class ClassGuide:
         guide = dict(id=gid, title=f"{self.who}: talents and class quests",
                      category="Class guides", faction=self.faction, minLevel=1, maxLevel=60, pack=PACK_ID,
                      kind="class", protected=True, **{"class": cls},
-                     talentBuilds=BUILDS[cls])
+                     talentBuilds=builds_with_why(cls))
         self.report.append(f"  {cls} {self.faction}: {len(chosen)} quests, {len(steps)} steps, "
                            f"{len(skipped)} left out")
         for s in skipped:
