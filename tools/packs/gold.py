@@ -113,7 +113,7 @@ SPEND_PLAN = [
     ("bags_high", 45, 60, 2, "Bags: the bigger cloth bags (Mageweave, Runecloth) are worth it now; /ag bagplan compares sizes and prices.",
      ["Mageweave Bag", "Runecloth Bag", "Huge Brown Sack"]),
     ("weapon", 10, 60, 3, "A weapon upgrade from the auction house before armor: it changes your damage most.", []),
-    ("mount", 40, 60, 4, "No mount yet? Your first mount at 40 costs 90 gold in all, the biggest buy while "
+    ("mount", 40, 60, 4, "No mount yet? Your first mount at 40 costs 100 gold in all (90 with the 10% discount at Honored), the biggest buy while "
      "leveling: save for it before other gear.", []),
     ("epic_mount", 55, 60, 4, "Saving for your epic mount at 60: Forever guides give epic riding as 1,000 gold "
      "and a swift mount as 200 gold, about 1,200 gold in all before any discount (not yet confirmed in game here).",
@@ -121,8 +121,9 @@ SPEND_PLAN = [
     ("first_aid", 5, 60, 5, "Keep bandages: cheap healing between fights saves time eating.", []),
 ]
 # What a row costs in all, in copper, where it's a set price: /ag spend says how much of
-# it you have. The first mount at 40: 90 gold in all on Forever (confirmed in game).
-FIRST_MOUNT_COST = 90 * 10000
+# it you have. The first mount at 40: 100 gold in all on Forever (owner confirmed in game; 90 with the
+# 10% reputation discount at Honored, per Forever guide sites).
+FIRST_MOUNT_COST = 100 * 10000
 # The epic mount at 60: 1,000 gold epic riding + 200 gold swift mount, from WoW: Forever guide sites
 # (conquestcapped.com/guides/wow-forever/wow-forever-mount-cost/ reports it from the live servers; method.gg and
 # guided.news from the beta). Not confirmed in game by us: the row's text says so. Discounts left out (the sites

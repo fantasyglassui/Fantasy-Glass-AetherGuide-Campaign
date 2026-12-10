@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1412, x = 47.4, y = 58.4, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount. It costs 90 gold in all: save up before you go." },
+        { action = "TRAVEL", zoneMapId = 1412, x = 47.4, y = 58.4, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount. It costs 100 gold in all (90 with the 10% discount at Honored): save up before you go." },
         { action = "ACCEPT", questId = 96982, zoneMapId = 1412, x = 47.4, y = 58.4, race = { "Tauren" }, note = "Accept Your First Riding Kodo (Mulgore) from Harb Clawhoof." },
         { action = "COMPLETE", questId = 96982, zoneMapId = 1412, x = 46.8, y = 62.0, race = { "Tauren" }, note = "Your First Riding Kodo (Mulgore): pick your mount from Grey Riding Kodo, Brown Riding Kodo or White Riding Kodo. Talk to the one you want." },
         { action = "TURNIN", questId = 96982, zoneMapId = 1412, x = 47.4, y = 58.4, race = { "Tauren" }, gameWaypoint = true, note = "Turn in Your First Riding Kodo (Mulgore) to Harb Clawhoof." },

@@ -8,7 +8,7 @@ AetherGuide:RegisterPackData("spendPlan", {
     bags_mid = { minLevel = 25, maxLevel = 44, order = 2, text = "Bags: swap your smallest bag for a bigger one when you can.", items = { 4240, 4245, 10050, 4497 } },
     bags_high = { minLevel = 45, maxLevel = 60, order = 2, text = "Bags: the bigger cloth bags (Mageweave, Runecloth) are worth it now; /ag bagplan compares sizes and prices.", items = { 10050, 14046, 4499 } },
     weapon = { minLevel = 10, maxLevel = 60, order = 3, text = "A weapon upgrade from the auction house before armor: it changes your damage most.", items = {  } },
-    mount = { minLevel = 40, maxLevel = 60, order = 4, text = "No mount yet? Your first mount at 40 costs 90 gold in all, the biggest buy while leveling: save for it before other gear.", cost = 900000, items = {  } },
+    mount = { minLevel = 40, maxLevel = 60, order = 4, text = "No mount yet? Your first mount at 40 costs 100 gold in all (90 with the 10% discount at Honored), the biggest buy while leveling: save for it before other gear.", cost = 1000000, items = {  } },
     epic_mount = { minLevel = 55, maxLevel = 60, order = 4, text = "Saving for your epic mount at 60: Forever guides give epic riding as 1,000 gold and a swift mount as 200 gold, about 1,200 gold in all before any discount (not yet confirmed in game here).", cost = 12000000, items = {  } },
     first_aid = { minLevel = 5, maxLevel = 60, order = 5, text = "Keep bandages: cheap healing between fights saves time eating.", items = {  } },
 })

@@ -4,7 +4,7 @@ Guides, one set per faction:
 - Your first mount (40): Forever's "Your First ..." mount quests for each race
   of the faction (AllTheThings' character/mounts.lua): the breeder who gives it
   and where the mounts to choose from stand. Steps carry the race filter. It
-  costs 90 gold in all (riding and the mount; confirmed in game on Forever).
+  costs 100 gold in all (riding and the mount; owner confirmed in game on Forever), 90 with the 10% discount at Honored.
 - Your epic mount (60): Forever's "An Epic Ride" quests, the same way. Its
   first step gives the cost Forever guide sites report (1,000 gold riding,
   200 gold mount; 1.3.0), saying it isn't confirmed in game yet.
@@ -683,8 +683,8 @@ def main():
         guides = []
         for level, title, intro in (
                 (40, "Your first mount (40)", "Your first mount: at 40 your race's mount breeder has a quest that "
-                                             "gets you riding and lets you pick a mount. It costs 90 gold in all: "
-                                             "save up before you go."),
+                                             "gets you riding and lets you pick a mount. It costs 100 gold in all "
+                                             "(90 with the 10% discount at Honored): save up before you go."),
                 # Epic riding 1,000 gold and a swift mount 200 gold on Forever: from Forever guide sites
                 # (conquestcapped.com/guides/wow-forever/wow-forever-mount-cost/ says live servers, Nov 9 hotfixes;
                 # method.gg and guided.news give the same from the beta). Not yet seen in game by us; the
