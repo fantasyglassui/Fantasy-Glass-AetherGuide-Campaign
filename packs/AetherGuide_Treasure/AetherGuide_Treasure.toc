@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Treasure and rare hunter
 ## Notes: Rare monsters and treasures in a loop for each zone, with what they drop; WANTED posters and elite quests by level; vendors with limited-stock treasures.
 ## Author: Jon
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000
@@ -17,5 +17,6 @@ Bounties_Alliance.lua
 Bounties_Horde.lua
 Vendors_Alliance.lua
 Vendors_Horde.lua
+Chests.lua
 Drops.lua
 Pack.lua

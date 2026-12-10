@@ -246,6 +246,12 @@ Free updates built by `tools/packs/explorer_more.py`, which `tools/packs/explore
 
 - **World secrets** (`Secrets_<faction>.lua`, category "World secrets", and `Secrets.lua`): hidden spots from `tools/data/map_secrets.json`, each read from AllTheThings by ID (or from the coordinates AllTheThings writes in a description or a hidden-trigger comment): the Scarlet Banner's four echoes (three graves outside, one in the Scarlet Monastery Graveyard, used at the Library statues), the Brittle Key and the Traveler's Cache, the Old Key and the Old Chest, the Undercity sewer knife, the hidden path up to Skonk and the climb into the Wailing Caverns' eye, three hidden quest triggers nobody has explained and the Dawn Waker's hidden places. One guide per faction (the Undercity spot is optional with a warning for the Alliance), and `Secrets.lua` registers the same spots with `AetherGuide:RegisterMapSecrets` for the engine's world map pins (4.5 `MapSecrets.lua`, `/ag secrets`; older engines skip the file). Unused zones and jump spots aren't in either database, so there are none.
 
+## Treasure and rare hunter 1.3.0 (4.5)
+
+Free updates built by `tools/packs/treasure_more.py`, which `tools/packs/treasure.py` calls.
+
+- **Chest routes** (`Chests.lua`, category "Chest routes", ids `chests_<uiMapID>`, faction "Both", `repeatable = true`): for each zone with 6 or more, every spot QuestieDB has a world chest spawn (Battered, Solid and the Large chests; dungeons and raids left out), spots within 1 map unit merged, ordered into a short closed loop (`common.tour`). 33 zones. Respawn times aren't in the data, so the notes don't give one.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per

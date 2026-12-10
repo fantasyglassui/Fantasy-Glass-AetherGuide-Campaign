@@ -1,6 +1,6 @@
 # Guide audit
 
-768 guides, 146409 steps in 104 files.
+801 guides, 147304 steps in 105 files.
 
 | Kind | Found |
 | --- | --- |
@@ -290,6 +290,9 @@ Known, looked at by hand (tools/audit/known.json):
 
 ## packs/AetherGuide_Treasure/Bounties_Horde.lua
 10 guides, 725 steps, 0 findings.
+
+## packs/AetherGuide_Treasure/Chests.lua
+33 guides, 895 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Treasure_Alliance.lua
 5 guides, 428 steps, 0 findings.

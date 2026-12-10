@@ -28,7 +28,7 @@ import packlib as pl  # noqa: E402
 import explorer as X  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "treasure", "title": "Treasure and rare hunter", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_Treasure", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Treasure"
 CATEGORY = "Treasure and rare hunter"
@@ -239,7 +239,9 @@ def write_pack(files):
         "(quest IDs, givers and positions, monster ranks and levels), used with the\n"
         "Questie team's permission. Questie's name and logo are theirs; this add-on isn't\n"
         "made or endorsed by the Questie team. Some quest giver positions come from\n"
-        "AllTheThings' contributor database (MIT licence).\n")
+        "AllTheThings' contributor database (MIT licence).\n\n"
+        "The chest routes are built from the chest spawn points in the QuestieDB\n"
+        "database, used with the Questie team's permission.\n")
 
 
 def main():
@@ -255,6 +257,8 @@ def main():
     import corrections
     files += bounties.build_files(db, corrections.load_att_world(args.att_world)["quests"], report)
     files += vendor_guides(db, att, args.att, report)
+    import treasure_more
+    files += treasure_more.chest_files(db, report)
     write_pack(files)
     for line in report:
         print(line)
