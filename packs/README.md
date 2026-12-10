@@ -155,8 +155,10 @@ What's in it:
   quests. When none of a guide's quests is for some races, those races get a first step saying "No
   class quests for your race in this guide yet."
   Each guide carries `talentBuilds`: 2-3 leveling builds per class from `talent_builds.py`
-  (`{ id, name, default, picks }`, 51 picks, one per level from 10, each `"<Tree>: <Talent>"`), which
-  the engine marks on the game's talent window. `talent_builds.py` holds the Classic talent trees
+  (`{ id, name, default, role, desc, picks }`, 51 picks, one per level from 10, each `"<Tree>: <Talent>"`), which
+  the engine marks on the game's talent window. `role` ("tank", "healer", "damage", or "tank/damage") and
+  `desc` (one plain line) come from `SPEC_INFO` in `talent_builds.py` and show where you pick a spec
+  (the dashboard's Your build card and the spec picker, AetherGuide 4.5). `talent_builds.py` holds the Classic talent trees
   (tier, max rank, required talent) and `validate()`; the generator stops if a build breaks a tree
   rule, and `tests/talent_builds_test.py` (run by `tests/check.sh`) checks them all. Run
   `python3 tools/packs/talent_builds.py` to list the builds and their point split.
