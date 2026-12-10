@@ -120,12 +120,7 @@ def bounty_guides(db, faction, att_world, report):
             report.append(f"{faction} bounties {lo}-{hi}: none")
             continue
         order = r.closure(targets)
-        notes = {}
-        for q in targets:
-            e = elite_target(db, q)
-            if e:
-                notes[("ACCEPT", q)] = f"Bounty on {e[0]} (elite, level {e[1]}): bring friends."
-        steps = r.route(order, extra_notes=notes)
+        steps = r.route(order)
         mark_groups(db, steps, targets)
         report.append(f"{faction} bounties {lo}-{hi}: {len(targets)} bounties, {len(order)} quests, {len(steps)} steps; "
                       f"left out {sorted(r.skipped) or 'none'}")
@@ -151,6 +146,9 @@ def mark_groups(db, steps, targets):
         s["groupSize"] = 5 if e[1] - lvl >= 5 else 3
         if s["action"] == "COMPLETE" and not s.get("warn"):
             s["warn"] = f"{e[0]} is elite (level {e[1]})."
+        if s["action"] == "ACCEPT" and "bring friends" not in s.get("note", ""):
+            # Keep the pickup's own note (which quest, from whom) and add the warning.
+            s["note"] = s.get("note", "").rstrip() + f" {e[0]} is elite (level {e[1]}): bring friends."
 
 
 def elite_guides(db, faction, att_world, report):
