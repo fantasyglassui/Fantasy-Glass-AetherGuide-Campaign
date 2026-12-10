@@ -189,6 +189,37 @@ def file_header(name, what):
             "if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end\n\n")
 
 
+PACK_TEXT_LOCALES = ("deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW")
+
+
+def write_pack_text(out, report):
+    """Translations.lua: class tips and talent reasons in the nine other
+    languages, from tools/data/pack_text_i18n.json ([[english, {locale: text}]])."""
+    src = pathlib.Path(__file__).resolve().parent.parent / "data" / "pack_text_i18n.json"
+    if not src.exists():
+        return []
+    rows = json.loads(src.read_text(encoding="utf-8"))
+    by = {code: {} for code in PACK_TEXT_LOCALES}
+    for english, tr in rows:
+        for code in PACK_TEXT_LOCALES:
+            if tr.get(code):
+                by[code][english] = tr[code]
+    lines = ["if not AetherGuide.RegisterPackText then return end",
+             "local code = AetherGuide.LOCALE or (GetLocale and GetLocale()) or \"enUS\"",
+             "local T = {}"]
+    for code in PACK_TEXT_LOCALES:
+        lines.append(f"if code == {lua_val(code)} or AetherGuide.keepAllLocales then T[{lua_val(code)}] = {{")
+        for english in sorted(by[code]):
+            lines.append(f"    [{lua_val(english)}] = {lua_val(by[code][english])},")
+        lines.append("} end")
+    lines.append("AetherGuide:RegisterPackText(T)")
+    (out / "Translations.lua").write_text(
+        file_header("Translations.lua", "Class tips and talent reasons in the other languages.")
+        + "\n".join(lines) + "\n", encoding="utf-8")
+    report.append(f"pack text translations: {len(rows)} lines x {len(PACK_TEXT_LOCALES)} languages")
+    return ["Translations.lua"]
+
+
 # --------------------------------------------------------------------------- shared helpers
 def excluded_chains(db):
     """Quests in the level-60 set upgrade chain (and everything after it)."""
@@ -1124,6 +1155,8 @@ def main():
     import dungeon_master  # level 60 dungeon notes (4.5)
     more_files = dungeon_master.write(db, out, report)
     files += more_files
+
+    files += write_pack_text(out, report)
 
     pack = ("AetherGuide.RegisterPack is new in AetherGuide 2.0; older versions still get the guides.\n"
             "if AetherGuide.RegisterPack then\n"
