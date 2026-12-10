@@ -64,7 +64,8 @@ class PvP(rt.Variant):
         first = parts[0][1][0] if parts and parts[0][1] else None
         if first is not None:
             text = INTRO.format(other=ct.other(faction))
-            first["note"] = text + " " + first["note"]
+            slower = ct.slower_note(self.db, faction, parts, self.switched.get(faction))
+            first["note"] = text + (" " + slower if slower else "") + " " + first["note"]
         return parts
 
     def warnings(self, faction, parts):
