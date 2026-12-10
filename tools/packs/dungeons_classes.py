@@ -45,10 +45,11 @@ SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
              "The next talent to take is marked there.")
 
 NO_QUESTS_LINE = "No class quests for your race in this guide yet."
+REWARDS = None   # class_quest_rewards.Rewards, set in main() when --att is given
 
 PACK_ID = "dungeons_classes"
 PACK_TITLE = "Dungeons and classes pack"
-PACK_VERSION = "1.2.0"
+PACK_VERSION = "1.3.0"
 ADDON = "AetherGuide_DungeonsAndClasses"
 OUT = ROOT / "packs" / ADDON
 
@@ -781,6 +782,12 @@ class ClassGuide:
             new = notes["abilities"].get(lv) or notes["abilities"].get(lv - 1)
             if new and len(steps) > first:
                 steps[first]["note"] += f" New around level {lv}: {new}"
+        # What each quest rewards, last on its pickup (4.5): before you start it.
+        for s in steps:
+            if s["action"] == "ACCEPT" and REWARDS:
+                r = REWARDS.text(s["questId"])
+                if r:
+                    s["note"] += " " + r
         problems = [f"{b['id']}: {p}" for b in BUILDS[cls] for p in validate(cls, b)]
         if problems:
             raise SystemExit(f"{cls} talent builds don't fit the trees:\n  " + "\n  ".join(problems))
@@ -916,6 +923,9 @@ def main():
     # Forever's own class quests (AllTheThings), in QuestieDB's shape.
     import forever_class_quests
     forever_class_quests.inject(db)
+    global REWARDS
+    import class_quest_rewards
+    REWARDS = class_quest_rewards.Rewards(db, args.att) if args.att else None
     for cls in CLASSES:
         chunks = []
         for faction in FACTIONS:
@@ -931,6 +941,13 @@ def main():
     import class_extras  # epic class quests, grinding, pets, weapons, services, escapes
     more_ids, more_files = class_extras.write(db, out, report, args.att, args.att_world)
     ids += more_ids
+    files += more_files
+    import class_cards  # rotation cards, macros and the class trial (4.5)
+    more_ids, more_files = class_cards.write(db, out, report, args.att)
+    ids += more_ids
+    files += more_files
+    import dungeon_master  # level 60 dungeon notes (4.5)
+    more_files = dungeon_master.write(db, out, report)
     files += more_files
 
     pack = ("AetherGuide.RegisterPack is new in AetherGuide 2.0; older versions still get the guides.\n"

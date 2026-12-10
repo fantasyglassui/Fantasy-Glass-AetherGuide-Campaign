@@ -1,6 +1,6 @@
 # Guide audit
 
-779 guides, 146753 steps in 98 files.
+805 guides, 147966 steps in 102 files.
 
 | Kind | Found |
 | --- | --- |
@@ -138,6 +138,9 @@ Known, looked at by hand (tools/audit/known.json):
 ## packs/AetherGuide_DungeonsAndClasses/ClassServices.lua
 6 guides, 24 steps, 0 findings.
 
+## packs/AetherGuide_DungeonsAndClasses/ClassTrial.lua
+16 guides, 404 steps, 0 findings.
+
 ## packs/AetherGuide_DungeonsAndClasses/ClassWeapons.lua
 2 guides, 86 steps, 0 findings.
 
@@ -223,10 +226,16 @@ Known, looked at by hand (tools/audit/known.json):
 12 guides, 96 steps, 0 findings.
 
 ## packs/AetherGuide_Gold/Gold_Alliance.lua
-6 guides, 40 steps, 0 findings.
+8 guides, 53 steps, 0 findings.
 
 ## packs/AetherGuide_Gold/Gold_Horde.lua
-6 guides, 40 steps, 0 findings.
+8 guides, 53 steps, 0 findings.
+
+## packs/AetherGuide_Gold/Quests_Alliance.lua
+2 guides, 123 steps, 0 findings.
+
+## packs/AetherGuide_Gold/Quests_Horde.lua
+2 guides, 107 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Alliance.lua
 11 guides, 176 steps, 0 findings.
@@ -236,6 +245,9 @@ Known, looked at by hand (tools/audit/known.json):
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
 7 guides, 181 steps, 0 findings.
+
+## packs/AetherGuide_Professions/EnchantingEngineering.lua
+2 guides, 547 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/EndgameCrafts.lua
 4 guides, 406 steps, 0 findings.
@@ -256,10 +268,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 45 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/Professions_Alliance.lua
-4 guides, 197 steps, 0 findings.
+4 guides, 200 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/Professions_Horde.lua
-4 guides, 197 steps, 0 findings.
+4 guides, 200 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/RecipeVendors.lua
 14 guides, 481 steps, 0 findings.

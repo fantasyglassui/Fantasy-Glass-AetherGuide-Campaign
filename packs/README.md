@@ -68,7 +68,7 @@ Generate with:
 python3 tools/packs/professions.py --questiedb ../QuestieDB --att ../AllTheThings
 ```
 
-Version 1.1.0 (4.0). It writes 189 guides. The 1.0 ones, in three categories:
+Version 1.2.0 (4.5). It writes 76 guides. The 1.0 ones, in three categories:
 
 - **Professions**: Mining, Herbalism, Skinning and First Aid (1-300), one guide per faction (`Professions_Alliance.lua`, `Professions_Horde.lua`). Each starts with the trainer (picked from NPC data by faction, nearest the first farm zone; Expert and Artisan in a capital) and the tool to buy (Mining Pick, Skinning Knife, from a vendor in the data), then one farm loop per skill range and a TRAIN step at each rank (Journeyman 50, Expert 125, Artisan 200).
   - Mining and Herbalism: the zone with the most spawns of the nodes for that range (among zones that suit the character level and are safe for the faction), and a loop through its busiest node spots.
@@ -90,11 +90,21 @@ Steps use the 2.0 contract fields: `profession` on everything after the "learn i
 - **Lockpicking** (`Lockpicking.lua`, Rogues, per faction): the footlockers and strongboxes AllTheThings lists with the skill they need (left out: ones for one race, ones that need a key, fewer than three spawns), one loop per skill band through the zone (safe for the faction) with most spawns, each ending in a `GATHER_LOOP` on the Lockpicking skill. The rules in the notes (Pick Lock at 16, skill up to five times your level) are the game's.
 - **`ProfessionData.lua`**: `AetherGuide:RegisterProfessionData({...})` for the engine's profession helpers: the 1-300 guides' recipes with reagents per craft (from `tools/offline_checks/CraftingSources.csv`), where every trade good and reagent comes from (vendors, objects, the three most common droppers), recipe vendors with what they sell, recipe items (spell, skill, what they make), world-drop recipes (more than eight kinds of monster), gathering node names and items with a cooldown (the Salt Shaker). No prices: the engine only shows prices the player has seen.
 
+### Added in 1.2.0 (4.5, `tools/packs/professions_45.py`)
+
+- **Enchanting: enchants by slot** (`EnchantingEngineering.lua`, `professions_enchanting_slots`, "Crafting professions"): every enchant from AllTheThings' Forever Enchanting files, grouped by slot as a route choice (boots, bracers, chest, cloak, gloves, shield, weapon, two-handed weapon, and rods, oils and wands), in order of Forever's skill level for it (AllTheThings' skill export). Each has a `LEARN_RECIPE` with `minSkill` and where it comes from: any trainer, the specialization's trainer, a vendor (BUY), a quest with its lead-ins, or the monsters and objects that drop the formula (those are optional). 70 formulas have no source in either database: the step says so.
+- **Engineering: schematics and gadgets** (`professions_engineering_schematics`): every schematic grouped by what it makes (gadgets and trinkets, explosives, guns, scopes and ammo, goggles and gear, fireworks, pets and toys), plus what Gnomish and Goblin Engineering each unlock (from the specialization AllTheThings gives each recipe), with the same sources and an optional `CRAFT` step. Parts and bars are left out (the engine's `/ag craftqueue` lists them). Which crafts are worth making isn't in the data: the notes point at `/ag crafts`, from the player's own auction scans.
+- **First Aid with Forever's skill levels**: Forever's First Aid starts with Minor Healing Potion and teaches Linen Bandage at 30 (AllTheThings' skill export), so both 1-300 guides make potions to 30 before the linen farm. The cloth farms and the Triage quest per faction were already there (1.0).
+- `ProfessionData.lua`: each leveling recipe now names the item it makes (`makes`), for the engine's crafting queues.
+- Gathering routes and the engine's `/ag routegold` (4.5): loops are ranked by gold an hour from what the player loots on them and their own prices; nothing in the pack.
+
+Not in the data, so not built: a disenchanting table (which item levels give which dust, essence or shard isn't in QuestieDB or AllTheThings' Forever data); Forever's First Aid poultice and tourniquet manuals (no source in the data).
+
 Not in QuestieDB, so written into the generator as the game's rules: the skill each herb and ore needs, rank skill and level requirements, the skill each vendor recipe needs, and which zones' waters suit which fishing skill. Forever's new zones (Riverglades, Shen'dralas, Mount Hyjal) have no node spawns in the data yet, so they have no loops.
 
 ## Dungeons and classes pack
 
-Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.0.0. Generator
+Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.3.0 (4.5). Generator
 `tools/packs/dungeons_classes.py`; our own words are in `tools/packs/dungeons_classes_dungeons.py`
 (boss order, where each boss is, tips), `tools/packs/dungeons_classes_classes.py` (abilities) and
 `tools/packs/talent_builds.py` (talent trees and leveling builds).
@@ -196,6 +206,40 @@ python3 tools/packs/verify_dungeons_classes.py --questiedb ../QuestieDB --starte
     --att-world tools/data/att_world.json
 bash tests/check.sh
 ```
+
+Added in 1.3.0 (4.5):
+
+- **Class quest rewards**: each class quest's pickup ends with "Rewards listed: ..." (item names and
+  kind, such as "mail chest" or "staff"), from QuestieDB's item rewards, or AllTheThings' quest entries
+  for Forever's own quests (`tools/packs/class_quest_rewards.py`, used by `dungeons_classes.py` with
+  `--att`). Neither source says which rewards are a choice, so the note says "listed".
+  `tools/class_walkthroughs.py` keeps that sentence last.
+- **Rotation cards and macro sets** (`ClassCards.lua`, `tools/packs/class_cards.py`, our words in
+  `class_cards_words.py`): `RegisterPackData("classCards", ...)` with, per class, the spells the cards
+  name (rank 1 spell ID, trainer level, talent flag), a card for 1-19 and one per spec (the
+  `talent_builds` build IDs) for 20-39 and 40-60, and three macros (plus one for everyone). The
+  generator stops on a spell ID that isn't in the client's SkillLineAbility table under that class
+  (AllTheThings' `.wago` copy), a talent that isn't in its tree at that tier or isn't in the spec's
+  build by the card's top level, and a macro that isn't plain 1.12 (`/cast`, `/p`, `/say`,
+  `/assist`, `/petattack`, `/petfollow`; no conditions, 255 characters, 16 for the name). Trainer
+  levels are Classic 1.12's; the engine (`ClassCards.lua`, `/ag rotation`, `/ag macros`) asks the game
+  which spells you know.
+- **Class trial** (`ClassTrial.lua`, same generator): "<Class>: the first 20 levels" per class and
+  faction: a TRAIN step per training level (waits for the level) at the class trainer nearest the inn
+  in each race's home zone (QuestieDB), quest-taught abilities named as such, the first talent of the
+  default build, the 1-19 card, the macros and the class quests to 20 from the class guide. Horde
+  paladins and Alliance shamans have no trainer in a home zone in the data, so no trial; Zephra's Isle
+  trainers aren't in the data either, so Skyborne get a note instead of training steps.
+- **Dungeon master** (`DungeonMaster.lua`, `tools/packs/dungeon_master.py`): `DungeonExtras.master`
+  per instance: the highest boss level (QuestieDB) and a solo rule of thumb (15+ levels under 60: easy,
+  8-14: with care, less: group), the bosses worth killing (named in a walkthrough objective, dropping a
+  dungeon set piece or an epic) and the rest ("skip when you farm, if the way past is open": the data
+  doesn't say which bosses open doors). General pull tips and a solo line per class are our words.
+  No skip routes or positions: the data has none. Forever's new dungeons have no boss levels in
+  QuestieDB, so they get no solo line.
+
+Run on their own: `python3 tools/packs/class_cards.py --questiedb ../QuestieDB --att ../AllTheThings`
+and `python3 tools/packs/dungeon_master.py --questiedb ../QuestieDB` (after the dungeon extras).
 
 Play it in the engine's simulator (from the engine repo). `tests/sim_as.lua` from this repo makes the
 simulator play as another class, race or faction:
@@ -324,6 +368,7 @@ Three more families: `AetherGuide_Campaign_Runs` (`runs.py`: level mostly throug
 Free updates that pair pack data with engine features (engine 4.0: `PackData.lua`, `AuctionPrices.lua`, `VendorStock.lua`, `CraftProfit.lua`, `RareWatch.lua`, `GoldPlanner.lua`, `ForeverPlanner.lua`). A pack hands data over with `AetherGuide:RegisterPackData(kind, table)`; prices, stock, restock and respawn times are never in the data: the engine learns them in game (auction pages the player browses, vendors they talk to, rares they see), saved per account.
 
 - **Gold maker 1.1.0** (`gold.py`): a "Gold: neutral auction houses" guide per faction (Booty Bay, Gadgetzan, Everlook auctioneers from QuestieDB, by the auctioneer NPC flag) for `/ag prices trade`, and `Plan.lua` (`spendPlan`: what pays off at each level, advice only; `bags`: tailor-made and general-goods bags with where to get them) for `/ag spend` and `/ag bagplan`. `/ag prices` and `/ag crafts` need no pack data.
+- **Gold maker 1.2.0** (4.5, `gold.py`, now with `--att-world tools/data/att_world.json`): *Questing for gold at 60* (`Quests_<faction>.lua`, `gold_<faction>_quests_ek|k`): per continent, the 14 quests of level 55+ with the most experience in QuestieDB's XP table (the game pays a quest's experience as money at 60), solo and outdoors (no dungeon, raid, battleground, group, class, profession or reputation quests; every item asked for drops outdoors or is sold), with at most two lead-ins each, routed by packlib's Router. QuestieDB has no money rewards: the engine (QuestLearn.lua, 4.5) saves what each hand-in paid and shows it on the step. *Flipping between auction houses* (`gold_flip_<faction>`, `flips = true`): your capital's auctioneer, the nearest neutral one, and back; the engine lists the best flips from your scans under each step (`/ag prices flip`). *Daily gold loop at 60* (`gold_daily_<faction>`, repeatable): the level 53-60 zone with the most Runecloth humanoids and Thorium and 230+ herb nodes (Burning Steppes for both), one closed loop trimmed to about 30 minutes by our time model (riding at estimate.py's speed, two minutes a stop), node stops with `profession` and `minSkill`, then the bank. The engine's RouteProfit.lua records what you loot on it and shows gold an hour (`/ag routegold`).
 - **Treasure and rare hunter 1.2.0** (`treasure.py`): `Drops.lua` (`rareDrops`: each rare's drops from AllTheThings) for `/ag want` alerts, and "Vendor treasures" guides per continent and faction (`Vendors_*.lua`, ids `treasure_vendors_<faction>_<ek|k|new>`): every vendor AllTheThings marks with an `isLimited` item; each step's `item` is the best of them, and the engine shows its last seen stock and learned restock under the step. Learned rare timers and guild sightings (`/ag raretimes`) need no pack data, but guild sharing only runs between players who have this pack.
 - **Forever extras 1.1.0** (`forever_extras.py`): `Planner.lua` (`writs`: item, count, customer and position, rank, coin pouch; `crates`: each label's sealed crate and Merchant's Favor) for `/ag writs` and `/ag crates`. A crate's fill cost is learned when the player seals one.
 
@@ -335,7 +380,7 @@ Each has its generator in `tools/packs/` (see the docstring at the top for what 
 
 | Pack | Folder | Generate |
 |---|---|---|
-| Gold maker | `AetherGuide_Gold` | `python3 tools/packs/gold.py --questiedb ../QuestieDB` |
+| Gold maker | `AetherGuide_Gold` | `python3 tools/packs/gold.py --questiedb ../QuestieDB --att-world tools/data/att_world.json` |
 | Battlegrounds | `AetherGuide_Battlegrounds` | `python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 | Mounts and pets | `AetherGuide_MountsPets` | `python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json` |
 | Explorer and achievements | `AetherGuide_Explorer` | `python3 tools/packs/explorer.py --att ../AllTheThings --questiedb ../QuestieDB --att-world tools/data/att_world.json` |
