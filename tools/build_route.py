@@ -626,7 +626,7 @@ class Planner:
             elif label[0] == "explore":
                 parts.append(label[1][0].lower() + label[1][1:] if label[1] else "explore the area")
         name = self.db.quest(qid)["name"]
-        text = "; ".join(parts) if parts else "finish the objectives"
+        text = "; ".join(parts).rstrip(". ") if parts else "finish the objectives"
         return f"{name}: {text[0].upper() + text[1:]}."
 
     def busiest_hub(self, cands, area):

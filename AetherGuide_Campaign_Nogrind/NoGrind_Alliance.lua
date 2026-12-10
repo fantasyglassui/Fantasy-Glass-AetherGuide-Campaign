@@ -242,7 +242,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 982, zoneMapId = 1439, x = 38.2, y = 28.8, note = "Deep Ocean, Vast Sea: Collect Silver Dawning's Lockbox from Silver Dawning's Lockbox; collect Mist Veil's Lockbox from Mist Veil's Lockbox." },
         { action = "TURNIN", questId = 1001, zoneMapId = 1439, x = 42.0, y = 28.6, note = "Turn in Buzzbox 411 to Buzzbox 411." },
         { action = "ACCEPT", questId = 1002, zoneMapId = 1439, x = 42.0, y = 28.6, minLevel = 7, pre = { 1001 }, preNeed = 1, object = 17183, objectName = "Buzzbox 411", note = "Accept Buzzbox 323 from Buzzbox 411." },
-        { action = "COMPLETE", questId = 954, zoneMapId = 1439, x = 44.3, y = 36.4, note = "Bashal'Aran: Find the source of the strange blue aura in the ruins of Bashal'Aran.." },
+        { action = "COMPLETE", questId = 954, zoneMapId = 1439, x = 44.3, y = 36.4, note = "Bashal'Aran: Find the source of the strange blue aura in the ruins of Bashal'Aran." },
         { action = "TURNIN", questId = 954, zoneMapId = 1439, x = 44.2, y = 36.3, note = "Turn in Bashal'Aran to Asterion." },
         { action = "ACCEPT", questId = 955, zoneMapId = 1439, x = 44.2, y = 36.3, minLevel = 7, pre = { 954 }, preNeed = 1, note = "Accept Bashal'Aran from Asterion." },
         { action = "COMPLETE", questId = 955, zoneMapId = 1439, x = 46.0, y = 38.0, note = "Bashal'Aran: Collect Grell Earring from Vile Sprite and Wild Grell." },

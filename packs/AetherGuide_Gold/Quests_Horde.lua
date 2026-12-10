@@ -125,7 +125,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 969, zoneMapId = 1452, x = 61.8, y = 68.3, note = "Luck Be With You: Collect Frostmaul Shards from Frostmaul Shards." },
         { action = "TURNIN", questId = 969, zoneMapId = 1452, x = 61.9, y = 38.3, note = "Turn in Luck Be With You to Witch Doctor Mau'ari. One of the quests with the most experience in the data (6600 XP): at 60 the game pays it as money instead." },
         { action = "ACCEPT", questId = 5527, zoneMapId = 1450, x = 51.7, y = 45.1, minLevel = 56, note = "Accept A Reliquary of Purity from Rabine Saturna." },
-        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu.." },
+        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu." },
         { action = "COMPLETE", questId = 5163, objective = "Scare Sprinkle", objectiveType = "monster", objectiveSlot = 2, zoneMapId = 1446, x = 51.1, y = 26.9, note = "Are We There, Yeti?: Scare Sprinkle." },
         { action = "TURNIN", questId = 8286, zoneMapId = 1451, x = 49.5, y = 36.5, note = "Turn in What Tomorrow Brings to Baristolth of the Shifting Sands. One of the quests with the most experience in the data (6600 XP): at 60 the game pays it as money instead." },
         { action = "COMPLETE", questId = 5527, zoneMapId = 1451, x = 63.2, y = 55.4, note = "A Reliquary of Purity: Collect Reliquary of Purity from Dusty Reliquary." },

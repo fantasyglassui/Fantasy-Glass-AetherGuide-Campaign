@@ -639,7 +639,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 5087, zoneMapId = 1452, x = 31.3, y = 45.2, note = "Turn in Winterfall Runners to Donova Snowden." },
         { action = "ACCEPT", questId = 5123, item = 12842, zoneMapId = 1452, x = 69.6, y = 38.3, minLevel = 52, pre = { 5087 }, preNeed = 1, note = "Hidden start: no quest giver offers this one. Loot Crudely-written Log from High Chief Winterfall, then right-click it to start The Final Piece." },
         { action = "TURNIN", questId = 5123, zoneMapId = 1452, x = 31.3, y = 45.2, note = "Turn in The Final Piece to Donova Snowden." },
-        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu.." },
+        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu." },
         { action = "TURNIN", questId = 8286, zoneMapId = 1451, x = 49.5, y = 36.5, note = "Turn in What Tomorrow Brings to Baristolth of the Shifting Sands." },
         { action = "ACCEPT", questId = 8288, zoneMapId = 1451, x = 49.5, y = 36.5, dungeon = "Blackwing Lair", optional = true, minLevel = 60, pre = { 8286 }, preNeed = 1, note = "Raid (Blackwing Lair): Accept Only One May Rise from Baristolth of the Shifting Sands." },
         { action = "TURNIN", questId = 7495, zoneMapId = 1453, x = 80.2, y = 38.4, dungeon = "Onyxia's Lair", optional = true, note = "Raid (Onyxia's Lair): Turn in Victory for the Alliance to Highlord Bolvar Fordragon." },

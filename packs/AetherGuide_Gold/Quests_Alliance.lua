@@ -141,7 +141,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 4864, zoneMapId = 1452, x = 64.9, y = 21.0, note = "Enraged Wildkin: Collect Blue-feathered Amulet from Crazed Owlbeast and Moontouched Owlbeast." },
         { action = "TURNIN", questId = 4864, zoneMapId = 1452, x = 52.1, y = 30.4, note = "Turn in Enraged Wildkin to Jaron Stoneshaper. One of the quests with the most experience in the data (6400 XP): at 60 the game pays it as money instead." },
         { action = "ACCEPT", questId = 5527, zoneMapId = 1450, x = 51.7, y = 45.1, minLevel = 56, note = "Accept A Reliquary of Purity from Rabine Saturna." },
-        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu.." },
+        { action = "COMPLETE", questId = 8286, zoneMapId = 1446, x = 64.6, y = 50.4, note = "What Tomorrow Brings: Discover the Brood of Nozdormu." },
         { action = "COMPLETE", questId = 5163, objective = "Scare Sprinkle", objectiveType = "monster", objectiveSlot = 2, zoneMapId = 1446, x = 51.1, y = 26.9, note = "Are We There, Yeti?: Scare Sprinkle." },
         { action = "TURNIN", questId = 8286, zoneMapId = 1451, x = 49.5, y = 36.5, note = "Turn in What Tomorrow Brings to Baristolth of the Shifting Sands. One of the quests with the most experience in the data (6600 XP): at 60 the game pays it as money instead." },
         { action = "COMPLETE", questId = 5527, zoneMapId = 1451, x = 63.2, y = 55.4, note = "A Reliquary of Purity: Collect Reliquary of Purity from Dusty Reliquary." },
