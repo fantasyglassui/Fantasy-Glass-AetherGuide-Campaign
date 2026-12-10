@@ -1,6 +1,6 @@
 """Speed route (12-60): the fastest way to 60. The alt route's rules (alt.py: no
-one-time chains, the quickest zones, dungeon runs for levels, flights and
-hearthstones between zones) plus fewer small quests and dungeon quests counted
+one-time chains, the quickest zones, dungeon runs for levels where the time model
+says they beat killing monsters alone, flights and hearthstones between zones) plus fewer small quests and dungeon quests counted
 as done. Rules are in tools/README.md ("Route variants").
 
     python3 tools/packs/speed.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter

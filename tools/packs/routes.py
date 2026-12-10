@@ -226,7 +226,11 @@ HEARTH_COOLDOWN = 60.0          # minutes
 
 
 class FastTravel:
-    """Level-up stops become dungeon runs; flights and hearthstones between zones."""
+    """Level-up stops become dungeon runs; flights and hearthstones between zones.
+    A stop becomes a run only where the time model (estimate.run_rate) says a run
+    at that level gives more XP a minute than killing monsters alone, unless the
+    route has a group at hand (`group_runs`: the group and healer routes)."""
+    group_runs = False
 
     def grind_note(self, level):
         return f"Reach level {level} before the next part: kill monsters near here."
@@ -256,9 +260,15 @@ class FastTravel:
         if not best:
             return s
         _, name, m, x, y = best
-        return dict(s, zoneMapId=m, x=round(x, 1), y=round(y, 1), dungeon=name,
-                    note=f"Run {name} with a group until you reach level {s['level']}: it's faster than "
-                         f"killing monsters alone. Solo? Kill monsters at your level instead.")
+        if self.group_runs:
+            note = (f"Run {name} with your group until you reach level {s['level']}. "
+                    f"Solo? Kill monsters at your level instead.")
+        elif estimate.run_rate(self.db, name, start) > estimate.grind_rate(start):
+            note = (f"Run {name} with a group until you reach level {s['level']}: by our time model it's "
+                    f"faster than killing monsters alone. Solo? Kill monsters at your level instead.")
+        else:
+            return s
+        return dict(s, zoneMapId=m, x=round(x, 1), y=round(y, 1), dungeon=name, note=note)
 
     def after_route(self, faction, parts):
         import route_polish

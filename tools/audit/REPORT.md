@@ -1,6 +1,6 @@
 # Guide audit
 
-746 guides, 145944 steps in 98 files.
+710 guides, 130778 steps in 94 files.
 
 | Kind | Found |
 | --- | --- |
@@ -19,7 +19,7 @@ Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
 - orphan 2201 (1 steps): Find the Gems: handed in to Talvash in Ironforge, whose position QuestieDB doesn't have.
 - orphan 94946 (1 steps): The Magical City of Dalaran: the last pickup on Zephras Isle, handed in on the Skyborne journey that follows.
-- stray 109 (16 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
+- stray 109 (14 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
 
 ## AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua
 9 guides, 4089 steps, 0 findings.
@@ -31,25 +31,25 @@ Known, looked at by hand (tools/audit/known.json):
 9 guides, 3932 steps, 0 findings.
 
 ## AetherGuide_Campaign_Speed/Speed_Horde.lua
-9 guides, 3623 steps, 0 findings.
+9 guides, 3620 steps, 0 findings.
 
 ## AetherGuide_Campaign_Alt/Alt_Alliance.lua
-9 guides, 4048 steps, 0 findings.
+9 guides, 4047 steps, 0 findings.
 
 ## AetherGuide_Campaign_Alt/Alt_Horde.lua
-9 guides, 3748 steps, 0 findings.
+9 guides, 3744 steps, 0 findings.
 
 ## AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua
-9 guides, 3560 steps, 0 findings.
+9 guides, 3557 steps, 0 findings.
 
 ## AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua
 10 guides, 3458 steps, 0 findings.
 
 ## AetherGuide_Campaign_Group/Group_Alliance.lua
-9 guides, 4101 steps, 0 findings.
+9 guides, 4104 steps, 0 findings.
 
 ## AetherGuide_Campaign_Group/Group_Horde.lua
-10 guides, 4019 steps, 0 findings.
+10 guides, 4020 steps, 0 findings.
 
 ## AetherGuide_Campaign_Duo/Duo_Alliance.lua
 9 guides, 4091 steps, 0 findings.
@@ -68,18 +68,6 @@ Known, looked at by hand (tools/audit/known.json):
 
 ## AetherGuide_Campaign_Healer/Healer_Horde.lua
 10 guides, 4005 steps, 0 findings.
-
-## AetherGuide_Campaign_Melee/Melee_Alliance.lua
-9 guides, 3941 steps, 0 findings.
-
-## AetherGuide_Campaign_Melee/Melee_Horde.lua
-9 guides, 3641 steps, 0 findings.
-
-## AetherGuide_Campaign_Caster/Caster_Alliance.lua
-9 guides, 3944 steps, 0 findings.
-
-## AetherGuide_Campaign_Caster/Caster_Horde.lua
-9 guides, 3638 steps, 0 findings.
 
 ## AetherGuide_Campaign_Pvp/PvP_Alliance.lua
 9 guides, 4106 steps, 0 findings.
@@ -235,7 +223,7 @@ Known, looked at by hand (tools/audit/known.json):
 6 guides, 143 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
-7 guides, 181 steps, 0 findings.
+7 guides, 186 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/EndgameCrafts.lua
 4 guides, 406 steps, 0 findings.
