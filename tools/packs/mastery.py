@@ -14,8 +14,10 @@ doesn't have them, so the notes never say anything about them.
 import math
 import pathlib
 import re
+import sys
 
-import questdata as qd
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import questdata as qd  # noqa: E402
 
 ELITE_RANKS = {1, 2, 3}          # elite, rare elite, boss
 RARE_RANK = 4
@@ -238,7 +240,9 @@ def danger_spots(field, m, level, route_pts, limit=3):
         if elites:
             top = max(elites, key=lambda p: (field.level(p[0])[1], -p[0]))[0]
             lo, hi = field.level(top)
-            text = f"{plural(field.name(top), len(elites))} (elite, {levels(lo, hi)})"
+            kinds = len({p[0] for p in elites})
+            more = f" and {kinds - 1} other kind{'s' if kinds > 2 else ''} of elite" if kinds > 1 else ""
+            text = f"{field.name(top)} (elite, {levels(lo, hi)}){more}"
         elif rares:
             top = rares[0][0]
             text = f"{field.name(top)} (rare, {levels(*field.level(top))})"
@@ -294,6 +298,10 @@ def used_item(db, qid):
         return None
     src = q["sourceItemId"]
     if src not in db.items:
+        return None
+    # Papers you carry or read (instructions, reports, letters) and packs you open
+    # aren't used on anything: no button.
+    if re.search(r"Instructions|Reports?\b|Parchment|Letter|Note\b|Orders|Pack\b", db.items[src]["name"] or ""):
         return None
     objs = q["objectives"] or []
     objs = qd._seq(objs, 6) if objs else [None] * 6
