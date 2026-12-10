@@ -27,6 +27,15 @@ KEY_ITEM_CLASS = 13
 # (estimate.py: 1.5 times killing monsters alone), which is what the alt route
 # does instead when it needs levels.
 LONG_CHAIN, CHAIN_ZONES = 5, 3
+# 4.5 alt army (alt family only): items a part's quests ask you to collect that any
+# character can trade (QuestieDB item class 7, trade goods: meat, cloth, herbs...),
+# so a bank alt or the Auction House can stock them before the part starts. Quest
+# items (class 12) are soulbound to the quest and never listed. QuestieDB has no
+# objective counts, so the note doesn't say how many: the quest log does.
+TRADE_GOODS = 7
+BANK_LISTED = 6
+ALT_ARMY = ("Alt army: each part starts with what your bank alt can mail ahead (trade goods the part's quests ask "
+            "for), so this character skips collecting them.")
 
 
 def dungeon_rate(level):
@@ -117,6 +126,51 @@ class AltPlanner(br.Planner):
 class Alt(rt.FastTravel, rt.Variant):
     key, stem, category = "alt", "Alt", "Alt route (12-60)"
     title_prefix = "Alt: "
+
+    def after_guide(self, faction, g, steps, planner):
+        steps = super().after_guide(faction, g, steps, planner)
+        if self.key != "alt" or not steps:
+            return steps
+        line = self.bank_line(steps)
+        first = next((i for i, s in enumerate(steps) if rt.universal(s) and s.get("choice") is None and not s.get("rep")), None)
+        if line and first is not None:
+            steps[first] = dict(steps[first], note=steps[first]["note"] + " " + line)
+        return steps
+
+    def bank_items(self, steps):
+        """[(item id, item name, quest name)] trade goods the guide's quests collect, in route order."""
+        seen, out = set(), []
+        for s in steps:
+            q = s.get("questId")
+            if s["action"] != "ACCEPT" or not q or s.get("class") or s.get("race") or s.get("rep") or s.get("optional"):
+                continue
+            rec = self.db.quest(q)
+            if not rec:
+                continue
+            objs = rec["objectives"] or []
+            objs = rt.qd._seq(objs, 6) if objs else [None] * 6
+            for e in objs[2] or []:
+                iid = e[0] if isinstance(e, list) else e
+                it = self.db.items.get(iid) or {}
+                if it.get("class") == TRADE_GOODS and iid not in seen:
+                    seen.add(iid)
+                    out.append((iid, it["name"], rec["name"]))
+        return out
+
+    def bank_line(self, steps):
+        items = self.bank_items(steps)
+        if not items:
+            return None
+        shown = "; ".join(f"{name} ({quest})" for _, name, quest in items[:BANK_LISTED])
+        more = f"; and {len(items) - BANK_LISTED} more" if len(items) > BANK_LISTED else ""
+        return (f"Bank alt: before this part, mail this character {shown}{more}. They're trade goods, so your bank "
+                f"or the Auction House may have them; the quest log says how many.")
+
+    def after_route(self, faction, parts):
+        parts = super().after_route(faction, parts)
+        if self.key == "alt" and parts and parts[0][1]:
+            parts[0][1][0]["note"] += " " + ALT_ARMY
+        return parts
 
     def __init__(self, db):
         super().__init__(db)

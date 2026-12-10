@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "alt_horde_stonetalon_20_30",
     protected = true,
     steps = {
-        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Talk to Devrak to learn this flight path." },
+        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Talk to Devrak to learn this flight path. Bank alt: before this part, mail this character Blood Shard (Blood Shards of Agamaggan). They're trade goods, so your bank or the Auction House may have them; the quest log says how many. Alt army: each part starts with what your bank alt can mail ahead (trade goods the part's quests ask for), so this character skips collecting them." },
         { action = "HEARTH", zoneMapId = 1413, x = 52.0, y = 29.9, hearth = "SET", note = "Make Innkeeper Boorand Plainswind your home: the route comes back here later." },
         { action = "ACCEPT", questId = 844, zoneMapId = 1413, x = 52.2, y = 31.0, minLevel = 10, note = "Accept Plainstrider Menace from Sergra Darkthorn." },
         { action = "ACCEPT", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, minLevel = 10, note = "Accept The Forgotten Pools from Tonga Runetotem." },
@@ -823,7 +823,7 @@ AetherGuide:RegisterGuide({
     },
     steps = {
         { action = "FLY", zoneMapId = 1440, x = 12.2, y = 33.8, choice = "stranglethorn", note = "Fly to the Stonetalon Mountains (Tharm)." },
-        { action = "TRAVEL", zoneMapId = 1442, x = 78.8, y = 45.7, radius = 60, choice = "stranglethorn", optional = true, note = "Head to the Stonetalon Mountains for this part of the route." },
+        { action = "TRAVEL", zoneMapId = 1442, x = 78.8, y = 45.7, radius = 60, choice = "stranglethorn", optional = true, note = "Head to the Stonetalon Mountains for this part of the route. Bank alt: before this part, mail this character Advanced Target Dummy (Gizmo for Warug). They're trade goods, so your bank or the Auction House may have them; the quest log says how many." },
         { action = "ACCEPT", questId = 1154, zoneMapId = 1442, x = 78.8, y = 45.7, choice = "stranglethorn", minLevel = 25, pre = { 1152 }, preNeed = 1, note = "Accept Test of Lore from Braug Dimspirit." },
         { action = "ACCEPT", questId = 1531, zoneMapId = 1454, x = 38.0, y = 37.7, class = "SHAMAN", choice = "stranglethorn", minLevel = 30, excl = { 1532 }, note = "Shaman: accept Call of Air from Searn Firewarder. Call of Air is short: it gives you your Air totem and unlocks The Tempest's Weapons, a level 30 weapon chain that's hard at 30 (its zones are around 35-40). Prate Cloudseer is in Thousand Needles." },
         { action = "TURNIN", questId = 1531, zoneMapId = 1441, x = 53.5, y = 42.6, class = "SHAMAN", choice = "stranglethorn", note = "Shaman: turn in Call of Air to Prate Cloudseer." },
@@ -1164,7 +1164,7 @@ AetherGuide:RegisterGuide({
         { action = "GRIND", zoneMapId = 1413, x = 42.9, y = 90.2, level = 36, choice = "stranglethorn", dungeon = "Razorfen Kraul", note = "Run Razorfen Kraul with a group until you reach level 36: it's faster than killing monsters alone. Solo? Kill monsters at your level instead." },
         { action = "ACCEPT", questId = 4969, zoneMapId = 1458, x = 86.2, y = 15.9, class = "WARLOCK", choice = "stranglethorn", minLevel = 35, excl = { 4968 }, vendor = { reagents = true }, note = "Warlock: accept Knowledge of the Orb of Orahil from Kaal Soulreaper. This starts the warlock orb quest at 35 (an off-hand). Menara Voidrender is upstairs in the tower above Ratchet." },
         { action = "TURNIN", questId = 4969, zoneMapId = 1413, x = 62.5, y = 35.5, class = "WARLOCK", choice = "stranglethorn", vendor = { food = true, water = true, ammo = true }, note = "Warlock: turn in Knowledge of the Orb of Orahil to Menara Voidrender." },
-        { action = "TRAVEL", zoneMapId = 1424, x = 62.8, y = 19.0, radius = 60, choice = "hillsbrad", optional = true, note = "Head to Hillsbrad Foothills for this part of the route." },
+        { action = "TRAVEL", zoneMapId = 1424, x = 62.8, y = 19.0, radius = 60, choice = "hillsbrad", optional = true, note = "Head to Hillsbrad Foothills for this part of the route. Bank alt: before this part, mail this character Soothing Spices (Soothing Spices). They're trade goods, so your bank or the Auction House may have them; the quest log says how many." },
         { action = "HEARTH", zoneMapId = 1424, x = 62.8, y = 19.0, hearth = "SET", choice = "hillsbrad", vendor = { food = true, water = true, ammo = true }, note = "Make Innkeeper Shay your home: the route comes back here later." },
         { action = "ACCEPT", questId = 1531, zoneMapId = 1454, x = 38.0, y = 37.7, class = "SHAMAN", choice = "hillsbrad", minLevel = 30, excl = { 1532 }, note = "Shaman: accept Call of Air from Searn Firewarder. Call of Air is short: it gives you your Air totem and unlocks The Tempest's Weapons, a level 30 weapon chain that's hard at 30 (its zones are around 35-40). Prate Cloudseer is in Thousand Needles." },
         { action = "TURNIN", questId = 1531, zoneMapId = 1441, x = 53.5, y = 42.6, class = "SHAMAN", choice = "hillsbrad", note = "Shaman: turn in Call of Air to Prate Cloudseer." },
@@ -1758,7 +1758,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "alt_horde_endgame_48_55",
     protected = true,
     steps = {
-        { action = "FLY", zoneMapId = 1417, x = 73.0, y = 32.7, vendor = { food = true, water = true, ammo = true }, note = "Talk to Urda to learn this flight path." },
+        { action = "FLY", zoneMapId = 1417, x = 73.0, y = 32.7, vendor = { food = true, water = true, ammo = true }, note = "Talk to Urda to learn this flight path. Bank alt: before this part, mail this character Buzzard Wing (Barbecued Buzzard Wings). They're trade goods, so your bank or the Auction House may have them; the quest log says how many." },
         { action = "ACCEPT", questId = 1712, zoneMapId = 1416, x = 80.5, y = 66.9, class = "WARRIOR", minLevel = 30, pre = { 1791 }, preNeed = 1, note = "Warrior: accept Cyclonian from Bath'rah the Windwatcher. Read Bath'rah's Parchment for the list." },
         { action = "COMPLETE", questId = 1712, objective = "Liferoot", objectiveType = "item", objectiveSlot = 1, zoneMapId = 1434, x = 43.1, y = 35.7, class = "WARRIOR", note = "Warrior: Cyclonian: Liferoot is a herb (Herbalism) and drops from Nightbane worgen and Bloodscalp trolls; it sells at the Auction House." },
         { action = "COMPLETE", questId = 1712, objective = "Bloodscalp Tusk", objectiveType = "item", objectiveSlot = 2, zoneMapId = 1434, x = 34.0, y = 16.8, class = "WARRIOR", note = "Warrior: Cyclonian: Kill Bloodscalp trolls in the north-west of Stranglethorn Vale (level 33-35) for Bloodscalp Tusks." },
@@ -2786,7 +2786,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 4244, zoneMapId = 1449, x = 67.7, y = 16.8, choice = "kalimdor", optional = true, warn = "Elite enemies: bring a group.", note = "Group quest (skip if you're solo): Turn in Chasing A-Me 01 to A-Me 01." },
         { action = "ACCEPT", questId = 97186, zoneMapId = 1423, x = 22.2, y = 63.5, class = "PALADIN", race = { "Scourge" }, choice = "kalimdor", minLevel = 54, note = "Paladin: accept Manna-Enriched Horse Feed from Nathanos Blightcaller." },
         { action = "TURNIN", questId = 97186, zoneMapId = 1423, x = 22.2, y = 63.5, class = "PALADIN", race = { "Scourge" }, choice = "kalimdor", gameWaypoint = true, note = "Paladin: turn in Manna-Enriched Horse Feed: the game's quest marker shows where." },
-        { action = "TRAVEL", zoneMapId = 1425, x = 81.7, y = 81.8, radius = 60, choice = "eastern", optional = true, note = "Head to the Hinterlands for this part of the route." },
+        { action = "TRAVEL", zoneMapId = 1425, x = 81.7, y = 81.8, radius = 60, choice = "eastern", optional = true, note = "Head to the Hinterlands for this part of the route. Bank alt: before this part, mail this character Silk Cloth (Caught!). They're trade goods, so your bank or the Auction House may have them; the quest log says how many." },
         { action = "FLY", zoneMapId = 1425, x = 81.7, y = 81.8, choice = "eastern", vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Talk to Gorkas to learn this flight path." },
         { action = "HEARTH", zoneMapId = 1425, x = 78.1, y = 81.4, hearth = "SET", choice = "eastern", note = "Make Lard your home: the route comes back here later." },
         { action = "ACCEPT", questId = 7815, zoneMapId = 1425, x = 80.3, y = 81.5, choice = "eastern", minLevel = 44, note = "Accept Snapjaws, Mon! from Katoom the Angler." },
@@ -3533,7 +3533,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1422, x = 39.5, y = 66.8, radius = 60, optional = true, note = "Head to the Western Plaguelands for this part of the route." },
+        { action = "TRAVEL", zoneMapId = 1422, x = 39.5, y = 66.8, radius = 60, optional = true, note = "Head to the Western Plaguelands for this part of the route. Bank alt: before this part, mail this character Thorium Bar (That's Asking A Lot); Golden Rod (That's Asking A Lot); Hi-Explosive Bomb (That's Asking A Lot); Unstable Trigger (That's Asking A Lot). They're trade goods, so your bank or the Auction House may have them; the quest log says how many." },
         { action = "ACCEPT", questId = 4971, zoneMapId = 1422, x = 39.5, y = 66.8, minLevel = 53, note = "Accept A Matter of Time from Chromie." },
         { action = "ACCEPT", questId = 7667, zoneMapId = 1454, x = 38.7, y = 35.9, class = "SHAMAN", minLevel = 58, note = "Shaman: accept Material Assistance from Sagorne Creststrider. This starts the shaman's level 60 quests for the Darkreaver set piece." },
         { action = "COMPLETE", questId = 7667, objective = "Azerothian Diamond", objectiveType = "item", objectiveSlot = 1, zoneMapId = 1428, x = 80.2, y = 43.1, class = "SHAMAN", note = "Shaman: Material Assistance: An Azerothian Diamond comes from mining thorium veins; a Pristine Black Diamond drops from elites in the Western Plaguelands and from dungeons at 55 and up. Both sell at the Auction House." },
