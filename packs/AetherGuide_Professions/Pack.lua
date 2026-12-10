@@ -6,7 +6,7 @@ if not AetherGuide.RegisterPack then return end
 AetherGuide:RegisterPack({
     id = "professions",
     title = "Professions pack",
-    version = "1.1.0",
+    version = "1.2.0",
     kind = "pack",
     addon = "AetherGuide_Professions",
     routeSchema = 2,

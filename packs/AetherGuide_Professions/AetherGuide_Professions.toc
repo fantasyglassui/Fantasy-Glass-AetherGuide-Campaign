@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Professions pack
 ## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing, crafting, Lockpicking), endgame crafts, specializations, recipe vendors, herb and ore gathering loops, and the Stranglethorn fishing contest.
 ## Author: Jon
-## Version: 1.1.0
+## Version: 1.2.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 20006

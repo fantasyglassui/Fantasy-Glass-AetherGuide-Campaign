@@ -68,7 +68,7 @@ Generate with:
 python3 tools/packs/professions.py --questiedb ../QuestieDB --att ../AllTheThings
 ```
 
-Version 1.1.0 (4.0). It writes 189 guides. The 1.0 ones, in three categories:
+Version 1.2.0 (4.1). It writes 189 guides. The 1.0 ones, in three categories:
 
 - **Professions**: Mining, Herbalism, Skinning and First Aid (1-300), one guide per faction (`Professions_Alliance.lua`, `Professions_Horde.lua`). Each starts with the trainer (picked from NPC data by faction, nearest the first farm zone; Expert and Artisan in a capital) and the tool to buy (Mining Pick, Skinning Knife, from a vendor in the data), then one farm loop per skill range and a TRAIN step at each rank (Journeyman 50, Expert 125, Artisan 200).
   - Mining and Herbalism: the zone with the most spawns of the nodes for that range (among zones that suit the character level and are safe for the faction), and a loop through its busiest node spots.
@@ -81,6 +81,10 @@ Version 1.1.0 (4.0). It writes 189 guides. The 1.0 ones, in three categories:
 - **Gathering routes** (`GatheringRoutes.lua`, `repeatable = true`, so the 2.0 engine walks the loop again from stop 1): ore and herb loops for gold and crafting, two zones per faction for each level band (10-20 up to 50-60). Up to 12 stops, ordered into a short closed loop (nearest neighbour then 2-opt) starting near the flight master. Each stop has `minSkill` set to the easiest node there, so stops you can't gather yet are passed over.
 
 Steps use the 2.0 contract fields: `profession` on everything after the "learn it" step, and `minSkill` where a skill is required (quests that need a skill, taken from the quest data, and gathering route stops). Profession leveling loops don't carry `minSkill`: the engine passes over steps that don't apply, so a skill-gated farm step would be skipped instead of waited for.
+
+### Added in 1.2.0
+
+- **Crafting profession quests** (`CRAFT_QUESTS` in `professions.py`): quests a crafting profession gives that no other guide has go in that profession's 1-300 guide (`CraftingStarter.lua`, faction "Both"), as optional steps for the faction that can take them (`faction` on each step, `minSkill` from QuestieDB's required skill), right after the stage that reaches that skill. So far Barbaric Battlements (Horde, Blacksmithing 140, Orokk Omosh in Orgrimmar; rewards Plans: Barbaric Iron Breastplate), which left the elite quest guides with the other profession quests.
 
 ### Added in 1.1.0 (`tools/packs/professions_more.py`)
 

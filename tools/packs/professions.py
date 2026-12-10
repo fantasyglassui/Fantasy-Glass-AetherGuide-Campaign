@@ -29,7 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.1.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.2.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
@@ -203,6 +203,11 @@ ARTISAN_QUESTS = {  # profession: (Alliance lead-in, Horde lead-in, the artisan 
 }
 TRIAGE = {"Alliance": 6624, "Horde": 6622}
 SKILL_IDS = {186: "Mining", 182: "Herbalism", 393: "Skinning", 129: "First Aid", 185: "Cooking", 356: "Fishing"}
+# Crafting profession quests that are in no other guide, placed in that profession's
+# 1-300 guide right after the stage that reaches the skill they need (QuestieDB's
+# requiredSkill), for the faction that can take them. Barbaric Battlements (Horde,
+# Blacksmithing 140) used to be in the elite quest guides.
+CRAFT_QUESTS = {"Blacksmithing": [2751]}
 # Fishing: the skill range a zone's water suits, by the zone's lowest level.
 FISH_BANDS = [(1, 75, 1, 10), (75, 150, 10, 20), (150, 225, 20, 35), (225, 300, 35, 61)]
 
@@ -988,6 +993,31 @@ class Pack:
         return guides
 
     # ------------------------------------------------------------------
+    def add_craft_quests(self, guides):
+        """CRAFT_QUESTS into the 1-300 crafting guides (faction "Both"): optional steps for
+        the faction that can take each quest, after the stage that reaches its skill."""
+        by_prof = {g["id"]: (g, steps) for g, steps in guides}
+        for prof, qids in CRAFT_QUESTS.items():
+            g, steps = by_prof[f"professions_crafting_{prof.lower()}"]
+            for qid in qids:
+                q = self.db.quest(qid)
+                need = (q.get("requiredSkill") or [0, 0])[1] or 0
+                rewards = [it["name"] for it in self.db.items.values() if qid in (it.get("questRewards") or [])]
+                for faction in FACTIONS:
+                    qs = self.quest_steps(qid, faction, prof, optional=True)
+                    if not qs:
+                        continue
+                    for s in qs:
+                        s["faction"] = faction
+                        if need > 1:
+                            s["minSkill"] = need
+                    qs[0]["note"] = (f"At {prof} {need} ({faction}): " + qs[0]["note"]
+                                     + (f" It rewards {C.name_list(rewards)}." if rewards else ""))
+                    qs = self.more.crafted_note([{k: s[k] for k in C.STEP_ORDER if k in s} for s in qs], prof)
+                    at = next((i + 1 for i, s in enumerate(steps) if s.get("action") == "SKILL_TARGET"
+                               and (s.get("skillTarget") or 0) >= need), len(steps))
+                    steps[at:at] = qs
+
     def build(self):
         prof_guides = {f: [] for f in FACTIONS}
         fish_guides = {f: [] for f in FACTIONS}
@@ -1028,6 +1058,7 @@ class Pack:
         self.files["Lockpicking.lua"] = more.lockpicking_guides()
         apply_adaptive(self.files)
         apply_guide_steps(self.files)
+        self.add_craft_quests(self.files["CraftingStarter.lua"])
         for name, guides in self.files.items():
             for g, s in guides:
                 assert s, f"{g['id']} has no steps"
