@@ -19,4 +19,5 @@ Vendors_Alliance.lua
 Vendors_Horde.lua
 Chests.lua
 Drops.lua
+Rares.lua
 Pack.lua

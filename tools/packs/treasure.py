@@ -34,6 +34,7 @@ FOLDER = "AetherGuide_Treasure"
 CATEGORY = "Treasure and rare hunter"
 OUT = pl.ROOT / "packs" / FOLDER
 RARE_DROPS = {}  # npc -> [item IDs], filled by build()
+RARE_SPAWNS = {}  # npc -> (name, uiMap, x, y, level), filled by build() (4.5, rare spawn alerts)
 
 
 def section(text, name):
@@ -96,6 +97,7 @@ def build(db, att, att_root):
             ids = sorted({int(i) for i in re.findall(r"\bi\((\d+)\)", body)})
             if ids:
                 RARE_DROPS[nid] = sorted(set(RARE_DROPS.get(nid, [])) | set(ids))
+            RARE_SPAWNS.setdefault(nid, (name, zm, pts[0][1], pts[0][2], lvl))
             desc = re.search(r'description\s*=\s*"((?:[^"\\]|\\.)*)"', body)
             stops.append(((pts[0][1], pts[0][2]), "rare", name, drops(body, db, att), lvl, len(pts),
                           desc.group(1) if desc else None, pts))
@@ -222,6 +224,9 @@ def write_pack(files):
         names.append(fname)
     (OUT / "Drops.lua").write_text(drops_lua())
     names.append("Drops.lua")
+    import treasure_more
+    (OUT / "Rares.lua").write_text(treasure_more.rares_lua(RARE_SPAWNS))
+    names.append("Rares.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Treasure and rare hunter",
            "## Notes: Rare monsters and treasures in a loop for each zone, with what they drop; WANTED posters and elite quests by level; vendors with limited-stock treasures.",

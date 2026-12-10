@@ -252,6 +252,8 @@ Free updates built by `tools/packs/treasure_more.py`, which `tools/packs/treasur
 
 - **Chest routes** (`Chests.lua`, category "Chest routes", ids `chests_<uiMapID>`, faction "Both", `repeatable = true`): for each zone with 6 or more, every spot QuestieDB has a world chest spawn (Battered, Solid and the Large chests; dungeons and raids left out), spots within 1 map unit merged, ordered into a short closed loop (`common.tour`). 33 zones. Respawn times aren't in the data, so the notes don't give one.
 
+- **Rare spawn alerts across zones** (`Rares.lua`): `AetherGuide:RegisterPackData("rareSpawns", { [npc] = { name, map, x, y, level } })`, every rare of AllTheThings' zone files with its first spawn point (and QuestieDB's level when it has one). The engine's 4.5 `RareAlerts.lua` (`/ag rarewatch`) uses it to name the zone of a watched rare and to point at it before anyone has seen it; respawn times come only from your own and your guild's sightings (`RareWatch.lua`), never from the data.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
