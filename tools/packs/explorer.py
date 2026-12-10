@@ -189,7 +189,9 @@ def write_pack(files, places=None):
         "positions, levels and chains.\n\n"
         "The Skyborne guides (the Dawn Waker and the Skyborne quests after the journey)\n"
         "are built from AllTheThings' Forever data (MIT licence): positions, items and\n"
-        "quest IDs. The notes are AetherGuide's own words.\n")
+        "quest IDs. The notes are AetherGuide's own words.\n\n"
+        "The lore chain guides follow quest chains from QuestieDB (used with the Questie\n"
+        "team's permission); the story notes are AetherGuide's own writing.\n")
 
 
 def main():
@@ -211,6 +213,7 @@ def main():
     files += secret_quests.build_files(db, att_world, report)
     import explorer_more
     files += explorer_more.skyborne_files(args.att, db, report)
+    files += explorer_more.lore_chain_files(db, att_world, report)
     write_pack(files, places)
     for line in report:
         print(line)

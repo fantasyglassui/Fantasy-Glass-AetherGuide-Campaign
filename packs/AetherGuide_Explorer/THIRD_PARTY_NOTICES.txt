@@ -18,3 +18,6 @@ positions, levels and chains.
 The Skyborne guides (the Dawn Waker and the Skyborne quests after the journey)
 are built from AllTheThings' Forever data (MIT licence): positions, items and
 quest IDs. The notes are AetherGuide's own words.
+
+The lore chain guides follow quest chains from QuestieDB (used with the Questie
+team's permission); the story notes are AetherGuide's own writing.

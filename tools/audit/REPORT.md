@@ -1,6 +1,6 @@
 # Guide audit
 
-746 guides, 145944 steps in 98 files.
+766 guides, 146371 steps in 102 files.
 
 | Kind | Found |
 | --- | --- |
@@ -207,11 +207,23 @@ Known, looked at by hand (tools/audit/known.json):
 ## packs/AetherGuide_Explorer/Explorer_Horde.lua
 5 guides, 630 steps, 0 findings.
 
+## packs/AetherGuide_Explorer/Lore_Alliance.lua
+9 guides, 228 steps, 0 findings.
+
+## packs/AetherGuide_Explorer/Lore_Horde.lua
+7 guides, 155 steps, 0 findings.
+
 ## packs/AetherGuide_Explorer/Secret_Alliance.lua
 4 guides, 650 steps, 0 findings.
 
 ## packs/AetherGuide_Explorer/Secret_Horde.lua
 4 guides, 499 steps, 0 findings.
+
+## packs/AetherGuide_Explorer/Skyborne_Alliance.lua
+2 guides, 21 steps, 0 findings.
+
+## packs/AetherGuide_Explorer/Skyborne_Horde.lua
+2 guides, 23 steps, 0 findings.
 
 ## packs/AetherGuide_ForeverExtras/CraftsmansWrits.lua
 2 guides, 588 steps, 0 findings.

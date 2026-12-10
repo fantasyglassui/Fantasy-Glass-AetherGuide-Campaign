@@ -242,6 +242,8 @@ Free updates built by `tools/packs/explorer_more.py`, which `tools/packs/explore
 
 - **Skyborne after the journey** (`Skyborne_<faction>.lua`, category "Skyborne"): *The Dawn Waker*, Forever's secret chain from AllTheThings' `secrets/the dawn waker.lua`, one ACQUIRE step per item (the Ancient Heirloom, Ancient Hilt, Eluvi'ana, the water globe, which differs by faction, the Azsharan Key, Narassin's Tome, the three cleansing items and the Cleansed Water Globe) and TRAVEL steps for the people you show them to. The end isn't known yet: the last step (Prince Tortheldrin in Dire Maul) is optional and says so. *Skyborne after the journey*: River Ends (a fallen Skyborne in the Western Plaguelands, level 53), Your First Riding Galestrider (Horde Skyborne only in the data; `race = { "Skyborne" }`) and where the swift Galestriders stand for An Epic Ride (its giver isn't in the data). The racial quests up to 30 stay in the free Skyborne journey.
 
+- **Lore chains** (`Lore_<faction>.lua`, category "Lore chains"): thirteen well-known quest chains, one guide per chain and faction, from `tools/data/lore_chains.json` (the last quest of each chain, an intro, notes on some pickups and an ending, all our own words: never copy quest text). The quests and their story order come from QuestieDB through packlib's Router (`closure` then `route`), lead-ins included; the generator stops if a chain can't be routed for a faction it names.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per

@@ -22,5 +22,7 @@ Secret_Alliance.lua
 Secret_Horde.lua
 Skyborne_Alliance.lua
 Skyborne_Horde.lua
+Lore_Alliance.lua
+Lore_Horde.lua
 Places.lua
 Pack.lua

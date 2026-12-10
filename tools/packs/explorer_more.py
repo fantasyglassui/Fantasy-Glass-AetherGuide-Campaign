@@ -200,3 +200,47 @@ def skyborne_files(att_root, db, report):
             report.append(f"{faction} {g['title']}: {len(s)} steps")
         out.append((f"Skyborne_{faction}.lua", guides))
     return out
+
+
+# ---------------------------------------------------------------------------
+# P22: lore chains
+# ---------------------------------------------------------------------------
+def lore_chain_files(db, att_world, report):
+    """One guide per chain and faction (tools/data/lore_chains.json): the chain
+    in story order (packlib's Router: each quest after the ones it needs), with
+    our own story notes on the intro, on some pickups and on the last turn-in."""
+    import json
+    data = json.loads((pl.ROOT / "tools" / "data" / "lore_chains.json").read_text())
+    out = []
+    for faction in ("Alliance", "Horde"):
+        guides = []
+        for c in data["chains"]:
+            if faction not in c["factions"]:
+                continue
+            r = pl.Router(db, faction, att_world=att_world)
+            order = r.closure(c["last"])
+            if not set(c["last"]) <= set(order):
+                raise SystemExit(f"lore chain {c['key']}: {c['last']} can't be routed for {faction}: {r.skipped}")
+            steps = r.route(order)
+            notes = {int(k): v for k, v in c["notes"].items()}
+            for s in steps:
+                q = s.get("questId")
+                if s["action"] == "ACCEPT" and q in notes:
+                    s["note"] = "Story: " + notes[q] + " " + s.get("note", "")
+                if s["action"] == "TURNIN" and q in c["last"]:
+                    s["note"] = (s.get("note", "") + " Story: " + c["end"]).strip()
+            pl.add_requirements(db, faction, steps)
+            pl.check_coords(steps)
+            first = steps[0]
+            steps.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
+                             "radius": 60, "optional": True,
+                             "note": f"{c['title']}, as a story: {c['intro']} {len(order)} quests, in story order."})
+            lo = min(((db.quest(q) or {}).get("requiredLevel") or 1) for q in order)
+            hi = max(((db.quest(q) or {}).get("questLevel") or lo) for q in order)
+            g = {"id": f"lore_{c['key']}_{faction.lower()}", "title": f"Lore: {c['title']}",
+                 "category": "Lore chains", "pack": PACK["id"], "faction": faction, "minLevel": max(1, lo),
+                 "maxLevel": min(60, max(lo, hi)), "protected": True}
+            guides.append((g, steps))
+            report.append(f"{faction} lore chain {c['title']}: {len(order)} quests, {len(steps)} steps")
+        out.append((f"Lore_{faction}.lua", guides))
+    return out
