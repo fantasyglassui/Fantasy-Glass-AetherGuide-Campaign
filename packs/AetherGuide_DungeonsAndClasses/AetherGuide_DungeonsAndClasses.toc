@@ -32,7 +32,7 @@ ClassPets.lua
 ClassWeapons.lua
 ClassServices.lua
 ClassEscapes.lua
-DungeonMaster.lua
 ClassCards.lua
 ClassTrial.lua
+DungeonMaster.lua
 Pack.lua
