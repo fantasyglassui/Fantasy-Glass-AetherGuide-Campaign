@@ -1,6 +1,6 @@
 # Guide audit
 
-762 guides, 146022 steps in 98 files.
+769 guides, 146673 steps in 98 files.
 
 | Kind | Found |
 | --- | --- |
@@ -286,10 +286,10 @@ Known, looked at by hand (tools/audit/known.json):
 3 guides, 108 steps, 0 findings.
 
 ## packs/AetherGuide_WorldEvents/WorldEvents_Alliance.lua
-13 guides, 577 steps, 0 findings.
+16 guides, 857 steps, 0 findings.
 
 ## packs/AetherGuide_WorldEvents/WorldEvents_Horde.lua
-13 guides, 529 steps, 0 findings.
+17 guides, 900 steps, 0 findings.
 
 ## engine:Alliance_DunMorogh.lua
 1 guides, 253 steps, 0 findings.
