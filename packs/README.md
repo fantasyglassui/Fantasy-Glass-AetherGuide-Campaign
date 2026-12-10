@@ -94,7 +94,7 @@ Not in QuestieDB, so written into the generator as the game's rules: the skill e
 
 ## Dungeons and classes pack
 
-Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.0.0. Generator
+Folder `AetherGuide_DungeonsAndClasses/`, pack id `dungeons_classes`, version 1.3.0 (4.5). Generator
 `tools/packs/dungeons_classes.py`; our own words are in `tools/packs/dungeons_classes_dungeons.py`
 (boss order, where each boss is, tips), `tools/packs/dungeons_classes_classes.py` (abilities) and
 `tools/packs/talent_builds.py` (talent trees and leveling builds).
@@ -196,6 +196,40 @@ python3 tools/packs/verify_dungeons_classes.py --questiedb ../QuestieDB --starte
     --att-world tools/data/att_world.json
 bash tests/check.sh
 ```
+
+Added in 1.3.0 (4.5):
+
+- **Class quest rewards**: each class quest's pickup ends with "Rewards listed: ..." (item names and
+  kind, such as "mail chest" or "staff"), from QuestieDB's item rewards, or AllTheThings' quest entries
+  for Forever's own quests (`tools/packs/class_quest_rewards.py`, used by `dungeons_classes.py` with
+  `--att`). Neither source says which rewards are a choice, so the note says "listed".
+  `tools/class_walkthroughs.py` keeps that sentence last.
+- **Rotation cards and macro sets** (`ClassCards.lua`, `tools/packs/class_cards.py`, our words in
+  `class_cards_words.py`): `RegisterPackData("classCards", ...)` with, per class, the spells the cards
+  name (rank 1 spell ID, trainer level, talent flag), a card for 1-19 and one per spec (the
+  `talent_builds` build IDs) for 20-39 and 40-60, and three macros (plus one for everyone). The
+  generator stops on a spell ID that isn't in the client's SkillLineAbility table under that class
+  (AllTheThings' `.wago` copy), a talent that isn't in its tree at that tier or isn't in the spec's
+  build by the card's top level, and a macro that isn't plain 1.12 (`/cast`, `/p`, `/say`,
+  `/assist`, `/petattack`, `/petfollow`; no conditions, 255 characters, 16 for the name). Trainer
+  levels are Classic 1.12's; the engine (`ClassCards.lua`, `/ag rotation`, `/ag macros`) asks the game
+  which spells you know.
+- **Class trial** (`ClassTrial.lua`, same generator): "<Class>: the first 20 levels" per class and
+  faction: a TRAIN step per training level (waits for the level) at the class trainer nearest the inn
+  in each race's home zone (QuestieDB), quest-taught abilities named as such, the first talent of the
+  default build, the 1-19 card, the macros and the class quests to 20 from the class guide. Horde
+  paladins and Alliance shamans have no trainer in a home zone in the data, so no trial; Zephra's Isle
+  trainers aren't in the data either, so Skyborne get a note instead of training steps.
+- **Dungeon master** (`DungeonMaster.lua`, `tools/packs/dungeon_master.py`): `DungeonExtras.master`
+  per instance: the highest boss level (QuestieDB) and a solo rule of thumb (15+ levels under 60: easy,
+  8-14: with care, less: group), the bosses worth killing (named in a walkthrough objective, dropping a
+  dungeon set piece or an epic) and the rest ("skip when you farm, if the way past is open": the data
+  doesn't say which bosses open doors). General pull tips and a solo line per class are our words.
+  No skip routes or positions: the data has none. Forever's new dungeons have no boss levels in
+  QuestieDB, so they get no solo line.
+
+Run on their own: `python3 tools/packs/class_cards.py --questiedb ../QuestieDB --att ../AllTheThings`
+and `python3 tools/packs/dungeon_master.py --questiedb ../QuestieDB` (after the dungeon extras).
 
 Play it in the engine's simulator (from the engine repo). `tests/sim_as.lua` from this repo makes the
 simulator play as another class, race or faction:

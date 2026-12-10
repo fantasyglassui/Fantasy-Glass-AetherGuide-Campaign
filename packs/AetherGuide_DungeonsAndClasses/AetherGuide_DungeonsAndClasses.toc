@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Dungeons and classes pack
 ## Notes: Dungeon walkthroughs and class guides (talents and class quests) for AetherGuide.
 ## Author: Jon
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 20006
@@ -32,4 +32,7 @@ ClassPets.lua
 ClassWeapons.lua
 ClassServices.lua
 ClassEscapes.lua
+DungeonMaster.lua
+ClassCards.lua
+ClassTrial.lua
 Pack.lua
