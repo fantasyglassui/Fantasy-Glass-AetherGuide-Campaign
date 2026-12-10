@@ -100,6 +100,73 @@ AetherGuide:RegisterGuide({
 })
 
 AetherGuide:RegisterGuide({
+    id = "mounts_horde_farm_deathcharger_s_reins",
+    title = "Farm: Deathcharger's Reins",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Horde",
+    minLevel = 58,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1423, x = 70.53, y = 47.55, radius = 20, optional = true, note = "Fly to Eastern Plaguelands (Georgia), the nearest flight point to Stratholme, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", note = "The Stratholme entrance (QuestieDB's spot for it). On the way: Magistrate Barthilas > Nerub'enkan > Baroness Anastari > Maleki the Pallid > Ramstein the Gorger, then Baron Rivendare (Undead side: in the slaughter house). Two sides: the living (Scarlet) side from the main gate, and the undead side from the service gate." },
+        { action = "ACQUIRE", itemId = 13335, count = 1, zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", luck = { itemId = 13335, name = "Deathcharger's Reins", mobIds = { 10440 } }, note = "Deathcharger's Reins: a rare drop from Baron Rivendare. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). After the kill, leave, reset the instance (right-click your portrait: Reset all instances) and run it again." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_horde_farm_swift_razzashi_raptor",
+    title = "Farm: Swift Razzashi Raptor",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Horde",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 32.54, y = 29.35, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Thysta), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance (QuestieDB's spot for it). On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li, then Bloodlord Mandokir (riding his raptor Ohgan, past the spider temple)." },
+        { action = "ACQUIRE", itemId = 19872, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19872, name = "Swift Razzashi Raptor", mobIds = { 11382 } }, note = "Swift Razzashi Raptor: a rare drop from Bloodlord Mandokir. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_horde_farm_swift_zulian_tiger",
+    title = "Farm: Swift Zulian Tiger",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Horde",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 32.54, y = 29.35, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Thysta), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance (QuestieDB's spot for it). On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li > Bloodlord Mandokir > Edge of Madness, then High Priest Thekal (in the tiger temple)." },
+        { action = "ACQUIRE", itemId = 19902, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19902, name = "Swift Zulian Tiger", mobIds = { 14509 } }, note = "Swift Zulian Tiger: a rare drop from High Priest Thekal. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_horde_farm_anubisath_defender",
+    title = "Farm: 4 mounts in Temple of Ahn'Qiraj",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Horde",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1451, x = 48.68, y = 36.67, radius = 20, optional = true, note = "Fly to Silithus (Runk Windtamer), the nearest flight point to Temple of Ahn'Qiraj, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", note = "The Temple of Ahn'Qiraj entrance (QuestieDB's spot for it). They aren't bosses: you meet them on the way through." },
+        { action = "ACQUIRE", itemId = 21218, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21218, name = "Blue Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Blue Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21321, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21321, name = "Red Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Red Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21323, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21323, name = "Green Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Green Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21324, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21324, name = "Yellow Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Yellow Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
     id = "mounts_horde_other_races",
     title = "Other races' mounts",
     category = "Mounts and pets",

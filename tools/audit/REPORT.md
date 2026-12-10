@@ -1,6 +1,6 @@
 # Guide audit
 
-752 guides, 145972 steps in 98 files.
+760 guides, 146002 steps in 98 files.
 
 | Kind | Found |
 | --- | --- |
@@ -229,10 +229,10 @@ Known, looked at by hand (tools/audit/known.json):
 6 guides, 40 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Alliance.lua
-6 guides, 151 steps, 0 findings.
+10 guides, 166 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Horde.lua
-6 guides, 143 steps, 0 findings.
+10 guides, 158 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
 7 guides, 181 steps, 0 findings.
