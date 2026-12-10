@@ -4,7 +4,7 @@ Guides, one set per faction:
 - Your first mount (40): Forever's "Your First ..." mount quests for each race
   of the faction (AllTheThings' character/mounts.lua): the breeder who gives it
   and where the mounts to choose from stand. Steps carry the race filter. It
-  costs 90 gold in all (riding and the mount; confirmed in game on Forever).
+  costs 100 gold in all (riding and the mount; owner confirmed in game on Forever), 90 with the 10% discount at Honored.
 - Your epic mount (60): Forever's "An Epic Ride" quests, the same way.
 - Class mounts: the Warlock's Felsteed (40), whole chain, planned with
   packlib.Router from QuestieDB (class filters from the quests). The
@@ -365,8 +365,8 @@ def main():
         guides = []
         for level, title, intro in (
                 (40, "Your first mount (40)", "Your first mount: at 40 your race's mount breeder has a quest that "
-                                             "gets you riding and lets you pick a mount. It costs 90 gold in all: "
-                                             "save up before you go."),
+                                             "gets you riding and lets you pick a mount. It costs 100 gold in all "
+                                             "(90 with the 10% discount at Honored): save up before you go."),
                 (60, "Your epic mount (60)", "Your epic mount: at 60 your race's breeder offers the swift mounts.")):
             g = mount_guide(args.att, db, faction, level, title, intro, report)
             if g:
