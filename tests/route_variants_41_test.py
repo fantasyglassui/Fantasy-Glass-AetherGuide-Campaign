@@ -15,7 +15,6 @@ import contested as ct  # noqa: E402
 import duo  # noqa: E402
 import hardcore_duo as hd  # noqa: E402
 import healer  # noqa: E402
-import style  # noqa: E402
 
 fail = 0
 
@@ -64,13 +63,6 @@ check(not hd.pair_safe(db, 2), "hardcore pair: not one level over")
 check(not hd.pair_safe(db, 5), "hardcore pair: never an escort")
 check(not hd.pair_safe(db, 6), "hardcore pair: never a boss")
 check(hd.pair_level(db, 1) == 30, "pair level is the elites' level")
-
-# -- melee and caster gear --------------------------------------------------------
-items = [("Big Axe", 2, 1), ("Wand", 2, 19), ("Robe", 4, 1), ("Mail Vest", 4, 3), ("Dagger", 2, 15)]
-check([n for n, _, _ in style.style_gear(items, "melee")] == ["Big Axe", "Mail Vest"], "melee gear")
-check([n for n, _, _ in style.style_gear(items, "caster")] == ["Wand", "Robe"], "caster gear")
-check(style.gear_word(2, 1) == "two-handed axe" and style.gear_word(4, 1) == "cloth armor", "gear words")
-
 
 # -- healer group quest timing ----------------------------------------------------
 def step(action, q, zone=1434, size=None, **kw):

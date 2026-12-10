@@ -18,7 +18,6 @@ The campaign ships as seven add-on folders in one zip (`tools/layout.py` says wh
 | `AetherGuide_Campaign_Duo/` | `Duo_Alliance.lua`, `Duo_Horde.lua` (`tools/packs/duo.py`) | on demand (`duo`) |
 | `AetherGuide_Campaign_Hardcoreduo/` | `HardcoreDuo_Alliance.lua`, `HardcoreDuo_Horde.lua` (`tools/packs/hardcore_duo.py`) | on demand (`hardcoreduo`) |
 | `AetherGuide_Campaign_Healer/` | `Healer_Alliance.lua`, `Healer_Horde.lua` (`tools/packs/healer.py`) | on demand (`healer`) |
-| `AetherGuide_Campaign_Melee/`, `AetherGuide_Campaign_Caster/` | `Melee_*.lua`, `Caster_*.lua` (`tools/packs/style.py`) | on demand (`melee`, `caster`) |
 | `AetherGuide_Campaign_Pvp/` | `PvP_Alliance.lua`, `PvP_Horde.lua` (`tools/packs/pvp.py`) | on demand (`pvp`) |
 | `AetherGuide_Campaign_Quiet/` | `Quiet_Alliance.lua`, `Quiet_Horde.lua` (`tools/packs/quiet.py`) | on demand (`quiet`) |
 | `AetherGuide_Campaign_Runs/` | `Runs_Alliance.lua`, `Runs_Horde.lua` (`tools/packs/runs.py`) | on demand (`runs`) |
@@ -279,15 +278,6 @@ QuestieDB has no suggested group size, so these go by the levels of the elites a
 - **Hardcore duo route** (`hardcore_duo.py`, `hardcoreduo_*`): the hardcore-safe route's rules, except that a group quest comes back when every elite it needs is a plain elite (rank 1: no rare elites or bosses) at or under the quest's level and it isn't an escort; then it's on the route with `groupSize = 2`, a warning, and `minLevel` at the elites' top level (instead of the quest's level minus 2). `verify.py` checks every pickup against these rules.
 - **Healer route** (`healer.py`, `healer_*`): the campaign with group quest timing. In each zone visit (on each path through the route choices), the group quests' objectives move to just after the last group quest pickup of the visit, as long as each is still handed in after them, and the first says how many there are and which: one group for all of them. Group quests get `groupSize` (3, or 5 for elites 5 or more levels over the quest), dungeon quests 5, and level-up stops become dungeon runs (`routes.FastTravel`). The first step has a few general healer tips.
 
-### Melee and caster routes (4.1)
-
-`style.py` writes both (`melee_*`, `caster_*`; `--only melee` or `--only caster` for one). Each is the speed route, plus the slower quests the speed route drops when they reward gear for that style (QuestieDB items' `questRewards`, class and subclass), with whatever leads to them:
-
-- melee: one- and two-handed axes, maces and swords, polearms, fist weapons; mail, plate and shields;
-- caster: staves and wands; cloth.
-
-Daggers, ranged weapons and leather suit both or neither, so they don't count. Every turn-in with such a reward names up to two of them ("Rewards for melee: ...").
-
 ### PvP realm and quiet routes (4.1)
 
 QuestieDB has no player counts and nothing about times of day, so neither route says anything about busy hours. The engine's `ZoneCrowds.lua` learns those in game (players seen on nameplates, by zone and hour) and says so under the step. What the routes use (`contested.py`):
@@ -330,7 +320,6 @@ python3 tools/packs/hardcore.py --questiedb $Q --starter $S
 python3 tools/packs/duo.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore_duo.py --questiedb $Q --starter $S
 python3 tools/packs/healer.py --questiedb $Q --starter $S
-python3 tools/packs/style.py --questiedb $Q --starter $S
 python3 tools/packs/pvp.py --questiedb $Q --starter $S
 python3 tools/packs/quiet.py --questiedb $Q --starter $S
 python3 tools/packs/group.py --questiedb $Q --starter $S
