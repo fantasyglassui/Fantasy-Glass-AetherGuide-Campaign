@@ -29,7 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.4.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.3.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"

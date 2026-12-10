@@ -51,7 +51,7 @@ from common import qd
 ADDON = "AetherGuide_Gold"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/gold.py"
-PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.4.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.3.0"
 CATEGORY = "Gold maker"
 
 # (levels, cloth item, cloth mob levels, extra items, extra mob levels, what the extra is)

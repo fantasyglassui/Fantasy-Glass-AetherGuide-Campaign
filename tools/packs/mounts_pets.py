@@ -60,7 +60,7 @@ import packlib as pl  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.3.0", "kind": "pack",
+PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_MountsPets", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_MountsPets"
 CATEGORY = "Mounts and pets"
