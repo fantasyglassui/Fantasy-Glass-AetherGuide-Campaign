@@ -27,22 +27,54 @@ comparing routes with each other, not as a promise of real play time:
   for low quests, doubled for the monsters killed on the way (KILL_XP_FACTOR),
   except a quest done on a modelled run: its kills are the run's.
 
-Dungeon runs. One run of a dungeon at your level gives each of the five players
-  RUN_MINUTES x KILLS_PER_MINUTE kills x (the average XP of one of its monsters)
-  x FOREVER_DUNGEON_KILL_XP x GROUP_BONUS / PARTY
+Dungeon runs. One run of a dungeon gives each of the five players
+  (its trash kills x the average XP of one of its trash monsters + the XP of
+  the bosses killed on the run) x FOREVER_DUNGEON_KILL_XP x GROUP_BONUS / PARTY
 of kill XP, plus the XP of the dungeon's quests the route hands in (QuestieDB's
 quest XP times FOREVER_DUNGEON_QUEST_XP), and takes RUN_MINUTES plus DUNGEON_OVERHEAD
 (finding a group, getting there).
 - The monsters: every hostile creature QuestieDB places in the dungeon (its
-  level range and elite rank), each kind counted once; XP per kill by the
-  classic formula for your level against its level (more for higher monsters,
-  less down to nothing for grey ones), doubled for elites. QuestieDB has no
-  spawn counts inside dungeons, so the number of kills comes from the run's
-  length (KILLS_PER_MINUTE), not from the data. Forever's new dungeons have no
-  creatures in QuestieDB: their monsters count as elites at your level.
+  level range, health and elite rank), each kind counted once; the bosses are
+  the dungeon's boss roster (tools/data/dungeons/encounters.json), the rest is
+  trash. XP per kill by the classic formula for your level against its level
+  (more for higher monsters, less down to nothing for grey ones), doubled for
+  elites. Forever's new dungeons have no creatures in QuestieDB: their monsters
+  count as elites at your level.
+- RUN_MINUTES: a full run by a pickup group at the dungeon's level. Calibrated
+  on the owner's own runs on WoW: Forever: a dungeon at the Deadmines' level
+  takes him 45 minutes to an hour, so the Deadmines, Wailing Caverns,
+  Shadowfang Keep and Blackfathom Deeps are 52 minutes (the planning value in
+  that range). The others keep their size against those four from the earlier
+  table (players' figures from the WoW Classic forums thread "WoW Classic
+  Dungeons: how much time should I calculate for X", eu.forums.blizzard.com/
+  en/wow/t/82677, and our rounded-up estimates), scaled by the same factor:
+  those four averaged 60 minutes there, so every other time is 52/60 of its
+  old figure (RUN_SCALE; OLD_RUN_MINUTES keeps the old table). The Scarlet
+  Monastery figure is one wing, Dire Maul one wing, Blackrock Spire the lower
+  part and Blackrock Depths part of it (BOSS_SHARE: the share of the boss
+  roster such a run kills).
+- Kills a run: QuestieDB (and AllTheThings) have no spawn counts inside
+  dungeons, so the kills are worked out from the run's length and the
+  monsters' health instead of a flat guess (it was 2.5 kills a minute).
+  Five players each deal the damage the solo model uses: one same-level normal
+  monster a minute, downtime included, so a group deals PARTY x the health of
+  a normal monster at the dungeon's level (the median health of the
+  open-world normal monsters of that level in QuestieDB) a minute. The
+  dungeon's level is the average level of its trash. The bosses of one run
+  take their health over that; the rest of the run kills trash at their
+  average health. So a 52-minute Deadmines run (14 kinds of trash at level
+  18.5 on average, 12 of them elites, about 1,130 health against 417 for a
+  normal level 18 monster; 8 bosses) is about 13 minutes of bosses and 72
+  trash kills, 80 kills, 1.5 a minute (the flat guess said 130); the other
+  dungeons come out between 1.4 and 2.9 kills a minute
+  (`python3 tools/packs/estimate.py --questiedb PATH --runs` lists them).
+  The kill count is the same at any level (an overlevelled group is faster,
+  which the model doesn't count). Forever's new dungeons have no creature
+  data: they kill the median kills a minute of the others for RUN_MINUTES_OTHER.
 - FOREVER_DUNGEON_KILL_XP: Forever gives 60% of Classic Era's dungeon kill XP
   since its 8 November 2026 hotfix (up from 40%; guided.news, "WoW Forever:
-  Dungeon Kill XP Climbs to 60% of Classic Era").
+  Dungeon Kill XP Climbs to 60% of Classic Era"); the owner confirmed in game
+  that dungeon kill XP is cut.
 - FOREVER_DUNGEON_QUEST_XP: Forever pays dungeon quests more than Classic
   (QuestieDB's XP table is Classic's): "more than double Classic" even after
   the 1 October cut, e.g. Deviate Hides 1,600 -> 3,100 XP (method.gg, "WoW
@@ -52,24 +84,16 @@ quest XP times FOREVER_DUNGEON_QUEST_XP), and takes RUN_MINUTES plus DUNGEON_OVE
 - PARTY, GROUP_BONUS: kill XP is shared by the 5 players, with classic's group
   bonus for five (1.4 times the monster's XP, before the split). Quest XP isn't
   shared.
-- RUN_MINUTES (conservative: the slow end of what players report): a full run
-  by a pickup group at the dungeon's level. Ragefire Chasm, Wailing Caverns,
-  the Deadmines, Shadowfang Keep, Blackfathom Deeps, the Stockade (the slowest
-  figure given) and Gnomeregan are the times players gave in the WoW Classic
-  forums thread "WoW Classic Dungeons: how much time should I calculate for X"
-  (eu.forums.blizzard.com/en/wow/t/82677); the Scarlet Monastery figure is one
-  wing, above the 15-30 minutes the same thread gives for the Graveyard and
-  the Library. The others are our own rounded-up estimates in line with those
-  (one wing of Dire Maul or Lower Blackrock Spire, part of Blackrock Depths).
-- KILLS_PER_MINUTE: our conservative estimate for a pickup group, bosses,
-  trash, drinking and walking together.
-With these numbers a run gives less XP a minute than killing monsters alone at
-most levels (Forever's cut to dungeon kill XP), so the routes only send you to
-a dungeon for levels where the model says it's faster (routes.FastTravel) or
+With these numbers a run of any dungeon in the table, one level above its
+trash, gives 35-70% of the XP a minute of killing monsters alone at that level
+(the 10 minutes to find a group included; it would be about 60-115% at Classic
+Era's full dungeon kill XP), so the routes only send you to a dungeon for
+levels where the model says it's faster (routes.FastTravel: today nowhere) or
 where the route is about dungeons (the dungeon leveling, group and healer
 routes).
 
 Usage: python3 tools/packs/estimate.py --questiedb PATH  (compares every route file)
+       python3 tools/packs/estimate.py --questiedb PATH --runs  (the dungeon table)
 """
 import argparse
 import json
@@ -95,7 +119,7 @@ PATH_FACTOR = 1.3
 GATHER_NODE = 0.1
 
 # Dungeon runs (see "Dungeon runs" above for where each number comes from).
-RUN_MINUTES = {
+OLD_RUN_MINUTES = {
     "Ragefire Chasm": 30, "Wailing Caverns": 75, "The Deadmines": 60, "Shadowfang Keep": 45,
     "Blackfathom Deeps": 60, "The Stockade": 60, "Gnomeregan": 90,            # forum thread
     "Scarlet Monastery": 45,                                                  # one wing; thread: 15-30
@@ -103,13 +127,20 @@ RUN_MINUTES = {
     "The Temple of Atal'Hakkar": 120, "Blackrock Depths": 120, "Dire Maul": 60,
     "Blackrock Spire": 90,                                                    # our estimates
 }
-RUN_MINUTES_OTHER = 60          # a dungeon not in the table (Forever's new ones)
-KILLS_PER_MINUTE = 2.5
+OWNER_RUN = 52                  # the owner's Deadmines-level runs: 45-60 minutes
+OWNER_DUNGEONS = ("The Deadmines", "Wailing Caverns", "Shadowfang Keep", "Blackfathom Deeps")
+RUN_SCALE = OWNER_RUN / (sum(OLD_RUN_MINUTES[d] for d in OWNER_DUNGEONS) / len(OWNER_DUNGEONS))
+RUN_MINUTES = {d: OWNER_RUN if d in OWNER_DUNGEONS else round(m * RUN_SCALE)
+               for d, m in OLD_RUN_MINUTES.items()}
+RUN_MINUTES_OTHER = OWNER_RUN   # a dungeon not in the table (Forever's new ones)
+BOSS_SHARE = {"Scarlet Monastery": 1 / 4, "Dire Maul": 1 / 3,          # one wing of four, of three
+              "Blackrock Spire": 1 / 2, "Blackrock Depths": 1 / 2}     # the lower spire; part of it
 FOREVER_DUNGEON_KILL_XP = 0.6
 FOREVER_DUNGEON_QUEST_XP = 1.9
 PARTY = 5
 GROUP_BONUS = 1.4               # classic: a full group's kills give 1.4 times the XP, split five ways
 RUN_RADIUS = 10.0               # map units: steps this close to the way in are still at the dungeon
+ENCOUNTERS = HERE.parent / "data" / "dungeons" / "encounters.json"
 
 NEW_ZONE_QUESTS = {q["id"]: q for z in corrections.load_new_zones()["zones"].values()
                    for q in z["quests"]}
@@ -168,23 +199,64 @@ def kill_xp(level, mob_level):
     return base * (1 - (level - mob_level) / zero_difference(level))
 
 
-_MOBS = {}
+_MOBS, _NORMAL_HP, _BOSS_IDS = {}, {}, {}
+
+
+def normal_health(db, level):
+    """Median health of QuestieDB's open-world normal (not elite) hostile monsters of this level."""
+    if not _NORMAL_HP:
+        inside = set(db.dungeon_area)
+        by = {}
+        for nid, n in db.npcs.items():
+            lo, hi = n.get("minLevel") or 0, n.get("maxLevel") or 0
+            h1, h2 = n.get("minLevelHealth"), n.get("maxLevelHealth")
+            if not lo or not h1 or not h2 or n.get("rank") or n.get("friendlyToFaction") or n.get("npcFlags"):
+                continue
+            areas = db.spawn_areas("npc", nid)
+            if not areas or areas & inside:
+                continue
+            by.setdefault(lo, []).append(h1)
+            if hi != lo:
+                by.setdefault(hi, []).append(h2)
+        for lvl in range(1, 61):
+            v = sorted(by.get(lvl, []))
+            if v:
+                _NORMAL_HP[lvl] = v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+    lvl = min(60, max(1, round(level)))
+    while lvl not in _NORMAL_HP and lvl < 60:
+        lvl += 1
+    return _NORMAL_HP.get(lvl, 4000)
+
+
+def boss_ids(name):
+    """NPC ids of the dungeon's boss roster (encounters.json)."""
+    if not _BOSS_IDS:
+        guides = json.loads(ENCOUNTERS.read_text(encoding="utf-8")).get("guides", {}) if ENCOUNTERS.exists() else {}
+        for gid, g in guides.items():
+            _BOSS_IDS[gid] = {b["npcId"] for b in g.get("bosses", []) if b.get("npcId")}
+    slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    return _BOSS_IDS.get("pack_dc_dungeon_" + slug, set())
 
 
 def dungeon_mobs(db, name):
-    """[(level, XP multiplier)] for each hostile creature QuestieDB places in the dungeon."""
+    """(trash, bosses) for the dungeon: [(level, XP multiplier, health)] for each hostile
+    creature QuestieDB places in it, bosses being the ones on its boss roster."""
     if name not in _MOBS:
         areas = set()
         for area, (dname, alts, _, _) in db.dungeons.items():
             if dname == name:
                 areas |= {area, *alts}
-        out = []
+        bosses = boss_ids(name)
+        trash, boss = [], []
         for nid, n in sorted(db.npcs.items()) if areas else ():
             lo = n.get("minLevel") or 0
             if lo <= 5 or n.get("friendlyToFaction") or n.get("npcFlags") or not db.spawn_areas("npc", nid) & areas:
                 continue
-            out.append(((lo + (n.get("maxLevel") or lo)) / 2, 2 if n.get("rank") in (1, 2, 3) else 1))
-        _MOBS[name] = out
+            hi = n.get("maxLevel") or lo
+            hp = ((n.get("minLevelHealth") or 0) + (n.get("maxLevelHealth") or n.get("minLevelHealth") or 0)) / 2
+            mob = ((lo + hi) / 2, 2 if n.get("rank") in (1, 2, 3) else 1, hp)
+            (boss if nid in bosses else trash).append(mob)
+        _MOBS[name] = (trash, boss)
     return _MOBS[name]
 
 
@@ -193,12 +265,50 @@ def run_minutes(name):
     return RUN_MINUTES.get(name, RUN_MINUTES_OTHER) + DUNGEON_OVERHEAD
 
 
+def run_kills(db, name):
+    """(trash kills, bosses killed, the dungeon's level) for one full run, from its length and
+    its monsters' health; None for a dungeon with no creature data."""
+    trash, boss = dungeon_mobs(db, name)
+    trash = [m for m in trash if m[2] > 0] or [m for m in boss if m[2] > 0]
+    if not trash:
+        return None
+    level = sum(m[0] for m in trash) / len(trash)
+    dps = PARTY * normal_health(db, level)                  # health the group takes down a minute
+    share = BOSS_SHARE.get(name, 1.0)
+    boss_minutes = share * sum(m[2] for m in boss) / dps
+    trash_minutes = sum(m[2] for m in trash) / len(trash) / dps
+    left = max(0.0, RUN_MINUTES.get(name, RUN_MINUTES_OTHER) - boss_minutes)
+    return left / trash_minutes, share * len(boss), level
+
+
+def kills_per_minute(db, name):
+    k = run_kills(db, name)
+    return (k[0] + k[1]) / RUN_MINUTES.get(name, RUN_MINUTES_OTHER) if k else None
+
+
+_MEDIAN_KPM = []
+
+
+def median_kills_per_minute(db):
+    if not _MEDIAN_KPM:
+        v = sorted(x for x in (kills_per_minute(db, d) for d in RUN_MINUTES) if x)
+        _MEDIAN_KPM.append(v[len(v) // 2] if v else 2.0)
+    return _MEDIAN_KPM[0]
+
+
 def run_xp(db, name, level):
     """Kill XP one run gives each of the five players."""
-    mobs = dungeon_mobs(db, name) if db is not None else []
-    per = (sum(kill_xp(level, m) * e for m, e in mobs) / len(mobs)) if mobs else kill_xp(level, level) * 2
-    kills = RUN_MINUTES.get(name, RUN_MINUTES_OTHER) * KILLS_PER_MINUTE
-    return kills * per * FOREVER_DUNGEON_KILL_XP * GROUP_BONUS / PARTY
+    k = run_kills(db, name) if db is not None else None
+    if k is None:
+        kpm = median_kills_per_minute(db) if db is not None else 2.0
+        xp = RUN_MINUTES.get(name, RUN_MINUTES_OTHER) * kpm * kill_xp(level, level) * 2
+    else:
+        trash, boss = dungeon_mobs(db, name)
+        trash = [m for m in trash if m[2] > 0] or [m for m in boss if m[2] > 0]
+        per = sum(kill_xp(level, m[0]) * m[1] for m in trash) / len(trash)
+        bosses = BOSS_SHARE.get(name, 1.0) * sum(kill_xp(level, m[0]) * m[1] for m in boss)
+        xp = k[0] * per + bosses
+    return xp * FOREVER_DUNGEON_KILL_XP * GROUP_BONUS / PARTY
 
 
 def run_rate(db, name, level):
@@ -392,6 +502,20 @@ def time_route(db, guides, faction):
     return clock.at_60, out
 
 
+def print_runs(db):
+    """The dungeon table: run minutes (old -> new), kills worked out, and a run's XP a minute
+    against killing monsters alone at the dungeon's level."""
+    print("dungeon: minutes (old table), level, trash kills + bosses, kills a minute, "
+          "run XP a minute / solo XP a minute at that level")
+    for name in RUN_MINUTES:
+        k = run_kills(db, name)
+        lvl = round(k[2]) if k else 0
+        print(f"  {name}: {RUN_MINUTES[name]} ({OLD_RUN_MINUTES[name]}), level {k[2]:.1f}, "
+              f"{k[0]:.0f} + {k[1]:.1f}, {kills_per_minute(db, name):.2f}/min, "
+              f"{run_rate(db, name, lvl + 1):.0f} / {grind_rate(lvl + 1)} at {lvl + 1}")
+    print(f"  (other: {RUN_MINUTES_OTHER} minutes at {median_kills_per_minute(db):.2f} kills a minute)")
+
+
 def main():
     sys.path.insert(0, str(HERE))
     import questdata as qd
@@ -399,8 +523,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questiedb", required=True)
     ap.add_argument("--detail", action="store_true")
+    ap.add_argument("--runs", action="store_true", help="list each dungeon's run: minutes, kills, XP a minute")
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
+    if args.runs:
+        print_runs(db)
+        return
     import att_dungeons
     att_dungeons.inject(db)                # Forever's new-dungeon quests, as the generators see them
     import forever_class_quests
