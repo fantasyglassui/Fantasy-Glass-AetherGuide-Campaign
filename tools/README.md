@@ -212,6 +212,16 @@ python3 tools/audit_guides.py --questiedb ../Questie --engine ../Fantasy-Glass-A
 
 Goes through every guide (the route families, every pack and the engine's starter routes) step by step and writes `tools/audit/REPORT.md`: notes that name a different quest than the step, objectives far from anything the quest needs, quests picked up and never handed in (or handed in without a pickup), class- or race-only quests without a class or race on the step, quests far above the guide's level, map IDs the game doesn't have, repeated steps and placeholders left in notes. Findings looked at and left as they are go in `tools/audit/known.json` with the reason. `tests/check.sh` runs it when ENGINE and QUESTIEDB are set.
 
+### Website guide catalog
+
+```
+python3 tools/site_catalog.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide \
+    --out ../Fantasy-Glass-AetherGuide/site/guides/guides.json
+python3 ../Fantasy-Glass-AetherGuide/site-src/guides/build.py
+```
+
+Writes the list behind the website's Guides page: every guide's name, where it comes from, faction, levels, steps, quests, zones and tags. No step text, positions or notes leave this repo. Each guide gets the "Checked" badge when the guide audit above finds nothing in it, and the "Played" badge when it's in `tools/data/played.json` (kept by hand: `{"guide_id": {"date": "2026-12-10", "by": "DustyMouse"}}`, for guides someone played from start to finish). Run it before each release, after the routes and packs are regenerated, and commit `guides.json` and the page in the engine repo.
+
 ### Quest names
 
 ```
