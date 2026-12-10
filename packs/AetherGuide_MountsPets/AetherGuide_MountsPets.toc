@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Mounts and pets
 ## Notes: Your first and epic mount quests, class mounts, other races' mounts, and companion pets.
 ## Author: Jon
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000

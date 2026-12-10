@@ -30,6 +30,10 @@ Guides, one set per faction:
   luck) or a vendor of your faction (BUY). Found by name in AllTheThings' item
   export; the item set table isn't in the data, so set bonuses aren't claimed.
   The dungeon sets are left out (Dungeons and classes pack).
+  1.3.0: four named item sets (ITEM_SETS: Defias Leather, Embrace of the
+  Viper, Chain of the Scarlet Crusade, The Gladiator) from Wowhead's WoW:
+  Forever database, every piece with the monster its page names; Belt of the
+  Fang now has its source (Lady Anacondra, whom QuestieDB has with no zone).
 - Rare mount farm routes (1.2.0): one guide per rare mount drop (or group of
   mounts with the same droppers): the nearest friendly flight master, the
   entrance with the bosses on the way (our own words from the dungeon and raid
@@ -54,7 +58,7 @@ import packlib as pl  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_MountsPets", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_MountsPets"
 CATEGORY = "Mounts and pets"
@@ -343,6 +347,53 @@ LOOK_SLOTS = {1: "head", 3: "shoulders", 5: "chest", 20: "chest", 6: "waist", 7:
 ARMOR_NAMES = {1: "cloth", 2: "leather", 3: "mail", 4: "plate"}
 
 
+# Item sets worn while leveling, from Wowhead's WoW: Forever database (set pages and each piece's item page,
+# checked December 2026; see agents/source-research/SOURCES.md). Facts only: set ID, piece item IDs, slot,
+# armor type, required level and the monster each piece page names as its source. The NPC IDs are QuestieDB's
+# for those names. Where QuestieDB has no zone for a boss (zoneID 0), the dungeon here comes from the same page.
+#   Defias Leather       https://www.wowhead.com/forever/item-set=161/defias-leather
+#   Embrace of the Viper https://www.wowhead.com/forever/item=10412/belt-of-the-fang (set 162; Belt of the Fang
+#                        is looted from Lady Anacondra, whom QuestieDB has with no zone)
+#   Chain of the Scarlet Crusade https://www.wowhead.com/forever/item-set=163/chain-of-the-scarlet-crusade and
+#                        item=10328..10333 (one named source each; the item XML gives Scarlet Monastery, zone 796,
+#                        as the drop zone)
+#   The Gladiator        https://www.wowhead.com/forever/item-set=1/the-gladiator and item=11726..11731, 277117
+#                        (Savage Gladiator Shoulders, "New in Forever", from Grizzle; the others from the Ring of
+#                        Law bosses, matching AllTheThings' Blackrock Depths file)
+# Forever's set bonuses differ from Classic's (Wowhead Forever shows new ones), so the guide points to the
+# tooltip instead of listing them. No piece is marked "Unconfirmed" on Wowhead.
+# (set name, armor, dungeon area, [(item ID, name, slot, required level, [NPC IDs], note)])
+ITEM_SETS = [
+    ("Defias Leather", 2, 1581, [
+        (10400, "Blackened Defias Leggings", "legs", 14, [634, 4417], None),
+        (10401, "Blackened Defias Gloves", "hands", 14, [634, 4417], None),
+        (10402, "Blackened Defias Boots", "feet", 15, [4416], None),
+        (10399, "Blackened Defias Armor", "chest", 17, [639], None),
+        (10403, "Blackened Defias Belt", "waist", 17, [647], None)]),
+    ("Embrace of the Viper", 2, 718, [
+        (10413, "Gloves of the Fang", "hands", 14, [3840], None),
+        (10412, "Belt of the Fang", "waist", 16, [3671], None),
+        (10410, "Leggings of the Fang", "legs", 17, [3669], None),
+        (10411, "Footpads of the Fang", "feet", 17, [3673], None),
+        (6473, "Armor of the Fang", "chest", 18, [3670], None)]),
+    ("Chain of the Scarlet Crusade", 3, 796, [
+        (10332, "Scarlet Boots", "feet", 30, [3974], "a rare drop; other monsters there can drop it too"),
+        (10333, "Scarlet Wristguards", "wrists", 31, [4290], "a rare drop; other monsters there can drop it too"),
+        (10329, "Scarlet Belt", "waist", 32, [4295], "a rare drop; other monsters there can drop it too"),
+        (10331, "Scarlet Gauntlets", "hands", 33, [4301], "a rare drop; other monsters there can drop it too"),
+        (10328, "Scarlet Chestpiece", "chest", 34, [4302], "a rare drop; other monsters there can drop it too"),
+        (10330, "Scarlet Leggings", "legs", 39, [3975], None)]),
+    ("The Gladiator", 3, 1584, [
+        (11729, "Savage Gladiator Helm", "head", 52, [9032], "a Ring of Law fight, which the arena picks at random"),
+        (11726, "Savage Gladiator Chain", "chest", 52, [9027], "a Ring of Law fight, which the arena picks at random"),
+        (11728, "Savage Gladiator Leggings", "legs", 52, [9030], "a Ring of Law fight, which the arena picks at random"),
+        (11731, "Savage Gladiator Greaves", "feet", 52, [9031], "a Ring of Law fight, which the arena picks at random"),
+        (11730, "Savage Gladiator Grips", "hands", 52, [9029], "a Ring of Law fight, which the arena picks at random"),
+        (277117, "Savage Gladiator Shoulders", "shoulders", 52, [9028],
+         "a Ring of Law fight, which the arena picks at random; this piece is new in Forever")]),
+]
+
+
 def look_stem(name):
     """The shared part of a matching piece's name: "of the Fang", "Blackened Defias"."""
     if " of " in name:
@@ -357,6 +408,7 @@ def look_sets(db, att, att_root, faction, report):
     (Dungeons and classes pack) are left out."""
     import dungeons_classes_dungeon_extras as DX
     tier0 = {i for ids in DX.set_pieces(att_root).values() for i in ids}
+    tier0 |= {p[0] for _, _, _, pieces in ITEM_SETS for p in pieces}      # named sets: item_set_looks
     fams = {}
     for iid, a in sorted(att.items()):
         if a.get("class") != 4 or a.get("subclass") not in ARMOR_NAMES or a.get("q", 0) < 2 or iid in tier0:
@@ -401,24 +453,46 @@ def look_sets(db, att, att_root, faction, report):
     return out
 
 
+def item_set_looks(db, report):
+    """The named item sets (ITEM_SETS), as look_sets' families: every piece from its dungeon's monster."""
+    out = []
+    for set_name, armor, area, pieces in ITEM_SETS:
+        key = db.dungeon_area.get(area)
+        if key is None or any(n not in db.npcs for p in pieces for n in p[4]):
+            report.append(f"looks: item set {set_name} left out (dungeon or monster not in QuestieDB)")
+            continue
+        got = {}
+        for iid, name, slot, lvl, npcs, note in pieces:
+            drops = [n for n in (db.items.get(iid) or {}).get("npcDrops") or [] if n in db.npcs]
+            got[name] = [(lvl, iid, ("dungeon", key, npcs + [n for n in drops if n not in npcs], note, slot))]
+        out.append((f"set:{set_name}", armor, got))
+    return out
+
+
 def looks_guide(db, att, att_root, faction, report):
-    sets = look_sets(db, att, att_root, faction, report)
+    sets = item_set_looks(db, report) + look_sets(db, att, att_root, faction, report)
     steps = []
     for stem, armor, pieces in sorted(sets, key=lambda s: min(min(v[0] for v in vs) for vs in s[2].values())):
-        look = f"the \"...{stem}\" {ARMOR_NAMES[armor]} look" if stem.startswith("of ") else f"the {stem} {ARMOR_NAMES[armor]} look"
+        if stem.startswith("set:"):
+            look = f"{'' if stem[4:].startswith('The ') else 'the '}{stem[4:]} set ({ARMOR_NAMES[armor]}; its set bonuses are on the item tooltip)"
+        else:
+            look = (f"the \"...{stem}\" {ARMOR_NAMES[armor]} look" if stem.startswith("of ")
+                    else f"the {stem} {ARMOR_NAMES[armor]} look")
         for name, versions in sorted(pieces.items(), key=lambda kv: min(v[0] for v in kv[1])):
             versions.sort()
             lvl, iid, src = versions[0]
             more = (f" Also sold for levels {C.name_list([str(v[0]) for v in versions[1:]])}." if len(versions) > 1 else "")
-            head = f"{name} ({LOOK_SLOTS[att[iid]['inventoryType']]}, level {lvl}), part of {look}"
+            slot = src[4] if len(src) > 4 else LOOK_SLOTS[att[iid]['inventoryType']]
+            head = f"{name} ({slot}, level {lvl}), part of {look}"
             if src[0] == "vendor":
                 z, x, y = C.spawn_list(db, "npc", src[1])[0]
                 steps.append({"action": "BUY", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x, "y": y,
                               "optional": True, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
                                                         f"says any reputation it needs.{more}"})
                 continue
-            mobs = C.name_list(sorted({db.name("npc", n) for n in src[2]})[:3])
-            luck = {"itemId": iid, "name": name, "mobIds": sorted(src[2])[:12]}
+            named = len(src) > 3 and src[3]
+            mobs = C.name_list(sorted({db.name("npc", n) for n in src[2][:1 if named else 3]}))
+            luck = {"itemId": iid, "name": name, "mobIds": (list(src[2]) if len(src) > 3 else sorted(src[2]))[:12]}
             if src[0] == "dungeon":
                 name_d, _, _, locs = db.dungeons[src[1]][:4]
                 locs = [(z, x, y) for z, x, y in locs if z in db.area_to_map]
@@ -427,7 +501,8 @@ def looks_guide(db, att, att_root, faction, report):
                 z, x, y = locs[0]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
                               "y": y, "dungeon": name_d, "optional": True, "luck": luck,
-                              "note": f"{head}: drops from {mobs} in {name_d}. Your attempts are counted (/ag luck)."})
+                              "note": (f"{head}: drops from {mobs} in {name_d}, {named}." if named else
+                                       f"{head}: drops from {mobs} in {name_d}.") + " Your attempts are counted (/ag luck)."})
             else:
                 z, x, y = src[1]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
@@ -443,7 +518,8 @@ def looks_guide(db, att, att_root, faction, report):
                      "radius": 60, "optional": True,
                      "note": "Matching looks while leveling: rare armor that shares a name and an armor type, piece by "
                              "piece in level order, with where each one comes from. Every stop is optional and ticks "
-                             "off when the piece is in your bags. Set bonuses aren't in our data, so none are promised; "
+                             "off when the piece is in your bags. Four of them are real item sets (Defias Leather, Embrace of "
+                             "the Viper, Chain of the Scarlet Crusade and The Gladiator), with bonuses on the tooltip; "
                              "the dungeon sets are in the Dungeons and classes pack."})
     return ({"id": f"looks_{slug(faction)}", "title": "Matching looks while leveling", "category": CATEGORY,
              "pack": PACK["id"], "faction": faction, "minLevel": 10, "maxLevel": 60, "protected": True}, steps)

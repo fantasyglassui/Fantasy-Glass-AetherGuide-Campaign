@@ -1,6 +1,6 @@
 # Guide audit
 
-868 guides, 149418 steps in 111 files.
+832 guides, 134285 steps in 107 files.
 
 | Kind | Found |
 | --- | --- |
@@ -19,7 +19,7 @@ Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
 - orphan 2201 (1 steps): Find the Gems: handed in to Talvash in Ironforge, whose position QuestieDB doesn't have.
 - orphan 94946 (1 steps): The Magical City of Dalaran: the last pickup on Zephras Isle, handed in on the Skyborne journey that follows.
-- stray 109 (16 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
+- stray 109 (14 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
 
 ## AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua
 9 guides, 4089 steps, 0 findings.
@@ -68,18 +68,6 @@ Known, looked at by hand (tools/audit/known.json):
 
 ## AetherGuide_Campaign_Healer/Healer_Horde.lua
 10 guides, 4005 steps, 0 findings.
-
-## AetherGuide_Campaign_Melee/Melee_Alliance.lua
-9 guides, 3941 steps, 0 findings.
-
-## AetherGuide_Campaign_Melee/Melee_Horde.lua
-9 guides, 3641 steps, 0 findings.
-
-## AetherGuide_Campaign_Caster/Caster_Alliance.lua
-9 guides, 3944 steps, 0 findings.
-
-## AetherGuide_Campaign_Caster/Caster_Horde.lua
-9 guides, 3638 steps, 0 findings.
 
 ## AetherGuide_Campaign_Pvp/PvP_Alliance.lua
 9 guides, 4106 steps, 0 findings.
@@ -262,13 +250,13 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 107 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Alliance.lua
-11 guides, 176 steps, 0 findings.
+11 guides, 189 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Horde.lua
-11 guides, 168 steps, 0 findings.
+11 guides, 181 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
-7 guides, 181 steps, 0 findings.
+7 guides, 186 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/EnchantingEngineering.lua
 2 guides, 547 steps, 0 findings.
