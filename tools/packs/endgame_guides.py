@@ -204,7 +204,7 @@ def world_boss_guide(db, att, att_root, report):
             for place, area, x, y in DRAGON_PORTALS:
                 steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map[area], "x": x, "y": y, "radius": 60,
                               "optional": True, "groupSize": 40,
-                              "note": f"Emerald Dragon portal in {place} (AllTheThings' classic spot, not confirmed "
+                              "note": f"Emerald Dragon portal in {place} (the classic spot, not confirmed "
                                       f"for WoW: Forever). One of the four dragons can appear at each portal. "
                                       f"{wb['tactics']}{drop}"})
             report.append(f"World bosses: Emerald Dragons at {len(DRAGON_PORTALS)} portals, {len(loot)} epic drops")
@@ -215,7 +215,7 @@ def world_boss_guide(db, att, att_root, report):
             continue
         steps.append({"action": "TRAVEL", **at(db, pt), "radius": 60, "optional": True, "groupSize": 40,
                       "npcId": wb["npcs"][0],
-                      "note": f"{wb['name']} in {wb['zone']} (spawn point from QuestieDB). {wb['tactics']}{drop}"})
+                      "note": f"{wb['name']} in {wb['zone']} (its known spawn point). {wb['tactics']}{drop}"})
         report.append(f"World bosses: {wb['name']} at {pt}, {len(loot)} epic drops")
     g = meta("endgame_world_bosses", "World bosses", "Both", "world_bosses",
              worldBosses=listed,
@@ -358,7 +358,7 @@ def zandalar_guide(db, faction, report):
              "note": f"At {standing}: {db.name('npc', npc)} offers {names}."}
         if npc == 15042:
             s["note"] += (" These are enchants for your head and legs; each needs Zul'Gurub drops (the quest lists "
-                          "them). QuestieDB has no spot for Zanza: the arrow shows Yojamba Isle, look for him there.")
+                          "them). Zanza's exact spot isn't known: the arrow shows Yojamba Isle, look for him there.")
         if cls and len(cls) < 9:
             s["class"] = cls if len(cls) > 1 else cls[0]
         steps.append(s)

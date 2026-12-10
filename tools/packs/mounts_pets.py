@@ -615,7 +615,7 @@ def rare_mount_routes(db, att, att_root, faction, report):
         else:
             path = " They aren't bosses: you meet them on the way through."
         steps.append(dict(action="TRAVEL", radius=40, dungeon=name_d, **entrance,
-                          note=f"The {name_d} entrance (QuestieDB's spot for it)." + path + (" " + " ".join(tips) if tips else "")))
+                          note=f"The {name_d} entrance." + path + (" " + " ".join(tips) if tips else "")))
         unconfirmed = att_confirmed(att_root, name_d) is False
         again = ("A raid: one try per raid lockout, so come back each reset." if raid else
                  "After the kill, leave, reset the instance (right-click your portrait: Reset all instances) "
