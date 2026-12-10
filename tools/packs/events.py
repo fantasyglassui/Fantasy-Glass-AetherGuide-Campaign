@@ -20,9 +20,18 @@ with each deck's cards (where the Ace drops, the level of the monsters the
 other cards drop from), the trinket and reputation each deck gives, and the
 turn-in at the faire.
 
+1.2.0: a speed route beside each event guide that spreads over four or more
+zones: the same event's quests without the ones that go into dungeons or
+enemy cities (and what leads to them), planned again, with a flight wherever
+the route changes zone on one continent and both zones have a friendly flight
+master. The intro gives both times from tools/packs/estimate.py's model at
+level 60 (a comparison, not a promise); no speed route when it saves under
+ten minutes.
+
     python3 tools/packs/events.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
 import argparse
+import math
 import pathlib
 import re
 import sys
@@ -33,7 +42,7 @@ import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 import treasure as T  # noqa: E402
 
-PACK = {"id": "world_events", "title": "World events", "version": "1.1.0", "kind": "pack",
+PACK = {"id": "world_events", "title": "World events", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_WorldEvents", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_WorldEvents"
 CATEGORY = "World events"
@@ -242,6 +251,93 @@ def invasion_guide(db, att, att_root, faction):
              "protected": True}, steps)
 
 
+# --------------------------------------------------------------------------- speed routes (1.2.0)
+SPEED_MIN_ZONES = 4          # events spread over fewer zones gain nothing from a speed route
+SPEED_MIN_SAVED = 10         # minutes (time model) a speed route must save to be worth a guide
+
+
+def flight_masters(db, faction):
+    """{uiMap: [(x, y, name)]} of the flight masters friendly to the faction."""
+    import common as C
+    out = {}
+    for nid, n in sorted(db.npcs.items()):
+        if not (n.get("npcFlags") or 0) & qd.NPC_FLIGHTMASTER or not C.friendly(db, nid, faction):
+            continue
+        for area, pts in db.spawns("npc", nid).items():
+            if area in db.area_to_map:
+                for x, y in pts:
+                    out.setdefault(db.area_to_map[area], []).append((x, y, n["name"]))
+    return out
+
+
+def with_flights(db, faction, steps):
+    """FLY steps where the route changes zone on one continent and both zones have a flight master."""
+    import common as C
+    fms = flight_masters(db, faction)
+    out, pos = [], None
+    for st in steps:
+        z = st["zoneMapId"]
+        if pos and z != pos[0] and pl.continent(z) and pl.continent(z) == pl.continent(pos[0]) \
+                and fms.get(pos[0]) and fms.get(z):
+            a = min(fms[pos[0]], key=lambda f: math.hypot(f[0] - pos[1], f[1] - pos[2]))
+            b = min(fms[z], key=lambda f: math.hypot(f[0] - st["x"], f[1] - st["y"]))
+            area = db.map_to_area.get(z)
+            out.append({"action": "FLY", "zoneMapId": pos[0], "x": a[0], "y": a[1],
+                        "note": f"Fly to {C.zone_name(area) if area else 'the next zone'} ({b[2]}). No flight path "
+                                f"there yet? Ride instead."})
+        out.append(st)
+        pos = (z, st["x"], st["y"])
+    return out
+
+
+def route_minutes(db, steps):
+    import estimate
+    clock = estimate.Clock(db, level=60)
+    for st in steps:
+        clock.step(st)
+    return clock.minutes
+
+
+def speed_route(db, faction, aw, full, report):
+    """The quick way through an event: no quests that go into dungeons or enemy cities, and
+    flights between zones. Built from the full guide's quests; None when it saves nothing."""
+    meta, steps = full
+    body = steps[1:]
+    if len({st["zoneMapId"] for st in body}) < SPEED_MIN_ZONES:
+        return None
+    slow = {st["questId"] for st in body if st.get("questId") and (st.get("dungeon") or st.get("warn"))}
+    handed = [st["questId"] for st in body if st["action"] == "TURNIN"]
+    r = pl.Router(db, faction, att_world=aw)
+    keep = [q for q in handed if q not in slow and not set(r.closure([q])) & slow]
+    if len(keep) < 3:
+        return None
+    rep = []
+    g = routed(db, faction, aw, keep, meta["id"] + "_speed", meta["title"], "", rep, lo=meta["minLevel"])
+    if not g:
+        return None
+    fast = with_flights(db, faction, g[1][1:])
+    pl.check_coords(fast)
+    full_min, fast_min = route_minutes(db, body), route_minutes(db, fast)
+    turnins = sum(1 for st in fast if st["action"] == "TURNIN")
+    if fast_min > full_min - SPEED_MIN_SAVED:
+        report.append(f"{faction} {meta['title']} speed route: saves under {SPEED_MIN_SAVED} minutes, left out")
+        return None
+    left = len(handed) - turnins
+    first = fast[0]
+    fast.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
+                    "radius": 60, "optional": True,
+                    "note": f"{meta['title']}, the quick way: {turnins} of the event's {len(handed)} quests, with "
+                            f"flights between zones"
+                            + (f" and the {left} that go into dungeons or enemy cities left out" if left else "")
+                            + f". About {round(fast_min / 5) * 5 or 5} minutes against about "
+                              f"{round(full_min / 5) * 5} for the full guide, by our rough time model (riding at "
+                              f"level 60, no waiting for monsters). These quests are only offered while the event "
+                              f"is on."})
+    report.append(f"{faction} {meta['title']} speed route: {turnins}/{len(handed)} quests, "
+                  f"{fast_min:.0f} min against {full_min:.0f}")
+    return (dict(g[0], title=f"{meta['title']}: speed route"), fast)
+
+
 def build(db, att, att_root, aw, att_quests):
     report, files = [], []
     for faction in ("Alliance", "Horde"):
@@ -251,11 +347,17 @@ def build(db, att, att_root, aw, att_quests):
             g = routed(db, faction, aw, ids, f"events_{faction.lower()}_{slug(key)}", title, intro, report)
             if g:
                 guides.append(g)
+                fast = speed_route(db, faction, aw, g, report)
+                if fast:
+                    guides.append(fast)
         for sort, key, title, intro in SORT_EVENTS:
             ids = sorted(q for q, v in db.quests.items() if v["zoneOrSort"] == sort)
             g = routed(db, faction, aw, ids, f"events_{faction.lower()}_{key}", title, intro, report, lo=55)
             if g:
                 guides.append(g)
+                fast = speed_route(db, faction, aw, g, report)
+                if fast:
+                    guides.append(fast)
         g = deck_guide(db, faction, report)
         if g:
             guides.append(g)

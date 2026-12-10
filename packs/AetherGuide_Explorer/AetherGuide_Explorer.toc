@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Explorer and achievements
 ## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.
 ## Author: Jon
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000
@@ -20,5 +20,14 @@ Completionist_Forever_Alliance.lua
 Completionist_Forever_Horde.lua
 Secret_Alliance.lua
 Secret_Horde.lua
+Skyborne_Alliance.lua
+Skyborne_Horde.lua
+Lore_Alliance.lua
+Lore_Horde.lua
+Secrets_Alliance.lua
+Secrets_Horde.lua
+ForeverSecrets_Alliance.lua
+ForeverSecrets_Horde.lua
 Places.lua
+Secrets.lua
 Pack.lua

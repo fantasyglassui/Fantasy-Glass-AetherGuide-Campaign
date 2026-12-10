@@ -189,7 +189,7 @@ def check_db(g, db, att, att_world, new_zone, problems):
             nz = new_zone[q]
             if nz["faction"] not in (None, faction):
                 problems.append(f"{where}: not available to {faction}")
-            if a == "ACCEPT":
+            if a == "ACCEPT" and not s.get("item"):   # an item start points at where it drops
                 near = min((math.hypot(p[1] - s["x"], p[2] - s["y"]) for p in nz["points"]
                             if p[0] == s["zoneMapId"]), default=None)
                 if near is None or near > 1.0:

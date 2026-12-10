@@ -178,7 +178,7 @@ STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "
               "zoneMapId", "x", "y", "radius", "profession", "minSkill", "faction", "race", "minLevel",
               "pre", "preNeed", "excl", "optional", "warn", "dungeon", "class", "choice", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "pack", "kind",
-               "autoSelect", "repeatable", "protected", "class", "choices"]
+               "autoSelect", "repeatable", "flips", "protected", "class", "choices"]
 
 
 def guide_lua(guide, steps):

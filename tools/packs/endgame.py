@@ -31,9 +31,12 @@ import build_route as br  # noqa: E402
 import corrections  # noqa: E402
 import dungeons_classes as dc  # noqa: E402
 import endgame_guides as eg  # noqa: E402
+import endgame_preraid as epr  # noqa: E402
+import endgame_consumables as ecs  # noqa: E402
+import endgame_reps as er  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.2.0", "kind": "pack", "addon": "AetherGuide_Endgame",
+PACK = {"id": "endgame", "title": "Endgame pack", "version": "1.3.0", "kind": "pack", "addon": "AetherGuide_Endgame",
         "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Endgame"
 CATEGORY = "Endgame pack"
@@ -59,7 +62,15 @@ ATTUNEMENTS = [
 ]
 # Keys to dungeons, not raids: the raid readiness score and attunement tracker leave them out.
 DUNGEON_KEYS = {"scholomance_key", "ubrs_key"}
-REPS = [(529, "Argent Dawn"), (576, "Timbermaw Hold"), (609, "Cenarion Circle"), (59, "Thorium Brotherhood")]
+REPS = [(529, "Argent Dawn"), (576, "Timbermaw Hold"), (609, "Cenarion Circle"), (59, "Thorium Brotherhood"),
+        (749, "Hydraxian Waterlords")]
+# 4.5: Duke Hydraxis' quests are the only Hydraxian Waterlords quests in the data, and only the
+# last one has an amount; the rest of the reputation comes from Molten Core kills (no amounts in
+# the data: the engine's reputation planner counts what you gain).
+REP_CHAINS = {749: ["A Hero's Reward"]}
+REP_INTROS = {749: "Hydraxian Waterlords: Duke Hydraxis' quests in Azshara, then Molten Core. Most of this "
+                   "reputation comes from Molten Core kills; the reputation planner (/ag reps) counts what you "
+                   "gain and how fast. Raid steps need your raid."}
 RANKS = {"FRIENDLY": "Friendly", "HONORED": "Honored", "REVERED": "Revered", "EXALTED": "Exalted"}
 
 
@@ -157,19 +168,43 @@ def gear_guide(db, att, faction, att_world, report, used):
                   "are optional; skip any reward you don't need.")
 
 
-def rep_guides(db, faction, att_world, report):
+def preraid_quests(db, faction, att_world):
+    """{questId: [reward items]} for the pre-raid planner: quests of level 55+ for the faction that need
+    no raid kill (attunement quests included; endgame_preraid.py keeps only rare+ gear)."""
+    r = pl.Router(db, faction, att_world=att_world)
+    out = {}
+    for iid, it in sorted(db.items.items()):
+        for q in it.get("questRewards") or []:
+            v = db.quest(q)
+            if not v or (v["questLevel"] or 0) < 55 or not db.faction_ok(q, faction) or not plain_quest(db, q) \
+                    or v["requiredClasses"]:
+                continue
+            if q not in out and blocked_by_raid(r, q):
+                continue
+            out.setdefault(q, []).append(iid)
+    return out
+
+
+def rep_guides(db, faction, att_world, report, facts=None):
     out = []
+    facts = facts or {}
     for fac, name in REPS:
         r = pl.Router(db, faction, att_world=att_world)
         targets, repeat = [], []
+        if fac in REP_CHAINS:
+            targets = [quest_by_name(db, n, faction) for n in REP_CHAINS[fac]]
         for qid, v in sorted(db.quests.items()):
+            if fac in REP_CHAINS:
+                break
             gain = sum(x[1] for x in (v["reputationReward"] or []) if x[0] == fac)
             if gain <= 0 or (v["questLevel"] or 0) < 48 or not db.faction_ok(qid, faction):
                 continue
-            if v["requiredClasses"] or (v["zoneOrSort"] or 0) in pl.RAID_AREAS | pl.PVP_AREAS | {3456}:
+            repeatable = (v["specialFlags"] or 0) & 1
+            if v["requiredClasses"] or (not repeatable and (v["zoneOrSort"] or 0) in pl.RAID_AREAS | pl.PVP_AREAS
+                                        | {3456}):
                 continue
-            if (v["specialFlags"] or 0) & 1 and not v["requiredSkill"] and not v["requiredMinRep"] \
-                    and not v["name"].startswith("Craftsman's Writ"):
+            # 4.5: hand-ins that need a standing first are kept: the planner says from when they count.
+            if repeatable and not v["requiredSkill"] and not v["name"].startswith("Craftsman's Writ"):
                 repeat.append(qid)
             elif plain_quest(db, qid) and not blocked_by_raid(r, qid):
                 targets.append(qid)
@@ -179,33 +214,85 @@ def rep_guides(db, faction, att_world, report):
         stops = {}
         for qid in repeat:
             c = r.info(qid)
-            if not c or blocked_by_raid(r, qid):
+            # The hand-in itself must be outside a raid (Lokhtos stands in Blackrock Depths, though
+            # his quests are filed under Molten Core).
+            if not c or not c["ends"] or c["ends"][0].get("inside") in r.raid_names:
                 continue
             v = db.quest(qid)
             pre = (v["preQuestSingle"] or []) + (v["preQuestGroup"] or [])
-            if pre and not any(p in order for p in pre):
+            if pre and not any(p in order or p in repeat or rep_gain(db.quest(p), fac) > 0 for p in pre):
                 continue
             e = c["ends"][0]
             key = (e["kind"], e["id"])
             objs = v["objectives"] or []
             objs = qd._seq(objs, 6) if objs else [None] * 6
             things = [pl.item_name(db, None, o[0] if isinstance(o, list) else o) for o in (objs[2] or [])]
-            stops.setdefault(key, {"point": e["point"], "items": []})
-            for t in things or [v["name"]]:
-                if t not in stops[key]["items"]:
-                    stops[key]["items"].append(t)
-        for (k, e), s in stops.items():
-            steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map.get(s["point"][0]),
-                          "x": round(s["point"][1], 1), "y": round(s["point"][2], 1), "optional": True,
-                          "note": f"Optional, repeatable: {db.name(k, e)} takes " + ", ".join(s["items"][:5])
-                                  + f" for {name} reputation, as often as you like."})
+            row = er.turnin(db, facts, qid, fac)
+            if row.get("items"):
+                things = [f"{n} {pl.item_name(db, ATT_ITEMS, i)}" for i, n in row["items"]]
+            things = things or [v["name"]]
+            stop = stops.setdefault(key, {"point": e["point"], "items": [], "turnins": [],
+                                          "who": db.name(e["kind"], e["id"])})
+            stop["turnins"].append(row)
+            stop["items"].append(rep_text(things, row, name))
+        # 4.5: Forever's own hand-ins, only in AllTheThings (no reputation amounts there).
+        for qid, (umap, x, y), qname, cost in er.forever_turnins(att_world, facts, fac, faction, set(db.quests)):
+            row = {"questId": qid, "factionId": fac}
+            if cost:
+                row["items"] = [[i, n] for i, n in cost]
+            hi = (facts.get(qid) or {}).get("max")
+            if hi and hi[0] == fac:
+                row["upTo"] = hi[1]
+            things = [f"{n} {pl.item_name(db, ATT_ITEMS, i)}" for i, n in cost] or [qname]
+            key = ("map", umap, x, y)
+            giver = ((att_world.get(str(qid)) or {}).get("giverName")
+                     or next(((att_world.get(str(p)) or {}).get("giverName") for p in
+                              (att_world.get(str(qid)) or {}).get("pre") or []), None))
+            stop = stops.setdefault(key, {"map": (umap, x, y), "items": [], "turnins": [], "who": giver})
+            stop["turnins"].append(row)
+            stop["items"].append(rep_text(things, row, name))
+        for key, s in stops.items():
+            if "map" in s:
+                where = {"zoneMapId": s["map"][0], "x": round(s["map"][1], 1), "y": round(s["map"][2], 1)}
+            else:
+                where = {"zoneMapId": db.area_to_map.get(s["point"][0]), "x": round(s["point"][1], 1),
+                         "y": round(s["point"][2], 1)}
+            steps.append({"action": "TRAVEL", **where, "optional": True, "repTurnins": s["turnins"],
+                          "note": f"Optional, repeatable: {s['who'] or 'here'} takes " + "; ".join(s["items"][:5])
+                                  + f", as often as you like."})
+        gains = {q: sum(x[1] for x in (db.quest(q)["reputationReward"] or []) if x[0] == fac) for q in order}
         report.append(f"{faction} {name}: {len(order)} quests, {len(stops)} repeatable hand-in stops, "
                       f"{len(steps)} steps; {len(targets) - len([t for t in targets if t in order])} left out")
-        out.append(finish(db, faction, f"endgame_{slug(faction)}_rep_{name.lower().replace(' ', '_')}",
+        g, steps = finish(db, faction, f"endgame_{slug(faction)}_rep_{name.lower().replace(' ', '_')}",
                           f"{name} reputation", steps,
+                          REP_INTROS.get(fac) or
                           f"{name}: every one-time quest that raises {name} reputation, then the repeatable "
-                          f"hand-ins. Dungeon and group steps are optional.", level=55))
+                          f"hand-ins. Dungeon and group steps are optional.", level=55)
+        g["repQuests"] = [[q, n] for q, n in gains.items() if n > 0] or None
+        out.append((g, steps))
     return out
+
+
+def rep_gain(v, fac):
+    return sum(x[1] for x in ((v or {}).get("reputationReward") or []) if x[0] == fac)
+
+
+STANDING_NAMES = {4: "Neutral", 5: "Friendly", 6: "Honored", 7: "Revered", 8: "Exalted"}
+ATT_ITEMS = {}     # AllTheThings' item names, filled in main() (Forever's own items)
+
+
+def rep_text(things, row, faction_name):
+    """ "20 Minion's Scourgestone (+25 Argent Dawn each, until Honored)". """
+    bits = []
+    if row.get("rep"):
+        bits.append(f"+{row['rep']} {faction_name} each")
+    else:
+        bits.append(f"{faction_name} reputation; the amount isn't in the data, it's learned when you hand one in")
+    if row.get("from") and row["from"] > 4:
+        bits.append(f"from {STANDING_NAMES[row['from']]}")
+    if row.get("upTo") and row["upTo"] < 8:
+        bits.append(f"until {STANDING_NAMES[row['upTo']]}")
+    return ", ".join(things) + " (" + ", ".join(bits) + ")"
 
 
 # -- Mount Hyjal ------------------------------------------------------------------------
@@ -390,7 +477,7 @@ def raid_prep_guide(db, att, faction, att_world, report):
 PURPOSES = [("_rep_", "reputation"), ("_hyjal_60", "zone_progression"), ("_raid_prep", "raid_preparation"),
             ("_gear", "gearing"), ("", "attunement")]
 REP_FACTIONS = {"argent_dawn": 529, "timbermaw_hold": 576, "cenarion_circle": 609, "thorium_brotherhood": 59,
-                "zandalar_tribe": 270}
+                "zandalar_tribe": 270, "hydraxian_waterlords": 749}
 REP_TARGET_NOTE = ("Reach your selected reputation standing. Use /ag endgame to set a target; "
                    "repeat the listed hand-ins as needed.")
 
@@ -416,7 +503,7 @@ def progression(guide, steps):
 
 
 # -- output ------------------------------------------------------------------------------
-def write_pack(guides_by_file):
+def write_pack(guides_by_file, extra=()):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/endgame.py"
     ids = []
@@ -425,6 +512,9 @@ def write_pack(guides_by_file):
         body = "\n\n".join(eg.guide_lua(g, s) for g, s in guides)
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
+        files.append(fname)
+    for fname, text in extra:
+        (OUT / fname).write_text(text)
         files.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = [
@@ -455,11 +545,15 @@ def main():
     att_world = corrections.load_att_world(args.att_world)["quests"]
     report = []
     files = []
+    facts = er.att_quest_facts(args.att)
+    quest_picks = {}
+    ATT_ITEMS.update(att)
     for faction in ("Alliance", "Horde"):
         used = set()
         guides = attunement_guides(db, faction, att_world, report, used)
         guides.append(gear_guide(db, att, faction, att_world, report, used))
-        guides += rep_guides(db, faction, att_world, report)
+        quest_picks[faction] = preraid_quests(db, faction, att_world)
+        guides += rep_guides(db, faction, att_world, report, facts)
         guides.append(hyjal_guide(db, att, args.att, faction, report))
         guides.append(raid_prep_guide(db, att, faction, att_world, report))
         # 4.0
@@ -476,7 +570,13 @@ def main():
     both.append(progression(*eg.tier_guide(db, att, args.att, loot, report)))
     files.append(("Raids.lua", raids))
     files.append(("Both_Endgame.lua", both))
-    write_pack(files)
+    # 4.5: pre-raid gear candidates for the engine's planner (/ag preraid).
+    pre = epr.candidates(db, att, args.att, quest_picks, report)
+    # 4.5: what to bring to each raid and where it comes from (/ag consumables).
+    cons = ecs.plan(db, att, raids, report)
+    write_pack(files, [("PreRaid.lua", epr.lua(pre, pl.file_header(f"{FOLDER}/PreRaid.lua", "tools/packs/endgame.py"))),
+                       ("Consumables.lua", ecs.lua(cons, pl.file_header(f"{FOLDER}/Consumables.lua",
+                                                                        "tools/packs/endgame.py")))])
     for line in report:
         print(line)
 
