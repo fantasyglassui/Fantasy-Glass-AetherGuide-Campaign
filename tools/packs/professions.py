@@ -29,12 +29,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.1.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.2.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
 CAT_PROF, CAT_ROUTES, CAT_FISH = "Professions", "Gathering routes", "Fishing and cooking"
 import professions_more as M  # noqa: E402  (4.0: endgame crafts, specializations, recipe vendors, lockpicking)
+import professions_45 as X  # noqa: E402  (4.5: enchants by slot, engineering schematics, Forever's First Aid)
 # The engine needs 2.0 (engine 20006) for the profession step types (AdaptiveProgress.lua).
 MIN_ENGINE = 20006
 CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"]
@@ -1026,8 +1027,12 @@ class Pack:
         self.files["Specializations.lua"] = more.spec_guides()
         self.files["RecipeVendors.lua"] = more.vendor_guides()
         self.files["Lockpicking.lua"] = more.lockpicking_guides()
+        extra = X.Extra(more)
+        self.files["EnchantingEngineering.lua"] = [extra.enchanting_guide(), extra.engineering_guide()]
+        self.report = extra.report
         apply_adaptive(self.files)
         apply_guide_steps(self.files)
+        extra.first_aid_forever(self.files)
         for name, guides in self.files.items():
             for g, s in guides:
                 assert s, f"{g['id']} has no steps"
@@ -1059,8 +1064,8 @@ class Pack:
             "## Interface: 16001",
             "## Title: AetherGuide - Professions pack",
             "## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing, crafting, "
-            "Lockpicking), endgame crafts, specializations, recipe vendors, herb and ore gathering loops, and the "
-            "Stranglethorn fishing contest.",
+            "Lockpicking), endgame crafts, specializations, recipe vendors, enchants by slot, engineering "
+            "schematics, herb and ore gathering loops, and the Stranglethorn fishing contest.",
             "## Author: Jon",
             f"## Version: {PACK_VERSION}",
             "## Dependencies: AetherGuide",
@@ -1113,6 +1118,8 @@ def main():
         for g, s in guides:
             print(f"  {g['id']:<45} {len(s):4d} steps  {g['title']}")
     print(f"{len(ids)} guides")
+    for line in getattr(pack, "report", []):
+        print("  " + line)
     if pack.log:
         print("Left out:")
         for line in sorted(set(pack.log)):
