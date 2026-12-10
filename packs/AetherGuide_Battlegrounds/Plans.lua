@@ -46,6 +46,7 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Attacker", text = "Move together. Take a base, leave a defender, and go to the next one as a group." },
         { role = "Premade setup", text = "A group of ten: split between the two bases nearest your start and keep a healer with each half. Move as one group to a third base only when the first two are safe." },
         { role = "Premade call-outs", text = "Name the base and the count, and call \"inc\" early, even for one enemy. Say when a base is clear so defenders can move." },
+        { role = "Defense drill", text = "There's no drill guide here (the data has no spots on the island). Practice in a battle instead: pick one base, stay on its flag the whole battle and call every attacker early. Afterwards, compare your bases defended in the game's statistics with your last battle." },
         { role = "Map", text = "The island's places: Ruins, Camp, Shipwreck Cove and Abandoned Tower." },
         { role = "Hand-ins", text = "Keep your Darkspear Islands Marks of Honor: the Horde Warbringer and the Alliance Brigadier General take them for a quest at each bracket, and premier PvP gear costs them too." },
     },

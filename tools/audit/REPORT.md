@@ -1,6 +1,6 @@
 # Guide audit
 
-746 guides, 145944 steps in 98 files.
+752 guides, 145972 steps in 98 files.
 
 | Kind | Found |
 | --- | --- |
@@ -118,10 +118,10 @@ Known, looked at by hand (tools/audit/known.json):
 10 guides, 4093 steps, 0 findings.
 
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua
-12 guides, 1180 steps, 0 findings.
+15 guides, 1194 steps, 0 findings.
 
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Horde.lua
-12 guides, 897 steps, 0 findings.
+15 guides, 911 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/ClassEpic.lua
 9 guides, 160 steps, 0 findings.
