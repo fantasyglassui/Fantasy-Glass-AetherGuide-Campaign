@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import packlib as pl  # noqa: E402
 
-PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_Explorer", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Explorer"
 CATEGORY = "Explorer and achievements"
@@ -186,7 +186,10 @@ def write_pack(files, places=None):
         "AllTheThings' contributor database (MIT licence).\n\n"
         "The Forever completionist guides (Forever's new zones) are built from\n"
         "AllTheThings' contributor database (MIT licence): quest IDs, givers, their\n"
-        "positions, levels and chains.\n")
+        "positions, levels and chains.\n\n"
+        "The Skyborne guides (the Dawn Waker and the Skyborne quests after the journey)\n"
+        "are built from AllTheThings' Forever data (MIT licence): positions, items and\n"
+        "quest IDs. The notes are AetherGuide's own words.\n")
 
 
 def main():
@@ -206,6 +209,8 @@ def main():
     files += forever_completionist.build_files(db, report, att_world)
     import secret_quests
     files += secret_quests.build_files(db, att_world, report)
+    import explorer_more
+    files += explorer_more.skyborne_files(args.att, db, report)
     write_pack(files, places)
     for line in report:
         print(line)

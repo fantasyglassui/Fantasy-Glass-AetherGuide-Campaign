@@ -236,6 +236,12 @@ Built by `tools/packs/secret_quests.py`, which `tools/packs/explorer.py` calls, 
 
 `tools/packs/explorer.py` also writes `AetherGuide_Explorer/Places.lua`: each zone's exploration areas with a point inside each (the same AllTheThings positions the explore guides use) through `AetherGuide:RegisterExplorationAreas(uiMapID, {...})`, and a short history note per zone through `AetherGuide:RegisterPlaceNotes({...})`. The notes are our own writing, in `tools/data/explorer_lore.json` (never copy text from the game or websites). Forever's new zones have no note yet: their story is Forever's own. The pack's `.toc` says `## X-AetherGuide-Places: 1`, so the engine (`Places.lua`, 4.0) loads the pack when it needs the data: the world map marks areas you haven't explored (the game says which you have), and entering a zone the first time shows its note, read aloud if the player wants. Older engines skip the file.
 
+## Explorer and achievements 1.3.0 (4.5)
+
+Free updates built by `tools/packs/explorer_more.py`, which `tools/packs/explorer.py` calls. Every position, item and quest ID is read from AllTheThings by ID (the generator stops if one is missing); the notes are our own words.
+
+- **Skyborne after the journey** (`Skyborne_<faction>.lua`, category "Skyborne"): *The Dawn Waker*, Forever's secret chain from AllTheThings' `secrets/the dawn waker.lua`, one ACQUIRE step per item (the Ancient Heirloom, Ancient Hilt, Eluvi'ana, the water globe, which differs by faction, the Azsharan Key, Narassin's Tome, the three cleansing items and the Cleansed Water Globe) and TRAVEL steps for the people you show them to. The end isn't known yet: the last step (Prince Tortheldrin in Dire Maul) is optional and says so. *Skyborne after the journey*: River Ends (a fallen Skyborne in the Western Plaguelands, level 53), Your First Riding Galestrider (Horde Skyborne only in the data; `race = { "Skyborne" }`) and where the swift Galestriders stand for An Epic Ride (its giver isn't in the data). The racial quests up to 30 stay in the free Skyborne journey.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per
