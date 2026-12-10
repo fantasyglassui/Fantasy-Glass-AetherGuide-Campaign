@@ -21,3 +21,6 @@ quest IDs. The notes are AetherGuide's own words.
 
 The lore chain guides follow quest chains from QuestieDB (used with the Questie
 team's permission); the story notes are AetherGuide's own writing.
+
+The world secrets (Secrets_*.lua, Secrets.lua) are spots from AllTheThings'
+Forever data (MIT licence); the notes are AetherGuide's own words.

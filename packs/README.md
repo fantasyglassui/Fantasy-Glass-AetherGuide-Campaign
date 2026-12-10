@@ -244,6 +244,8 @@ Free updates built by `tools/packs/explorer_more.py`, which `tools/packs/explore
 
 - **Lore chains** (`Lore_<faction>.lua`, category "Lore chains"): thirteen well-known quest chains, one guide per chain and faction, from `tools/data/lore_chains.json` (the last quest of each chain, an intro, notes on some pickups and an ending, all our own words: never copy quest text). The quests and their story order come from QuestieDB through packlib's Router (`closure` then `route`), lead-ins included; the generator stops if a chain can't be routed for a faction it names.
 
+- **World secrets** (`Secrets_<faction>.lua`, category "World secrets", and `Secrets.lua`): hidden spots from `tools/data/map_secrets.json`, each read from AllTheThings by ID (or from the coordinates AllTheThings writes in a description or a hidden-trigger comment): the Scarlet Banner's four echoes (three graves outside, one in the Scarlet Monastery Graveyard, used at the Library statues), the Brittle Key and the Traveler's Cache, the Old Key and the Old Chest, the Undercity sewer knife, the hidden path up to Skonk and the climb into the Wailing Caverns' eye, three hidden quest triggers nobody has explained and the Dawn Waker's hidden places. One guide per faction (the Undercity spot is optional with a warning for the Alliance), and `Secrets.lua` registers the same spots with `AetherGuide:RegisterMapSecrets` for the engine's world map pins (4.5 `MapSecrets.lua`, `/ag secrets`; older engines skip the file). Unused zones and jump spots aren't in either database, so there are none.
+
 ## Forever extras (`forever_extras`, `packs/AetherGuide_ForeverExtras/`)
 
 Guides for three WoW: Forever systems (added in Forever 1.60.1), one guide per

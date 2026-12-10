@@ -244,3 +244,89 @@ def lore_chain_files(db, att_world, report):
             report.append(f"{faction} lore chain {c['title']}: {len(order)} quests, {len(steps)} steps")
         out.append((f"Lore_{faction}.lua", guides))
     return out
+
+
+# ---------------------------------------------------------------------------
+# P23: world map secrets
+# ---------------------------------------------------------------------------
+def file_zone(att, rel):
+    m = re.search(r"maproot\((?:MAP\.(?:EASTERN_KINGDOMS|KALIMDOR),\s*)?MAP\.([A-Z_]+)", att.text(rel))
+    return att.uimap.get(m.group(1)) if m else None
+
+
+def secret_point(att, db, s):
+    """Where a secret is, from AllTheThings (never guessed)."""
+    if s.get("dungeon"):
+        return dungeon_entrance(db, s["dungeon"])
+    rel, kind, eid = s["ref"]
+    if s.get("desc") or s.get("comment"):
+        if s.get("comment"):
+            m = re.search(r"\b" + kind + r"\(" + str(eid) + r",\s*\{\s*--([^\n]*)", att.text(rel))
+            text = m.group(1) if m else ""
+        else:
+            m = re.search(r'description\s*=\s*"([^"]*)"', att.block(rel, kind, eid))
+            text = m.group(1) if m else ""
+        pairs = re.findall(r"(\d+\.\d+),\s*(\d+\.\d+)", text)
+        n = 1 if s.get("desc") in (True, None) else int(s["desc"])
+        zone = file_zone(att, rel)
+        if len(pairs) < n or not zone:
+            raise SystemExit(f"map secrets: no position in the text of {kind}({eid}) in {rel}")
+        return (zone, float(pairs[n - 1][0]), float(pairs[n - 1][1]))
+    return att.point(rel, kind, eid)
+
+
+def load_secrets(att, db):
+    import json
+    data = json.loads((pl.ROOT / "tools" / "data" / "map_secrets.json").read_text())
+    out = []
+    for s in data["secrets"]:
+        out.append(dict(s, point=secret_point(att, db, s)))
+    return out
+
+
+def secret_guides(att, db, report):
+    from explorer import CAPITALS
+    secrets = load_secrets(att, db)
+    files = []
+    for faction in ("Alliance", "Horde"):
+        enemy = CAPITALS["Horde" if faction == "Alliance" else "Alliance"]
+        steps, group = [], None
+        for s in secrets:
+            p = s["point"]
+            head = f"{s['group']}: " if s["group"] != group else ""
+            group = s["group"]
+            kw = {"dungeon": s["dungeon"]} if s.get("dungeon") else {}
+            if p[0] in enemy:
+                kw.update(optional=True, warn="Enemy city: guards will attack you.")
+            note = f"{head}{s['name']}. {s['note']}"
+            if s.get("item"):
+                steps.append(at(p, action="ACQUIRE", itemId=s["item"], count=1, note=note, **kw))
+            else:
+                steps.append(at(p, action="TRAVEL", radius=10, note=note, **kw))
+        pl.check_coords(steps)
+        first = steps[0]
+        steps.insert(0, at((first["zoneMapId"], first["x"], first["y"]), action="TRAVEL", radius=60, optional=True,
+                           note="World secrets: hidden spots the data knows about, a group at a time: the Scarlet "
+                                "Banner's four echoes, two keys and what they open, a knife in the Undercity, two "
+                                "hidden paths, three unexplained triggers and the Dawn Waker's hidden places. "
+                                "They're marked on your world map too."))
+        g = {"id": f"secrets_world_{faction.lower()}", "title": "World secrets", "category": "World secrets",
+             "pack": PACK["id"], "faction": faction, "minLevel": 1, "maxLevel": 60, "protected": True}
+        report.append(f"{faction} World secrets: {len(secrets)} spots")
+        files.append((f"Secrets_{faction}.lua", [(g, steps)]))
+    return files, secrets
+
+
+def secrets_lua(secrets):
+    """Secrets.lua: the spots as world map pins (engine 4.5 MapSecrets.lua);
+    older engines skip the file."""
+    by_map = {}
+    for s in secrets:
+        m, x, y = s["point"]
+        by_map.setdefault(m, []).append("{ x = %s, y = %s, name = %s, note = %s }" % (
+            round(x, 1), round(y, 1), pl.val(s["name"]), pl.val(s["note"])))
+    out = ["if not AetherGuide.RegisterMapSecrets then return end", "", "AetherGuide:RegisterMapSecrets({"]
+    for m in sorted(by_map):
+        out.append(f"    [{m}] = {{ " + ", ".join(by_map[m]) + " },")
+    out.append("})")
+    return "\n".join(out)

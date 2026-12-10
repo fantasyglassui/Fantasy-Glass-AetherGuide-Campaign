@@ -155,7 +155,7 @@ def load_notes():
     return {int(k): v for k, v in data["notes"].items()}
 
 
-def write_pack(files, places=None):
+def write_pack(files, places=None, secrets=None):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/explorer.py"
     ids, names = [], []
@@ -167,6 +167,10 @@ def write_pack(files, places=None):
     if places is not None:
         (OUT / "Places.lua").write_text(pl.file_header(f"{FOLDER}/Places.lua", gen) + places_lua(places, load_notes()) + "\n")
         names.append("Places.lua")
+    if secrets is not None:
+        import explorer_more
+        (OUT / "Secrets.lua").write_text(pl.file_header(f"{FOLDER}/Secrets.lua", gen) + explorer_more.secrets_lua(secrets) + "\n")
+        names.append("Secrets.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Explorer and achievements",
            "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.",
@@ -191,7 +195,9 @@ def write_pack(files, places=None):
         "are built from AllTheThings' Forever data (MIT licence): positions, items and\n"
         "quest IDs. The notes are AetherGuide's own words.\n\n"
         "The lore chain guides follow quest chains from QuestieDB (used with the Questie\n"
-        "team's permission); the story notes are AetherGuide's own writing.\n")
+        "team's permission); the story notes are AetherGuide's own writing.\n\n"
+        "The world secrets (Secrets_*.lua, Secrets.lua) are spots from AllTheThings'\n"
+        "Forever data (MIT licence); the notes are AetherGuide's own words.\n")
 
 
 def main():
@@ -214,7 +220,9 @@ def main():
     import explorer_more
     files += explorer_more.skyborne_files(args.att, db, report)
     files += explorer_more.lore_chain_files(db, att_world, report)
-    write_pack(files, places)
+    sfiles, secrets = explorer_more.secret_guides(explorer_more.ATT(args.att), db, report)
+    files += sfiles
+    write_pack(files, places, secrets)
     for line in report:
         print(line)
 
