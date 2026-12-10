@@ -7,8 +7,8 @@ one zone (one visit) and moves steps, alone or in short blocks, to where they
 make the walk shorter, as long as everything still happens in an order that
 works:
 
-- a quest is accepted before its objectives, and its objectives are done
-  before it's turned in;
+- a quest is accepted before its objectives, and all of its objectives are
+  done before it's turned in (not just one of them);
 - a quest's prerequisites (QuestieDB, and the step's own `pre` for Forever's
   new zones) are turned in before it's accepted;
 - an accept that needs a level (minLevel) still comes after enough turn-ins
@@ -70,13 +70,17 @@ class Order:
     def __init__(self, db, run, level, xp):
         self.db, self.level, self.xp = db, level, xp
         self.in_run = {}
+        self.completes = {}             # questId -> objective steps for it in this run
         for s in run:
             q = s.get("questId")
             if q:
                 self.in_run.setdefault(q, set()).add(s["action"])
+                if s["action"] == "COMPLETE":
+                    self.completes[q] = self.completes.get(q, 0) + 1
 
     def ok(self, seq):
         stage = {}                      # questId -> furthest stage seen in this run
+        done = {}                       # questId -> objective steps done so far
         turned = set()
         level, xp = self.level, self.xp
         for s in seq:
@@ -94,11 +98,15 @@ class Order:
             elif a == "COMPLETE":
                 if "ACCEPT" in have and stage.get(q, 0) < 1:
                     return False
+                if q in turned:
+                    return False
+                done[q] = done.get(q, 0) + 1
                 stage[q] = max(stage.get(q, 0), 2)
             elif a == "TURNIN":
                 if "ACCEPT" in have and stage.get(q, 0) < 1:
                     return False
-                if "COMPLETE" in have and stage.get(q, 0) < 2:
+                # Every objective step for it first, not just one of them.
+                if done.get(q, 0) < self.completes.get(q, 0):
                     return False
                 turned.add(q)
                 xp += estimate.quest_xp(self.db, q, level)

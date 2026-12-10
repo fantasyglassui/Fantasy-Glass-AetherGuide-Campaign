@@ -9,6 +9,7 @@ Every quest ID, NPC and coordinate in the output comes from the database;
 the notes are written here from NPC, item and creature names.
 """
 import math
+import re
 
 import questdata as qd
 
@@ -622,7 +623,10 @@ class Planner:
             elif label[0] == "do":
                 parts.append(label[1][0].lower() + label[1][1:])
             elif label[0] == "task":
-                parts.append("do the task in your quest log, then come back")
+                # The quest's own objective text says what the task is (an escort,
+                # an event); "the task in your quest log" left you to look it up.
+                said = task_text(self.db.quest(qid))
+                parts.append(said or "do the task in your quest log, then come back")
             elif label[0] == "explore":
                 parts.append(label[1][0].lower() + label[1][1:] if label[1] else "explore the area")
         name = self.db.quest(qid)["name"]
@@ -890,8 +894,36 @@ def lua_value(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+SAME_PATH = ("choice", "class", "race", "rep", "optional")
+
+
+def drop_wasted(steps):
+    """Steps that add nothing, found after planning (#36):
+    - "Head to Dun Morogh" right before another travel step to the same spot
+      ("Gnomeregan key: ..."): the second one says it better;
+    - making an innkeeper your home right after you hearthed to them: they
+      already are.
+    Only between steps on the same path (choice, class, race, reputation section)."""
+    def near(a, b):
+        return (a.get("zoneMapId") == b.get("zoneMapId") and a.get("x") is not None and b.get("x") is not None
+                and math.hypot(a["x"] - b["x"], a["y"] - b["y"]) < 1.5)
+    out = []
+    for i, st in enumerate(steps):
+        nxt = steps[i + 1] if i + 1 < len(steps) else None
+        prev = out[-1] if out else None
+        if (nxt and st.get("action") == "TRAVEL" and nxt.get("action") == "TRAVEL" and near(st, nxt)
+                and not st.get("dungeon") and all(st.get(k) == nxt.get(k) for k in SAME_PATH)):
+            continue
+        if (prev and st.get("action") == "HEARTH" and st.get("hearth") == "SET" and prev.get("action") == "HEARTH"
+                and prev.get("hearth") != "SET" and near(prev, st) and all(st.get(k) == prev.get(k) for k in SAME_PATH[:4])):
+            continue
+        out.append(st)
+    return out
+
+
 def to_lua(guide, steps):
     val = lua_value
+    steps = drop_wasted(steps)
     order = ["action", "skillName", "skillTarget", "skillCap", "loopStart", "itemId", "useItem", "count", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level", "hearth", "radius", "class",
              "race", "choice", "rep", "optional", "gameWaypoint", "placeholder", "minLevel", "pre", "preNeed", "excl",
              "dungeon", "groupSize", "item", "itemName", "object", "objectName", "vendor", "profession", "minSkill", "warn",
@@ -1004,6 +1036,20 @@ def chain_items(db):
                     break
         db._chain_items = out
     return db._chain_items
+
+
+def task_text(q):
+    """A quest's objective text as one plain sentence ("Help Therylune escape, then
+    tell Therysil ... that her sister is safe"), or None."""
+    t = (q or {}).get("objectivesText")
+    # The first paragraph says the task; later ones are asides ("You have 6 minutes...").
+    t = next((x for x in (t if isinstance(t, list) else [t]) if isinstance(x, str) and x.strip()), "")
+    t = re.sub(r"\s+", " ", t).strip().rstrip(". ")
+    if len(t) > 240:
+        t = t.split(". ")[0]          # a long one: its first sentence says the task
+    if not t or "$" in t or len(t) > 240:
+        return None
+    return t
 
 
 TASK_NOTES = {

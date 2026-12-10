@@ -134,7 +134,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8863, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festival Dumplings: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8864, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Lunar Dresses: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8865, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Lunar Pant Suits: Collect Coin of Ancestry." },
-        { action = "COMPLETE", questId = 8868, zoneMapId = 1450, x = 53.6, y = 35.3, note = "Elune's Blessing: Do the task in your quest log, then come back." },
+        { action = "COMPLETE", questId = 8868, zoneMapId = 1450, x = 53.6, y = 35.3, note = "Elune's Blessing: Summon Omen, defeat him and gain Elune's Blessing. Return to Valadar Starsong in Nighthaven." },
         { action = "COMPLETE", questId = 8876, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Small Rockets: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8877, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Firework Launcher: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8878, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Recipes: Collect Coin of Ancestry." },
@@ -291,7 +291,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 8863, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festival Dumplings: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8864, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Lunar Dresses: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8865, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Lunar Pant Suits: Collect Coin of Ancestry." },
-        { action = "COMPLETE", questId = 8868, zoneMapId = 1450, x = 53.6, y = 35.3, note = "Elune's Blessing: Do the task in your quest log, then come back." },
+        { action = "COMPLETE", questId = 8868, zoneMapId = 1450, x = 53.6, y = 35.3, note = "Elune's Blessing: Summon Omen, defeat him and gain Elune's Blessing. Return to Valadar Starsong in Nighthaven." },
         { action = "COMPLETE", questId = 8876, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Small Rockets: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8877, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Firework Launcher: Collect Coin of Ancestry." },
         { action = "COMPLETE", questId = 8878, zoneMapId = 1450, x = 53.6, y = 35.3, gameWaypoint = true, note = "Festive Recipes: Collect Coin of Ancestry." },
@@ -822,7 +822,7 @@ AetherGuide:RegisterGuide({
     steps = {
         { action = "TRAVEL", zoneMapId = 1411, x = 46.1, y = 13.8, radius = 60, optional = true, note = "Harvest Festival: Harvest Festival quests. These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8150, zoneMapId = 1411, x = 46.1, y = 13.8, minLevel = 30, note = "Accept Honoring a Hero from Javnir Nashak." },
-        { action = "COMPLETE", questId = 8150, zoneMapId = 1411, x = 46.1, y = 13.8, note = "Honoring a Hero: Do the task in your quest log, then come back." },
+        { action = "COMPLETE", questId = 8150, zoneMapId = 1411, x = 46.1, y = 13.8, note = "Honoring a Hero: Travel to Grom's Monument in the Demon Fall Canyon of Ashenvale and use Grom's Tribute at the base of the monument. Return to Javnir Nashak outside Orgrimmar before the Harvest Festival is over." },
         { action = "TURNIN", questId = 8150, zoneMapId = 1411, x = 46.1, y = 13.8, note = "Turn in Honoring a Hero to Javnir Nashak." },
     },
 })

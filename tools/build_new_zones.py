@@ -208,15 +208,15 @@ class ZoneRoute:
                     if dist(gp, pos) > HUB or len(active) >= LOG_LIMIT:
                         continue
                     if q["giver"] and not q["giverIsItem"]:
-                        how = f"from {q['giverName']}" if q.get("giverName") else "here"
+                        how = f"from {q['giverName']}" if q.get("giverName") else "from the quest giver where the arrow points"
                         note = f"Accept {q['name']} {how}" + (f" inside {q['dungeon']}." if q.get("giverInside") else ".")
                     elif q.get("giverItem") and q.get("dungeon"):
                         note = (f"Loot {q.get('giverItemName') or 'the item'} inside {q['dungeon']} "
                                 f"and use it to start {q['name']}.")
                     elif q.get("giverObject"):
-                        note = f"Accept {q['name']} from the {q.get('giverObjectName') or 'object'} here."
+                        note = f"Click the {q.get('giverObjectName') or 'object'} where the arrow points to accept {q['name']}."
                     else:
-                        note = f"Accept {q['name']}: it starts from an item or object here."
+                        note = f"Accept {q['name']}: it starts from an item or object where the arrow points."
                     self.emit("ACCEPT", gp, questId=q["id"], **self.flags(q), **self.start_fields(q),
                               note=self.label(q) + note)
                     active[q["id"]] = True

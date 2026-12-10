@@ -34,7 +34,7 @@ done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
 # Route files (the campaign and the speed, alt and hardcore-safe routes) must stop
 # quietly on an engine they don't fit, like the campaign files do.
 while IFS= read -r f; do
-  if grep -q "RegisterGuide" "$f" && ! grep -q "AetherGuide.API_VERSION ~= 1 then return end" "$f"; then
+  if grep -q "RegisterGuide[(:]\|RegisterGuide(" "$f" && ! grep -q "AetherGuide.API_VERSION ~= 1 then return end" "$f"; then
     echo "NO GUARD: $f registers guides without checking AetherGuide.API_VERSION"; fail=1
   fi
 done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
@@ -45,8 +45,8 @@ done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
 # Manifest.lua). Every guide in a family's files must be in that family's
 # Manifest list and nowhere else, or the add-on can't find it to load it.
 root_files="$(grep -v '^#' AetherGuide_Campaign.toc | tr -d '\r' | sed '/^[[:space:]]*$/d' | tr '\n' ' ')"
-if [[ "$root_files" != "EngineCheck.lua Manifest.lua Group.lua ShortSessions.lua RouteData.lua " ]]; then
-  echo "LAYOUT: AetherGuide_Campaign.toc should load EngineCheck.lua, Manifest.lua, Group.lua, ShortSessions.lua and RouteData.lua only (found: $root_files)"; fail=1
+if [[ "$root_files" != "EngineCheck.lua Manifest.lua Group.lua ShortSessions.lua RouteData.lua GuideChecks.lua " ]]; then
+  echo "LAYOUT: AetherGuide_Campaign.toc should load EngineCheck.lua, Manifest.lua, Group.lua, ShortSessions.lua, RouteData.lua and GuideChecks.lua only (found: $root_files)"; fail=1
 fi
 root_version="$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')"
 manifest_ids=0
@@ -121,13 +121,17 @@ if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   fi
   # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
   if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
-      --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text; then fail=1; fi
+      --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text,after,excl,reqlevel,vague; then fail=1; fi
 fi
 
 # AetherGuide_Content (tools/build_content.py): the parts the download service
 # stitches into each buyer's folder build, and stitched zips are whole.
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/content_test.py; then fail=1; fi
+  # Every crafting profession's checked stages run 1 to 300 (5.0 #51).
+  if ! python3 tests/profession_ledger_test.py >/dev/null; then
+    echo "PROFESSIONS: python3 tests/profession_ledger_test.py fails"; fail=1
+  fi
   # Talent builds for the class guides fit the talent trees (tools/packs/talent_builds.py).
   if ! python3 tests/talent_builds_test.py >/dev/null; then
     echo "TALENTS: python3 tests/talent_builds_test.py fails"; fail=1
