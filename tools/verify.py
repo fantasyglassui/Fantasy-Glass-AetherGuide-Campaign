@@ -63,6 +63,10 @@ CATEGORIES |= {"Dungeon leveling route (12-60)", "No-grind route (12-60)", "Mini
                "Herbalism route (12-60)"}
 
 
+# Key order of the rep and vendor tables, as generate.py and vendors.py write them.
+FIELD_ORDER = ("factionId", "standing", "food", "water", "ammo", "reagents")
+
+
 def load_guides(path):
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute("""
@@ -80,7 +84,9 @@ def load_guides(path):
                     s[k] = list(s[k].values())
             for k in ("rep", "vendor"):
                 if s.get(k) is not None and not isinstance(s[k], (str, int, float, bool)):
-                    s[k] = dict(s[k].items())
+                    # Lua's table order changes from run to run: keep the order the generators write.
+                    s[k] = dict(sorted(s[k].items(), key=lambda kv: (FIELD_ORDER.index(kv[0])
+                                                                     if kv[0] in FIELD_ORDER else 99, str(kv[0]))))
         choices = []
         if g.choices is not None:
             for c in g.choices.values():

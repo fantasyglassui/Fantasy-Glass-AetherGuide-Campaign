@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "runs_horde_ragefire_chasm",
     protected = true,
     steps = {
-        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { ammo = true, water = true, food = true, reagents = true }, note = "Talk to Devrak to learn this flight path." },
+        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Talk to Devrak to learn this flight path." },
         { action = "HEARTH", zoneMapId = 1413, x = 52.0, y = 29.9, hearth = "SET", note = "Make Innkeeper Boorand Plainswind your home: the route comes back here later." },
         { action = "ACCEPT", questId = 844, zoneMapId = 1413, x = 52.2, y = 31.0, minLevel = 10, note = "Accept Plainstrider Menace from Sergra Darkthorn." },
         { action = "ACCEPT", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, minLevel = 10, note = "Accept The Forgotten Pools from Tonga Runetotem." },
@@ -35,7 +35,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, minLevel = 11, pre = { 850 }, preNeed = 1, note = "Accept Verog the Dervish from Regthar Deathgate." },
         { action = "COMPLETE", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, gameWaypoint = true, note = "Verog the Dervish: Collect Verog's Head from Verog the Dervish." },
         { action = "TURNIN", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, note = "Turn in Verog the Dervish to Regthar Deathgate." },
-        { action = "TURNIN", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, vendor = { ammo = true, water = true, food = true, reagents = true }, note = "Turn in The Forgotten Pools to Tonga Runetotem." },
+        { action = "TURNIN", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, vendor = { food = true, water = true, ammo = true, reagents = true }, note = "Turn in The Forgotten Pools to Tonga Runetotem." },
     },
 })
 

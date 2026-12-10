@@ -48,6 +48,9 @@ def _py(v):
         items = list(v.items())
     except AttributeError:
         return v
+    if any(isinstance(k, str) for k, _ in items):
+        # Lua's order for string keys changes from run to run: sort them.
+        items.sort(key=lambda kv: (not isinstance(kv[0], str), str(kv[0])))
     d = {k: _py(val) for k, val in items}
     if d and all(isinstance(k, int) for k in d) and set(d) == set(range(1, max(d) + 1)):
         return [d[i] for i in range(1, max(d) + 1)]

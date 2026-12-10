@@ -90,7 +90,7 @@ def load_extras(out):
 
     def py(v):
         if hasattr(v, "items"):
-            d = {k: py(x) for k, x in v.items()}
+            d = {k: py(x) for k, x in sorted(v.items(), key=lambda kv: str(kv[0]))}  # Lua's key order varies by run
             if d and all(isinstance(k, int) for k in d) and sorted(d) == list(range(1, len(d) + 1)):
                 return [d[i] for i in sorted(d)]
             return d
