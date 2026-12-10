@@ -1,6 +1,6 @@
 # Guide audit
 
-832 guides, 134285 steps in 107 files.
+832 guides, 134295 steps in 107 files.
 
 | Kind | Found |
 | --- | --- |
@@ -256,7 +256,7 @@ Known, looked at by hand (tools/audit/known.json):
 11 guides, 181 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
-7 guides, 186 steps, 0 findings.
+7 guides, 196 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/EnchantingEngineering.lua
 2 guides, 547 steps, 0 findings.
