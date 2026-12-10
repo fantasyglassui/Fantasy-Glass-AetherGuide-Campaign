@@ -24,6 +24,11 @@ LEVEL_SLACK = 2
 # Switch a route choice only when another option has at least this many fewer of the
 # other faction's quests for each of yours (e.g. 1.11 -> 0.92).
 SWITCH_MARGIN = 0.15
+# A route that takes this many hours more than the campaign (tools/packs/estimate.py)
+# says so on its first step, and why (slower_note).
+SLOWER_HOURS = 3.0
+# How the note names a switched route choice's zones.
+CHOICE_PLACES = {"eastern": "the eastern zones"}
 # A zone is contested when the other faction has at least this many quests there at your levels.
 CONTESTED_MIN = 5
 # Map units around an enemy flight master or innkeeper that count as its town.
@@ -189,3 +194,34 @@ def town_near(db, towns, s):
 
 def area_name(db, map_id):
     return rt.ZONE_NAMES.get(map_id) or gen.AREA_NAMES.get(db.map_to_area.get(map_id)) or "this zone"
+
+
+def slower_note(db, faction, parts, switched):
+    """A sentence for the first step when this route takes clearly longer to 60 than the
+    campaign by the time model (estimate.py) because of the route choices it switched,
+    with both hour figures; "" when it doesn't."""
+    import verify
+    from routes import estimate, layout
+    if not switched:
+        return ""
+    mine, _ = estimate.time_route(db, [dict(m, steps=s) for m, s in rt.default_path(parts)], faction)
+    camp, _ = estimate.time_route(db, verify.load_guides(layout.route_path(f"{faction}_Campaign_12_60.lua")), faction)
+    if not mine or not camp or (mine - camp) / 60 < SLOWER_HOURS:
+        return ""
+    metas = {m["id"]: m for m, _ in parts}
+    where = []
+    for gid, opt, _ in switched:
+        m = metas.get(gid)
+        if not m:
+            continue
+        text = next((o["text"] for o in (m.get("choices") or [{}])[0].get("options", []) if o["id"] == opt), "")
+        text = text.split(" (")[0]
+        text = "t" + text[1:] if text.startswith("The ") else text
+        place = CHOICE_PLACES.get(opt)
+        where.append(f"at {m['minLevel']}-{m['maxLevel']} it goes through "
+                     + (f"{place} ({text})" if place else text))
+    if not where:
+        return ""
+    return (f"It takes longer than the campaign: about {mine / 60:.0f} hours to 60 against about {camp / 60:.0f} "
+            f"by our time model, because {' and '.join(where)}, where there are fewer quests and more leveling "
+            f"up between them. The campaign's way is still in the path picker.")

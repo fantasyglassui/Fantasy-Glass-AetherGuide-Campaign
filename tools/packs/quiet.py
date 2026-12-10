@@ -99,7 +99,8 @@ class Quiet(rt.Variant):
     def after_route(self, faction, parts):
         parts = super().after_route(faction, parts)
         if parts and parts[0][1]:
-            parts[0][1][0]["note"] = INTRO + " " + parts[0][1][0]["note"]
+            slower = ct.slower_note(self.db, faction, parts, self.switched.get(faction))
+            parts[0][1][0]["note"] = INTRO + (" " + slower if slower else "") + " " + parts[0][1][0]["note"]
         return parts
 
 

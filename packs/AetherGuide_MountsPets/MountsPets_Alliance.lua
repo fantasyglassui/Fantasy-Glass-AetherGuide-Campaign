@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1457, x = 38.4, y = 15.6, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount." },
+        { action = "TRAVEL", zoneMapId = 1457, x = 38.4, y = 15.6, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount. It costs 90 gold in all: save up before you go." },
         { action = "ACCEPT", questId = 95511, zoneMapId = 1457, x = 38.4, y = 15.6, race = { "NightElf" }, note = "Accept Your First Feline Friend from Lelanai." },
         { action = "COMPLETE", questId = 95511, zoneMapId = 1457, x = 38.6, y = 15.6, race = { "NightElf" }, note = "Your First Feline Friend: pick your mount from Striped Frostsaber, Striped Nightsaber, Spotted Frostsaber or Striped Dawnsaber. Talk to the one you want." },
         { action = "TURNIN", questId = 95511, zoneMapId = 1457, x = 38.4, y = 15.6, race = { "NightElf" }, gameWaypoint = true, note = "Turn in Your First Feline Friend to Lelanai." },

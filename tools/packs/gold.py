@@ -18,7 +18,7 @@ Also (4.0):
   read: what pays off at each level, and the bags worth buying with where to
   get them. No prices: those come from the player's own scans.
 
-Also (4.5, version 1.2.0):
+Also (4.5, version 1.3.0):
 - questing for gold at 60: per faction and continent, the quests at level 55+
   with the most experience in QuestieDB's table (at 60 the game pays a
   quest's experience as money), routed with their lead-ins. QuestieDB has no
@@ -51,7 +51,7 @@ from common import qd
 ADDON = "AetherGuide_Gold"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/gold.py"
-PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.2.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.3.0"
 CATEGORY = "Gold maker"
 
 # (levels, cloth item, cloth mob levels, extra items, extra mob levels, what the extra is)
@@ -113,9 +113,14 @@ SPEND_PLAN = [
     ("bags_high", 45, 60, 2, "Bags: the bigger cloth bags (Mageweave, Runecloth) are worth it now; /ag bagplan compares sizes and prices.",
      ["Mageweave Bag", "Runecloth Bag", "Huge Brown Sack"]),
     ("weapon", 10, 60, 3, "A weapon upgrade from the auction house before armor: it changes your damage most.", []),
-    ("mount", 40, 60, 4, "No mount yet? It's the biggest buy while leveling: save for it before other gear.", []),
+    ("mount", 40, 60, 4, "No mount yet? Your first mount at 40 costs 90 gold in all, the biggest buy while "
+     "leveling: save for it before other gear.", []),
     ("first_aid", 5, 60, 5, "Keep bandages: cheap healing between fights saves time eating.", []),
 ]
+# What a row costs in all, in copper, where it's a set price: /ag spend says how much of
+# it you have. The first mount at 40: 90 gold in all on Forever (confirmed in game).
+FIRST_MOUNT_COST = 90 * 10000
+SPEND_COST = {"mount": FIRST_MOUNT_COST}
 
 
 class Gold(P.Pack):
@@ -430,8 +435,9 @@ class Gold(P.Pack):
                'AetherGuide:RegisterPackData("spendPlan", {']
         for key, lo, hi, order, text, items in SPEND_PLAN:
             ids = ", ".join(str(self.item_id(n)) for n in items)
+            cost = f"cost = {SPEND_COST[key]}, " if key in SPEND_COST else ""
             out.append(f"    {key} = {{ minLevel = {lo}, maxLevel = {hi}, order = {order}, text = {C.lua_val(text)}, "
-                       f"items = {{ {ids} }} }},")
+                       f"{cost}items = {{ {ids} }} }},")
         out += ["})", "", 'AetherGuide:RegisterPackData("bags", {']
         for n in TAILOR_BAGS:
             out.append(f"    [{self.item_id(n)}] = {{ name = {C.lua_val(n)}, where = "

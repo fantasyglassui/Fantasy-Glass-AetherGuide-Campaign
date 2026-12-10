@@ -34,13 +34,11 @@ FAMILIES = [
     ("group", "Group routes", ["Group_Alliance.lua", "Group_Horde.lua"]),
     ("dungeon", "Dungeon routes", ["Alliance_Dungeon_Quests.lua", "Horde_Dungeon_Quests.lua"]),
 ]
-# 4.1 route families (routes-41b): duo, hardcore duo, healer, melee, caster, PvP realm, quiet.
+# 4.1 route families (routes-41b): duo, hardcore duo, healer, PvP realm, quiet.
 FAMILIES += [
     ("duo", "Duo routes", ["Duo_Alliance.lua", "Duo_Horde.lua"]),
     ("hardcoreduo", "Hardcore duo routes", ["HardcoreDuo_Alliance.lua", "HardcoreDuo_Horde.lua"]),
     ("healer", "Healer routes", ["Healer_Alliance.lua", "Healer_Horde.lua"]),
-    ("melee", "Melee routes", ["Melee_Alliance.lua", "Melee_Horde.lua"]),
-    ("caster", "Caster routes", ["Caster_Alliance.lua", "Caster_Horde.lua"]),
     ("pvp", "PvP realm routes", ["PvP_Alliance.lua", "PvP_Horde.lua"]),
     ("quiet", "Quiet routes", ["Quiet_Alliance.lua", "Quiet_Horde.lua"]),
 ]
@@ -54,7 +52,7 @@ FAMILIES += [
 FAMILY_OF = {name: fam for fam, _, files in FAMILIES for name in files}
 # The 12-60 routes (every family but the stand-alone dungeon quest guides).
 ROUTE_FAMILIES = ("campaign", "speed", "alt", "hardcore", "group")
-ROUTE_FAMILIES += ("duo", "hardcoreduo", "healer", "melee", "caster", "pvp", "quiet")   # 4.1 routes-41b
+ROUTE_FAMILIES += ("duo", "hardcoreduo", "healer", "pvp", "quiet")   # 4.1 routes-41b
 ROUTE_FAMILIES += ("runs", "nogrind", "gather")   # 4.1 routes-41a
 
 # The pack's catalog entry, as the engine reads it (AetherGuide.CampaignCatalog,
