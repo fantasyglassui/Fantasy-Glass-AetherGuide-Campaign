@@ -251,6 +251,33 @@ Added in 1.3.0 (4.5):
   No skip routes or positions: the data has none. Forever's new dungeons have no boss levels in
   QuestieDB, so they get no solo line.
 
+Added in 5.0:
+
+- **Boss by boss** (#71, #72): every walkthrough now has a `BOSS` step per boss (`bossIndex`,
+  `stepId = "boss:<n>"`), in the roster's order, done when that boss dies. Quest steps tied to a
+  boss come before its step, turn-ins there after it. Where each boss is comes from the floor
+  data (`tools/data/dungeons/DungeonFloorData.lua`, read by `tools/packs/dungeon_routes.py`): the
+  step's note names the floor, the way from the boss before it (the floors in between, or the
+  other part of the dungeon, such as Scarlet Monastery's Library), and the step carries the
+  boss's spot as its position when the floor is one of the dungeon's maps in QuestieDB. Optional
+  `TRAVEL` steps mark where you leave a floor when the drawn paths show it (Blackrock Spire) and
+  the main bend of a long winding way on one floor. Optional bosses and rares in the floor data
+  get optional steps. A boss the floor data doesn't name, a floor QuestieDB doesn't have as a map,
+  and Forever's new dungeons (approximate floors on stand-in IDs) get no position and no
+  invented way; `tools/dungeon_coverage.py` lists them. The floor data numbers its stops floor
+  by floor, so the boss order stays the checked roster's (`encounters.json`).
+- **Boss loot** (#73): `DungeonExtras.lua` now gives a shared encounter's drops to each roster
+  boss in it (the Sunken Temple's dragons) and takes an encounter's drops for a roster boss
+  AllTheThings files under another creature, by encounter ID only then (AllTheThings' Maraudon
+  encounter numbers are off by one).
+- **Leveling advice** (#91, #92): each class guide has `guide.advice = { all = { { kind, text }, ... },
+  [<build id>] = { ... } }` from `tools/data/class_advice.json` (our words for 1.12): `kind` is
+  `skip` (what to leave out), `group` (what to find a group for) or `play` (how to play it). The
+  generator stops if a line names a talent its spec's build doesn't take, or any talent in `all`.
+- **Coverage** (`tools/dungeon_coverage.py --att ../AllTheThings`, `--check` in `tests/check.sh`
+  when `ATT` is set): `tools/audit/DUNGEONS.md`, every 5-man dungeon and raid with its walkthrough,
+  bosses, boss steps, spots, ways and each boss's loot against AllTheThings.
+
 Run on their own: `python3 tools/packs/class_cards.py --questiedb ../QuestieDB --att ../AllTheThings`
 and `python3 tools/packs/dungeon_master.py --questiedb ../QuestieDB` (after the dungeon extras).
 

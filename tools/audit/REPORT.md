@@ -1,6 +1,6 @@
 # Guide audit
 
-832 guides, 134275 steps in 108 files.
+832 guides, 134540 steps in 108 files.
 
 | Kind | Found |
 | --- | --- |
@@ -326,10 +326,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 255 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons.lua
-19 guides, 373 steps, 0 findings.
+19 guides, 584 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Forever.lua
-9 guides, 75 steps, 0 findings.
+9 guides, 129 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Tribute.lua
 1 guides, 10 steps, 0 findings.
