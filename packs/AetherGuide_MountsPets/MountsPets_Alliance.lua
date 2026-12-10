@@ -47,7 +47,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1426, x = 63.4, y = 50.4, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts." },
+        { action = "TRAVEL", zoneMapId = 1426, x = 63.4, y = 50.4, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts. Guides for Forever give epic riding as 1,000 gold and a swift mount as 200 gold, so about 1,200 gold in all before any discount (not yet confirmed in game here)." },
         { action = "ACCEPT", questId = 99210, zoneMapId = 1426, x = 63.4, y = 50.4, race = { "Dwarf" }, note = "Accept An Epic Ride (Dwarf) from Veron Amberstill." },
         { action = "COMPLETE", questId = 99210, zoneMapId = 1426, x = 64.2, y = 50.4, race = { "Dwarf" }, note = "An Epic Ride (Dwarf): pick your mount from Swift Gray Ram, Swift Brown Ram or Swift White Ram. Talk to the one you want." },
         { action = "TURNIN", questId = 99210, zoneMapId = 1426, x = 63.4, y = 50.4, race = { "Dwarf" }, gameWaypoint = true, note = "Turn in An Epic Ride (Dwarf) to Veron Amberstill." },

@@ -44,7 +44,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1420, x = 59.8, y = 52.6, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts." },
+        { action = "TRAVEL", zoneMapId = 1420, x = 59.8, y = 52.6, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts. Guides for Forever give epic riding as 1,000 gold and a swift mount as 200 gold, so about 1,200 gold in all before any discount (not yet confirmed in game here)." },
         { action = "ACCEPT", questId = 99211, zoneMapId = 1420, x = 59.8, y = 52.6, race = { "Scourge" }, note = "Accept An Epic Ride (Undead) from Zachariah Post." },
         { action = "COMPLETE", questId = 99211, zoneMapId = 1420, x = 59.8, y = 52.4, race = { "Scourge" }, note = "An Epic Ride (Undead): pick your mount from Ochre Skeletal Warhorse, Purple Skeletal Warhorse or Green Skeletal Warhorse. Talk to the one you want." },
         { action = "TURNIN", questId = 99211, zoneMapId = 1420, x = 59.8, y = 52.6, race = { "Scourge" }, gameWaypoint = true, note = "Turn in An Epic Ride (Undead) to Zachariah Post." },

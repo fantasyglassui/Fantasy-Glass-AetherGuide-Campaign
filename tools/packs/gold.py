@@ -51,7 +51,7 @@ from common import qd
 ADDON = "AetherGuide_Gold"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/gold.py"
-PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.3.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "gold", "Gold maker", "1.4.0"
 CATEGORY = "Gold maker"
 
 # (levels, cloth item, cloth mob levels, extra items, extra mob levels, what the extra is)
@@ -115,12 +115,20 @@ SPEND_PLAN = [
     ("weapon", 10, 60, 3, "A weapon upgrade from the auction house before armor: it changes your damage most.", []),
     ("mount", 40, 60, 4, "No mount yet? Your first mount at 40 costs 90 gold in all, the biggest buy while "
      "leveling: save for it before other gear.", []),
+    ("epic_mount", 55, 60, 4, "Saving for your epic mount at 60: Forever guides give epic riding as 1,000 gold "
+     "and a swift mount as 200 gold, about 1,200 gold in all before any discount (not yet confirmed in game here).",
+     []),
     ("first_aid", 5, 60, 5, "Keep bandages: cheap healing between fights saves time eating.", []),
 ]
 # What a row costs in all, in copper, where it's a set price: /ag spend says how much of
 # it you have. The first mount at 40: 90 gold in all on Forever (confirmed in game).
 FIRST_MOUNT_COST = 90 * 10000
-SPEND_COST = {"mount": FIRST_MOUNT_COST}
+# The epic mount at 60: 1,000 gold epic riding + 200 gold swift mount, from WoW: Forever guide sites
+# (conquestcapped.com/guides/wow-forever/wow-forever-mount-cost/ reports it from the live servers; method.gg and
+# guided.news from the beta). Not confirmed in game by us: the row's text says so. Discounts left out (the sites
+# disagree: Honored with your home city, or Skyborne). See agents/source-research/SOURCES.md, item 6.
+EPIC_MOUNT_COST = 1200 * 10000
+SPEND_COST = {"mount": FIRST_MOUNT_COST, "epic_mount": EPIC_MOUNT_COST}
 
 
 class Gold(P.Pack):

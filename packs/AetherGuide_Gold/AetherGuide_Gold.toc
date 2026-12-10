@@ -2,7 +2,7 @@
 ## Title: AetherGuide - Gold maker
 ## Notes: Farms that pay at each level range, where to sell what you farm, neutral auction trading and flipping, questing for gold at 60, a daily gold loop and gold planners.
 ## Author: Jon
-## Version: 1.3.0
+## Version: 1.4.0
 ## Dependencies: AetherGuide
 ## X-Part-Of: AetherGuide
 ## X-AetherGuide-MinEngine: 30000

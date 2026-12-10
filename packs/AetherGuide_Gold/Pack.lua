@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 or not AetherGuide.RegisterPa
 AetherGuide:RegisterPack({
     id = "gold",
     title = "Gold maker",
-    version = "1.3.0",
+    version = "1.4.0",
     kind = "pack",
     addon = "AetherGuide_Gold",
     routeSchema = 2,

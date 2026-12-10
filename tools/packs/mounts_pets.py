@@ -5,7 +5,9 @@ Guides, one set per faction:
   of the faction (AllTheThings' character/mounts.lua): the breeder who gives it
   and where the mounts to choose from stand. Steps carry the race filter. It
   costs 90 gold in all (riding and the mount; confirmed in game on Forever).
-- Your epic mount (60): Forever's "An Epic Ride" quests, the same way.
+- Your epic mount (60): Forever's "An Epic Ride" quests, the same way. Its
+  first step gives the cost Forever guide sites report (1,000 gold riding,
+  200 gold mount; 1.3.0), saying it isn't confirmed in game yet.
 - Class mounts: the Warlock's Felsteed (40), whole chain, planned with
   packlib.Router from QuestieDB (class filters from the quests). The
   Dreadsteed and Charger chains are tried too, but both end inside a dungeon
@@ -683,7 +685,14 @@ def main():
                 (40, "Your first mount (40)", "Your first mount: at 40 your race's mount breeder has a quest that "
                                              "gets you riding and lets you pick a mount. It costs 90 gold in all: "
                                              "save up before you go."),
-                (60, "Your epic mount (60)", "Your epic mount: at 60 your race's breeder offers the swift mounts.")):
+                # Epic riding 1,000 gold and a swift mount 200 gold on Forever: from Forever guide sites
+                # (conquestcapped.com/guides/wow-forever/wow-forever-mount-cost/ says live servers, Nov 9 hotfixes;
+                # method.gg and guided.news give the same from the beta). Not yet seen in game by us; the
+                # discounts the sites name differ (Honored, or Skyborne), so none is promised. SOURCES.md, item 6.
+                (60, "Your epic mount (60)", "Your epic mount: at 60 your race's breeder offers the swift mounts. "
+                                             "Guides for Forever give epic riding as 1,000 gold and a swift mount "
+                                             "as 200 gold, so about 1,200 gold in all before any discount "
+                                             "(not yet confirmed in game here).")):
             g = mount_guide(args.att, db, faction, level, title, intro, report)
             if g:
                 guides.append(g)
