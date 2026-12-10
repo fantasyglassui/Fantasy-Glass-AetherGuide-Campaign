@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterPack({
     id = "battlegrounds",
     title = "Battlegrounds",
-    version = "1.2.0",
+    version = "1.3.0",
     kind = "pack",
     addon = "AetherGuide_Battlegrounds",
     routeSchema = 2,

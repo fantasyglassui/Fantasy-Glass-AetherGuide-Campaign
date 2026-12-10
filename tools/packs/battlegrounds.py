@@ -19,7 +19,9 @@ Guides, one set per faction:
 - World PvP objectives (4.0): the Eastern Plaguelands towers and the Silithyst
   in Silithus, from AllTheThings' quests (giver and tower positions).
 - Battleground plans (4.0, Plans.lua): a simple plan per battleground by role,
-  in our own words; the engine shows it when you enter (/ag plan).
+  in our own words; the engine shows it when you enter (/ag plan). 1.3.0 adds
+  premade plans for a group of ten (roles "Premade setup" and "Premade
+  call-outs", /ag plan premade): who does what and the short calls to agree on.
 - Darkspear Islands (1.2.0), WoW: Forever's own battleground from level 30:
   its quests in the bracket guides (The Battle for Darkspear Islands! in the
   Barrens and the Marks of Honor hand-in at each level band), a reputation
@@ -44,7 +46,7 @@ import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 from endgame import blocked_by_raid, plain_quest  # noqa: E402
 
-PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_Battlegrounds", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Battlegrounds"
 CATEGORY = "Battlegrounds"
@@ -565,13 +567,26 @@ PLANS = [
                          "flag is gone. Call out where you are."),
         ("Healer", "Stay near your flag carrier and keep them alive; that matters more than anything else."),
         ("Defender", "Two or three stay home. Stop the enemy carrier and say where they're heading."),
-        ("Attacker", "Clear the way for your carrier and kill the enemy carrier so your flag comes home.")]),
+        ("Attacker", "Clear the way for your carrier and kill the enemy carrier so your flag comes home."),
+        ("Premade setup", "Ten players: one flag carrier who is hard to kill and quick to move, two healers who "
+                          "follow the carrier, two or three defenders who stay home, and the rest as attackers. "
+                          "Pick a back-up carrier too."),
+        ("Premade call-outs", "Before the gates open, agree on the carrier's way home. In the fight: \"EFC\" "
+                              "(enemy flag carrier) and where they are, \"inc\" and how many are heading for "
+                              "your base, your carrier's health when it drops, and \"cap\" just before a "
+                              "capture.")]),
     ("Arathi Basin", 529, [
         ("Everyone", "Hold more bases than the other side. Three bases held is enough to win; don't chase a "
                      "fifth and lose two."),
         ("Healer", "Stay with the group heading for a base and fight near your own banner."),
         ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
-        ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]),
+        ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group."),
+        ("Premade setup", "A group of ten: most of you take the base nearest your start and the Blacksmith in "
+                          "the middle together, then one more. Leave one or two at each base you hold and keep "
+                          "a healer with the main group."),
+        ("Premade call-outs", "Name the base and the count: \"Blacksmith 3\" means three enemies there. Say "
+                              "\"inc\" as soon as you see anyone coming, even one; a late call loses the base. "
+                              "Say when a base is clear so defenders can move.")]),
     ("Alterac Valley", 30, [
         ("Everyone", "Kill the enemy general to win, or bring their reinforcements to zero. Towers and captains "
                      "you take cost them reinforcements."),
@@ -579,7 +594,13 @@ PLANS = [
         ("Defender", "Guard your own towers and graveyards; retaking one in time keeps it yours."),
         ("Attacker", "Push with the group, burn towers on the way and take graveyards so you come back closer."),
         ("Hand-ins", "Pick up armor scraps, supplies and medals as you go: they're the reputation hand-ins in "
-                     "the Alterac Valley reputation guide.")]),
+                     "the Alterac Valley reputation guide."),
+        ("Premade setup", "A group of ten inside the raid: stay together as one strike team with two healers. "
+                          "Take one job and keep it: push with the raid, hold a graveyard near the front, or "
+                          "defend your towers when the enemy runs past."),
+        ("Premade call-outs", "Name the place and what's happening there: a tower or graveyard and \"inc\", "
+                              "\"taken\" or \"lost\". Say when your captain or the enemy's is pulled, and when "
+                              "your strike team moves.")]),
 ]
 
 
@@ -597,6 +618,11 @@ def darkspear_plan(di):
              ("Healer", "Stay with the group heading for a base and fight near your own banner."),
              ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
              ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]
+    roles += [("Premade setup", "A group of ten: split between the two bases nearest your start and keep a "
+                                "healer with each half. Move as one group to a third base only when the first "
+                                "two are safe."),
+              ("Premade call-outs", "Name the base and the count, and call \"inc\" early, even for one enemy. "
+                                    "Say when a base is clear so defenders can move.")]
     if di["places"]:
         roles.append(("Map", f"The island's places: {pl_names(di['places'])}."))
     if di["mark"]:

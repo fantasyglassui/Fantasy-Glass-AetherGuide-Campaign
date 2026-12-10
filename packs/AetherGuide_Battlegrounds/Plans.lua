@@ -10,6 +10,8 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Healer", text = "Stay near your flag carrier and keep them alive; that matters more than anything else." },
         { role = "Defender", text = "Two or three stay home. Stop the enemy carrier and say where they're heading." },
         { role = "Attacker", text = "Clear the way for your carrier and kill the enemy carrier so your flag comes home." },
+        { role = "Premade setup", text = "Ten players: one flag carrier who is hard to kill and quick to move, two healers who follow the carrier, two or three defenders who stay home, and the rest as attackers. Pick a back-up carrier too." },
+        { role = "Premade call-outs", text = "Before the gates open, agree on the carrier's way home. In the fight: \"EFC\" (enemy flag carrier) and where they are, \"inc\" and how many are heading for your base, your carrier's health when it drops, and \"cap\" just before a capture." },
     },
 })
 AetherGuide:RegisterBattlegroundPlan({
@@ -19,6 +21,8 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Healer", text = "Stay with the group heading for a base and fight near your own banner." },
         { role = "Defender", text = "Stay at a base you hold, even when it's quiet, and call out attackers early." },
         { role = "Attacker", text = "Move together. Take a base, leave a defender, and go to the next one as a group." },
+        { role = "Premade setup", text = "A group of ten: most of you take the base nearest your start and the Blacksmith in the middle together, then one more. Leave one or two at each base you hold and keep a healer with the main group." },
+        { role = "Premade call-outs", text = "Name the base and the count: \"Blacksmith 3\" means three enemies there. Say \"inc\" as soon as you see anyone coming, even one; a late call loses the base. Say when a base is clear so defenders can move." },
     },
 })
 AetherGuide:RegisterBattlegroundPlan({
@@ -29,6 +33,8 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Defender", text = "Guard your own towers and graveyards; retaking one in time keeps it yours." },
         { role = "Attacker", text = "Push with the group, burn towers on the way and take graveyards so you come back closer." },
         { role = "Hand-ins", text = "Pick up armor scraps, supplies and medals as you go: they're the reputation hand-ins in the Alterac Valley reputation guide." },
+        { role = "Premade setup", text = "A group of ten inside the raid: stay together as one strike team with two healers. Take one job and keep it: push with the raid, hold a graveyard near the front, or defend your towers when the enemy runs past." },
+        { role = "Premade call-outs", text = "Name the place and what's happening there: a tower or graveyard and \"inc\", \"taken\" or \"lost\". Say when your captain or the enemy's is pulled, and when your strike team moves." },
     },
 })
 AetherGuide:RegisterBattlegroundPlan({
@@ -38,6 +44,8 @@ AetherGuide:RegisterBattlegroundPlan({
         { role = "Healer", text = "Stay with the group heading for a base and fight near your own banner." },
         { role = "Defender", text = "Stay at a base you hold, even when it's quiet, and call out attackers early." },
         { role = "Attacker", text = "Move together. Take a base, leave a defender, and go to the next one as a group." },
+        { role = "Premade setup", text = "A group of ten: split between the two bases nearest your start and keep a healer with each half. Move as one group to a third base only when the first two are safe." },
+        { role = "Premade call-outs", text = "Name the base and the count, and call \"inc\" early, even for one enemy. Say when a base is clear so defenders can move." },
         { role = "Map", text = "The island's places: Ruins, Camp, Shipwreck Cove and Abandoned Tower." },
         { role = "Hand-ins", text = "Keep your Darkspear Islands Marks of Honor: the Horde Warbringer and the Alliance Brigadier General take them for a quest at each bracket, and premier PvP gear costs them too." },
     },
