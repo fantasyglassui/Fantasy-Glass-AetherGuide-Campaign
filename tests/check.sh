@@ -149,5 +149,12 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# Zone travel and the pass that moves short zone visits (zone_travel.py, zone_regroup.py).
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/zone_regroup_test.py >/dev/null; then
+    echo "ZONE REGROUP: python3 tests/zone_regroup_test.py fails"; fail=1
+  fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail

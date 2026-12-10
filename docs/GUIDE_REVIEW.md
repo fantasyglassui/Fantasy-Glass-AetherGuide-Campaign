@@ -6,25 +6,25 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 
 | Guide | File | Steps | Found |
 | --- | --- | ---: | --- |
-| campaign_alliance_westfall_12_20 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 744 | split 4 |
-| campaign_alliance_duskwood_20_30 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 586 | nothing |
-| campaign_alliance_stv_30_37 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 513 | split 1 |
+| campaign_alliance_westfall_12_20 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 741 | split 4 |
+| campaign_alliance_duskwood_20_30 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 580 | nothing |
+| campaign_alliance_stv_30_37 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 514 | split 1 |
 | campaign_alliance_shendralas_48 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 86 | nothing |
-| campaign_alliance_riverglades_37_42 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 301 | nothing |
-| campaign_alliance_scarlet_42_48 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 426 | nothing |
+| campaign_alliance_riverglades_37_42 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 298 | nothing |
+| campaign_alliance_scarlet_42_48 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 428 | nothing |
 | campaign_alliance_endgame_48_55 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 763 | split 1 |
-| campaign_alliance_hyjal_55_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 355 | nothing |
-| campaign_alliance_finish_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 314 | nothing |
-| campaign_horde_barrens_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 299 | nothing |
-| campaign_horde_silverpine_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 215 | nothing |
-| campaign_horde_stonetalon_20_30 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 492 | nothing |
-| campaign_horde_stv_30_37 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 588 | nothing |
+| campaign_alliance_hyjal_55_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 348 | nothing |
+| campaign_alliance_finish_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 315 | nothing |
+| campaign_horde_barrens_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 282 | nothing |
+| campaign_horde_silverpine_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 212 | nothing |
+| campaign_horde_stonetalon_20_30 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 497 | nothing |
+| campaign_horde_stv_30_37 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 587 | nothing |
 | campaign_horde_shendralas_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 54 | nothing |
-| campaign_horde_riverglades_37_42 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 252 | nothing |
-| campaign_horde_scarlet_42_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 500 | nothing |
-| campaign_horde_endgame_48_55 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 910 | split 5 |
-| campaign_horde_hyjal_55_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 352 | nothing |
-| campaign_horde_finish_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 336 | nothing |
+| campaign_horde_riverglades_37_42 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 246 | nothing |
+| campaign_horde_scarlet_42_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 501 | nothing |
+| campaign_horde_endgame_48_55 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 905 | split 5 |
+| campaign_horde_hyjal_55_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 336 | nothing |
+| campaign_horde_finish_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 345 | nothing |
 | speed_alliance_westfall_12_20 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 687 | split 4 |
 | speed_alliance_duskwood_20_30 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 579 | nothing |
 | speed_alliance_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 484 | split 1 |

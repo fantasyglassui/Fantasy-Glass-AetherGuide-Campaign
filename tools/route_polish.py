@@ -1,4 +1,8 @@
-"""Shorter walks inside each zone visit, after the route is planned.
+"""Fewer trips between zones, then shorter walks inside each zone visit, after the route is planned.
+
+First zone_regroup.regroup moves short visits to a zone into another visit to
+the same zone (see zone_regroup.py), then this file's own pass shortens the
+walks inside each visit.
 
 The planner (build_route.py) goes to the nearest useful thing next, which is
 quick to plan but leaves zig-zags: it walks past a giver to reach something
@@ -25,6 +29,7 @@ import pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "packs"))
 import estimate  # noqa: E402
+import zone_regroup  # noqa: E402
 
 MOVABLE = {"ACCEPT", "COMPLETE", "TURNIN"}
 MAX_BLOCK = 3
@@ -149,10 +154,14 @@ def improve(seq, before, after, order):
     return seq
 
 
-def polish(db, parts, start_level=12):
+def polish(db, parts, start_level=12, regroup=True):
     """parts: [(guide, steps)] for one faction, in route order. Returns new parts, and
-    the map units of walking saved. The model character's level is followed along
-    the default path, so a run is checked at the level it starts at."""
+    the map units of walking saved. Short visits to a zone move into another visit
+    to it first (zone_regroup.py; regroup=False leaves them). The model character's
+    level is followed along the default path, so a run is checked at the level it
+    starts at."""
+    if regroup:
+        parts, _, _ = zone_regroup.regroup(db, parts, start_level)
     clock = estimate.Clock(db, level=start_level)
     saved, out = 0.0, []
     for g, steps in parts:

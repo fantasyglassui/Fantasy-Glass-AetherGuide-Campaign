@@ -86,10 +86,24 @@ The planner simulates a character for each guide: it walks between quest givers,
 
 After planning, the whole route gets two passes (`Hooks.after_route`):
 
+- **Fewer trips between zones** (`zone_regroup.py`, run first by `route_polish.polish`): a short visit to a zone (up to six quest steps, along the default path) moves as a whole into another visit to the same zone, in the same guide or, between guides without route choices, the guide before or after, where it adds the least walking: an errand into Elwynn between two stretches of Westfall waits until the route is in Elwynn anyway. A move is kept only when it saves time (each border crossed costs 6 minutes, XP lost to a later hand-in costs the time to kill monsters for it) and the whole default path still keeps the order rules below, the quest log limit (20) and the guide's level (a pickup isn't moved into a guide whose top level is more than 3 under the quest's required level). Class, race, reputation, travel, flight, training and level-up steps stay put.
 - **Shorter walks** (`route_polish.py`): inside each zone visit, steps move, alone or in blocks of up to three, to wherever they make the walk shorter, as long as every quest is still accepted before its objectives and handed in after them, prerequisites (QuestieDB's, and `pre` on new-zone steps) are handed in first, and an accept with `minLevel` still comes after enough turn-ins to reach it by the time model. The first and last step of a visit, and class, race, reputation and route-choice steps, stay where they are.
 - **Flights and hearthstones** (`packs/routes.py: tighten_travel`): a "Fly to (zone)" step whenever the route changes zone and has learned a flight path in both zones on the same continent, and a hearthstone back to an inn the route returns to.
 
 Level-up stops at the end of a part only go as far as the next part starts (`grind_to`), since the next part's quests level you faster than killing monsters. Quests up to five levels under a part (`TOO_LOW` in `build_route.py`) are still taken: they give full XP.
+
+### Zone travel
+
+```
+python3 tools/zone_travel.py
+```
+
+Counts, for every route family file and guide, the zone changes along the default path, the borders crossed on foot or by boat (`ZONE_LINKS`), the flights and hearthstones, and the minutes they take, and writes `tools/audit/ZONE_TRAVEL.md`. With the zone visit pass (5.0, #42), the campaign went from:
+
+| Route | Zone changes | Borders crossed | Flights | Travel minutes | Estimated hours to 60 |
+| --- | --- | --- | --- | --- | --- |
+| Alliance campaign | 204 to 154 | 545 to 403 | 47 to 33 | 3433 to 2534 | 84.1 to 81.2 |
+| Horde campaign | 212 to 152 | 414 to 322 | 77 to 49 | 2745 to 2098 | 84.0 to 81.0 |
 
 ### 3.2 route tuning
 
