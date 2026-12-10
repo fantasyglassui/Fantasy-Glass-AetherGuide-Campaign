@@ -342,7 +342,7 @@ python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
-python3 tools/packs/gold.py --questiedb $Q
+python3 tools/packs/gold.py --questiedb $Q --att-world tools/data/att_world.json
 python3 tools/packs/battlegrounds.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/mounts_pets.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/explorer.py --att $ATT --questiedb $Q --att-world $AW

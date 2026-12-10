@@ -1054,3 +1054,59 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1413, x = 65.0, y = 34.4, radius = 30, rep = { factionId = 2798, standing = 8 }, optional = true, repGoal = { factionId = 2798, standing = 8 }, note = "Exalted with the Darkspear Raiders: that's the achievement Master of Darkspear Islands (reward: earn 1 Legacy Point)." },
     },
 })
+
+AetherGuide:RegisterGuide({
+    id = "bg_horde_drill_wsg",
+    title = "Drill: Warsong Gulch flag runs",
+    category = "Battlegrounds",
+    pack = "battlegrounds",
+    faction = "Horde",
+    minLevel = 10,
+    maxLevel = 60,
+    protected = true,
+    repeatable = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1460, x = 57.09, y = 78.21, radius = 12, note = "Warsong Gulch drill, for the quiet moments of a battle. The battleground map shows where the flags are; the data has no spot for the flag rooms, so the steps use the two graveyards. Start at your side's own graveyard, which the enemy can't take; your flag room is in the base behind it. Walk to the enemy end now and learn the ways through: the middle, and each side." },
+        { action = "TRAVEL", zoneMapId = 1460, x = 42.49, y = 27.7, radius = 12, note = "The enemy's graveyard, by their base. Carrier drill: from their flag room, choose your way home before you take the flag, and tell your team which way you'll come. The quickest way isn't always the safest." },
+        { action = "TRAVEL", zoneMapId = 1460, x = 57.09, y = 78.21, radius = 12, note = "Home again. Defense drill: when your flag goes, two players chase the enemy carrier and say where they're heading; the rest keep your own carrier alive." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "bg_horde_drill_ab",
+    title = "Drill: Arathi Basin bases",
+    category = "Battlegrounds",
+    pack = "battlegrounds",
+    faction = "Horde",
+    minLevel = 20,
+    maxLevel = 60,
+    protected = true,
+    repeatable = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1461, x = 69.02, y = 67.79, radius = 12, note = "Arathi Basin drill: a loop through every base, to learn the roads between them and practice defending. It starts over after the last base. Start at your side's own graveyard, which the enemy can't take." },
+        { action = "TRAVEL", zoneMapId = 1461, x = 56.03, y = 59.97, radius = 12, note = "The Farm banner, the base nearest your start: take it first every battle. Defense drill: stand on the flag, not beside it, so you see anyone who comes to click it, and hit them to stop the click. Say \"inc\" before you fight. Then look along the road to the next base: that's where attackers come from." },
+        { action = "TRAVEL", zoneMapId = 1461, x = 40.39, y = 55.7, radius = 12, note = "The Lumber Mill banner. Defense drill: stand on the flag, not beside it, so you see anyone who comes to click it, and hit them to stop the click. Say \"inc\" before you fight. Then look along the road to the next base: that's where attackers come from." },
+        { action = "TRAVEL", zoneMapId = 1461, x = 37.48, y = 29.17, radius = 12, note = "The Stable banner. Defense drill: stand on the flag, not beside it, so you see anyone who comes to click it, and hit them to stop the click. Say \"inc\" before you fight. Then look along the road to the next base: that's where attackers come from." },
+        { action = "TRAVEL", zoneMapId = 1461, x = 57.52, y = 30.87, radius = 12, note = "The Mine banner. Defense drill: stand on the flag, not beside it, so you see anyone who comes to click it, and hit them to stop the click. Say \"inc\" before you fight. Then look along the road to the next base: that's where attackers come from." },
+        { action = "TRAVEL", zoneMapId = 1461, x = 46.22, y = 45.38, radius = 12, note = "The Blacksmith banner, the base in the middle: every road passes near it, so it's the hardest to hold. Defense drill: stand on the flag, not beside it, so you see anyone who comes to click it, and hit them to stop the click. Say \"inc\" before you fight. Then look along the road to the next base: that's where attackers come from." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "bg_horde_drill_av",
+    title = "Drill: Alterac Valley push",
+    category = "Battlegrounds",
+    pack = "battlegrounds",
+    faction = "Horde",
+    minLevel = 51,
+    maxLevel = 60,
+    protected = true,
+    repeatable = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1459, x = 56.65, y = 67.4, radius = 12, note = "Alterac Valley drill: the push from your end of the valley to the enemy general, with the places to defend on the way. Start at your side's own graveyard, which the enemy can't take." },
+        { action = "TRAVEL", zoneMapId = 1459, x = 46.0, y = 57.68, radius = 12, note = "Captain Galvangar, your captain. Defense drill: when the enemy comes here, hold them off together; losing your captain costs your side reinforcements." },
+        { action = "TRAVEL", zoneMapId = 1459, x = 44.7, y = 45.59, radius = 12, note = "The Snowfall graveyard in the middle of the valley. Whoever holds it comes back closer to the fight: take it early and keep someone on it." },
+        { action = "TRAVEL", zoneMapId = 1459, x = 48.8, y = 40.47, radius = 12, note = "Captain Balinda Stonehearth, the enemy captain. Push with the raid; killing the captain costs them reinforcements." },
+        { action = "TRAVEL", zoneMapId = 1459, x = 42.29, y = 12.85, radius = 12, note = "Vanndar Stormpike, the enemy general. Kill the general to win. Wait until the raid is here: a few players alone won't do it." },
+    },
+})

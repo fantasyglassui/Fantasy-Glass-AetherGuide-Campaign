@@ -72,13 +72,18 @@ def _base(note, name):
 
 
 ABILITIES = re.compile(r" New around level \d+: .*$")
+REWARDS = re.compile(r" Rewards listed: .*$")
 
 
 def _append(note, text, name):
     # The class guides end a quest's accept note with the abilities new at its level
-    # ("New around level 10: ..."): keep that last, after the walkthrough.
+    # ("New around level 10: ...") and then its rewards ("Rewards listed: ..."): keep
+    # those last, after the walkthrough.
+    r = REWARDS.search(note)
+    rewards = r.group(0) if r else ""
+    note = note[:r.start()] if r else note
     m = ABILITIES.search(note)
-    tail = m.group(0) if m else ""
+    tail = (m.group(0) if m else "") + rewards
     note = note[:m.start()] if m else note
     if not text:
         return _base(note, name) + tail
