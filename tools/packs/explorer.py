@@ -222,6 +222,7 @@ def main():
     files += explorer_more.lore_chain_files(db, att_world, report)
     sfiles, secrets = explorer_more.secret_guides(explorer_more.ATT(args.att), db, report)
     files += sfiles
+    files += explorer_more.forever_files(args.att, report)
     write_pack(files, places, secrets)
     for line in report:
         print(line)

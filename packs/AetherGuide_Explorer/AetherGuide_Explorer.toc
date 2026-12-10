@@ -26,6 +26,8 @@ Lore_Alliance.lua
 Lore_Horde.lua
 Secrets_Alliance.lua
 Secrets_Horde.lua
+ForeverSecrets_Alliance.lua
+ForeverSecrets_Horde.lua
 Places.lua
 Secrets.lua
 Pack.lua

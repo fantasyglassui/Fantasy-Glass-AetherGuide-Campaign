@@ -96,3 +96,39 @@ def rares_lua(spawns):
             "-- Each rare's name, zone and a spawn point, for rare spawn alerts across zones (/ag rarewatch).\n"
             "if not AetherGuide or not AetherGuide.RegisterPackData then return end\n\n"
             "AetherGuide:RegisterPackData(\"rareSpawns\", {\n" + "\n".join(rows) + "\n})\n")
+
+
+# ---------------------------------------------------------------------------
+# P3: Forever's new zones in the treasure loop
+# ---------------------------------------------------------------------------
+def forever_steps(att_root, faction):
+    """Mount Hyjal and Shen'dralas have no rares or treasures in AllTheThings
+    yet (the Riverglades' rares are already in the loop). One stop each, at
+    the zone's first flight master (or trainer) for the faction, naming what
+    the data says is worth looting there and from which monsters; rares seen
+    there are learned in game (/ag raretimes, /ag rarewatch)."""
+    import re
+    import explorer_more as E
+    att = E.ATT(att_root)
+    out = []
+    for zname, rel in E.FOREVER:
+        text = att.text(rel)
+        if E.section_body(text, "RARES") or E.section_body(text, "TREASURES"):
+            continue
+        _, _, steps = E.forever_zone(att, faction, zname, rel)
+        if not steps:
+            continue
+        loot = []
+        for _, comment, body in E.blocks_of(E.section_body(text, "ZONE_DROPS"), "i"):
+            crs = [n.strip() for _, n in re.findall(r"(\d+),?\s*--\s*([^\n]+)", body)]
+            if crs:
+                name = re.sub(r" [(][A-Z!]+[)]$", "", comment)
+                loot.append(f"{name} (from {' or '.join(crs)})")
+        s = steps[0]
+        note = (f"{zname}: no rares or treasures are known here yet. Rares you see are noted (/ag raretimes) and can "
+                f"go on your watch list (/ag rarewatch).")
+        if loot:
+            note += " Worth looting: " + "; ".join(loot) + "."
+        out.append({"action": "TRAVEL", "zoneMapId": s["zoneMapId"], "x": s["x"], "y": s["y"], "radius": 40,
+                    "optional": True, "note": note})
+    return out

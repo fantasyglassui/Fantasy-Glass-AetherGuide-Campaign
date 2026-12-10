@@ -330,3 +330,153 @@ def secrets_lua(secrets):
         out.append(f"    [{m}] = {{ " + ", ".join(by_map[m]) + " },")
     out.append("})")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# P3: Forever's new zones, the extras the completionist guides don't have
+# ---------------------------------------------------------------------------
+FOREVER = [("Riverglades", "zones/eastern kingdoms/riverglades.lua"),
+           ("Shen'dralas", "zones/kalimdor/shendralas.lua"),
+           ("Mount Hyjal", "zones/kalimdor/mount hyjal.lua")]
+
+
+def section_body(text, name):
+    m = re.search(r"\bn\(" + name + r",\s*\{", text)
+    if not m:
+        return ""
+    i, depth = m.end(), 1
+    while depth and i < len(text):
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    return text[m.end():i - 1]
+
+
+def blocks_of(body, kind):
+    """[(id, comment, body)] for every kind(id, { -- comment ...}) in body."""
+    out = []
+    for m in re.finditer(r"\b" + kind + r"\((\d+),\s*\{\s*--\s*([^\n]+)\n", body):
+        i, depth = m.end(), 1
+        while depth and i < len(body):
+            depth += {"{": 1, "}": -1}.get(body[i], 0)
+            i += 1
+        out.append((int(m.group(1)), m.group(2).strip(), body[m.end():i - 1]))
+    return out
+
+
+def side_ok(body, faction):
+    if "ALLIANCE_ONLY" in body:
+        return faction == "Alliance"
+    if "HORDE_ONLY" in body:
+        return faction == "Horde"
+    return True
+
+
+def creature_spot(att, text, zone, npc):
+    """A position AllTheThings gives in an objective naming this creature."""
+    for _, _, body in blocks_of(text, "objective"):
+        if re.search(r"\b" + str(npc) + r"\b", body):
+            pts = [p for p in att.points(body) if p[0] == zone]
+            if pts:
+                return pts[0]
+    return None
+
+
+DAWN_ZONES = {"Shen'dralas": "Mordent Evenshade here is part of the Dawn Waker chain (Skyborne guides).",
+              "Mount Hyjal": "The Shrine of Coalescence here is part of the Dawn Waker chain (Skyborne guides)."}
+
+
+def forever_zone(att, faction, zname, rel):
+    text = att.text(rel)
+    zone = file_zone(att, rel)
+    steps, extras = [], []
+    for _, comment, body in blocks_of(section_body(text, "FLIGHT_PATHS"), "fp"):
+        p = att.points(body)
+        who = re.search(r"cr = \d+,\s*--\s*([^<\n]+)", body)
+        if p and side_ok(body, faction):
+            steps.append(at(p[0], action="TRAVEL", radius=10,
+                            note=f"Flight master{': ' + who.group(1).strip() if who else ''} ({comment.split(',')[0]}). "
+                                 f"Talk to them to learn the flight path."))
+    for nid, comment, body in blocks_of(section_body(text, "PROFESSIONS"), "n"):
+        p = att.points(body)
+        if p and side_ok(body, faction):
+            title = re.search(r"<([^>]+)>", comment)
+            name = comment.split(" <")[0]
+            prof = None
+            line = re.search(r"(?m)^(\t*)n\(" + str(nid) + r",", text)
+            if line and len(line.group(1)) > 3:
+                # n(...) sits inside prof(SKILL, {...}): the nearest prof( before it.
+                pm = list(re.finditer(r"prof\(([A-Z_]+)", text[:line.start()]))
+                prof = pm[-1].group(1).replace("_", " ").title() if pm else None
+            label = f"{prof} trainer" if prof else (title.group(1) if title else "trainer")
+            if prof and title and title.group(1) != prof:
+                label += f" ({title.group(1)})"
+            steps.append(at(p[0], action="TRAVEL", radius=10, optional=True, note=f"{name}: {label}."))
+    quests = blocks_of(section_body(text, "QUESTS"), "q")
+    drops = {iid: (comment, body) for iid, comment, body in blocks_of(section_body(text, "ZONE_DROPS"), "i")}
+    starts_noted = []
+    for qid, qname, body in quests:
+        m = re.search(r"qs = (\d+)", body)
+        if not m or not side_ok(body, faction):
+            continue
+        item = int(m.group(1))
+        src = drops.get(item)
+        crs = re.findall(r"(\d+),?\s*--\s*([^\n]+)", src[1]) if src else []
+        spot = next((creature_spot(att, text, zone, int(c)) for c, _ in crs if creature_spot(att, text, zone, int(c))), None)
+        reward = next((qn for oq, qn, ob in quests if oq != qid and re.search(r"\bi\(" + str(item) + r"\)", ob)), None)
+        if spot:
+            who = " or ".join(n.strip() for _, n in crs)
+            steps.append(at(spot, action="ACCEPT", questId=qid, item=item,
+                            note=f"Hidden start: {qname} starts from an item {who} can drop here. Right-click it to "
+                                 f"start the quest."))
+            steps.append(at(spot, action="TURNIN", questId=qid, gameWaypoint=True,
+                            note=f"Turn in {qname}: the game's quest marker shows where."))
+        elif crs:
+            starts_noted.append(f"{qname} (drops from {' or '.join(n.strip() for _, n in crs)})")
+        elif reward:
+            starts_noted.append(f"{qname} (its item comes with {reward})")
+        else:
+            starts_noted.append(f"{qname} (where its item drops isn't known yet)")
+    for iid, (comment, body) in drops.items():
+        if "(QS!)" in comment:
+            continue
+        crs = [n.strip() for _, n in re.findall(r"(\d+),?\s*--\s*([^\n]+)", body)]
+        if crs:
+            extras.append(f"{re.sub(r' [(][A-Z!]+[)]$', '', comment)} (from {' or '.join(crs)})")
+    factions = [c for _, c, _ in blocks_of(section_body(text, "FACTIONS"), "faction")]
+    m = re.search(r"\bfaction\((\d+|[A-Z_]+),\s*\{\s*--\s*([^\n]+)\n((?:(?!\bfaction\().)*?)\}\)", section_body(text, "FACTIONS"), re.S)
+    reps = [c for c in re.findall(r"faction\([^,]+,\s*\{\s*--\s*([^\n]+)\n([^}]*)\}", section_body(text, "FACTIONS"))
+            if side_ok(c[1], faction)]
+    intro = [f"{zname}: the extras the every-quest guide doesn't have."]
+    if zname in DAWN_ZONES:
+        intro.append(DAWN_ZONES[zname])
+    if reps:
+        intro.append("Reputations here: " + ", ".join(r[0].strip() for r in reps) + ".")
+    if starts_noted:
+        intro.append("Quests that start from an item: " + "; ".join(starts_noted) + ".")
+    if extras:
+        intro.append("Worth looting: " + "; ".join(extras) + ".")
+    del factions, m
+    return zone, intro, steps
+
+
+def forever_files(att_root, report):
+    att = ATT(att_root)
+    out = []
+    for faction in ("Alliance", "Horde"):
+        guides = []
+        for zname, rel in FOREVER:
+            zone, intro, steps = forever_zone(att, faction, zname, rel)
+            if not steps:
+                continue
+            first = steps[0]
+            steps.insert(0, at((first["zoneMapId"], first["x"], first["y"]), action="TRAVEL", radius=60,
+                               optional=True, note=" ".join(intro)))
+            pl.check_coords(steps)
+            key = re.sub(r"[^a-z]+", "_", zname.lower()).strip("_")
+            g = {"id": f"forever_secrets_{key}_{faction.lower()}", "title": f"{zname}: secrets and extras",
+                 "category": "Zone completionist: Forever's new zones", "pack": PACK["id"], "faction": faction,
+                 "minLevel": 30 if zname != "Mount Hyjal" else 50, "maxLevel": 60, "protected": True}
+            guides.append((g, steps))
+            report.append(f"{faction} {g['title']}: {len(steps)} steps")
+        out.append((f"ForeverSecrets_{faction}.lua", guides))
+    return out

@@ -131,6 +131,9 @@ def build(db, att, att_root):
                         note = f"{zname}: {len(order)} stops. " + note
                     steps.append({"action": "TRAVEL", "zoneMapId": zm, "x": round(pt[0], 1), "y": round(pt[1], 1),
                                   "radius": 40 if s[1] == "rare" else 15, "optional": True, "note": note})
+            if key == "new":
+                import treasure_more
+                steps += treasure_more.forever_steps(att_root, faction)
             if not steps:
                 continue
             title = f"Treasures and rares: {cont} ({lo}-{hi})" if key != "new" else "Treasures and rares: Forever's new zones"

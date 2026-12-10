@@ -1,6 +1,6 @@
 # Guide audit
 
-801 guides, 147304 steps in 105 files.
+807 guides, 147344 steps in 107 files.
 
 | Kind | Found |
 | --- | --- |
@@ -207,6 +207,12 @@ Known, looked at by hand (tools/audit/known.json):
 ## packs/AetherGuide_Explorer/Explorer_Horde.lua
 5 guides, 630 steps, 0 findings.
 
+## packs/AetherGuide_Explorer/ForeverSecrets_Alliance.lua
+3 guides, 17 steps, 0 findings.
+
+## packs/AetherGuide_Explorer/ForeverSecrets_Horde.lua
+3 guides, 19 steps, 0 findings.
+
 ## packs/AetherGuide_Explorer/Lore_Alliance.lua
 9 guides, 228 steps, 0 findings.
 
@@ -295,10 +301,10 @@ Known, looked at by hand (tools/audit/known.json):
 33 guides, 895 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Treasure_Alliance.lua
-5 guides, 428 steps, 0 findings.
+5 guides, 430 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Treasure_Horde.lua
-5 guides, 430 steps, 0 findings.
+5 guides, 432 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Vendors_Alliance.lua
 3 guides, 124 steps, 0 findings.
