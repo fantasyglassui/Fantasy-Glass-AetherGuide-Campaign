@@ -15,9 +15,9 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | campaign_alliance_endgame_48_55 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 763 | split 1 |
 | campaign_alliance_hyjal_55_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 348 | nothing |
 | campaign_alliance_finish_60 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 315 | nothing |
-| campaign_horde_barrens_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 282 | nothing |
+| campaign_horde_barrens_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 292 | nothing |
 | campaign_horde_silverpine_12_20 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 212 | nothing |
-| campaign_horde_stonetalon_20_30 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 497 | nothing |
+| campaign_horde_stonetalon_20_30 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 490 | nothing |
 | campaign_horde_stv_30_37 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 587 | nothing |
 | campaign_horde_shendralas_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 54 | nothing |
 | campaign_horde_riverglades_37_42 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 246 | nothing |
@@ -25,176 +25,176 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | campaign_horde_endgame_48_55 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 905 | split 5 |
 | campaign_horde_hyjal_55_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 336 | nothing |
 | campaign_horde_finish_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 345 | nothing |
-| speed_alliance_westfall_12_20 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 687 | split 4 |
-| speed_alliance_duskwood_20_30 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 579 | nothing |
-| speed_alliance_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 484 | split 1 |
+| speed_alliance_westfall_12_20 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 685 | split 2 |
+| speed_alliance_duskwood_20_30 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 573 | nothing |
+| speed_alliance_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 484 | nothing |
 | speed_alliance_shendralas_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 86 | nothing |
-| speed_alliance_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 301 | nothing |
-| speed_alliance_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 400 | nothing |
-| speed_alliance_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 742 | split 1 |
-| speed_alliance_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 355 | nothing |
-| speed_alliance_finish_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 298 | nothing |
-| speed_horde_barrens_12_20 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 294 | nothing |
-| speed_horde_stonetalon_20_30 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 465 | nothing |
-| speed_horde_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 544 | nothing |
+| speed_alliance_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 300 | nothing |
+| speed_alliance_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 400 | split 1 |
+| speed_alliance_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 741 | split 1 |
+| speed_alliance_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 348 | nothing |
+| speed_alliance_finish_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 299 | nothing |
+| speed_horde_barrens_12_20 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 292 | nothing |
+| speed_horde_stonetalon_20_30 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 463 | nothing |
+| speed_horde_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 542 | nothing |
 | speed_horde_shendralas_48 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 54 | nothing |
-| speed_horde_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 251 | nothing |
-| speed_horde_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 457 | nothing |
-| speed_horde_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 889 | split 5 |
-| speed_horde_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 352 | nothing |
-| speed_horde_finish_60 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 316 | nothing |
-| alt_alliance_westfall_12_20 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 736 | split 4 |
-| alt_alliance_duskwood_20_30 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 586 | nothing |
-| alt_alliance_stv_30_37 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 509 | split 1 |
+| speed_horde_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 243 | nothing |
+| speed_horde_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 461 | nothing |
+| speed_horde_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 883 | split 5 |
+| speed_horde_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 336 | nothing |
+| speed_horde_finish_60 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 319 | nothing |
+| alt_alliance_westfall_12_20 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 734 | split 2 |
+| alt_alliance_duskwood_20_30 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 580 | nothing |
+| alt_alliance_stv_30_37 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 509 | nothing |
 | alt_alliance_shendralas_48 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 86 | nothing |
-| alt_alliance_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 301 | nothing |
+| alt_alliance_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 300 | nothing |
 | alt_alliance_scarlet_42_48 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 417 | nothing |
-| alt_alliance_endgame_48_55 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 743 | split 1 |
-| alt_alliance_hyjal_55_60 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 355 | nothing |
-| alt_alliance_finish_60 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 314 | nothing |
-| alt_horde_barrens_12_20 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 299 | nothing |
-| alt_horde_stonetalon_20_30 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 482 | nothing |
-| alt_horde_stv_30_37 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 591 | nothing |
+| alt_alliance_endgame_48_55 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 741 | split 1 |
+| alt_alliance_hyjal_55_60 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 348 | nothing |
+| alt_alliance_finish_60 | AetherGuide_Campaign_Alt/Alt_Alliance.lua | 315 | nothing |
+| alt_horde_barrens_12_20 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 296 | nothing |
+| alt_horde_stonetalon_20_30 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 481 | nothing |
+| alt_horde_stv_30_37 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 589 | nothing |
 | alt_horde_shendralas_48 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 54 | nothing |
-| alt_horde_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 251 | nothing |
-| alt_horde_scarlet_42_48 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 486 | nothing |
-| alt_horde_endgame_48_55 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 896 | split 5 |
-| alt_horde_hyjal_55_60 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 352 | nothing |
-| alt_horde_finish_60 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 336 | nothing |
+| alt_horde_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 243 | nothing |
+| alt_horde_scarlet_42_48 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 491 | nothing |
+| alt_horde_endgame_48_55 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 890 | split 5 |
+| alt_horde_hyjal_55_60 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 336 | nothing |
+| alt_horde_finish_60 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 338 | nothing |
 | hardcore_alliance_westfall_12_20 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 660 | split 4 |
 | hardcore_alliance_duskwood_20_30 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 536 | nothing |
 | hardcore_alliance_stv_30_37 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 450 | nothing |
 | hardcore_alliance_shendralas_48 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 86 | nothing |
-| hardcore_alliance_riverglades_37_42 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 291 | nothing |
-| hardcore_alliance_scarlet_42_48 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 311 | nothing |
-| hardcore_alliance_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 605 | split 1 |
-| hardcore_alliance_hyjal_55_60 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 349 | nothing |
-| hardcore_alliance_finish_60 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 272 | nothing |
-| hardcore_horde_barrens_12_20 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 275 | nothing |
+| hardcore_alliance_riverglades_37_42 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 286 | nothing |
+| hardcore_alliance_scarlet_42_48 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 316 | nothing |
+| hardcore_alliance_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 604 | split 1 |
+| hardcore_alliance_hyjal_55_60 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 346 | nothing |
+| hardcore_alliance_finish_60 | AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua | 275 | nothing |
+| hardcore_horde_barrens_12_20 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 270 | nothing |
 | hardcore_horde_silverpine_12_20 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 187 | nothing |
-| hardcore_horde_stonetalon_20_30 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 432 | nothing |
+| hardcore_horde_stonetalon_20_30 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 437 | nothing |
 | hardcore_horde_stv_30_37 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 546 | nothing |
 | hardcore_horde_shendralas_48 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 54 | nothing |
-| hardcore_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 242 | nothing |
-| hardcore_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 392 | nothing |
-| hardcore_horde_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 715 | split 5 |
-| hardcore_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 346 | nothing |
-| hardcore_horde_finish_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 268 | nothing |
-| group_alliance_westfall_12_20 | AetherGuide_Campaign_Group/Group_Alliance.lua | 749 | split 4 |
-| group_alliance_duskwood_20_30 | AetherGuide_Campaign_Group/Group_Alliance.lua | 585 | nothing |
-| group_alliance_stv_30_37 | AetherGuide_Campaign_Group/Group_Alliance.lua | 515 | split 1 |
+| hardcore_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 236 | nothing |
+| hardcore_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 398 | nothing |
+| hardcore_horde_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 715 | split 7 |
+| hardcore_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 340 | nothing |
+| hardcore_horde_finish_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 274 | nothing |
+| group_alliance_westfall_12_20 | AetherGuide_Campaign_Group/Group_Alliance.lua | 746 | split 2 |
+| group_alliance_duskwood_20_30 | AetherGuide_Campaign_Group/Group_Alliance.lua | 581 | nothing |
+| group_alliance_stv_30_37 | AetherGuide_Campaign_Group/Group_Alliance.lua | 516 | nothing |
 | group_alliance_shendralas_48 | AetherGuide_Campaign_Group/Group_Alliance.lua | 86 | nothing |
-| group_alliance_riverglades_37_42 | AetherGuide_Campaign_Group/Group_Alliance.lua | 301 | nothing |
-| group_alliance_scarlet_42_48 | AetherGuide_Campaign_Group/Group_Alliance.lua | 426 | nothing |
-| group_alliance_endgame_48_55 | AetherGuide_Campaign_Group/Group_Alliance.lua | 770 | split 1 |
-| group_alliance_hyjal_55_60 | AetherGuide_Campaign_Group/Group_Alliance.lua | 355 | nothing |
-| group_alliance_finish_60 | AetherGuide_Campaign_Group/Group_Alliance.lua | 314 | nothing |
-| group_horde_barrens_12_20 | AetherGuide_Campaign_Group/Group_Horde.lua | 299 | nothing |
-| group_horde_silverpine_12_20 | AetherGuide_Campaign_Group/Group_Horde.lua | 218 | nothing |
-| group_horde_stonetalon_20_30 | AetherGuide_Campaign_Group/Group_Horde.lua | 503 | nothing |
-| group_horde_stv_30_37 | AetherGuide_Campaign_Group/Group_Horde.lua | 587 | nothing |
+| group_alliance_riverglades_37_42 | AetherGuide_Campaign_Group/Group_Alliance.lua | 298 | nothing |
+| group_alliance_scarlet_42_48 | AetherGuide_Campaign_Group/Group_Alliance.lua | 428 | nothing |
+| group_alliance_endgame_48_55 | AetherGuide_Campaign_Group/Group_Alliance.lua | 768 | split 1 |
+| group_alliance_hyjal_55_60 | AetherGuide_Campaign_Group/Group_Alliance.lua | 348 | nothing |
+| group_alliance_finish_60 | AetherGuide_Campaign_Group/Group_Alliance.lua | 315 | nothing |
+| group_horde_barrens_12_20 | AetherGuide_Campaign_Group/Group_Horde.lua | 282 | nothing |
+| group_horde_silverpine_12_20 | AetherGuide_Campaign_Group/Group_Horde.lua | 215 | nothing |
+| group_horde_stonetalon_20_30 | AetherGuide_Campaign_Group/Group_Horde.lua | 510 | nothing |
+| group_horde_stv_30_37 | AetherGuide_Campaign_Group/Group_Horde.lua | 586 | nothing |
 | group_horde_shendralas_48 | AetherGuide_Campaign_Group/Group_Horde.lua | 54 | nothing |
-| group_horde_riverglades_37_42 | AetherGuide_Campaign_Group/Group_Horde.lua | 252 | nothing |
-| group_horde_scarlet_42_48 | AetherGuide_Campaign_Group/Group_Horde.lua | 500 | nothing |
-| group_horde_endgame_48_55 | AetherGuide_Campaign_Group/Group_Horde.lua | 917 | split 5 |
-| group_horde_hyjal_55_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 352 | nothing |
-| group_horde_finish_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 336 | nothing |
-| duo_alliance_westfall_12_20 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 744 | split 4 |
-| duo_alliance_duskwood_20_30 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 586 | nothing |
-| duo_alliance_stv_30_37 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 513 | split 1 |
+| group_horde_riverglades_37_42 | AetherGuide_Campaign_Group/Group_Horde.lua | 246 | nothing |
+| group_horde_scarlet_42_48 | AetherGuide_Campaign_Group/Group_Horde.lua | 501 | nothing |
+| group_horde_endgame_48_55 | AetherGuide_Campaign_Group/Group_Horde.lua | 912 | split 5 |
+| group_horde_hyjal_55_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 336 | nothing |
+| group_horde_finish_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 345 | nothing |
+| duo_alliance_westfall_12_20 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 741 | split 4 |
+| duo_alliance_duskwood_20_30 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 580 | nothing |
+| duo_alliance_stv_30_37 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 514 | nothing |
 | duo_alliance_shendralas_48 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 86 | nothing |
-| duo_alliance_riverglades_37_42 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 301 | nothing |
-| duo_alliance_scarlet_42_48 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 426 | nothing |
+| duo_alliance_riverglades_37_42 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 298 | nothing |
+| duo_alliance_scarlet_42_48 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 428 | nothing |
 | duo_alliance_endgame_48_55 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 765 | split 1 |
-| duo_alliance_hyjal_55_60 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 355 | nothing |
-| duo_alliance_finish_60 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 314 | nothing |
-| duo_horde_barrens_12_20 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 299 | nothing |
-| duo_horde_silverpine_12_20 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 216 | nothing |
-| duo_horde_stonetalon_20_30 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 491 | nothing |
-| duo_horde_stv_30_37 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 588 | nothing |
+| duo_alliance_hyjal_55_60 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 348 | nothing |
+| duo_alliance_finish_60 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 315 | nothing |
+| duo_horde_barrens_12_20 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 292 | nothing |
+| duo_horde_silverpine_12_20 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 213 | nothing |
+| duo_horde_stonetalon_20_30 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 490 | nothing |
+| duo_horde_stv_30_37 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 587 | nothing |
 | duo_horde_shendralas_48 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 54 | nothing |
-| duo_horde_riverglades_37_42 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 252 | nothing |
-| duo_horde_scarlet_42_48 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 500 | nothing |
-| duo_horde_endgame_48_55 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 910 | split 5 |
-| duo_horde_hyjal_55_60 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 352 | nothing |
-| duo_horde_finish_60 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 336 | nothing |
+| duo_horde_riverglades_37_42 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 246 | nothing |
+| duo_horde_scarlet_42_48 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 501 | nothing |
+| duo_horde_endgame_48_55 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 905 | split 5 |
+| duo_horde_hyjal_55_60 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 336 | nothing |
+| duo_horde_finish_60 | AetherGuide_Campaign_Duo/Duo_Horde.lua | 345 | nothing |
 | hardcoreduo_alliance_westfall_12_20 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 672 | split 4 |
 | hardcoreduo_alliance_duskwood_20_30 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 533 | nothing |
 | hardcoreduo_alliance_stv_30_37 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 453 | nothing |
 | hardcoreduo_alliance_shendralas_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 86 | nothing |
-| hardcoreduo_alliance_riverglades_37_42 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 291 | nothing |
-| hardcoreduo_alliance_scarlet_42_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 359 | nothing |
+| hardcoreduo_alliance_riverglades_37_42 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 289 | nothing |
+| hardcoreduo_alliance_scarlet_42_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 361 | nothing |
 | hardcoreduo_alliance_endgame_48_55 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 627 | split 1 |
-| hardcoreduo_alliance_hyjal_55_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 349 | nothing |
-| hardcoreduo_alliance_finish_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 278 | nothing |
-| hardcoreduo_horde_barrens_12_20 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 282 | nothing |
+| hardcoreduo_alliance_hyjal_55_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 346 | nothing |
+| hardcoreduo_alliance_finish_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua | 281 | nothing |
+| hardcoreduo_horde_barrens_12_20 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 281 | nothing |
 | hardcoreduo_horde_silverpine_12_20 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 191 | nothing |
-| hardcoreduo_horde_stonetalon_20_30 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 449 | nothing |
+| hardcoreduo_horde_stonetalon_20_30 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 450 | nothing |
 | hardcoreduo_horde_stv_30_37 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 551 | nothing |
 | hardcoreduo_horde_shendralas_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 54 | nothing |
-| hardcoreduo_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 242 | nothing |
-| hardcoreduo_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 412 | nothing |
-| hardcoreduo_horde_endgame_48_55 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 747 | split 5 |
-| hardcoreduo_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 346 | nothing |
-| hardcoreduo_horde_finish_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 288 | nothing |
-| healer_alliance_westfall_12_20 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 744 | split 4 |
-| healer_alliance_duskwood_20_30 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 586 | nothing |
-| healer_alliance_stv_30_37 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 512 | split 1 |
+| hardcoreduo_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 239 | nothing |
+| hardcoreduo_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 415 | nothing |
+| hardcoreduo_horde_endgame_48_55 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 747 | split 7 |
+| hardcoreduo_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 340 | nothing |
+| hardcoreduo_horde_finish_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 294 | nothing |
+| healer_alliance_westfall_12_20 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 741 | split 2 |
+| healer_alliance_duskwood_20_30 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 580 | nothing |
+| healer_alliance_stv_30_37 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 512 | nothing |
 | healer_alliance_shendralas_48 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 86 | nothing |
-| healer_alliance_riverglades_37_42 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 301 | nothing |
-| healer_alliance_scarlet_42_48 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 426 | nothing |
-| healer_alliance_endgame_48_55 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 765 | split 1 |
-| healer_alliance_hyjal_55_60 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 355 | nothing |
-| healer_alliance_finish_60 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 314 | nothing |
-| healer_horde_barrens_12_20 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 299 | nothing |
-| healer_horde_silverpine_12_20 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 216 | nothing |
-| healer_horde_stonetalon_20_30 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 493 | nothing |
-| healer_horde_stv_30_37 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 592 | nothing |
+| healer_alliance_riverglades_37_42 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 298 | nothing |
+| healer_alliance_scarlet_42_48 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 428 | nothing |
+| healer_alliance_endgame_48_55 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 763 | split 1 |
+| healer_alliance_hyjal_55_60 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 348 | nothing |
+| healer_alliance_finish_60 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 315 | nothing |
+| healer_horde_barrens_12_20 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 292 | nothing |
+| healer_horde_silverpine_12_20 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 213 | nothing |
+| healer_horde_stonetalon_20_30 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 491 | nothing |
+| healer_horde_stv_30_37 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 591 | nothing |
 | healer_horde_shendralas_48 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 54 | nothing |
-| healer_horde_riverglades_37_42 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 252 | nothing |
-| healer_horde_scarlet_42_48 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 500 | nothing |
-| healer_horde_endgame_48_55 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 910 | split 5 |
-| healer_horde_hyjal_55_60 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 352 | nothing |
-| healer_horde_finish_60 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 336 | nothing |
-| pvp_alliance_westfall_12_20 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 744 | split 4 |
-| pvp_alliance_duskwood_20_30 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 586 | nothing |
-| pvp_alliance_stv_30_37 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 513 | split 1 |
+| healer_horde_riverglades_37_42 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 246 | nothing |
+| healer_horde_scarlet_42_48 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 501 | nothing |
+| healer_horde_endgame_48_55 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 905 | split 5 |
+| healer_horde_hyjal_55_60 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 336 | nothing |
+| healer_horde_finish_60 | AetherGuide_Campaign_Healer/Healer_Horde.lua | 345 | nothing |
+| pvp_alliance_westfall_12_20 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 741 | split 4 |
+| pvp_alliance_duskwood_20_30 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 580 | nothing |
+| pvp_alliance_stv_30_37 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 514 | nothing |
 | pvp_alliance_shendralas_48 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 86 | nothing |
-| pvp_alliance_riverglades_37_42 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 301 | nothing |
-| pvp_alliance_scarlet_42_48 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 426 | nothing |
-| pvp_alliance_endgame_48_55 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 694 | split 3 |
-| pvp_alliance_hyjal_55_60 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 349 | nothing |
-| pvp_alliance_finish_60 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 407 | nothing |
-| pvp_horde_barrens_12_20 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 299 | nothing |
-| pvp_horde_silverpine_12_20 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 215 | nothing |
-| pvp_horde_stonetalon_20_30 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 492 | nothing |
-| pvp_horde_stv_30_37 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 588 | nothing |
+| pvp_alliance_riverglades_37_42 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 298 | nothing |
+| pvp_alliance_scarlet_42_48 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 428 | nothing |
+| pvp_alliance_endgame_48_55 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 691 | split 3 |
+| pvp_alliance_hyjal_55_60 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 346 | nothing |
+| pvp_alliance_finish_60 | AetherGuide_Campaign_Pvp/PvP_Alliance.lua | 406 | nothing |
+| pvp_horde_barrens_12_20 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 292 | nothing |
+| pvp_horde_silverpine_12_20 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 212 | nothing |
+| pvp_horde_stonetalon_20_30 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 490 | nothing |
+| pvp_horde_stv_30_37 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 587 | nothing |
 | pvp_horde_shendralas_48 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 54 | nothing |
-| pvp_horde_riverglades_37_42 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 252 | nothing |
-| pvp_horde_scarlet_42_48 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 500 | nothing |
-| pvp_horde_endgame_48_55 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 910 | split 5 |
-| pvp_horde_hyjal_55_60 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 352 | nothing |
-| pvp_horde_finish_60 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 336 | nothing |
-| quiet_alliance_westfall_12_20 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 744 | split 4 |
-| quiet_alliance_duskwood_20_30 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 586 | nothing |
-| quiet_alliance_stv_30_37 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 513 | split 1 |
+| pvp_horde_riverglades_37_42 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 246 | nothing |
+| pvp_horde_scarlet_42_48 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 501 | nothing |
+| pvp_horde_endgame_48_55 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 905 | split 5 |
+| pvp_horde_hyjal_55_60 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 336 | nothing |
+| pvp_horde_finish_60 | AetherGuide_Campaign_Pvp/PvP_Horde.lua | 345 | nothing |
+| quiet_alliance_westfall_12_20 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 741 | split 4 |
+| quiet_alliance_duskwood_20_30 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 580 | nothing |
+| quiet_alliance_stv_30_37 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 514 | nothing |
 | quiet_alliance_shendralas_48 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 86 | nothing |
-| quiet_alliance_riverglades_37_42 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 301 | nothing |
-| quiet_alliance_scarlet_42_48 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 426 | nothing |
-| quiet_alliance_endgame_48_55 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 694 | split 3 |
-| quiet_alliance_hyjal_55_60 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 349 | nothing |
-| quiet_alliance_finish_60 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 407 | nothing |
-| quiet_horde_barrens_12_20 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 299 | nothing |
-| quiet_horde_silverpine_12_20 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 215 | nothing |
-| quiet_horde_stonetalon_20_30 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 492 | nothing |
-| quiet_horde_stv_30_37 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 588 | nothing |
+| quiet_alliance_riverglades_37_42 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 298 | nothing |
+| quiet_alliance_scarlet_42_48 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 428 | nothing |
+| quiet_alliance_endgame_48_55 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 691 | split 3 |
+| quiet_alliance_hyjal_55_60 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 346 | nothing |
+| quiet_alliance_finish_60 | AetherGuide_Campaign_Quiet/Quiet_Alliance.lua | 406 | nothing |
+| quiet_horde_barrens_12_20 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 292 | nothing |
+| quiet_horde_silverpine_12_20 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 212 | nothing |
+| quiet_horde_stonetalon_20_30 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 490 | nothing |
+| quiet_horde_stv_30_37 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 587 | nothing |
 | quiet_horde_shendralas_48 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 54 | nothing |
-| quiet_horde_riverglades_37_42 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 252 | nothing |
-| quiet_horde_scarlet_42_48 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 500 | nothing |
-| quiet_horde_endgame_48_55 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 910 | split 5 |
-| quiet_horde_hyjal_55_60 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 352 | nothing |
-| quiet_horde_finish_60 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 336 | nothing |
-| runs_alliance_start | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 186 | nothing |
+| quiet_horde_riverglades_37_42 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 246 | nothing |
+| quiet_horde_scarlet_42_48 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 501 | nothing |
+| quiet_horde_endgame_48_55 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 905 | split 5 |
+| quiet_horde_hyjal_55_60 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 336 | nothing |
+| quiet_horde_finish_60 | AetherGuide_Campaign_Quiet/Quiet_Horde.lua | 345 | nothing |
+| runs_alliance_start | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 189 | nothing |
 | runs_alliance_wailing_caverns | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 10 | nothing |
 | runs_alliance_the_deadmines | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 11 | nothing |
 | runs_alliance_shadowfang_keep | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 2 | nothing |
@@ -227,63 +227,63 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | runs_horde_blackrock_depths | AetherGuide_Campaign_Runs/Runs_Horde.lua | 40 | nothing |
 | runs_horde_dire_maul | AetherGuide_Campaign_Runs/Runs_Horde.lua | 13 | nothing |
 | runs_horde_blackrock_spire | AetherGuide_Campaign_Runs/Runs_Horde.lua | 24 | nothing |
-| nogrind_alliance_westfall_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 352 | nothing |
-| nogrind_alliance_duskwood_20_30 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 586 | nothing |
-| nogrind_alliance_stv_30_37 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 344 | nothing |
+| nogrind_alliance_westfall_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 347 | nothing |
+| nogrind_alliance_duskwood_20_30 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 582 | nothing |
+| nogrind_alliance_stv_30_37 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 343 | nothing |
 | nogrind_alliance_shendralas_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 86 | nothing |
-| nogrind_alliance_riverglades_37_42 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 301 | nothing |
-| nogrind_alliance_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 398 | nothing |
-| nogrind_alliance_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 644 | nothing |
-| nogrind_alliance_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 355 | nothing |
-| nogrind_alliance_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 302 | nothing |
-| nogrind_horde_barrens_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 299 | nothing |
-| nogrind_horde_silverpine_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 214 | nothing |
-| nogrind_horde_stonetalon_20_30 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 491 | nothing |
-| nogrind_horde_stv_30_37 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 459 | nothing |
+| nogrind_alliance_riverglades_37_42 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 298 | nothing |
+| nogrind_alliance_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 399 | split 1 |
+| nogrind_alliance_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 639 | nothing |
+| nogrind_alliance_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 351 | nothing |
+| nogrind_alliance_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 298 | split 3 |
+| nogrind_horde_barrens_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 296 | nothing |
+| nogrind_horde_silverpine_12_20 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 211 | nothing |
+| nogrind_horde_stonetalon_20_30 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 477 | nothing |
+| nogrind_horde_stv_30_37 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 460 | nothing |
 | nogrind_horde_shendralas_48 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 54 | nothing |
-| nogrind_horde_riverglades_37_42 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 252 | nothing |
-| nogrind_horde_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 497 | nothing |
-| nogrind_horde_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 592 | nothing |
-| nogrind_horde_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 352 | nothing |
-| nogrind_horde_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 305 | nothing |
-| mining_alliance_westfall_12_20 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 764 | split 4 |
-| mining_alliance_duskwood_20_30 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 586 | nothing |
-| mining_alliance_stv_30_37 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 530 | split 1 |
+| nogrind_horde_riverglades_37_42 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 246 | nothing |
+| nogrind_horde_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 498 | nothing |
+| nogrind_horde_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 591 | split 2 |
+| nogrind_horde_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 336 | nothing |
+| nogrind_horde_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 308 | nothing |
+| mining_alliance_westfall_12_20 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 761 | split 4 |
+| mining_alliance_duskwood_20_30 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 580 | nothing |
+| mining_alliance_stv_30_37 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 531 | nothing |
 | mining_alliance_shendralas_48 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 86 | nothing |
-| mining_alliance_riverglades_37_42 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 301 | nothing |
-| mining_alliance_scarlet_42_48 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 434 | nothing |
+| mining_alliance_riverglades_37_42 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 298 | nothing |
+| mining_alliance_scarlet_42_48 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 436 | nothing |
 | mining_alliance_endgame_48_55 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 771 | split 1 |
-| mining_alliance_hyjal_55_60 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 355 | nothing |
-| mining_alliance_finish_60 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 314 | nothing |
-| mining_horde_barrens_12_20 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 307 | nothing |
-| mining_horde_silverpine_12_20 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 234 | nothing |
-| mining_horde_stonetalon_20_30 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 492 | nothing |
-| mining_horde_stv_30_37 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 614 | nothing |
+| mining_alliance_hyjal_55_60 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 348 | nothing |
+| mining_alliance_finish_60 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 315 | nothing |
+| mining_horde_barrens_12_20 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 300 | nothing |
+| mining_horde_silverpine_12_20 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 231 | nothing |
+| mining_horde_stonetalon_20_30 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 490 | nothing |
+| mining_horde_stv_30_37 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 613 | nothing |
 | mining_horde_shendralas_48 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 54 | nothing |
-| mining_horde_riverglades_37_42 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 252 | nothing |
-| mining_horde_scarlet_42_48 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 517 | nothing |
-| mining_horde_endgame_48_55 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 918 | split 5 |
-| mining_horde_hyjal_55_60 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 352 | nothing |
-| mining_horde_finish_60 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 336 | nothing |
-| herbalism_alliance_westfall_12_20 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 762 | split 4 |
-| herbalism_alliance_duskwood_20_30 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 603 | nothing |
-| herbalism_alliance_stv_30_37 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 530 | split 1 |
+| mining_horde_riverglades_37_42 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 246 | nothing |
+| mining_horde_scarlet_42_48 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 518 | nothing |
+| mining_horde_endgame_48_55 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 913 | split 5 |
+| mining_horde_hyjal_55_60 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 336 | nothing |
+| mining_horde_finish_60 | AetherGuide_Campaign_Gather/Mining_Horde.lua | 345 | nothing |
+| herbalism_alliance_westfall_12_20 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 759 | split 4 |
+| herbalism_alliance_duskwood_20_30 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 597 | nothing |
+| herbalism_alliance_stv_30_37 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 531 | nothing |
 | herbalism_alliance_shendralas_48 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 86 | nothing |
-| herbalism_alliance_riverglades_37_42 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 301 | nothing |
-| herbalism_alliance_scarlet_42_48 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 426 | nothing |
+| herbalism_alliance_riverglades_37_42 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 298 | nothing |
+| herbalism_alliance_scarlet_42_48 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 428 | nothing |
 | herbalism_alliance_endgame_48_55 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 787 | split 1 |
-| herbalism_alliance_hyjal_55_60 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 355 | nothing |
-| herbalism_alliance_finish_60 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 314 | nothing |
-| herbalism_horde_barrens_12_20 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 326 | nothing |
-| herbalism_horde_silverpine_12_20 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 241 | nothing |
-| herbalism_horde_stonetalon_20_30 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 492 | nothing |
-| herbalism_horde_stv_30_37 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 596 | nothing |
+| herbalism_alliance_hyjal_55_60 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 348 | nothing |
+| herbalism_alliance_finish_60 | AetherGuide_Campaign_Gather/Herbalism_Alliance.lua | 315 | nothing |
+| herbalism_horde_barrens_12_20 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 310 | nothing |
+| herbalism_horde_silverpine_12_20 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 238 | nothing |
+| herbalism_horde_stonetalon_20_30 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 499 | nothing |
+| herbalism_horde_stv_30_37 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 595 | nothing |
 | herbalism_horde_shendralas_48 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 54 | nothing |
-| herbalism_horde_riverglades_37_42 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 261 | nothing |
-| herbalism_horde_scarlet_42_48 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 500 | nothing |
-| herbalism_horde_endgame_48_55 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 934 | split 5 |
-| herbalism_horde_hyjal_55_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 352 | nothing |
-| herbalism_horde_finish_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 336 | nothing |
+| herbalism_horde_riverglades_37_42 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 254 | nothing |
+| herbalism_horde_scarlet_42_48 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 502 | nothing |
+| herbalism_horde_endgame_48_55 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 937 | split 5 |
+| herbalism_horde_hyjal_55_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 336 | nothing |
+| herbalism_horde_finish_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 345 | nothing |
 | bg_alliance_quests_10_19 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 4 | nothing |
 | bg_alliance_quests_20_29 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 9 | nothing |
 | bg_alliance_quests_30_39 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 16 | nothing |

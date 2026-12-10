@@ -1,6 +1,6 @@
 # Guide audit
 
-832 guides, 134227 steps in 108 files.
+832 guides, 134031 steps in 108 files.
 
 | Kind | Found |
 | --- | --- |
@@ -18,7 +18,7 @@
 | excl | 0 |
 | reqlevel | 0 |
 | vague | 0 |
-| split | 136 |
+| split | 130 |
 
 Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
@@ -36,7 +36,7 @@ Known, looked at by hand (tools/audit/known.json):
   - campaign_alliance_endgame_48_55 #594: COMPLETE 8419 and COMPLETE 8420 (#597) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua
-10 guides, 3965 steps, 5 findings.
+10 guides, 3968 steps, 5 findings.
 - **split** (5)
   - campaign_horde_endgame_48_55 #694: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
   - campaign_horde_endgame_48_55 #695: COMPLETE 8410 and COMPLETE 8411 (#702) are side by side, with a walk away between
@@ -45,55 +45,52 @@ Known, looked at by hand (tools/audit/known.json):
   - campaign_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Speed/Speed_Alliance.lua
-9 guides, 3932 steps, 6 findings.
-- **split** (6)
-  - speed_alliance_westfall_12_20 #338: COMPLETE 958 and COMPLETE 953 (#352) are side by side, with a walk away between
-  - speed_alliance_westfall_12_20 #339: COMPLETE 963 and COMPLETE 953 (#352) are side by side, with a walk away between
-  - speed_alliance_westfall_12_20 #509: COMPLETE 96394 and COMPLETE 96395 (#521) are side by side, with a walk away between
-  - speed_alliance_westfall_12_20 #510: COMPLETE 96403 and COMPLETE 96395 (#521) are side by side, with a walk away between
-  - speed_alliance_stv_30_37 #437: COMPLETE 684 and COMPLETE 682 (#444) are side by side, with a walk away between
-  - speed_alliance_endgame_48_55 #580: COMPLETE 8419 and COMPLETE 8420 (#583) are side by side, with a walk away between
+9 guides, 3916 steps, 4 findings.
+- **split** (4)
+  - speed_alliance_westfall_12_20 #336: COMPLETE 958 and COMPLETE 953 (#350) are side by side, with a walk away between
+  - speed_alliance_westfall_12_20 #337: COMPLETE 963 and COMPLETE 953 (#350) are side by side, with a walk away between
+  - speed_alliance_scarlet_42_48 #208: COMPLETE 206 and COMPLETE 613 (#212) are side by side, with a walk away between
+  - speed_alliance_endgame_48_55 #579: COMPLETE 8419 and COMPLETE 8420 (#582) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Speed/Speed_Horde.lua
-9 guides, 3622 steps, 5 findings.
+9 guides, 3593 steps, 5 findings.
 - **split** (5)
-  - speed_horde_endgame_48_55 #681: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
-  - speed_horde_endgame_48_55 #682: COMPLETE 8410 and COMPLETE 8411 (#689) are side by side, with a walk away between
-  - speed_horde_endgame_48_55 #683: COMPLETE 8410 and COMPLETE 8411 (#688) are side by side, with a walk away between
-  - speed_horde_endgame_48_55 #684: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
-  - speed_horde_endgame_48_55 #695: COMPLETE 8419 and COMPLETE 8420 (#698) are side by side, with a walk away between
+  - speed_horde_endgame_48_55 #675: COMPLETE 8410 and COMPLETE 8411 (#681) are side by side, with a walk away between
+  - speed_horde_endgame_48_55 #676: COMPLETE 8410 and COMPLETE 8411 (#683) are side by side, with a walk away between
+  - speed_horde_endgame_48_55 #677: COMPLETE 8410 and COMPLETE 8411 (#682) are side by side, with a walk away between
+  - speed_horde_endgame_48_55 #678: COMPLETE 8410 and COMPLETE 8411 (#681) are side by side, with a walk away between
+  - speed_horde_endgame_48_55 #689: COMPLETE 8419 and COMPLETE 8420 (#692) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Alt/Alt_Alliance.lua
-9 guides, 4047 steps, 6 findings.
-- **split** (6)
-  - alt_alliance_westfall_12_20 #368: COMPLETE 958 and COMPLETE 953 (#382) are side by side, with a walk away between
-  - alt_alliance_westfall_12_20 #369: COMPLETE 963 and COMPLETE 953 (#382) are side by side, with a walk away between
-  - alt_alliance_westfall_12_20 #547: COMPLETE 96394 and COMPLETE 96395 (#559) are side by side, with a walk away between
-  - alt_alliance_westfall_12_20 #548: COMPLETE 96403 and COMPLETE 96395 (#559) are side by side, with a walk away between
-  - alt_alliance_stv_30_37 #461: COMPLETE 684 and COMPLETE 682 (#468) are side by side, with a walk away between
-  - alt_alliance_endgame_48_55 #581: COMPLETE 8419 and COMPLETE 8420 (#584) are side by side, with a walk away between
+9 guides, 4030 steps, 3 findings.
+- **split** (3)
+  - alt_alliance_westfall_12_20 #366: COMPLETE 958 and COMPLETE 953 (#380) are side by side, with a walk away between
+  - alt_alliance_westfall_12_20 #367: COMPLETE 963 and COMPLETE 953 (#380) are side by side, with a walk away between
+  - alt_alliance_endgame_48_55 #579: COMPLETE 8419 and COMPLETE 8420 (#582) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Alt/Alt_Horde.lua
-9 guides, 3747 steps, 5 findings.
+9 guides, 3718 steps, 5 findings.
 - **split** (5)
-  - alt_horde_endgame_48_55 #688: COMPLETE 8410 and COMPLETE 8411 (#694) are side by side, with a walk away between
-  - alt_horde_endgame_48_55 #689: COMPLETE 8410 and COMPLETE 8411 (#696) are side by side, with a walk away between
-  - alt_horde_endgame_48_55 #690: COMPLETE 8410 and COMPLETE 8411 (#695) are side by side, with a walk away between
-  - alt_horde_endgame_48_55 #691: COMPLETE 8410 and COMPLETE 8411 (#694) are side by side, with a walk away between
-  - alt_horde_endgame_48_55 #702: COMPLETE 8419 and COMPLETE 8420 (#705) are side by side, with a walk away between
+  - alt_horde_endgame_48_55 #682: COMPLETE 8410 and COMPLETE 8411 (#688) are side by side, with a walk away between
+  - alt_horde_endgame_48_55 #683: COMPLETE 8410 and COMPLETE 8411 (#690) are side by side, with a walk away between
+  - alt_horde_endgame_48_55 #684: COMPLETE 8410 and COMPLETE 8411 (#689) are side by side, with a walk away between
+  - alt_horde_endgame_48_55 #685: COMPLETE 8410 and COMPLETE 8411 (#688) are side by side, with a walk away between
+  - alt_horde_endgame_48_55 #696: COMPLETE 8419 and COMPLETE 8420 (#699) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Hardcore/Hardcore_Alliance.lua
-9 guides, 3560 steps, 5 findings.
+9 guides, 3559 steps, 5 findings.
 - **split** (5)
   - hardcore_alliance_westfall_12_20 #347: COMPLETE 958 and COMPLETE 953 (#357) are side by side, with a walk away between
   - hardcore_alliance_westfall_12_20 #348: COMPLETE 963 and COMPLETE 953 (#357) are side by side, with a walk away between
   - hardcore_alliance_westfall_12_20 #499: COMPLETE 96394 and COMPLETE 96395 (#508) are side by side, with a walk away between
   - hardcore_alliance_westfall_12_20 #500: COMPLETE 96403 and COMPLETE 96395 (#508) are side by side, with a walk away between
-  - hardcore_alliance_endgame_48_55 #519: COMPLETE 8419 and COMPLETE 8420 (#522) are side by side, with a walk away between
+  - hardcore_alliance_endgame_48_55 #518: COMPLETE 8419 and COMPLETE 8420 (#521) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua
-10 guides, 3457 steps, 5 findings.
-- **split** (5)
+10 guides, 3457 steps, 7 findings.
+- **split** (7)
+  - hardcore_horde_endgame_48_55 #353: COMPLETE 97198 and COMPLETE 92069 (#367) are side by side, with a walk away between
+  - hardcore_horde_endgame_48_55 #354: COMPLETE 92066 and COMPLETE 92069 (#367) are side by side, with a walk away between
   - hardcore_horde_endgame_48_55 #570: COMPLETE 8410 and COMPLETE 8411 (#576) are side by side, with a walk away between
   - hardcore_horde_endgame_48_55 #571: COMPLETE 8410 and COMPLETE 8411 (#578) are side by side, with a walk away between
   - hardcore_horde_endgame_48_55 #572: COMPLETE 8410 and COMPLETE 8411 (#577) are side by side, with a walk away between
@@ -101,42 +98,38 @@ Known, looked at by hand (tools/audit/known.json):
   - hardcore_horde_endgame_48_55 #584: COMPLETE 8419 and COMPLETE 8420 (#587) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Group/Group_Alliance.lua
-9 guides, 4101 steps, 6 findings.
-- **split** (6)
-  - group_alliance_westfall_12_20 #379: COMPLETE 958 and COMPLETE 953 (#393) are side by side, with a walk away between
-  - group_alliance_westfall_12_20 #380: COMPLETE 963 and COMPLETE 953 (#393) are side by side, with a walk away between
-  - group_alliance_westfall_12_20 #558: COMPLETE 96394 and COMPLETE 96395 (#570) are side by side, with a walk away between
-  - group_alliance_westfall_12_20 #559: COMPLETE 96403 and COMPLETE 96395 (#570) are side by side, with a walk away between
-  - group_alliance_stv_30_37 #465: COMPLETE 684 and COMPLETE 682 (#474) are side by side, with a walk away between
-  - group_alliance_endgame_48_55 #588: COMPLETE 8419 and COMPLETE 8420 (#591) are side by side, with a walk away between
+9 guides, 4086 steps, 3 findings.
+- **split** (3)
+  - group_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
+  - group_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
+  - group_alliance_endgame_48_55 #586: COMPLETE 8419 and COMPLETE 8420 (#589) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Group/Group_Horde.lua
-10 guides, 4018 steps, 5 findings.
+10 guides, 3987 steps, 5 findings.
 - **split** (5)
-  - group_horde_endgame_48_55 #686: COMPLETE 8410 and COMPLETE 8411 (#692) are side by side, with a walk away between
-  - group_horde_endgame_48_55 #687: COMPLETE 8410 and COMPLETE 8411 (#694) are side by side, with a walk away between
-  - group_horde_endgame_48_55 #688: COMPLETE 8410 and COMPLETE 8411 (#693) are side by side, with a walk away between
-  - group_horde_endgame_48_55 #689: COMPLETE 8410 and COMPLETE 8411 (#692) are side by side, with a walk away between
-  - group_horde_endgame_48_55 #700: COMPLETE 8419 and COMPLETE 8420 (#703) are side by side, with a walk away between
+  - group_horde_endgame_48_55 #681: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
+  - group_horde_endgame_48_55 #682: COMPLETE 8410 and COMPLETE 8411 (#689) are side by side, with a walk away between
+  - group_horde_endgame_48_55 #683: COMPLETE 8410 and COMPLETE 8411 (#688) are side by side, with a walk away between
+  - group_horde_endgame_48_55 #684: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
+  - group_horde_endgame_48_55 #695: COMPLETE 8419 and COMPLETE 8420 (#698) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Duo/Duo_Alliance.lua
-9 guides, 4090 steps, 6 findings.
-- **split** (6)
-  - duo_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - duo_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - duo_alliance_westfall_12_20 #555: COMPLETE 96394 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - duo_alliance_westfall_12_20 #556: COMPLETE 96403 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - duo_alliance_stv_30_37 #462: COMPLETE 684 and COMPLETE 682 (#471) are side by side, with a walk away between
+9 guides, 4075 steps, 5 findings.
+- **split** (5)
+  - duo_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - duo_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - duo_alliance_westfall_12_20 #552: COMPLETE 96394 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - duo_alliance_westfall_12_20 #553: COMPLETE 96403 and COMPLETE 96395 (#564) are side by side, with a walk away between
   - duo_alliance_endgame_48_55 #584: COMPLETE 8419 and COMPLETE 8420 (#587) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Duo/Duo_Horde.lua
-10 guides, 3998 steps, 5 findings.
+10 guides, 3969 steps, 5 findings.
 - **split** (5)
-  - duo_horde_endgame_48_55 #686: COMPLETE 8410 and COMPLETE 8411 (#692) are side by side, with a walk away between
-  - duo_horde_endgame_48_55 #687: COMPLETE 8410 and COMPLETE 8411 (#694) are side by side, with a walk away between
-  - duo_horde_endgame_48_55 #688: COMPLETE 8410 and COMPLETE 8411 (#693) are side by side, with a walk away between
-  - duo_horde_endgame_48_55 #689: COMPLETE 8410 and COMPLETE 8411 (#692) are side by side, with a walk away between
-  - duo_horde_endgame_48_55 #700: COMPLETE 8419 and COMPLETE 8420 (#703) are side by side, with a walk away between
+  - duo_horde_endgame_48_55 #681: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
+  - duo_horde_endgame_48_55 #682: COMPLETE 8410 and COMPLETE 8411 (#689) are side by side, with a walk away between
+  - duo_horde_endgame_48_55 #683: COMPLETE 8410 and COMPLETE 8411 (#688) are side by side, with a walk away between
+  - duo_horde_endgame_48_55 #684: COMPLETE 8410 and COMPLETE 8411 (#687) are side by side, with a walk away between
+  - duo_horde_endgame_48_55 #695: COMPLETE 8419 and COMPLETE 8420 (#698) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Alliance.lua
 9 guides, 3648 steps, 5 findings.
@@ -148,8 +141,10 @@ Known, looked at by hand (tools/audit/known.json):
   - hardcoreduo_alliance_endgame_48_55 #515: COMPLETE 8419 and COMPLETE 8420 (#518) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua
-10 guides, 3562 steps, 5 findings.
-- **split** (5)
+10 guides, 3562 steps, 7 findings.
+- **split** (7)
+  - hardcoreduo_horde_endgame_48_55 #372: COMPLETE 97198 and COMPLETE 92069 (#387) are side by side, with a walk away between
+  - hardcoreduo_horde_endgame_48_55 #373: COMPLETE 92066 and COMPLETE 92069 (#387) are side by side, with a walk away between
   - hardcoreduo_horde_endgame_48_55 #598: COMPLETE 8410 and COMPLETE 8411 (#604) are side by side, with a walk away between
   - hardcoreduo_horde_endgame_48_55 #599: COMPLETE 8410 and COMPLETE 8411 (#606) are side by side, with a walk away between
   - hardcoreduo_horde_endgame_48_55 #600: COMPLETE 8410 and COMPLETE 8411 (#605) are side by side, with a walk away between
@@ -157,68 +152,63 @@ Known, looked at by hand (tools/audit/known.json):
   - hardcoreduo_horde_endgame_48_55 #612: COMPLETE 8419 and COMPLETE 8420 (#615) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Healer/Healer_Alliance.lua
-9 guides, 4089 steps, 6 findings.
-- **split** (6)
-  - healer_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - healer_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - healer_alliance_westfall_12_20 #555: COMPLETE 96394 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - healer_alliance_westfall_12_20 #556: COMPLETE 96403 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - healer_alliance_stv_30_37 #464: COMPLETE 684 and COMPLETE 682 (#471) are side by side, with a walk away between
-  - healer_alliance_endgame_48_55 #596: COMPLETE 8419 and COMPLETE 8420 (#599) are side by side, with a walk away between
+9 guides, 4071 steps, 3 findings.
+- **split** (3)
+  - healer_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - healer_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - healer_alliance_endgame_48_55 #594: COMPLETE 8419 and COMPLETE 8420 (#597) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Healer/Healer_Horde.lua
-10 guides, 4004 steps, 5 findings.
+10 guides, 3974 steps, 5 findings.
 - **split** (5)
-  - healer_horde_endgame_48_55 #699: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - healer_horde_endgame_48_55 #700: COMPLETE 8410 and COMPLETE 8411 (#707) are side by side, with a walk away between
-  - healer_horde_endgame_48_55 #701: COMPLETE 8410 and COMPLETE 8411 (#706) are side by side, with a walk away between
-  - healer_horde_endgame_48_55 #702: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - healer_horde_endgame_48_55 #713: COMPLETE 8419 and COMPLETE 8420 (#716) are side by side, with a walk away between
+  - healer_horde_endgame_48_55 #694: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - healer_horde_endgame_48_55 #695: COMPLETE 8410 and COMPLETE 8411 (#702) are side by side, with a walk away between
+  - healer_horde_endgame_48_55 #696: COMPLETE 8410 and COMPLETE 8411 (#701) are side by side, with a walk away between
+  - healer_horde_endgame_48_55 #697: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - healer_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Pvp/PvP_Alliance.lua
-9 guides, 4106 steps, 8 findings.
-- **split** (8)
-  - pvp_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - pvp_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - pvp_alliance_westfall_12_20 #555: COMPLETE 96394 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - pvp_alliance_westfall_12_20 #556: COMPLETE 96403 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - pvp_alliance_stv_30_37 #464: COMPLETE 684 and COMPLETE 682 (#471) are side by side, with a walk away between
-  - pvp_alliance_endgame_48_55 #505: COMPLETE 8419 and COMPLETE 8420 (#508) are side by side, with a walk away between
-  - pvp_alliance_endgame_48_55 #633: COMPLETE 92066 and COMPLETE 92344 (#651) are side by side, with a walk away between
-  - pvp_alliance_endgame_48_55 #634: COMPLETE 92069 and COMPLETE 92344 (#651) are side by side, with a walk away between
+9 guides, 4090 steps, 7 findings.
+- **split** (7)
+  - pvp_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - pvp_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - pvp_alliance_westfall_12_20 #552: COMPLETE 96394 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - pvp_alliance_westfall_12_20 #553: COMPLETE 96403 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - pvp_alliance_endgame_48_55 #502: COMPLETE 8419 and COMPLETE 8420 (#505) are side by side, with a walk away between
+  - pvp_alliance_endgame_48_55 #630: COMPLETE 92066 and COMPLETE 92344 (#648) are side by side, with a walk away between
+  - pvp_alliance_endgame_48_55 #631: COMPLETE 92069 and COMPLETE 92344 (#648) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Pvp/PvP_Horde.lua
-10 guides, 3998 steps, 5 findings.
+10 guides, 3968 steps, 5 findings.
 - **split** (5)
-  - pvp_horde_endgame_48_55 #699: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - pvp_horde_endgame_48_55 #700: COMPLETE 8410 and COMPLETE 8411 (#707) are side by side, with a walk away between
-  - pvp_horde_endgame_48_55 #701: COMPLETE 8410 and COMPLETE 8411 (#706) are side by side, with a walk away between
-  - pvp_horde_endgame_48_55 #702: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - pvp_horde_endgame_48_55 #713: COMPLETE 8419 and COMPLETE 8420 (#716) are side by side, with a walk away between
+  - pvp_horde_endgame_48_55 #694: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - pvp_horde_endgame_48_55 #695: COMPLETE 8410 and COMPLETE 8411 (#702) are side by side, with a walk away between
+  - pvp_horde_endgame_48_55 #696: COMPLETE 8410 and COMPLETE 8411 (#701) are side by side, with a walk away between
+  - pvp_horde_endgame_48_55 #697: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - pvp_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Quiet/Quiet_Alliance.lua
-9 guides, 4106 steps, 8 findings.
-- **split** (8)
-  - quiet_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - quiet_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - quiet_alliance_westfall_12_20 #555: COMPLETE 96394 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - quiet_alliance_westfall_12_20 #556: COMPLETE 96403 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - quiet_alliance_stv_30_37 #464: COMPLETE 684 and COMPLETE 682 (#471) are side by side, with a walk away between
-  - quiet_alliance_endgame_48_55 #505: COMPLETE 8419 and COMPLETE 8420 (#508) are side by side, with a walk away between
-  - quiet_alliance_endgame_48_55 #633: COMPLETE 92066 and COMPLETE 92344 (#651) are side by side, with a walk away between
-  - quiet_alliance_endgame_48_55 #634: COMPLETE 92069 and COMPLETE 92344 (#651) are side by side, with a walk away between
+9 guides, 4090 steps, 7 findings.
+- **split** (7)
+  - quiet_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - quiet_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - quiet_alliance_westfall_12_20 #552: COMPLETE 96394 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - quiet_alliance_westfall_12_20 #553: COMPLETE 96403 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - quiet_alliance_endgame_48_55 #502: COMPLETE 8419 and COMPLETE 8420 (#505) are side by side, with a walk away between
+  - quiet_alliance_endgame_48_55 #630: COMPLETE 92066 and COMPLETE 92344 (#648) are side by side, with a walk away between
+  - quiet_alliance_endgame_48_55 #631: COMPLETE 92069 and COMPLETE 92344 (#648) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Quiet/Quiet_Horde.lua
-10 guides, 3998 steps, 5 findings.
+10 guides, 3968 steps, 5 findings.
 - **split** (5)
-  - quiet_horde_endgame_48_55 #699: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - quiet_horde_endgame_48_55 #700: COMPLETE 8410 and COMPLETE 8411 (#707) are side by side, with a walk away between
-  - quiet_horde_endgame_48_55 #701: COMPLETE 8410 and COMPLETE 8411 (#706) are side by side, with a walk away between
-  - quiet_horde_endgame_48_55 #702: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - quiet_horde_endgame_48_55 #713: COMPLETE 8419 and COMPLETE 8420 (#716) are side by side, with a walk away between
+  - quiet_horde_endgame_48_55 #694: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - quiet_horde_endgame_48_55 #695: COMPLETE 8410 and COMPLETE 8411 (#702) are side by side, with a walk away between
+  - quiet_horde_endgame_48_55 #696: COMPLETE 8410 and COMPLETE 8411 (#701) are side by side, with a walk away between
+  - quiet_horde_endgame_48_55 #697: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - quiet_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Runs/Runs_Alliance.lua
-17 guides, 447 steps, 0 findings.
+17 guides, 450 steps, 0 findings.
 
 ## AetherGuide_Campaign_Runs/Runs_Horde.lua
 16 guides, 285 steps, 2 findings.
@@ -227,48 +217,54 @@ Known, looked at by hand (tools/audit/known.json):
   - runs_horde_ragefire_chasm #10: COMPLETE 5761 and COMPLETE 5725 (#14) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua
-9 guides, 3368 steps, 0 findings.
+9 guides, 3343 steps, 4 findings.
+- **split** (4)
+  - nogrind_alliance_scarlet_42_48 #222: COMPLETE 206 and COMPLETE 613 (#226) are side by side, with a walk away between
+  - nogrind_alliance_finish_60 #144: COMPLETE 5212 and COMPLETE 5243 (#168) are side by side, with a walk away between
+  - nogrind_alliance_finish_60 #145: COMPLETE 5251 and COMPLETE 5243 (#168) are side by side, with a walk away between
+  - nogrind_alliance_finish_60 #146: COMPLETE 5848 and COMPLETE 5243 (#168) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua
-10 guides, 3515 steps, 0 findings.
+10 guides, 3477 steps, 2 findings.
+- **split** (2)
+  - nogrind_horde_endgame_48_55 #409: COMPLETE 97198 and COMPLETE 92069 (#425) are side by side, with a walk away between
+  - nogrind_horde_endgame_48_55 #410: COMPLETE 92066 and COMPLETE 92069 (#425) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Gather/Mining_Alliance.lua
-9 guides, 4141 steps, 6 findings.
-- **split** (6)
-  - mining_alliance_westfall_12_20 #396: COMPLETE 958 and COMPLETE 953 (#410) are side by side, with a walk away between
-  - mining_alliance_westfall_12_20 #397: COMPLETE 963 and COMPLETE 953 (#410) are side by side, with a walk away between
-  - mining_alliance_westfall_12_20 #575: COMPLETE 96394 and COMPLETE 96395 (#587) are side by side, with a walk away between
-  - mining_alliance_westfall_12_20 #576: COMPLETE 96403 and COMPLETE 96395 (#587) are side by side, with a walk away between
-  - mining_alliance_stv_30_37 #481: COMPLETE 684 and COMPLETE 682 (#488) are side by side, with a walk away between
+9 guides, 4126 steps, 5 findings.
+- **split** (5)
+  - mining_alliance_westfall_12_20 #393: COMPLETE 958 and COMPLETE 953 (#407) are side by side, with a walk away between
+  - mining_alliance_westfall_12_20 #394: COMPLETE 963 and COMPLETE 953 (#407) are side by side, with a walk away between
+  - mining_alliance_westfall_12_20 #572: COMPLETE 96394 and COMPLETE 96395 (#584) are side by side, with a walk away between
+  - mining_alliance_westfall_12_20 #573: COMPLETE 96403 and COMPLETE 96395 (#584) are side by side, with a walk away between
   - mining_alliance_endgame_48_55 #602: COMPLETE 8419 and COMPLETE 8420 (#605) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Gather/Mining_Horde.lua
-10 guides, 4076 steps, 5 findings.
+10 guides, 4046 steps, 5 findings.
 - **split** (5)
-  - mining_horde_endgame_48_55 #707: COMPLETE 8410 and COMPLETE 8411 (#713) are side by side, with a walk away between
-  - mining_horde_endgame_48_55 #708: COMPLETE 8410 and COMPLETE 8411 (#715) are side by side, with a walk away between
-  - mining_horde_endgame_48_55 #709: COMPLETE 8410 and COMPLETE 8411 (#714) are side by side, with a walk away between
-  - mining_horde_endgame_48_55 #710: COMPLETE 8410 and COMPLETE 8411 (#713) are side by side, with a walk away between
-  - mining_horde_endgame_48_55 #721: COMPLETE 8419 and COMPLETE 8420 (#724) are side by side, with a walk away between
+  - mining_horde_endgame_48_55 #702: COMPLETE 8410 and COMPLETE 8411 (#708) are side by side, with a walk away between
+  - mining_horde_endgame_48_55 #703: COMPLETE 8410 and COMPLETE 8411 (#710) are side by side, with a walk away between
+  - mining_horde_endgame_48_55 #704: COMPLETE 8410 and COMPLETE 8411 (#709) are side by side, with a walk away between
+  - mining_horde_endgame_48_55 #705: COMPLETE 8410 and COMPLETE 8411 (#708) are side by side, with a walk away between
+  - mining_horde_endgame_48_55 #716: COMPLETE 8419 and COMPLETE 8420 (#719) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Gather/Herbalism_Alliance.lua
-9 guides, 4164 steps, 6 findings.
-- **split** (6)
-  - herbalism_alliance_westfall_12_20 #386: COMPLETE 958 and COMPLETE 953 (#400) are side by side, with a walk away between
-  - herbalism_alliance_westfall_12_20 #387: COMPLETE 963 and COMPLETE 953 (#400) are side by side, with a walk away between
-  - herbalism_alliance_westfall_12_20 #573: COMPLETE 96394 and COMPLETE 96395 (#585) are side by side, with a walk away between
-  - herbalism_alliance_westfall_12_20 #574: COMPLETE 96403 and COMPLETE 96395 (#585) are side by side, with a walk away between
-  - herbalism_alliance_stv_30_37 #481: COMPLETE 684 and COMPLETE 682 (#488) are side by side, with a walk away between
+9 guides, 4149 steps, 5 findings.
+- **split** (5)
+  - herbalism_alliance_westfall_12_20 #383: COMPLETE 958 and COMPLETE 953 (#397) are side by side, with a walk away between
+  - herbalism_alliance_westfall_12_20 #384: COMPLETE 963 and COMPLETE 953 (#397) are side by side, with a walk away between
+  - herbalism_alliance_westfall_12_20 #570: COMPLETE 96394 and COMPLETE 96395 (#582) are side by side, with a walk away between
+  - herbalism_alliance_westfall_12_20 #571: COMPLETE 96403 and COMPLETE 96395 (#582) are side by side, with a walk away between
   - herbalism_alliance_endgame_48_55 #618: COMPLETE 8419 and COMPLETE 8420 (#621) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Gather/Herbalism_Horde.lua
-10 guides, 4092 steps, 5 findings.
+10 guides, 4070 steps, 5 findings.
 - **split** (5)
-  - herbalism_horde_endgame_48_55 #723: COMPLETE 8410 and COMPLETE 8411 (#729) are side by side, with a walk away between
-  - herbalism_horde_endgame_48_55 #724: COMPLETE 8410 and COMPLETE 8411 (#731) are side by side, with a walk away between
-  - herbalism_horde_endgame_48_55 #725: COMPLETE 8410 and COMPLETE 8411 (#730) are side by side, with a walk away between
-  - herbalism_horde_endgame_48_55 #726: COMPLETE 8410 and COMPLETE 8411 (#729) are side by side, with a walk away between
-  - herbalism_horde_endgame_48_55 #737: COMPLETE 8419 and COMPLETE 8420 (#740) are side by side, with a walk away between
+  - herbalism_horde_endgame_48_55 #726: COMPLETE 8410 and COMPLETE 8411 (#732) are side by side, with a walk away between
+  - herbalism_horde_endgame_48_55 #727: COMPLETE 8410 and COMPLETE 8411 (#734) are side by side, with a walk away between
+  - herbalism_horde_endgame_48_55 #728: COMPLETE 8410 and COMPLETE 8411 (#733) are side by side, with a walk away between
+  - herbalism_horde_endgame_48_55 #729: COMPLETE 8410 and COMPLETE 8411 (#732) are side by side, with a walk away between
+  - herbalism_horde_endgame_48_55 #740: COMPLETE 8419 and COMPLETE 8420 (#743) are side by side, with a walk away between
 
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua
 15 guides, 1194 steps, 0 findings.
@@ -325,10 +321,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 255 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons.lua
-19 guides, 373 steps, 0 findings.
+19 guides, 584 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Forever.lua
-9 guides, 75 steps, 0 findings.
+9 guides, 129 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Tribute.lua
 1 guides, 10 steps, 0 findings.

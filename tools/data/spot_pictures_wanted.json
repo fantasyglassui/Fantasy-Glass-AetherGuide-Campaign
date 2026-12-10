@@ -1,10 +1,10 @@
 {
  "dungeon_alcaz_prison": {
   "have": false,
-  "map": 1416,
+  "map": 1453,
   "what": "The way into Alcaz Prison",
-  "x": 15.4,
-  "y": 73.8
+  "x": 78.3,
+  "y": 70.7
  },
  "dungeon_blackfathom_deeps": {
   "have": false,
@@ -22,10 +22,10 @@
  },
  "dungeon_blackrock_depths": {
   "have": false,
-  "map": 1427,
+  "map": 1428,
   "what": "The way into Blackrock Depths",
-  "x": 34.8,
-  "y": 85.3
+  "x": 66.1,
+  "y": 21.9
  },
  "dungeon_blackrock_spire": {
   "have": false,

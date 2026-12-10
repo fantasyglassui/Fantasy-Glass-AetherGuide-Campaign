@@ -265,6 +265,11 @@ def regroup_chain(db, parts, chain, start_level, cls="WARRIOR", log=None):
                     if tg != sg and not (sg in no_choice and tg in no_choice
                                          and abs(pos_in_chain[tg] - pos_in_chain[sg]) <= GUIDE_REACH):
                         continue
+                    # Optional steps (a dungeon's quest, a side errand) stay in the guide
+                    # that picks the quest up: carried into the next guide, someone who
+                    # skipped the pickup is left with its objectives there.
+                    if tg != sg and any(s.get("optional") for s in block):
+                        continue
                     tl = levels[upos[t]]
                     added = (leg(path[t], block[0], tl) + inner + leg(block[-1], path[t + 1], tl)
                              - leg(path[t], path[t + 1], tl))
