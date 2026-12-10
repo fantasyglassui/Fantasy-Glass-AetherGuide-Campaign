@@ -94,12 +94,31 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
-# Quest names for every route and pack quest, in the engine repo (set ENGINE
-# and QUESTIEDB to run it; CI doesn't have them).
+# The checks against the data (set ENGINE to the engine repo and QUESTIEDB to a
+# QuestieDB checkout; ATT, an AllTheThings checkout, is optional). CI has no
+# QuestieDB, so these run locally: see tools/README.md, "Checks against the data".
+# Quest names for every route and pack quest, in the engine repo.
 if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   if ! python3 tools/quest_names.py --questiedb "$QUESTIEDB" --engine "$ENGINE" --check; then fail=1; fi
   # Grinding spots, quest chains and picture keys (tools/route_data.py).
   if ! python3 tools/route_data.py --questiedb "$QUESTIEDB" --check; then fail=1; fi
+  # Every route family against QuestieDB: quests exist, prerequisites come first,
+  # givers stand where the steps say (tools/verify.py --questiedb).
+  if ! python3 tools/verify.py --questiedb "$QUESTIEDB" --starter "$ENGINE" > /tmp/ag_verify_$$.txt 2>&1; then
+    grep '^FAIL' /tmp/ag_verify_$$.txt | head -40; tail -1 /tmp/ag_verify_$$.txt; fail=1
+  fi
+  rm -f /tmp/ag_verify_$$.txt
+  # The Dungeons and classes pack against QuestieDB and the starter routes.
+  if ! python3 tools/packs/verify_dungeons_classes.py --questiedb "$QUESTIEDB" --starter "$ENGINE" > /dev/null 2>&1; then
+    echo "DUNGEONS AND CLASSES: python3 tools/packs/verify_dungeons_classes.py --questiedb ... --starter ... fails"; fail=1
+  fi
+  # Every pack and the dungeon quest guides against QuestieDB (and AllTheThings
+  # when ATT is set too).
+  vp=(--questiedb "$QUESTIEDB" --att-world tools/data/att_world.json)
+  [[ -n "${ATT:-}" ]] && vp+=(--att "$ATT")
+  if ! python3 tools/packs/verify_packs.py "${vp[@]}" > /dev/null 2>&1; then
+    echo "PACKS: python3 tools/packs/verify_packs.py ${vp[*]} fails"; fail=1
+  fi
   # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
   if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
       --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text; then fail=1; fi

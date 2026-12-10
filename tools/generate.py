@@ -515,8 +515,9 @@ def build_faction(db, faction, starter_dir, new_zones):
 
 def main():
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--starter", required=True)
+    ap.add_argument("--starter", type=starter_dir.resolve, required=True)
     ap.add_argument("--out", default=str(pathlib.Path(__file__).resolve().parent.parent))
     args = ap.parse_args()
     db = qd.DB(args.questiedb)

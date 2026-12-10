@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", item = 6274, zoneMapId = 1453, x = 53.2, y = 81.6, radius = 10, optional = true, note = "Stormwind City: 8 vendors. Alexandra Bolero sells Pattern: Blue Overalls and Pattern: White Wedding Dress in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },
         { action = "TRAVEL", item = 9301, zoneMapId = 1453, x = 55.6, y = 85.6, radius = 10, optional = true, note = "Maria Lumere sells Recipe: Elixir of Shadow Power in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },
@@ -103,6 +104,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", item = 6272, zoneMapId = 1457, x = 64.6, y = 21.6, radius = 10, optional = true, note = "Darnassus: 7 vendors. Elynna sells Pattern: Blue Linen Robe, Pattern: Greater Adept's Robe and Pattern: Orange Martial Shirt in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },
         { action = "TRAVEL", item = 7451, zoneMapId = 1457, x = 63.7, y = 22.3, radius = 10, optional = true, note = "Saenorion sells Pattern: Barbaric Bracers and Pattern: Green Whelp Bracers in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },
@@ -159,6 +161,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", item = 287063, zoneMapId = 2521, x = 59.0, y = 75.5, radius = 10, optional = true, note = "Zephras Isle: 1 vendors. Railee Thriceforged sells Serrated Knife in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },
         { action = "TRAVEL", item = 271646, zoneMapId = 2548, x = 63.8, y = 17.0, radius = 10, optional = true, note = "Riverglades: 1 vendors. Dorb sells How to Make Friend, Ogre Tooth Cleaner and Once Used Shoe in limited stock. Talk to them: how many they have is noted, and when they restock is learned from your visits (/ag stock)." },

@@ -207,6 +207,11 @@ def check_data(guides, db, problems):
                 mid = db.area_to_map.get(area)
                 for p in pts:
                     spots.setdefault((mid, round(p[0], 2), round(p[1], 2)), []).append((kind, eid))
+    # Objectives inside a dungeon point at its entrance (dungeon = "<name>").
+    entrances = {}
+    for name, _, _, locs in db.dungeons.values():
+        for z, x, y in locs or []:
+            entrances.setdefault((db.area_to_map.get(z), round(x, 2), round(y, 2)), set()).add(name)
     for g in guides:
         done = set()
         artisan_npcs = set()
@@ -216,7 +221,8 @@ def check_data(guides, db, problems):
             if no_position(s):
                 continue
             here = spots.get((s["zoneMapId"], round(s["x"], 2), round(s["y"], 2)), [])
-            if not here:
+            if not here and not (a == "COMPLETE" and s.get("dungeon") in entrances.get(
+                    (s["zoneMapId"], round(s["x"], 2), round(s["y"], 2)), ())):
                 problems.append(f"{where}: {s['x']}, {s['y']} on map {s['zoneMapId']} isn't a spawn point in the data")
                 continue
             if a in ("ACCEPT", "COMPLETE", "TURNIN"):

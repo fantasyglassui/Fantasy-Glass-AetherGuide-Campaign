@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1426, x = 52.8, y = 58.4, radius = 60, optional = true, note = "Treasures and rares: Eastern Kingdoms (0-29): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1426, x = 52.8, y = 58.4, radius = 40, optional = true, note = "Dun Morogh: 8 stops. Rare: Bjarn, level 12, drops Black Bear Hide Vest. It has 4 spawn points around Dun Morogh; this is one." },
@@ -115,6 +116,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1416, x = 48.4, y = 57.7, radius = 60, optional = true, note = "Treasures and rares: Eastern Kingdoms (30-60): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1416, x = 48.4, y = 57.7, radius = 15, optional = true, note = "Alterac Mountains: 9 stops. Treasure: Manual (inside: Defensive Magics 101)." },
@@ -257,6 +259,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1411, x = 59.3, y = 57.7, radius = 60, optional = true, note = "Treasures and rares: Kalimdor (0-29): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1411, x = 59.3, y = 57.7, radius = 15, optional = true, note = "Durotar: 9 stops. Treasure: Benedict's Chest (inside: Aged Envelope)." },
@@ -373,6 +376,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1443, x = 55.1, y = 26.2, radius = 60, optional = true, note = "Treasures and rares: Kalimdor (30-60): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1443, x = 55.1, y = 26.2, radius = 15, optional = true, note = "Desolace: 8 stops. Treasure: Mysterious Book (inside: Demons and You)." },
@@ -474,6 +478,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 2521, x = 48.9, y = 72.7, radius = 60, optional = true, note = "Treasures and rares: Forever's new zones: a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 2521, x = 48.9, y = 72.7, radius = 15, optional = true, note = "Zephras Isle: 12 stops. Treasure: Ancient Sword (inside: Ancient Skyborne Blade)." },

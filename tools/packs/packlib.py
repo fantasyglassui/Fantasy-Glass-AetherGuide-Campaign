@@ -95,6 +95,7 @@ class Router:
         self.dungeon_optional = dungeon_optional
         self.skipped = {}
         self._info = {}
+        self.att_placed = set()     # (qid, label) objectives placed at AllTheThings' coord
         self.raid_names = {db.dungeons[a][0] for a in RAID_AREAS if a in db.dungeons}
         # Dungeon bundles: pick everything up before going in.
         self.hold_dungeon = False
@@ -135,6 +136,33 @@ class Router:
             if area:
                 return (area, x, y), q.get("giverName")
         return None, None
+
+    def att_objective(self, qid, target):
+        """An objective QuestieDB has no spawn for is put at the quest giver
+        (build_route's at_giver). Where AllTheThings says where it's done (the
+        objective's coord: Dagun the Ravenous in Dustwallow Marsh), go there
+        instead; otherwise the step keeps the giver and carries gameWaypoint."""
+        label = target[0]
+        if (qid, str(label)) not in self.p.at_giver or not label[1]:
+            return target
+        q = self.att_world.get(str(qid)) or {}
+        for o in q.get("objectives") or []:
+            names = {self.db.name("npc", n) for n in o.get("npcs") or []}
+            names |= {(self.db.items.get(i) or {}).get("name") for i in o.get("items") or []}
+            names |= {self.db.name("object", x) for x in o.get("objects") or []}
+            if label[1] not in names:
+                continue
+            for m, x, y in o.get("points") or []:
+                area = self.db.map_to_area.get(m)
+                if area:
+                    self.att_placed.add((qid, str(label)))
+                    return (label, (area, x, y), target[2])
+        return target
+
+    def guessed(self, qid, labels):
+        """gameWaypoint for objectives we could only put at the quest giver."""
+        return True if any((qid, str(lb)) in self.p.at_giver and (qid, str(lb)) not in self.att_placed
+                           for lb in labels) else None
 
     def quest_dungeon(self, qid):
         """(entrance point, dungeon name) when the quest's own zone is a dungeon or raid."""
@@ -232,6 +260,8 @@ class Router:
                     ends.append({"kind": k, "id": e, "point": pt, "inside": dn, "source": "entrance"})
                     break
         targets = self.p.objective_targets(qid)
+        if targets:
+            targets = [self.att_objective(qid, t) for t in targets]
         entrance, dname = self.quest_dungeon(qid)
         if entrance:
             locs = self.db.dungeons[self.db.dungeon_area[q["zoneOrSort"]]][3]
@@ -410,6 +440,10 @@ class Router:
             active.pop(qid, None)
             done.add(qid)
 
+        def nameable(t):
+            """A target that gets its own COMPLETE step when the quest has others left."""
+            return t[0][0] in ("kill", "collect", "do", "use") and bool(t[0][1])
+
         def here(point):
             progress = True
             while progress:
@@ -425,6 +459,13 @@ class Router:
                         continue
                     tg = cands[qid]["targets"]
                     at = [i for i in active[qid] if tg[i][1][0] == point[0] and dist(tg[i][1], point) <= br.NEAR]
+                    # An objective a step can't name on its own (explore an area) is
+                    # left for the quest's last COMPLETE step, which names it
+                    # (unless everything left is done right here).
+                    if len(at) < len(active[qid]) and any(nameable(tg[i]) for i in active[qid]):
+                        at = [i for i in at if nameable(tg[i])]
+                    elif at:
+                        at = list(active[qid])      # the rest are done together, from here
                     if not at:
                         continue
                     left = [i for i in active[qid] if i not in at]
@@ -433,20 +474,21 @@ class Router:
                         for i in at:
                             label = tg[i][0]
                             if label[0] in ("kill", "collect", "do") and label[1]:
-                                okind, oslot = self.p.objective_meta.get((qid, label[1]), (None, None))
+                                okind, oslot = self.p.objective_slot(qid, label)
                                 emit("COMPLETE", point, questId=qid, objective=label[1], objectiveType=okind,
-                                     objectiveSlot=oslot, **self.fields(c),
+                                     objectiveSlot=oslot, **self.fields(c), gameWaypoint=self.guessed(qid, [label]),
                                      note=self.prefix(c) + self.p.objective_note(qid, [tg[i]]))
                             elif label[0] == "use" and label[1]:
                                 # Objects to use (Midsummer's flames): one step per place,
                                 # done when that objective is.
                                 slot = 1 + sum(1 for j in range(i) if tg[j][0][0] == "use")
                                 emit("COMPLETE", point, questId=qid, objective=label[1], objectiveType="object",
-                                     objectiveSlot=slot, **self.fields(c),
+                                     objectiveSlot=slot, **self.fields(c), gameWaypoint=self.guessed(qid, [label]),
                                      note=self.prefix(c) + self.p.objective_note(qid, [tg[i]]))
                     else:
                         last = [tg[i] for i in at] if len(at) < len(tg) else tg
                         emit("COMPLETE", point, questId=qid, **self.fields(c),
+                             gameWaypoint=self.guessed(qid, [t[0] for t in last]),
                              note=extra_notes.get(("COMPLETE", qid)) or
                              self.prefix(c) + self.p.objective_note(qid, last))
                         ready.add(qid)
@@ -461,6 +503,11 @@ class Router:
                             progress = True
                             break
 
+        def state():
+            # Everything here() can change: a step, a pickup, an objective done,
+            # a quest ready or handed in.
+            return len(steps), len(done), len(ready), tuple(sorted((q, tuple(v)) for q, v in active.items()))
+
         guard = 0
         while guard < 5000:
             guard += 1
@@ -473,15 +520,17 @@ class Router:
                 if qid in ready:
                     options += [(e["point"], 0) for e in cands[qid]["ends"]]
                 else:
-                    options += [(cands[qid]["targets"][i][1], 2) for i in left]
+                    tg = cands[qid]["targets"]
+                    named = [i for i in left if nameable(tg[i])]
+                    options += [(tg[i][1], 2) for i in (named or left)]
             if not options:
                 break
             has_accept = any(o[1] == 1 and o[0] not in self.entrances for o in options)
             target = min(options, key=lambda o: cost(o[0], o[1]))[0]
             pos = target
-            before = len(steps)
+            before = state()
             here(pos)
-            if len(steps) == before:
+            if state() == before:
                 break               # nothing could happen there after all
         self.unrouted = [q for q in quests if q in cands and q not in done]
         return steps

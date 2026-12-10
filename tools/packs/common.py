@@ -176,7 +176,7 @@ def lua_val(v):
 STEP_ORDER = ["action", "skillName", "stageTarget", "skillTarget", "skillCap", "stepId", "recipeId", "loopStart", "eventQuests",
               "questId", "objective", "objectiveType", "objectiveSlot", "itemId", "count",
               "zoneMapId", "x", "y", "radius", "profession", "minSkill", "faction", "race", "minLevel",
-              "pre", "preNeed", "excl", "optional", "warn", "class", "choice", "note"]
+              "pre", "preNeed", "excl", "optional", "warn", "dungeon", "class", "choice", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "nextGuideId", "pack", "kind",
                "autoSelect", "repeatable", "protected", "class", "choices"]
 

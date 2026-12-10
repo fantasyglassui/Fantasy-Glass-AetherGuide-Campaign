@@ -839,7 +839,7 @@ class ClassGuide:
                      **common, note=head + (note or self.p.objective_note(qid, [(label, pt, False)])))
             if len(c["targets"]) > 1 and n_i < len(c["targets"]) - 1 and label[0] in ("kill", "collect", "do"):
                 s["objective"] = label[1]
-                s["objectiveType"], s["objectiveSlot"] = self.p.objective_meta.get((qid, label[1]), (None, None))
+                s["objectiveType"], s["objectiveSlot"] = self.p.objective_slot(qid, label)
             if qid in db.fcq_quests and (qid, str(label)) in self.p.at_giver:
                 s["gameWaypoint"] = True       # Forever's own: ATT doesn't say where
             out.append(s)
@@ -856,8 +856,9 @@ class ClassGuide:
 # --------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--starter", help="the free starter routes (AetherGuide_Starter), for quests done before 12")
+    ap.add_argument("--starter", type=starter_dir.resolve, help="the free starter routes (AetherGuide_Starter), for quests done before 12")
     ap.add_argument("--att-world", default=str(TOOLS / "data" / "att_world.json"),
                     help="AllTheThings import (tools/att_world.py) for Forever's new dungeons")
     ap.add_argument("--att", help="AllTheThings checkout (read as text), for boss encounter IDs")
