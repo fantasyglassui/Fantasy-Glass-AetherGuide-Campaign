@@ -128,7 +128,7 @@ def build(db, att, att_root):
                         if s[6] and not s[6].startswith("This item"):
                             note += " " + s[6].replace('\\"', '"')
                     if i == 0:
-                        note = f"{zname}: {len(order)} stops. " + note
+                        note = f"{zname}: {len(order)} stop{'s' if len(order) != 1 else ''}. " + note
                     steps.append({"action": "TRAVEL", "zoneMapId": zm, "x": round(pt[0], 1), "y": round(pt[1], 1),
                                   "radius": 40 if s[1] == "rare" else 15, "optional": True, "note": note})
             if key == "new":
@@ -195,7 +195,7 @@ def vendor_guides(db, att, att_root, report):
                     note = (f"{v[4]} sells {what}{more} in limited stock. Talk to them: how many they have "
                             f"is noted, and when they restock is learned from your visits (/ag stock).")
                     if i == 0:
-                        note = f"{v[1]}: {len(here)} vendors. " + note
+                        note = f"{v[1]}: {len(here)} vendor{'s' if len(here) != 1 else ''}. " + note
                     steps.append({"action": "TRAVEL", "zoneMapId": zm, "x": round(pt[0], 1), "y": round(pt[1], 1),
                                   "radius": 10, "optional": True, "item": v[7], "note": note})
             title = f"Vendor treasures: {cont}"
