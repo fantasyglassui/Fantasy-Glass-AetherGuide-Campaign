@@ -1381,8 +1381,11 @@ X.loot = {
     [109] = {
         {npc = 8580, name = "Atal'alarion", items = {10798, 10799, 10800}},
         {npc = 5721, name = "Dreamscythe", items = {10796, 10797, 12243, 12463, 12464, 12465, 12466}},
+        {npc = 5720, name = "Weaver", items = {10796, 10797, 12243, 12463, 12464, 12465, 12466}},
         {npc = 5710, name = "Jammal'an the Prophet", items = {10806, 10807, 10808}},
         {npc = 5711, name = "Ogom the Wretched", items = {10803, 10804, 10805}},
+        {npc = 5719, name = "Morphaz", items = {10796, 10797, 12243, 12463, 12464, 12465, 12466}},
+        {npc = 5722, name = "Hazzas", items = {10796, 10797, 12243, 12463, 12464, 12465, 12466}},
         {npc = 8443, name = "Avatar of Hakkar", items = {10838, 10842, 10843, 10844, 10845, 10846, 12462}},
         {npc = 5709, name = "Shade of Eranikus", items = {10828, 10833, 10835, 10836, 10837, 10847}},
         {npc = 5708, name = "Spawn of Hakkar", other = true, items = {10801, 10802}},

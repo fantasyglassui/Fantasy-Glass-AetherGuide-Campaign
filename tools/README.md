@@ -226,6 +226,20 @@ python3 tools/audit_guides.py --questiedb ../Questie --engine ../Fantasy-Glass-A
 
 Goes through every guide (the route families, every pack and the engine's starter routes) step by step and writes `tools/audit/REPORT.md`: notes that name a different quest than the step, objectives far from anything the quest needs, quests picked up and never handed in (or handed in without a pickup), class- or race-only quests without a class or race on the step, quests far above the guide's level, map IDs the game doesn't have, repeated steps and placeholders left in notes. Since 5.0 it also finds objective steps that come after their quest's turn-in, two quests the game only lets you take one of picked up on the same path, pickups set to a lower level than the game asks for, and notes that don't say what to do; and, as a hint about the walk rather than a mistake, objectives side by side with a long walk between them ("split"). It writes `docs/GUIDE_REVIEW.md` too: every guide on one line with what the checks found in it and the QuestieDB commit. Findings looked at and left as they are go in `tools/audit/known.json` with the reason. `tests/check.sh` runs it when ENGINE and QUESTIEDB are set.
 
+### Dungeon and raid coverage
+
+```
+python3 tools/dungeon_coverage.py --att ../AllTheThings           # writes tools/audit/DUNGEONS.md
+python3 tools/dungeon_coverage.py --att ../AllTheThings --check
+```
+
+For every 5-man dungeon and raid (1.12 and Forever's new dungeons): the walkthrough, every boss in
+order with its `BOSS` step, its floor and spot (`tools/data/dungeons/DungeonFloorData.lua`), the way
+from the boss before it, and its loot in the pack against AllTheThings' dungeon and raid files
+(switched-off loot, such as Onyxia's, is noted). What the data doesn't have is listed as missing.
+`--check` fails when the report is out of date, a boss step is missing or out of order, or the
+pack's loot and AllTheThings' differ. Run it after the Dungeons and classes and Endgame packs.
+
 ### Website guide catalog
 
 ```

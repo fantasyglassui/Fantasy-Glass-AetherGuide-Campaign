@@ -119,6 +119,10 @@ if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   if ! python3 tools/packs/verify_packs.py "${vp[@]}" > /dev/null 2>&1; then
     echo "PACKS: python3 tools/packs/verify_packs.py ${vp[*]} fails"; fail=1
   fi
+  # Every dungeon and raid: boss steps, spots, ways and loot (tools/audit/DUNGEONS.md, 5.0 #71-#73).
+  if [[ -n "${ATT:-}" ]] && ! python3 tools/dungeon_coverage.py --att "$ATT" --check > /dev/null; then
+    echo "DUNGEONS: python3 tools/dungeon_coverage.py --att ... --check fails"; fail=1
+  fi
   # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
   if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
       --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text,after,excl,reqlevel,vague; then fail=1; fi
@@ -135,6 +139,10 @@ if command -v python3 >/dev/null 2>&1; then
   # Every crafting profession's checked stages run 1 to 300 (5.0 #51).
   if ! python3 tests/profession_ledger_test.py >/dev/null; then
     echo "PROFESSIONS: python3 tests/profession_ledger_test.py fails"; fail=1
+  fi
+  # Boss spots and ways, walkthrough boss steps and class advice (5.0 #71, #72, #91, #92).
+  if ! python3 tests/dungeon_routes_test.py >/dev/null; then
+    echo "DUNGEON ROUTES: python3 tests/dungeon_routes_test.py fails"; fail=1
   fi
   # Talent builds for the class guides fit the talent trees (tools/packs/talent_builds.py).
   if ! python3 tests/talent_builds_test.py >/dev/null; then

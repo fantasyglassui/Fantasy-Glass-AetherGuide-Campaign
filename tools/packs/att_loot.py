@@ -4,7 +4,8 @@
 
 source is "boss" (an n(<npc id>) or e(<encounter>) header with a creature), "trash"
 (n(ZONE_DROPS), with the creatures from the item's own cr/crs), "bosses"
-(n(COMMON_BOSS_DROPS)) or "object" (o(<object id>), such as a chest). Items in quests,
+(n(COMMON_BOSS_DROPS)), "group" (another n(<TOKEN>) block, such as THE_FOUR_HORSEMEN;
+name is the token) or "object" (o(<object id>), such as a chest). Items in quests,
 vendors, factions, achievements and professions are left out: they aren't drops.
 """
 import pathlib
@@ -97,6 +98,15 @@ def _owner(n):
     return n
 
 
+def _boss_above(n):
+    n = n.parent
+    while n:
+        if n.fn == "e" or (n.fn == "n" and n.arg.isdigit()):
+            return n
+        n = n.parent
+    return None
+
+
 def _skipped(n):
     while n:
         if n.fn in SKIP_FN or (n.fn == "n" and n.arg in SKIP):
@@ -105,8 +115,29 @@ def _skipped(n):
     return False
 
 
-def drops(path):
+def uncomment(text):
+    """A file AllTheThings has switched off as a whole (wrapped in --[[ ... ]], such as the
+    raids it hasn't confirmed for WoW: Forever) with the wrapper taken off, else as it is."""
+    m = re.match(r"(?:\s*--[^\[\n][^\n]*\n|\s*--\n)*\s*--\[(=*)\[", text)
+    if not m:
+        return text
+    end = text.rfind("]" + m.group(1) + "]")
+    return text[m.end():end] if end > m.end() else text[m.end():]
+
+
+def drops(path, whole=False, commented=False):
+    """whole: read a file that's commented out as a whole too (see uncomment).
+    commented: read every commented-out block as well (loot AllTheThings keeps but has
+    switched off, such as Onyxia's "unclear what the lootable will be")."""
     text = pathlib.Path(path).read_text(encoding="utf-8", errors="replace")
+    if whole:
+        text = uncomment(text)
+    if commented:
+        text = re.sub(r"--\[(=*)\[|\](=*)\]", "", text)
+    return drops_text(text)
+
+
+def drops_text(text):
     out = []
     for n in walk(text):
         if not n.items or _skipped(n):
@@ -123,6 +154,13 @@ def drops(path):
                 out.append(Drop(item, "trash", creatures=tuple(own)))
             elif n.fn == "n" and n.arg == "COMMON_BOSS_DROPS":
                 out.append(Drop(item, "bosses"))
+            elif n.fn == "n" and re.match(r"^[A-Z][A-Z0-9_]*$", n.arg):
+                # A named shared-loot block; inside a boss (Rajaxx's CAPTAINS), npc is that boss.
+                boss = _boss_above(n)
+                npc = None
+                if boss is not None:
+                    npc = int(boss.arg) if boss.fn == "n" else (boss.creatures[0] if boss.creatures else None)
+                out.append(Drop(item, "group", npc=npc, name=n.arg))
             elif n.fn == "o" and n.arg.isdigit():
                 out.append(Drop(item, "object", object=int(n.arg), name=name))
     return out

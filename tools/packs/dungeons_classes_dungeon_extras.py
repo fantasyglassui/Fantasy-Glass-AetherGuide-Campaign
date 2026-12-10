@@ -147,20 +147,40 @@ def write(out, db, att_root, report):
         area = by_area_name.get(g["dungeon"])
         if f:
             per_boss, trash, others = {}, [], {}
-            for d in att_loot.drops(f):
+            all_drops = att_loot.drops(f)
+            # Roster bosses AllTheThings files under no creature of theirs (an encounter whose
+            # first creature is another, such as The Shaper's Terrace's Ravasaur Hunters) take
+            # that encounter's drops (5.0 #73). By encounter only then: AllTheThings' encounter
+            # numbers are off by one in places (its Maraudon e(423) is Noxxion).
+            by_creature = {d.npc for d in all_drops if d.source == "boss"} | \
+                {c for d in all_drops if d.source == "boss" for c in d.creatures}
+            by_enc = {}
+            for b in g.get("bosses") or []:
+                if b.get("npcId") and int(b["npcId"]) not in by_creature and b.get("name") not in \
+                        {d.name for d in all_drops}:
+                    for e in [b.get("encounterId")] + list(b.get("alternateEncounterIds") or []):
+                        if e:
+                            by_enc[int(e)] = int(b["npcId"])
+            for d in all_drops:
                 rec = items.get(d.item)
                 if not rec or not rec["equip"] or rec["q"] < 2:
                     continue
                 npc = d.npc
                 if d.source == "boss" and npc not in roster and d.name in named:
                     npc = named[d.name]
+                if d.source == "boss" and npc not in roster and d.encounter in by_enc:
+                    npc = by_enc[d.encounter]
+                # One encounter, several roster bosses (the Sunken Temple's four dragons):
+                # each of them drops it.
+                shared = [c for c in d.creatures if c in roster and c != npc] if d.source == "boss" else []
                 if d.source == "boss" and npc:
-                    if npc not in roster:
-                        others.setdefault(npc, d.name)
-                    lst = per_boss.setdefault(npc, [])
-                    if d.item not in lst:
-                        lst.append(d.item)
-                    sources.setdefault(d.item, []).append((iid, npc))
+                    for n in [npc] + shared:
+                        if n not in roster:
+                            others.setdefault(n, d.name)
+                        lst = per_boss.setdefault(n, [])
+                        if d.item not in lst:
+                            lst.append(d.item)
+                        sources.setdefault(d.item, []).append((iid, n))
                 elif d.source in ("trash", "bosses"):
                     if d.item not in trash:
                         trash.append(d.item)
