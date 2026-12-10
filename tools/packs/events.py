@@ -326,7 +326,9 @@ def speed_route(db, faction, aw, full, report):
     first = fast[0]
     fast.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
                     "radius": 60, "optional": True,
-                    "note": f"{meta['title']}, the quick way: {turnins} of the event's {len(handed)} quests, with "
+                    "note": f"{meta['title']}, the quick way: "
+                            + (f"{turnins} of the event's {len(handed)} quests" if left else f"all {turnins} of the event's quests")
+                            + ", with "
                             f"flights between zones"
                             + (f" and the {left} that go into dungeons or enemy cities left out" if left else "")
                             + f". About {round(fast_min / 5) * 5 or 5} minutes against about "

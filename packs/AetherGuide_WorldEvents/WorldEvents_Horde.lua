@@ -1010,7 +1010,7 @@ AetherGuide:RegisterGuide({
     repeatable = true,
     eventTitle = "The Ahn'Qiraj War Effort",
     steps = {
-        { action = "TRAVEL", zoneMapId = 1454, x = 31.6, y = 66.7, radius = 60, optional = true, note = "The Ahn'Qiraj War Effort, the quick way: 31 of the event's 31 quests, with flights between zones. About 220 minutes against about 235 for the full guide, by our rough time model (riding at level 60, no waiting for monsters). These quests are only offered while the event is on." },
+        { action = "TRAVEL", zoneMapId = 1454, x = 31.6, y = 66.7, radius = 60, optional = true, note = "The Ahn'Qiraj War Effort, the quick way: all 31 of the event's quests, with flights between zones. About 220 minutes against about 235 for the full guide, by our rough time model (riding at level 60, no waiting for monsters). These quests are only offered while the event is on." },
         { action = "ACCEPT", questId = 8532, zoneMapId = 1454, x = 31.6, y = 66.7, minLevel = 54, note = "Accept The Horde Needs Copper Bars! from Miner Cromwell." },
         { action = "ACCEPT", questId = 8542, zoneMapId = 1454, x = 31.1, y = 65.0, minLevel = 54, note = "Accept The Horde Needs Tin Bars! from Grunt Maug." },
         { action = "ACCEPT", questId = 8545, zoneMapId = 1454, x = 31.3, y = 66.1, minLevel = 52, note = "Accept The Horde Needs Mithril Bars! from Senior Sergeant T'kelah." },

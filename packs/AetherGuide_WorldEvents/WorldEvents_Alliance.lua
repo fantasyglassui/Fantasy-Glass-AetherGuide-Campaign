@@ -762,7 +762,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 8311, zoneMapId = 1453, x = 56.5, y = 51.8, minLevel = 10, note = "Accept Hallow's End Treats for Jesper! from Jesper." },
         { action = "COMPLETE", questId = 8311, zoneMapId = 1453, x = 56.5, y = 51.8, gameWaypoint = true, note = "Hallow's End Treats for Jesper!: Collect Stormwind Nougat; collect Gnomeregan Gumdrop; collect Ironforge Mint; collect Darnassus Marzipan." },
         { action = "TURNIN", questId = 8311, zoneMapId = 1453, x = 56.5, y = 51.8, note = "Turn in Hallow's End Treats for Jesper! to Jesper." },
-        { action = "COMPLETE", questId = 1658, zoneMapId = 1420, x = 55.5, y = 69.8, note = "Crashing the Wickerman Festival (PvP): Scout out the Forsaken's Wickerman Festival.." },
+        { action = "COMPLETE", questId = 1658, zoneMapId = 1420, x = 55.5, y = 69.8, note = "Crashing the Wickerman Festival (PvP): Scout out the Forsaken's Wickerman Festival." },
         { action = "TURNIN", questId = 1658, zoneMapId = 1424, x = 50.0, y = 57.5, note = "Turn in Crashing the Wickerman Festival (PvP) to Sergeant Hartman." },
     },
 })
