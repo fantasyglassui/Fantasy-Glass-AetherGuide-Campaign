@@ -33,7 +33,7 @@ import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDER = "AetherGuide_Content"
-MIN_ENGINE = 40000            # AetherGuide 4.0: Forever class quests (Skyborne race), talent builds, grouped craft choices, walkthrough clear steps
+MIN_ENGINE = 50000            # AetherGuide 5.0: pack translations, walkthrough wings, side panel and travel data; 4.x shows "update AetherGuide"
 KEEP_META = ("Version", "X-Part-Of", "X-AetherGuide-Family", "X-AetherGuide-MinEngine", "X-AetherGuide-Data")
 TOC_HEADER = [
     "## Interface: 16001",
@@ -44,6 +44,7 @@ TOC_HEADER = [
     "## Dependencies: AetherGuide",
     "## IconTexture: Interface\\AddOns\\AetherGuide\\Art\\AetherGuideIcon",
     "## Category: Quests & Leveling",
+    "## X-AetherGuide-MinEngine: {min_engine}",
     "Check.lua",
 ]
 CHECK_LUA = """-- AetherGuide_Content/Check.lua: the content needs AetherGuide @VERSION@ or newer.
@@ -151,7 +152,7 @@ def build(version, out, full_zip=False):
         files[rel] = text
         files.update(notices)
         modules.append({"name": name, "item": item, "version": mver, "files": [rel] + sorted(notices)})
-    header = [h.format(version=version) for h in TOC_HEADER]
+    header = [h.format(version=version, min_engine=MIN_ENGINE) for h in TOC_HEADER]
     toc_full = "\n".join(header + [m["files"][0] for m in modules]) + "\n"
     # The full folder (testing, and AetherGuide Complete buyers get the same set).
     for rel, text in list(files.items()) + [(f"{FOLDER}.toc", toc_full)]:
