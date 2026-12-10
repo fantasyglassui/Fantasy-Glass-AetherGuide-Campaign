@@ -747,6 +747,65 @@ BUILDS = {
     ],
 }
 
+# What each spec is for, shown where you pick it (the dashboard's Your build
+# card and the spec picker): its role ("tank", "healer", "damage"; "tank/damage"
+# for one that does both) and one plain line about how it plays. Kept to what
+# the spec's own talents do, never numbers.
+SPEC_INFO = {
+    "WARRIOR": {
+        "arms": ("damage", "Big two-handed hits, Deep Wounds and Mortal Strike. The easy way to level."),
+        "fury": ("damage", "Two weapons, Flurry and Bloodthirst. Fast hits that grow with your gear."),
+        "protection": ("tank", "Shield, Defiance and Shield Slam to hold enemies on you in dungeons."),
+    },
+    "PALADIN": {
+        "retribution": ("damage", "A two-handed weapon, Seal of Command and Repentance. Steady and safe to level."),
+        "protection": ("tank", "Blessing of Sanctuary and Holy Shield to hold groups of enemies."),
+        "holy": ("healer", "Stronger heals, Illumination and Holy Shock. Slower alone, wanted in groups."),
+    },
+    "HUNTER": {
+        "beast_mastery": ("damage", "A stronger pet does much of the fighting, with Bestial Wrath. The easy way to level."),
+        "marksmanship": ("damage", "Aimed Shot, Barrage and Trueshot Aura: more damage from your bow or gun."),
+        "survival": ("damage", "Traps, Deterrence, Counterattack and Wyvern Sting: hard to pin down up close."),
+    },
+    "ROGUE": {
+        "combat": ("damage", "Swords, Blade Flurry and Adrenaline Rush. Steady hits; the easy way to level."),
+        "assassination": ("damage", "Bigger finishers, Cold Blood and Seal Fate for more combo points."),
+        "subtlety": ("damage", "Stealth, Ghostly Strike, Hemorrhage and Preparation: openers and tricks."),
+    },
+    "PRIEST": {
+        "shadow": ("damage", "Shadow Word: Pain, Mind Flay and Shadowform. The way to level a priest."),
+        "holy": ("healer", "Stronger heals, Holy Nova and Spirit of Redemption for groups."),
+        "discipline": ("healer", "Stronger shields and Power Word: Fortitude, Divine Spirit and Power Infusion."),
+    },
+    "SHAMAN": {
+        "enhancement": ("damage", "A two-handed weapon, Flurry and Stormstrike. The easy way to level."),
+        "elemental": ("damage", "Lightning and fire from range, with Elemental Mastery."),
+        "restoration": ("healer", "Stronger heals and totems, Nature's Swiftness and Mana Tide Totem."),
+    },
+    "MAGE": {
+        "frost": ("damage", "Slows and freezes keep enemies off you, with Ice Barrier. The safest way to level."),
+        "fire": ("damage", "Pyroblast, Ignite, Blast Wave and Combustion: big fire spells."),
+        "arcane": ("damage", "More mana, Presence of Mind and Arcane Power, then frost to slow enemies."),
+    },
+    "WARLOCK": {
+        "affliction": ("damage", "Corruption, curses and Siphon Life wear enemies down while you drain them."),
+        "demonology": ("damage", "Stronger demons, Demonic Sacrifice and Soul Link keep you alive."),
+        "destruction": ("damage", "Bigger Shadow Bolts and fire: Shadowburn, Ruin and Conflagrate."),
+    },
+    "DRUID": {
+        "feral": ("tank/damage", "Bear and cat forms: tank in dungeons in bear form, or fight in cat form."),
+        "balance": ("damage", "Wrath, Moonfire and Starfire from range, then Moonkin Form."),
+        "restoration": ("healer", "Stronger heals, Nature's Swiftness and Swiftmend for groups."),
+    },
+}
+
+for _cls, _builds in BUILDS.items():
+    for _b in _builds:
+        _role, _desc = SPEC_INFO[_cls][_b["id"]]
+        # After name and default, before the long picks list.
+        _picks_list = _b.pop("picks")
+        _b["role"], _b["desc"], _b["picks"] = _role, _desc, _picks_list
+
 POINTS = 51          # one per level, 10 to 60
 FIRST_LEVEL = 10
 

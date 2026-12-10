@@ -19,14 +19,16 @@ classic data and the guides say it isn't confirmed for WoW: Forever.
 import pathlib
 import re
 
+import endgame_checklists as ecl
 import packlib as pl
 import questdata as qd
 from endgame_raids import DRAGON_PORTALS, RAIDS, UNCONFIRMED_NOTE, WORLD_BOSSES
 
 ATT_RAIDS = ".contrib/.db/forever/dungeons & raids"
 CATEGORY = "Endgame pack"
-STEP_ORDER = pl.STEP_ORDER[:-2] + ["bossIndex", "stepId", "npcId"] + pl.STEP_ORDER[-2:]
-EXTRA_GUIDE_KEYS = ["dungeon", "instanceId", "mapIds", "entrance", "bosses", "tips", "worldBosses", "raidSize"]
+STEP_ORDER = pl.STEP_ORDER[:-2] + ["bossIndex", "stepId", "npcId", "repTurnins"] + pl.STEP_ORDER[-2:]
+EXTRA_GUIDE_KEYS = ["dungeon", "instanceId", "mapIds", "entrance", "bosses", "tips", "worldBosses", "raidSize",
+                    "repQuests"]
 STANDING = {3000: "Friendly", 9000: "Honored", 21000: "Revered", 42000: "Exalted"}   # requiredMinRep values
 STANDING_NUM = {"Friendly": 5, "Honored": 6, "Revered": 7, "Exalted": 8}             # the engine's 1-8
 ZANDALAR = 270
@@ -132,6 +134,15 @@ def item_name(db, att, iid):
 
 
 # -- raid walkthroughs ---------------------------------------------------------------------------
+def checklist(npc, report, raid, boss_name):
+    """4.5: the role checklist for a boss (endgame_checklists.py): { all, tank, healer, damage }."""
+    roles = ecl.CHECKLISTS.get(npc)
+    if not roles:
+        report.append(f"  {raid}: no role checklist for {boss_name}")
+        return None
+    out = {"all": ecl.EVERYONE.get(npc)} if ecl.EVERYONE.get(npc) else {}
+    out.update({k: v for k, v in zip(("tank", "healer", "damage"), roles) if v})
+    return out
 def raid_guides(db, att, att_root, iids, report):
     out, loot_by_raid = [], {}
     world_maps = {m for a, m in db.area_to_map.items() if a not in db.dungeon_area}
@@ -155,7 +166,7 @@ def raid_guides(db, att, att_root, iids, report):
                 report.append(f"  {name}: no loot for {b['name']} in AllTheThings")
             loot_by_raid.setdefault(area, []).append((b["name"], loot))
             bosses.append({"name": b["name"], "npcId": b["npcId"], "where": b["where"], "tactics": b["tactics"],
-                           "loot": loot or None})
+                           "loot": loot or None, "checklist": checklist(b["npcId"], report, name, b["name"])})
             steps.append({"action": "BOSS", "bossIndex": i, "stepId": f"{area}:{i}",
                           "note": f"{b['name']}: {b['where']}. {b['tactics']['all']}"})
         tips = [{"text": t, "role": role} if role != "all" else {"text": t} for role, t in r["tips"]]
@@ -193,7 +204,7 @@ def world_boss_guide(db, att, att_root, report):
             for place, area, x, y in DRAGON_PORTALS:
                 steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map[area], "x": x, "y": y, "radius": 60,
                               "optional": True, "groupSize": 40,
-                              "note": f"Emerald Dragon portal in {place} (AllTheThings' classic spot, not confirmed "
+                              "note": f"Emerald Dragon portal in {place} (the classic spot, not confirmed "
                                       f"for WoW: Forever). One of the four dragons can appear at each portal. "
                                       f"{wb['tactics']}{drop}"})
             report.append(f"World bosses: Emerald Dragons at {len(DRAGON_PORTALS)} portals, {len(loot)} epic drops")
@@ -204,7 +215,7 @@ def world_boss_guide(db, att, att_root, report):
             continue
         steps.append({"action": "TRAVEL", **at(db, pt), "radius": 60, "optional": True, "groupSize": 40,
                       "npcId": wb["npcs"][0],
-                      "note": f"{wb['name']} in {wb['zone']} (spawn point from QuestieDB). {wb['tactics']}{drop}"})
+                      "note": f"{wb['name']} in {wb['zone']} (its known spawn point). {wb['tactics']}{drop}"})
         report.append(f"World bosses: {wb['name']} at {pt}, {len(loot)} epic drops")
     g = meta("endgame_world_bosses", "World bosses", "Both", "world_bosses",
              worldBosses=listed,
@@ -347,7 +358,7 @@ def zandalar_guide(db, faction, report):
              "note": f"At {standing}: {db.name('npc', npc)} offers {names}."}
         if npc == 15042:
             s["note"] += (" These are enchants for your head and legs; each needs Zul'Gurub drops (the quest lists "
-                          "them). QuestieDB has no spot for Zanza: the arrow shows Yojamba Isle, look for him there.")
+                          "them). Zanza's exact spot isn't known: the arrow shows Yojamba Isle, look for him there.")
         if cls and len(cls) < 9:
             s["class"] = cls if len(cls) > 1 else cls[0]
         steps.append(s)

@@ -14,6 +14,9 @@ comparing routes with each other, not as a promise of real play time:
 - Level-up stops: the XP still needed divided by a grind rate (one same-level
   kill a minute, (5 x level + 45) XP each); a dungeon run levels 1.5 times as
   fast but costs 10 minutes to find a group and get there.
+- Gathering loops (the gathering routes' GATHER_LOOP stops): walking the loop,
+  0.1 minutes per node, and one node (one skill point) per stop each time round,
+  round again until the loop's skill; skill gathered on the way isn't counted.
 - XP: each turn-in gives the quest's XP (QuestieDB's table; Forever's new
   zones use the same estimate as build_new_zones.py) with the usual drop-off
   for low quests, doubled for the monsters killed on the way (KILL_XP_FACTOR).
@@ -41,6 +44,7 @@ HEARTH_USE = 0.5
 DUNGEON_SPEEDUP = 1.5
 DUNGEON_OVERHEAD = 10.0
 PATH_FACTOR = 1.3
+GATHER_NODE = 0.1
 
 NEW_ZONE_QUESTS = {q["id"]: q for z in corrections.load_new_zones()["zones"].values()
                    for q in z["quests"]}
@@ -102,6 +106,8 @@ class Clock:
         self.free_move = False       # the last step was a flight or hearthstone
         self.last_hearth = -1e9
         self.at_60 = None            # minutes when level 60 was reached
+        self.skill = {}              # profession -> skill (gathering routes)
+        self.loop = None             # the gathering loop being walked: (profession, target, [points])
 
     def add_xp(self, amount):
         self.xp += amount
@@ -123,9 +129,23 @@ class Clock:
             self.add_xp(need)
         return self.minutes - start
 
+    def close_loop(self):
+        """Go round the gathering loop just walked until its skill is reached."""
+        prof, target, pts = self.loop
+        self.loop = None
+        n = len(pts)
+        need = target - self.skill.get(prof, 0)
+        if need <= 0 or not n:
+            return
+        lap = sum(move_minutes(pts[i], pts[(i + 1) % n], self.level) for i in range(n)) + n * GATHER_NODE
+        self.minutes += math.ceil(need / n) * lap
+        self.skill[prof] = target
+
     def step(self, s):
         a = s.get("action")
         point = (s.get("zoneMapId"), s.get("x"), s.get("y")) if s.get("x") is not None else None
+        if self.loop and (a != "GATHER_LOOP" or (s.get("skillName"), s.get("skillTarget")) != self.loop[:2]):
+            self.close_loop()
         if a == "HEARTH" and s.get("hearth") != "SET":
             self.minutes += HEARTH_USE
             self.last_hearth = self.minutes
@@ -136,8 +156,17 @@ class Clock:
                 self.minutes += move_minutes(self.pos, point, self.level)
             self.pos = point
         self.free_move = False
-        if a in ("ACCEPT", "TURNIN", "TRAIN", "BUY", "HEARTH"):
+        if a in ("ACCEPT", "TURNIN", "TRAIN", "BUY", "HEARTH", "LEARN_PROFESSION", "TRAIN_RANK"):
             self.minutes += TALK
+            if a == "LEARN_PROFESSION":
+                self.skill[s.get("skillName")] = max(1, self.skill.get(s.get("skillName"), 0))
+        elif a == "GATHER_LOOP":
+            prof, target = s.get("skillName"), s.get("skillTarget") or 0
+            if not self.loop:
+                self.loop = (prof, target, [])
+            self.loop[2].append(point)
+            self.minutes += GATHER_NODE
+            self.skill[prof] = min(target, self.skill.get(prof, 0) + 1)
         elif a == "FLY":
             if is_flight(s):
                 self.minutes += TALK + FLIGHT

@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = false,
     steps = {
         { action = "TRAVEL", zoneMapId = 1426, x = 62.5, y = 50.0, radius = 60, optional = true, note = "Explore Eastern Kingdoms (0-29): every area of each zone, one loop per zone. Together with the other Eastern Kingdoms guide this is the Explore Eastern Kingdoms achievement, part of Explore Azeroth." },
         { action = "TRAVEL", zoneMapId = 1426, x = 62.5, y = 50.0, radius = 30, note = "Explore Amberstill Ranch (Dun Morogh). 22 areas to find in Dun Morogh." },
@@ -183,6 +184,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = false,
     steps = {
         { action = "TRAVEL", zoneMapId = 1416, x = 82.1, y = 66.6, radius = 60, optional = true, note = "Explore Eastern Kingdoms (30-60): every area of each zone, one loop per zone. Together with the other Eastern Kingdoms guide this is the Explore Eastern Kingdoms achievement, part of Explore Azeroth." },
         { action = "TRAVEL", zoneMapId = 1416, x = 82.1, y = 66.6, radius = 30, note = "Explore Chillwind Point (Alterac Mountains). 17 areas to find in Alterac Mountains." },
@@ -365,6 +367,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = false,
     steps = {
         { action = "TRAVEL", zoneMapId = 1411, x = 52.4, y = 24.7, radius = 60, optional = true, note = "Explore Kalimdor (0-29): every area of each zone, one loop per zone. Together with the other Kalimdor guide this is the Explore Kalimdor achievement, part of Explore Azeroth." },
         { action = "TRAVEL", zoneMapId = 1411, x = 52.4, y = 24.7, radius = 30, note = "Explore Drygulch Ravine (Durotar). 12 areas to find in Durotar." },
@@ -497,6 +500,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = false,
     steps = {
         { action = "TRAVEL", zoneMapId = 1443, x = 38.4, y = 89.1, radius = 60, optional = true, note = "Explore Kalimdor (30-60): every area of each zone, one loop per zone. Together with the other Kalimdor guide this is the Explore Kalimdor achievement, part of Explore Azeroth." },
         { action = "TRAVEL", zoneMapId = 1443, x = 38.4, y = 89.1, radius = 30, note = "Explore Gelkis Village (Desolace). 14 areas to find in Desolace." },
@@ -643,6 +647,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = false,
     steps = {
         { action = "TRAVEL", zoneMapId = 2521, x = 70.0, y = 67.1, radius = 60, optional = true, note = "Explore Forever's new zones: every area of each zone, one loop per zone. Zephras Isle, the Riverglades, Shen'dralas and Mount Hyjal." },
         { action = "TRAVEL", zoneMapId = 2521, x = 70.0, y = 67.1, radius = 30, note = "Explore East Pylon Watchtower (Zephras Isle). 20 areas to find in Zephras Isle." },

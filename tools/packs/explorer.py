@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import packlib as pl  # noqa: E402
 
-PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "explorer", "title": "Explorer and achievements", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_Explorer", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Explorer"
 CATEGORY = "Explorer and achievements"
@@ -155,7 +155,7 @@ def load_notes():
     return {int(k): v for k, v in data["notes"].items()}
 
 
-def write_pack(files, places=None):
+def write_pack(files, places=None, secrets=None):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/explorer.py"
     ids, names = [], []
@@ -167,6 +167,10 @@ def write_pack(files, places=None):
     if places is not None:
         (OUT / "Places.lua").write_text(pl.file_header(f"{FOLDER}/Places.lua", gen) + places_lua(places, load_notes()) + "\n")
         names.append("Places.lua")
+    if secrets is not None:
+        import explorer_more
+        (OUT / "Secrets.lua").write_text(pl.file_header(f"{FOLDER}/Secrets.lua", gen) + explorer_more.secrets_lua(secrets) + "\n")
+        names.append("Secrets.lua")
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = ["## Interface: 16001", "## Title: AetherGuide - Explorer and achievements",
            "## Notes: Every area of every zone in short loops, for the exploration achievements; every quest in each zone, Forever's new zones too.",
@@ -186,7 +190,14 @@ def write_pack(files, places=None):
         "AllTheThings' contributor database (MIT licence).\n\n"
         "The Forever completionist guides (Forever's new zones) are built from\n"
         "AllTheThings' contributor database (MIT licence): quest IDs, givers, their\n"
-        "positions, levels and chains.\n")
+        "positions, levels and chains.\n\n"
+        "The Skyborne guides (the Dawn Waker and the Skyborne quests after the journey)\n"
+        "are built from AllTheThings' Forever data (MIT licence): positions, items and\n"
+        "quest IDs. The notes are AetherGuide's own words.\n\n"
+        "The lore chain guides follow quest chains from QuestieDB (used with the Questie\n"
+        "team's permission); the story notes are AetherGuide's own writing.\n\n"
+        "The world secrets (Secrets_*.lua, Secrets.lua) are spots from AllTheThings'\n"
+        "Forever data (MIT licence); the notes are AetherGuide's own words.\n")
 
 
 def main():
@@ -206,7 +217,13 @@ def main():
     files += forever_completionist.build_files(db, report, att_world)
     import secret_quests
     files += secret_quests.build_files(db, att_world, report)
-    write_pack(files, places)
+    import explorer_more
+    files += explorer_more.skyborne_files(args.att, db, report)
+    files += explorer_more.lore_chain_files(db, att_world, report)
+    sfiles, secrets = explorer_more.secret_guides(explorer_more.ATT(args.att), db, report)
+    files += sfiles
+    files += explorer_more.forever_files(args.att, report)
+    write_pack(files, places, secrets)
     for line in report:
         print(line)
 

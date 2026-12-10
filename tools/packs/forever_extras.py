@@ -12,11 +12,21 @@ Planner.lua (4.0) hands the engine the writ and crate tables for /ag writs and
 /ag crates (ForeverPlanner.lua): customers, items, ranks and Merchant's Favor
 from the data; prices and fill costs are learned in game.
 
+1.2.0: crate farm loops, one per faction and level band (10-19 ... 50-60).
+Waylaid Crates drop from any creature level 10 and up (AllTheThings), so there
+are no crate spawn points; each loop goes through the busiest spots of plain
+(non-elite) monsters at that level in the zone, safe for the faction, that has
+the most of them (QuestieDB spawns, class_extras.hostile_spawns), up to eight
+stops in a short loop from the flight master. Every stop carries luck for the
+Waylaid Crate, so the engine counts kills until one drops; no drop rate is
+given (the data has none).
+
 Only facts that are in the data go into the guides. What's missing is printed
 at the end (and listed in packs/README.md).
 """
 import argparse
 import json
+from collections import Counter
 import pathlib
 import sys
 
@@ -28,7 +38,7 @@ import questdata as qd  # noqa: E402
 
 PACK_ID = "forever_extras"
 PACK_TITLE = "Forever extras"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 FOLDER = ROOT / "packs" / "AetherGuide_ForeverExtras"
 CATEGORY = "Forever extras"
 
@@ -78,11 +88,13 @@ def lua_val(v):
         return repr(v)
     if isinstance(v, (list, tuple)):
         return "{ " + ", ".join(lua_val(x) for x in v) + " }"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {lua_val(x)}" for k, x in v.items()) + " }"
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 STEP_ORDER = ["action", "skillName", "count", "oneTime", "questId", "zoneMapId", "x", "y", "radius", "faction", "profession", "itemId", "item",
-              "dungeon", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "note"]
+              "dungeon", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "luck", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "repeatable", "protected"]
 # The engine needs 2.0 (engine 20006) for CRAFT and HANDIN steps (AdaptiveProgress.lua).
 MIN_ENGINE = 20006
@@ -171,6 +183,67 @@ def crate_guides(data):
         out.append((dict(id=f"fx_crates_{faction.lower()}", title="Waylaid Crates", category=CATEGORY,
                          faction=faction, minLevel=10, maxLevel=60, pack=PACK_ID, repeatable=True,
                          protected=True), steps))
+    return out
+
+
+# --------------------------------------------------------------------------
+# Crate farm loops (1.2.0)
+# --------------------------------------------------------------------------
+WAYLAID_CRATE = 248549          # the unopened Waylaid Crate (AllTheThings)
+CRATE_BANDS = [(10, 19), (20, 29), (30, 39), (40, 49), (50, 60)]
+CRATE_STOPS = 8
+
+
+def crate_loops(data, db, report):
+    """A loop per faction and level band through the busiest spots of plain monsters at that level, in the
+    zone (safe for the faction) with the most of them. Waylaid Crates drop from any creature level 10 and up,
+    so there are no crate spawn points to route to: more kills, more chances."""
+    sys.path.insert(0, str(TOOLS / "packs"))
+    import common as C
+    import class_extras as CE
+    spawns = CE.hostile_spawns(db)
+    q0 = next(q for q in data["crates"]["quests"] if q["sealedCrate"] and q["givers"])
+    out = []
+    for faction in ("Alliance", "Horde"):
+        npc = q0["giverNames"][str(q0["givers"][faction]["npc"])].split(" <")[0]
+        for lo, hi in CRATE_BANDS:
+            best = None
+            for area, pts in spawns.items():
+                if area not in db.area_to_map or not C.safe_for(area, faction):
+                    continue
+                cand = [p for p in pts if lo <= p[3] <= hi]
+                if best is None or len(cand) > len(best[1]):
+                    best = (area, cand)
+            if not best or len(best[1]) < 20:
+                report.append(f"crate loop {faction} {lo}-{hi}: no zone with enough monsters")
+                continue
+            area, cand = best
+            stops = C.clusters([(x, y, n) for x, y, n, _ in cand], 4.0, CRATE_STOPS, 4)
+            fm = C.flight_master_spot(db, area, faction)
+            stops = C.tour(stops, start_near=fm)
+            zone = C.zone_name(area)
+            steps = []
+            for i, (rep, group) in enumerate(stops):
+                mobs = [n for n, _ in Counter(g[2] for g in group).most_common(12)]
+                names = sorted({db.name("npc", n) for n in mobs[:3]})
+                note = (f"Stop {i + 1} of {len(stops)}: {len(group)} monster spawns here ({', '.join(names)}). "
+                        f"Kill what's around, then move on.")
+                if i == 0:
+                    note = (f"Crate farm for levels {lo}-{hi} in {zone}: a loop through the busiest spots of monsters "
+                            f"at your level. Waylaid Crates drop from any creature level 10 and up, so there are no "
+                            f"crate spots: the more you kill, the more chances. The data has no drop rate; "
+                            f"AetherGuide counts your kills until a crate drops (/ag luck). " + note)
+                if i == len(stops) - 1:
+                    note += (f" That's the loop: it starts over. Fill and seal the crates you find, then take them "
+                             f"to {npc} (the Waylaid Crates guide).")
+                steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map[area], "x": round(rep[0], 1),
+                              "y": round(rep[1], 1), "radius": 25,
+                              "luck": {"itemId": WAYLAID_CRATE, "name": "Waylaid Crate", "mobIds": mobs},
+                              "note": note})
+            report.append(f"crate loop {faction} {lo}-{hi}: {zone}, {len(steps)} stops, {len(cand)} spawns")
+            out.append((dict(id=f"fx_crate_loop_{faction.lower()}_{lo}", title=f"Crate farm: levels {lo}-{hi}",
+                             category=CATEGORY, faction=faction, minLevel=lo, maxLevel=hi, pack=PACK_ID,
+                             repeatable=True, protected=True), steps))
     return out
 
 
@@ -377,8 +450,10 @@ def main():
             m["minLevel"] = int(fixes[str(m["id"])])
     db = qd.load(args.questiedb)
     FOLDER.mkdir(parents=True, exist_ok=True)
+    crate_report = []
     files = [
-        ("WaylaidCrates.lua", ["Where Waylaid Crates go and what each sealed crate pays."], crate_guides(data)),
+        ("WaylaidCrates.lua", ["Where Waylaid Crates go and what each sealed crate pays, and farm loops by level."],
+         crate_guides(data) + crate_loops(data, db, crate_report)),
         ("CraftsmansWrits.lua", ["Delivers every Craftsman's Writ you're carrying, zone by zone."], writ_guides(data, db)),
         ("LibraryBooks.lua", ["Every library book in level order, with trips back to the librarian."],
          library_guides(data, db)),
@@ -431,6 +506,8 @@ def main():
         "",
     ]
     (FOLDER / "AetherGuide_ForeverExtras.toc").write_text("\n".join(toc))
+    for line in crate_report:
+        print(line)
     gaps = report_gaps(data, db)
     print(f"\n{len(gaps)} gaps in the data:")
     for g in gaps:

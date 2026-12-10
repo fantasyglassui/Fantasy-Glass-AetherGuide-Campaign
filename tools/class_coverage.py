@@ -31,8 +31,9 @@ def quest_ids(paths):
 
 def main():
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--starter", required=True)
+    ap.add_argument("--starter", type=starter_dir.resolve, required=True)
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
     camp = ROOT / "AetherGuide_Campaign_Campaign"

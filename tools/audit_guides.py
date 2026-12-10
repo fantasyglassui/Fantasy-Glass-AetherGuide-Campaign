@@ -7,7 +7,9 @@ against QuestieDB and Forever's own quest data:
   name       the note talks about a different quest than the step's questId
   objective  a COMPLETE step isn't near anything the quest needs (more than
              OBJECTIVE_FAR map units from the nearest creature or object for
-             it in that zone), or the zone has none (and no gameWaypoint)
+             it in that zone), or the zone has none (and no gameWaypoint);
+             a step at AllTheThings' spot for one of the quest's objectives is
+             fine (QuestieDB has no spawn for some: Dagun the Ravenous)
   orphan     a quest is picked up and never handed in (in a route file, along
              the default path; in a pack, within its guide)
   stray      a quest is handed in without being picked up first (and isn't a
@@ -62,6 +64,14 @@ class Audit:
         self.files = collections.OrderedDict()               # file -> (guides, steps)
         self.known = json.loads((ROOT / "tools" / "audit" / "known.json").read_text(encoding="utf-8"))["known"]
         self.known_seen = collections.Counter()
+        # Where AllTheThings says each objective is done (tools/att_world.py), for
+        # objectives QuestieDB has no spawn for (the generators use these too).
+        self.att_points = collections.defaultdict(list)     # qid -> [(map, x, y)]
+        att = ROOT / "tools" / "data" / "att_world.json"
+        if att.exists():
+            for qid, q in json.loads(att.read_text(encoding="utf-8"))["quests"].items():
+                for o in q.get("objectives") or []:
+                    self.att_points[int(qid)] += [tuple(p) for p in o.get("points") or []]
 
     # -- data ---------------------------------------------------------------
     def forever_names(self):
@@ -99,14 +109,29 @@ class Audit:
         q = self.db.quests.get(qid)
         return (q and q.get("name")) or self.names.get(qid)
 
-    def objective_points(self, qid, area):
+    OBJECTIVE_LIST = {"monster": 0, "object": 1, "item": 2}
+
+    def objective_points(self, qid, area, step=None):
         """Positions in `area` of every creature and object the quest's objectives
         need (and creatures/objects that drop its items). None: the quest has
-        objectives we can't place anywhere (scripted); [] : none in this area."""
+        objectives we can't place anywhere (scripted); [] : none in this area.
+        A step that names one objective (objectiveType and objectiveSlot) is
+        checked against that objective only: a step for an item nothing drops
+        or sells (made with a profession) has no fixed place."""
         q = self.db.quests.get(qid)
         if not q or not q.get("objectives"):
             return None
         objs = qd._seq(q["objectives"], 6)
+        which = self.OBJECTIVE_LIST.get((step or {}).get("objectiveType"))
+        slot = (step or {}).get("objectiveSlot")
+        if which is not None and isinstance(slot, int) and 1 <= slot <= len(objs[which] or []):
+            objs = [None] * 6
+            objs[which] = [qd._seq(q["objectives"], 6)[which][slot - 1]]
+            if which == 2:
+                e = objs[2][0]
+                it = self.db.items.get(e[0] if isinstance(e, list) else e) or {}
+                if not it.get("npcDrops") and not it.get("objectDrops"):
+                    return None                                 # crafted: no fixed place
         sources = []
         for e in objs[0] or []:
             sources.append(("npc", e[0] if isinstance(e, list) else e))
@@ -192,8 +217,10 @@ class Audit:
             if a == "COMPLETE" and s.get("x") is not None and not s.get("gameWaypoint") and not s.get("dungeon") \
                     and not at_entrance:
                 area = self.db.map_to_area.get(s.get("zoneMapId"))
-                pts = self.objective_points(qid, area) if area else None
-                if pts is not None:
+                pts = self.objective_points(qid, area, s) if area else None
+                near_att = any(m == s["zoneMapId"] and math.hypot(x - s["x"], y - s["y"]) <= OBJECTIVE_FAR
+                               for m, x, y in self.att_points.get(qid, ()))
+                if pts is not None and not near_att:
                     if not pts:
                         self.add(file, "objective", where, f"COMPLETE {qid} \"{name}\": nothing for it in this zone (map {s['zoneMapId']})")
                     else:

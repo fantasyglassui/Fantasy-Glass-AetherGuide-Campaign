@@ -54,6 +54,7 @@ ENDGAME_QUALITY = 3     # rare and epic
 class ATT:
     def __init__(self, root):
         base = pathlib.Path(root) / ".contrib" / ".db" / "forever"
+        self.base = base
         self.recipe_spell, self.recipe_prof = {}, {}
         for f in sorted((base / "profession db").glob("*.lua")):
             prof = ATT_FILES.get(f.stem)
@@ -209,6 +210,10 @@ class More:
             if items:
                 out[int(r["spell_id"])] = {"name": r["recipe"], "profession": prof, "reagents": items,
                                            "from": int(r["from_skill"]), "to": int(r["target_skill"])}
+                # 4.5: the item it makes (same name), for the engine's crafting queues.
+                made = sorted(self.byname.get(r["recipe"], []))
+                if len(made) == 1:
+                    out[int(r["spell_id"])]["makes"] = made[0]
         return out
 
     # -- where materials come from ----------------------------------------

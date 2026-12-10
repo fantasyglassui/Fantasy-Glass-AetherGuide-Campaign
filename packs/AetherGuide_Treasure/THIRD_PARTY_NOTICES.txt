@@ -10,3 +10,6 @@ The bounty and elite quest guides are built from facts in the QuestieDB database
 Questie team's permission. Questie's name and logo are theirs; this add-on isn't
 made or endorsed by the Questie team. Some quest giver positions come from
 AllTheThings' contributor database (MIT licence).
+
+The chest routes are built from the chest spawn points in the QuestieDB
+database, used with the Questie team's permission.

@@ -331,8 +331,10 @@ def check_facts(guides, args, problems):
 
 def main():
     ap = argparse.ArgumentParser()
+    sys.path.insert(0, str(HERE.parent))
+    import starter_dir
     ap.add_argument("--questiedb")
-    ap.add_argument("--starter")
+    ap.add_argument("--starter", type=starter_dir.resolve)
     ap.add_argument("--att-world", default=str(HERE.parent / "data" / "att_world.json"))
     args = ap.parse_args()
     problems = []

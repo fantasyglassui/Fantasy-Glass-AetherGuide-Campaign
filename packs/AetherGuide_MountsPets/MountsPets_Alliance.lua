@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1457, x = 38.4, y = 15.6, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount." },
+        { action = "TRAVEL", zoneMapId = 1457, x = 38.4, y = 15.6, radius = 60, optional = true, note = "Your first mount: at 40 your race's mount breeder has a quest that gets you riding and lets you pick a mount. It costs 100 gold in all (90 with the 10% discount at Honored): save up before you go." },
         { action = "ACCEPT", questId = 95511, zoneMapId = 1457, x = 38.4, y = 15.6, race = { "NightElf" }, note = "Accept Your First Feline Friend from Lelanai." },
         { action = "COMPLETE", questId = 95511, zoneMapId = 1457, x = 38.6, y = 15.6, race = { "NightElf" }, note = "Your First Feline Friend: pick your mount from Striped Frostsaber, Striped Nightsaber, Spotted Frostsaber or Striped Dawnsaber. Talk to the one you want." },
         { action = "TURNIN", questId = 95511, zoneMapId = 1457, x = 38.4, y = 15.6, race = { "NightElf" }, gameWaypoint = true, note = "Turn in Your First Feline Friend to Lelanai." },
@@ -47,7 +47,7 @@ AetherGuide:RegisterGuide({
     maxLevel = 60,
     protected = true,
     steps = {
-        { action = "TRAVEL", zoneMapId = 1426, x = 63.4, y = 50.4, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts." },
+        { action = "TRAVEL", zoneMapId = 1426, x = 63.4, y = 50.4, radius = 60, optional = true, note = "Your epic mount: at 60 your race's breeder offers the swift mounts. Guides for Forever give epic riding as 1,000 gold and a swift mount as 200 gold, so about 1,200 gold in all before any discount (not yet confirmed in game here)." },
         { action = "ACCEPT", questId = 99210, zoneMapId = 1426, x = 63.4, y = 50.4, race = { "Dwarf" }, note = "Accept An Epic Ride (Dwarf) from Veron Amberstill." },
         { action = "COMPLETE", questId = 99210, zoneMapId = 1426, x = 64.2, y = 50.4, race = { "Dwarf" }, note = "An Epic Ride (Dwarf): pick your mount from Swift Gray Ram, Swift Brown Ram or Swift White Ram. Talk to the one you want." },
         { action = "TURNIN", questId = 99210, zoneMapId = 1426, x = 63.4, y = 50.4, race = { "Dwarf" }, gameWaypoint = true, note = "Turn in An Epic Ride (Dwarf) to Veron Amberstill." },
@@ -99,6 +99,109 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", optional = true, luck = { itemId = 21321, name = "Red Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Red Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder in Temple of Ahn'Qiraj. Your attempts are counted (/ag luck)." },
         { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", optional = true, luck = { itemId = 21323, name = "Green Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Green Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder in Temple of Ahn'Qiraj. Your attempts are counted (/ag luck)." },
         { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", optional = true, luck = { itemId = 21324, name = "Yellow Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Yellow Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder in Temple of Ahn'Qiraj. Your attempts are counted (/ag luck)." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_deathcharger_s_reins",
+    title = "Farm: Deathcharger's Reins",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 58,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1423, x = 71.81, y = 49.6, radius = 20, optional = true, note = "Fly to Eastern Plaguelands (Khaelyn Steelwing), the nearest flight point to Stratholme, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", note = "The Stratholme entrance. On the way: Magistrate Barthilas > Nerub'enkan > Baroness Anastari > Maleki the Pallid > Ramstein the Gorger, then Baron Rivendare (Undead side: in the slaughter house). Two sides: the living (Scarlet) side from the main gate, and the undead side from the service gate." },
+        { action = "ACQUIRE", itemId = 13335, count = 1, zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", luck = { itemId = 13335, name = "Deathcharger's Reins", mobIds = { 10440 } }, note = "Deathcharger's Reins: a rare drop from Baron Rivendare. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). After the kill, leave, reset the instance (right-click your portrait: Reset all instances) and run it again." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_swift_razzashi_raptor",
+    title = "Farm: Swift Razzashi Raptor",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.53, y = 77.79, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Gyll), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance. On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li, then Bloodlord Mandokir (riding his raptor Ohgan, past the spider temple)." },
+        { action = "ACQUIRE", itemId = 19872, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19872, name = "Swift Razzashi Raptor", mobIds = { 11382 } }, note = "Swift Razzashi Raptor: a rare drop from Bloodlord Mandokir. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_swift_zulian_tiger",
+    title = "Farm: Swift Zulian Tiger",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.53, y = 77.79, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Gyll), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance. On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li > Bloodlord Mandokir > Edge of Madness, then High Priest Thekal (in the tiger temple)." },
+        { action = "ACQUIRE", itemId = 19902, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19902, name = "Swift Zulian Tiger", mobIds = { 14509 } }, note = "Swift Zulian Tiger: a rare drop from High Priest Thekal. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_anubisath_defender",
+    title = "Farm: 4 mounts in Temple of Ahn'Qiraj",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1451, x = 50.58, y = 34.45, radius = 20, optional = true, note = "Fly to Silithus (Cloud Skydancer), the nearest flight point to Temple of Ahn'Qiraj, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", note = "The Temple of Ahn'Qiraj entrance. They aren't bosses: you meet them on the way through." },
+        { action = "ACQUIRE", itemId = 21218, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21218, name = "Blue Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Blue Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21321, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21321, name = "Red Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Red Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21323, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21323, name = "Green Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Green Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21324, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21324, name = "Yellow Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Yellow Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "looks_alliance",
+    title = "Matching looks while leveling",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 10,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1436, x = 42.5, y = 71.7, radius = 60, optional = true, note = "Matching looks while leveling: rare armor that shares a name and an armor type, piece by piece in level order, with where each one comes from. Every stop is optional and ticks off when the piece is in your bags. Four of them are real item sets (Defias Leather, Embrace of the Viper, Chain of the Scarlet Crusade and The Gladiator), with bonuses on the tooltip; the dungeon sets are in the Dungeons and classes pack." },
+        { action = "ACQUIRE", itemId = 10400, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10400, name = "Blackened Defias Leggings", mobIds = { 634, 4417 } }, note = "Blackened Defias Leggings (legs, level 14), part of the Defias Leather set (leather; its set bonuses are on the item tooltip): drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10401, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10401, name = "Blackened Defias Gloves", mobIds = { 634, 4417 } }, note = "Blackened Defias Gloves (hands, level 14), part of the Defias Leather set (leather; its set bonuses are on the item tooltip): drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10402, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10402, name = "Blackened Defias Boots", mobIds = { 4416 } }, note = "Blackened Defias Boots (feet, level 15), part of the Defias Leather set (leather; its set bonuses are on the item tooltip): drops from Defias Strip Miner in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10399, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10399, name = "Blackened Defias Armor", mobIds = { 639 } }, note = "Blackened Defias Armor (chest, level 17), part of the Defias Leather set (leather; its set bonuses are on the item tooltip): drops from Edwin VanCleef in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10403, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10403, name = "Blackened Defias Belt", mobIds = { 647 } }, note = "Blackened Defias Belt (waist, level 17), part of the Defias Leather set (leather; its set bonuses are on the item tooltip): drops from Captain Greenskin in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10413, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10413, name = "Gloves of the Fang", mobIds = { 3840 } }, note = "Gloves of the Fang (hands, level 14), part of the Embrace of the Viper set (leather; its set bonuses are on the item tooltip): drops from Druid of the Fang in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10412, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10412, name = "Belt of the Fang", mobIds = { 3671 } }, note = "Belt of the Fang (waist, level 16), part of the Embrace of the Viper set (leather; its set bonuses are on the item tooltip): drops from Lady Anacondra in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10410, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10410, name = "Leggings of the Fang", mobIds = { 3669 } }, note = "Leggings of the Fang (legs, level 17), part of the Embrace of the Viper set (leather; its set bonuses are on the item tooltip): drops from Lord Cobrahn in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10411, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10411, name = "Footpads of the Fang", mobIds = { 3673 } }, note = "Footpads of the Fang (feet, level 17), part of the Embrace of the Viper set (leather; its set bonuses are on the item tooltip): drops from Lord Serpentis in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 6473, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 6473, name = "Armor of the Fang", mobIds = { 3670 } }, note = "Armor of the Fang (chest, level 18), part of the Embrace of the Viper set (leather; its set bonuses are on the item tooltip): drops from Lord Pythas in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10332, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10332, name = "Scarlet Boots", mobIds = { 3974, 4286, 4287, 4288, 4289, 4290, 4291, 4292, 4294, 4295, 4296, 4297 } }, note = "Scarlet Boots (feet, level 30), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Houndmaster Loksey in Scarlet Monastery, a rare drop; other monsters there can drop it too. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10333, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10333, name = "Scarlet Wristguards", mobIds = { 4290 } }, note = "Scarlet Wristguards (wrists, level 31), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Scarlet Guardsman in Scarlet Monastery, a rare drop; other monsters there can drop it too. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10329, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10329, name = "Scarlet Belt", mobIds = { 4295 } }, note = "Scarlet Belt (waist, level 32), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Scarlet Myrmidon in Scarlet Monastery, a rare drop; other monsters there can drop it too. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10331, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10331, name = "Scarlet Gauntlets", mobIds = { 4301 } }, note = "Scarlet Gauntlets (hands, level 33), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Scarlet Centurion in Scarlet Monastery, a rare drop; other monsters there can drop it too. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10328, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10328, name = "Scarlet Chestpiece", mobIds = { 4302, 3974, 3975, 3976, 3977, 3981, 3983, 4283, 4286, 4287, 4288, 4289 } }, note = "Scarlet Chestpiece (chest, level 34), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Scarlet Champion in Scarlet Monastery, a rare drop; other monsters there can drop it too. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10330, count = 1, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", optional = true, luck = { itemId = 10330, name = "Scarlet Leggings", mobIds = { 3975, 3976 } }, note = "Scarlet Leggings (legs, level 39), part of the Chain of the Scarlet Crusade set (mail; its set bonuses are on the item tooltip): drops from Herod and Scarlet Commander Mograine in Scarlet Monastery. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 11729, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 11729, name = "Savage Gladiator Helm", mobIds = { 9032 } }, note = "Savage Gladiator Helm (head, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Hedrum the Creeper in Blackrock Depths, a Ring of Law fight, which the arena picks at random. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 11726, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 11726, name = "Savage Gladiator Chain", mobIds = { 9027 } }, note = "Savage Gladiator Chain (chest, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Gorosh the Dervish in Blackrock Depths, a Ring of Law fight, which the arena picks at random. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 11728, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 11728, name = "Savage Gladiator Leggings", mobIds = { 9030 } }, note = "Savage Gladiator Leggings (legs, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Ok'thor the Breaker in Blackrock Depths, a Ring of Law fight, which the arena picks at random. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 11731, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 11731, name = "Savage Gladiator Greaves", mobIds = { 9031 } }, note = "Savage Gladiator Greaves (feet, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Anub'shiah in Blackrock Depths, a Ring of Law fight, which the arena picks at random. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 11730, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 11730, name = "Savage Gladiator Grips", mobIds = { 9029 } }, note = "Savage Gladiator Grips (hands, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Eviscerator in Blackrock Depths, a Ring of Law fight, which the arena picks at random. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 277117, count = 1, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", optional = true, luck = { itemId = 277117, name = "Savage Gladiator Shoulders", mobIds = { 9028 } }, note = "Savage Gladiator Shoulders (shoulders, level 52), part of The Gladiator set (mail; its set bonuses are on the item tooltip): drops from Grizzle in Blackrock Depths, a Ring of Law fight, which the arena picks at random; this piece is new in Forever. Your attempts are counted (/ag luck)." },
     },
 })
 

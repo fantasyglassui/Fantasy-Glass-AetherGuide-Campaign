@@ -15,6 +15,14 @@ The campaign ships as seven add-on folders in one zip (`tools/layout.py` says wh
 | `AetherGuide_Campaign_Hardcore/` | `Hardcore_Alliance.lua`, `Hardcore_Horde.lua` | on demand (`hardcore`) |
 | `AetherGuide_Campaign_Group/` | `Group_Alliance.lua`, `Group_Horde.lua` (`tools/packs/group.py`) | on demand (`group`) |
 | `AetherGuide_Campaign_Dungeon/` | `Alliance_Dungeon_Quests.lua`, `Horde_Dungeon_Quests.lua` | on demand (`dungeon`) |
+| `AetherGuide_Campaign_Duo/` | `Duo_Alliance.lua`, `Duo_Horde.lua` (`tools/packs/duo.py`) | on demand (`duo`) |
+| `AetherGuide_Campaign_Hardcoreduo/` | `HardcoreDuo_Alliance.lua`, `HardcoreDuo_Horde.lua` (`tools/packs/hardcore_duo.py`) | on demand (`hardcoreduo`) |
+| `AetherGuide_Campaign_Healer/` | `Healer_Alliance.lua`, `Healer_Horde.lua` (`tools/packs/healer.py`) | on demand (`healer`) |
+| `AetherGuide_Campaign_Pvp/` | `PvP_Alliance.lua`, `PvP_Horde.lua` (`tools/packs/pvp.py`) | on demand (`pvp`) |
+| `AetherGuide_Campaign_Quiet/` | `Quiet_Alliance.lua`, `Quiet_Horde.lua` (`tools/packs/quiet.py`) | on demand (`quiet`) |
+| `AetherGuide_Campaign_Runs/` | `Runs_Alliance.lua`, `Runs_Horde.lua` (`tools/packs/runs.py`) | on demand (`runs`) |
+| `AetherGuide_Campaign_Nogrind/` | `NoGrind_Alliance.lua`, `NoGrind_Horde.lua` (`tools/packs/nogrind.py`) | on demand (`nogrind`) |
+| `AetherGuide_Campaign_Gather/` | `Mining_*.lua`, `Herbalism_*.lua` (`tools/packs/gather.py`) | on demand (`gather`) |
 
 `Manifest.lua` is the catalog: it sets `AetherGuide.CampaignCatalog = { families, byId, addons, order }` (each family's guide ids, the family of each guide, the add-on of each family, `AetherGuide_Campaign_<Family>`, and the load order) and calls `RegisterPack` with every guide id, `families` and `routeSchema` (no `minimumEngine`: `EngineCheck.lua` tests for `EnsureGuideLoaded` and `LoadCampaignCatalog` instead of a version number). AetherGuide 2.0 loads the catalog, then a family's add-on when a player picks or resumes one of its guides (`EnsureGuideLoaded`; `/ag campaign <family>` or `/ag campaign all` loads them by hand). Older versions of AetherGuide load every AetherGuide add-on at login, so the routes still work there; `EngineCheck.lua` asks those players to update.
 
@@ -220,6 +228,8 @@ python3 tools/verify.py                                   # structure only (runs
 python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-AetherGuide/AetherGuide_Starter
 ```
 
+`--starter` is the engine repo or its `AetherGuide_Starter` folder (every tool's `--starter` takes either, and stops on a folder without the starter routes); `--questiedb` needs it, since the campaign counts the starter routes' quests as done.
+
 Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
 
 ## Route variants: speed, alt and hardcore-safe
@@ -260,6 +270,43 @@ Everything in the alt route, plus:
 3. **Warnings** (`warn = "..."`) on the step that sends you to a danger spot: hostile elites (level at most 3 under yours) or rares (your level or higher) within 5 map units, kill or loot monsters 2 or more levels over you, and dungeon objectives. The same warning isn't repeated on the next step. New zones have no monster data yet, so their first step says so instead.
 4. Dungeon quests stay optional, as in the campaign, with a warning.
 
+### Duo, hardcore duo and healer routes (4.1)
+
+QuestieDB has no suggested group size, so these go by the levels of the elites a group quest needs (QuestieDB NPC levels and ranks), against the quest's own level.
+
+- **Duo route** (`duo.py`, guide ids `duo_*`): the campaign for two, tuned for a strong pair (a tank and a healer). A group quest whose elites are at most 1 level over the quest, with no boss, is on the route (not optional) with `groupSize = 2` and counts in full in the level model; one whose elites are 2-4 over stays optional with `groupSize = 3`, 5 or more over with `groupSize = 5`. Forever's new zones have no monster levels: their group quests stay optional with `groupSize = 3`. Dungeon quests stay optional with `groupSize = 5`. The first step says which pairs are strong (a general rule).
+- **Hardcore duo route** (`hardcore_duo.py`, `hardcoreduo_*`): the hardcore-safe route's rules, except that a group quest comes back when every elite it needs is a plain elite (rank 1: no rare elites or bosses) at or under the quest's level and it isn't an escort; then it's on the route with `groupSize = 2`, a warning, and `minLevel` at the elites' top level (instead of the quest's level minus 2). `verify.py` checks every pickup against these rules.
+- **Healer route** (`healer.py`, `healer_*`): the campaign with group quest timing. In each zone visit (on each path through the route choices), the group quests' objectives move to just after the last group quest pickup of the visit, as long as each is still handed in after them, and the first says how many there are and which: one group for all of them. Group quests get `groupSize` (3, or 5 for elites 5 or more levels over the quest), dungeon quests 5, and level-up stops become dungeon runs (`routes.FastTravel`). The first step has a few general healer tips.
+
+### PvP realm and quiet routes (4.1)
+
+QuestieDB has no player counts and nothing about times of day, so neither route says anything about busy hours. The engine's `ZoneCrowds.lua` learns those in game (players seen on nameplates, by zone and hour) and says so under the step. What the routes use (`contested.py`):
+
+- **Quests per faction in a zone at your levels** (a part's level range, 2 either side), not counting class, profession or repeatable quests: quests given there by an NPC friendly to that faction alone, plus quests from NPCs both factions use, objects, or filed under the zone, only where that faction has a flight master or innkeeper of its own in the zone.
+- **Route choices**: the option whose zones have the fewest of the other faction's quests for each of yours becomes the default, when it's at least 0.15 fewer than the campaign's default (`SWITCH_MARGIN`); the old default stays as an option, and the option with the fewest is marked in the path picker. Today that moves the Alliance 48-55 part to the Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands (Horde: 57 quests there against 169 in the Kalimdor zones). The PvP realm and quiet routes make the same pick: the players you share each quest with grow with (both factions' quests) / (yours) = 1 + that ratio.
+- **PvP realm route** (`pvp.py`, `pvp_*`): a warning on the first step in a zone in each part when the other faction has 5 or more quests there at your levels (with both counts), and on steps within 6 map units of one of the other faction's flight masters or innkeepers (its town; not in a neutral town, where an innkeeper both factions use stands nearby).
+- **Cost**: by the time model the Alliance PvP realm and quiet routes take about 95.5 hours to 60, against about 84 for the campaign's other variants: the eastern 48-55 option has fewer quests and more level-up stops. The Kalimdor option is still in the path picker. Horde's picks don't change (about 84 hours). The first step of each route says so, with both figures from the time model and the zones that cost the time, whenever a route takes 3 or more hours longer than the campaign (`contested.slower_note`, `SLOWER_HOURS`).
+- **Quiet route** (`quiet.py`, `quiet_*`): objectives whose monsters or object have a single spawn point in QuestieDB (a named monster) say so on their step: when it's busy, players queue for them.
+
+### Dungeon leveling, no-grind and gathering routes (4.1)
+
+Hours by `tools/packs/estimate.py` (same model as every route; the campaign is about 84.1 hours for Alliance and 83.7 for Horde).
+
+- **Dungeon leveling route** (`runs.py`, guide ids `runs_*`, category "Dungeon leveling route (12-60)"): finishes the dungeon family. One guide per dungeon of `routes.DUNGEONS` the faction reaches easily, in level order (a dungeon you're already past is skipped): its quests you can take at that level (the dungeon quest guides' selection, nothing whose earlier quests aren't on the route, nothing started from a dropped item or from someone only found by the way in), the way in, "Run X with a group until level N" (`GRIND` with `dungeon`; N from the time model so the turn-ins after it reach the next dungeon's level; the last runs to 60), the objectives inside and the turn-ins after. Before the first dungeon (Ragefire Chasm at 13, the Deadmines at 17), the campaign's first part, cut at the turn-in that reaches that level, quests not handed in by then left out. About 170 hours by the model for each faction: it counts a run at only 1.5 times killing monsters alone (plus 10 minutes to find a group), so it's no promise; with a steady group runs go faster.
+- **No-grind route** (`nogrind.py`, `nogrind_*`): the campaign with no level-up stops. A part doesn't end with "reach level N" and the next part starts at the level the character really has; where the planner would stop for levels, it adds the zone with the most quest XP at that level (quests up to 5 under and 4 over; a zone the part doesn't visit yet first, the same continent first, then a second visit to one it does for the quests that were too high), up to 10 per part, and plans the part again. A part before one of Forever's new zones has to reach that zone's level this way. One way through each part (the route choices' other options are the "fewer quests, more grinding" ones). 0 level-up stops; about 89.1 hours (Alliance) and 89.7 (Horde).
+- **Gathering routes** (`gather.py`; Mining `mining_*`, Herbalism `herbalism_*`, categories "Mining route (12-60)" and "Herbalism route (12-60)"): the campaign, plus: learn the profession from the trainer nearest the first step (`LEARN_PROFESSION`; ticks itself off if you have it) and, for Mining, buy a Mining Pick; for each skill range of the Professions pack's plan (`professions.py` MINING_PLAN, HERB_PLAN), a gathering loop at the end of the zone stay at those levels with the most nodes of that range (QuestieDB spawn points, at least 12): up to 8 `GATHER_LOOP` stops, round again until the skill (`skillTarget`; `loopStart` on the last stop); each rank (`TRAIN_RANK`, Journeyman, Expert, Artisan) after the loop that reaches its skill, once the character has Forever's level for it, at a trainer in a zone the route reaches soon after or the capital; and on the first step of every zone stay, which nodes to gather on the way. Profession steps carry `profession`, so without the profession the route is the campaign. Horde's Silverpine branch gets its own. The time model walks each loop round until its skill, one node per stop each time round, 0.1 minutes a node, not counting what you gather on the way: Mining about 95.4 hours (Alliance) and 95.7 (Horde), Herbalism 95.7 and 93.9.
+
+### 4.5 notes in the existing families
+
+Free updates for Campaign owners, built into the families above rather than new ones (`tools/packs/mastery.py` holds the shared monster-data helpers; distances in yards use the map sizes in the engine's `GuideMapDimensions.lua`, next to `--starter`). QuestieDB has no respawn times, patrol paths, social aggro or objective counts, so no note says anything about them.
+
+- **Hardcore-safe pulls** (`hardcore.py`, so the hardcore duo route too): a kill or collect step gets "Pulls: ..." when its objective monsters (normal rank, spawn points within 150 yards of the step) stand closer together than a same-level monster's aggro range (about 20 yards; median distance from each spawn point to its nearest neighbour), go over your level by the time model, or share the spot with other hostile monsters at your level or higher. The "Monsters here go up to level N" warning now counts only objective monsters spawning near the step (an item many monsters drop, such as Linen Cloth, used to warn about level 45 monsters in Redridge).
+- **Hardcore mastery** (`hardcore.py`): the first step of each zone visit names up to three danger spots near the route's steps there: a 5-map-unit cell (as the grinding spots) within 150 yards of a step that holds hostile elites (at most 3 levels under you) or rares (your level or higher), or 6 or more spawn points of monsters 3 or more levels over you; elites count most. Not in the capitals. Level-up stops move to the nearest safe grinding spot on the map (`route_data.grind_spots`: no elites or rares in it, monsters at or under your level and at most 4 under). The first step points to the Dungeons and classes pack's escape guides (`/ag escape`); class escape plans live there.
+- **Speedrun** (`speed.py`, speed family only, not the melee and caster routes built on it): a step whose quest gives you an item to use (the quest's source item, when an objective is a kill credit or object objective with its own text, or an item nothing drops or sells) gets `itemId` and `useItem` (the engine's item button) and a line saying so; runs of kill or collect objectives of different quests, one after another within 60 yards, get a pull plan on the first of them. Split times come from the engine's route review (below).
+- **Alt army** (`alt.py`, alt family only): each part's first step lists the trade goods (QuestieDB item class 7) its quests ask you to collect, for a bank alt or the Auction House to supply ahead; quest items (class 12) are left out. No counts: QuestieDB doesn't have them.
+- **Raid-group leveling** (`group.py`, group family only): in the classic game quest kills and loot don't count in a raid group, so the first step says to split into parties of five; the first step of each zone visit with four or more quests' objectives splits them into up to four areas by position (k-means, deterministic) so each party starts in a different one; objectives with five or fewer spawn points of their monsters within 150 yards say parties take turns (the engine learns respawn times in game).
+- **Zone mastery tips and time estimates** (`route_data.py`, in `RouteData.lua` for every family): see "Route data for the 4.0 features" below.
+
 ### Checks
 
 `python3 tools/verify.py` checks every 12-60 route file (the campaign, speed, alt and hardcore families): that `Manifest.lua` and the family TOCs are up to date, structure, known categories, unique guide ids across files, `warn` and `dungeon` are text. With `--questiedb` it also checks every quest against the database and, for the hardcore files, that no escort or all-elite quest got in, every pickup has the level margin, and warnings are present. Play every file with the engine's simulator (from an engine checkout): `lua5.1 tests/simulate.lua ../campaign/AetherGuide_Campaign_*/*.lua`.
@@ -275,21 +322,48 @@ After a change to the tools or the data, regenerate every file from its generato
 ```
 Q=../QuestieDB; S=../Fantasy-Glass-AetherGuide/AetherGuide_Starter; ATT=../AllTheThings; AW=tools/data/att_world.json
 python3 tools/starter_routes.py --questiedb $Q --out $S
+python3 tools/starter_zephras.py --att $ATT --out $S/Skyborne_ZephrasIsle.lua
+python3 tools/packs/skyborne.py --att $ATT --att-world $AW --out $S
 python3 tools/generate.py --questiedb $Q --starter $S
 python3 tools/packs/speed.py --questiedb $Q --starter $S
 python3 tools/packs/alt.py --questiedb $Q --starter $S
 python3 tools/packs/hardcore.py --questiedb $Q --starter $S
+python3 tools/packs/duo.py --questiedb $Q --starter $S
+python3 tools/packs/hardcore_duo.py --questiedb $Q --starter $S
+python3 tools/packs/healer.py --questiedb $Q --starter $S
+python3 tools/packs/pvp.py --questiedb $Q --starter $S
+python3 tools/packs/quiet.py --questiedb $Q --starter $S
+python3 tools/packs/group.py --questiedb $Q --starter $S
+python3 tools/packs/nogrind.py --questiedb $Q --starter $S
+python3 tools/packs/gather.py --questiedb $Q --starter $S
+python3 tools/packs/runs.py --questiedb $Q --starter $S
 python3 tools/dungeon_quests.py --questiedb $Q --att-world $AW
 python3 tools/packs/endgame.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/packs/professions.py --questiedb $Q --att $ATT
 python3 tools/packs/dungeons_classes.py --questiedb $Q --starter $S --att-world $AW --att $ATT
 python3 tools/packs/forever_extras.py --questiedb $Q
+python3 tools/packs/gold.py --questiedb $Q --att-world tools/data/att_world.json
+python3 tools/packs/battlegrounds.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/mounts_pets.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/explorer.py --att $ATT --questiedb $Q --att-world $AW
+python3 tools/packs/treasure.py --questiedb $Q --att $ATT --att-world $AW
+python3 tools/packs/events.py --questiedb $Q --att $ATT --att-world $AW
 python3 tools/class_walkthroughs.py
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 python3 tools/route_data.py --questiedb $Q
 ```
 
-The last two add the class quest walkthroughs (below) to what the generators wrote.
+The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to what the generators wrote. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
+
+### Checks against the data
+
+CI has no QuestieDB or AllTheThings checkout, so it runs the structure checks only. Before committing generated files, run the checks against the data locally:
+
+```
+ENGINE=../Fantasy-Glass-AetherGuide QUESTIEDB=../QuestieDB ATT=../AllTheThings bash tests/check.sh
+```
+
+With ENGINE and QUESTIEDB set (ATT is optional), `tests/check.sh` also runs `tools/verify.py --questiedb` (every route family), `tools/packs/verify_dungeons_classes.py --questiedb`, `tools/packs/verify_packs.py --questiedb`, `tools/quest_names.py --check`, `tools/route_data.py --check` and the guide audit. Then run the engine's simulator on every route family, the starter routes and every pack (0 stuck).
 
 `tools/data/att_world.json` is the AllTheThings world import (`tools/att_world.py`); the dungeon quest guides, the Endgame pack and the Dungeons and classes pack read it.
 
@@ -304,6 +378,8 @@ python3 tools/route_data.py --questiedb ../QuestieDB --check   # tests/check.sh 
 
 - **Grinding spots** (engine `GrindSpots.lua`, `/ag grind`): in every zone the routes visit, QuestieDB spawn points of hostile or neutral normal-rank monsters (no elites, rares, bosses, quest givers, vendors or critters) on a 5-map-unit grid; a cell is a spot with at least 8 spawn points of monsters within 3 levels and no elite or rare spawn in it, at the middle of those spawns; the busiest 3 per map and level are kept. QuestieDB has no respawn times, so a spot is only as good as its spawn count; the engine learns each class's real XP an hour at each spot while players grind there.
 - **Quest chains** (engine `QuestChains.lua`, `/ag chain`): route quests linked by QuestieDB's prerequisites and `nextQuestInChain`, four or more together, ordered so each quest follows what it needs; named after the last quest.
+- **Zone mastery tips** (engine `ZoneTips.lua`, 4.5): per zone of each campaign guide, the three things that save the most time by the time model: monsters that count for two quests, a quest item that drops from monsters another quest has you kill (items fewer than ten kinds of monster drop), and the slowest quest (less XP a minute than killing monsters of its level, and no later route quest needs it). Only monsters living on that map count. The engine shows a tip only on guides that have all its quests.
+- **Time estimates** (engine `RouteReview.lua`, 4.5, `/ag review`): the time model's minutes, steps and starting level per zone of every guide of every family (default path, model character), keyed like the engine's pace log, so the review can compare your time in each zone with the route's.
 - **Tricky-spot pictures** (engine `SpotPictures.lua`, `/ag picture`): the engine shows a picture for a step when this add-on has one. Pictures go in `Art/Spots/<key>.tga` (256x128, a power-of-two size the game can load); `tools/data/spot_pictures.json` holds an optional hint line per key (`{"dungeon_wailing_caverns": "..."}`, only things checked in game). The keys the routes can use, with the map and position of each spot, are in `tools/data/spot_pictures_wanted.json` (dungeon entrances, objects a quest starts from, objectives that are objects); `"have"` says which have art. None are made yet: they have to be screenshots from the game. In game, `/ag picture key` prints the keys of the current step.
 
 ## Packaging

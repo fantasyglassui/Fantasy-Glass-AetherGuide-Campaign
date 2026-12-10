@@ -11,6 +11,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1426, x = 52.8, y = 58.4, radius = 60, optional = true, note = "Treasures and rares: Eastern Kingdoms (0-29): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1426, x = 52.8, y = 58.4, radius = 40, optional = true, note = "Dun Morogh: 8 stops. Rare: Bjarn, level 12, drops Black Bear Hide Vest. It has 4 spawn points around Dun Morogh; this is one." },
@@ -116,6 +117,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1416, x = 48.4, y = 57.7, radius = 60, optional = true, note = "Treasures and rares: Eastern Kingdoms (30-60): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1416, x = 48.4, y = 57.7, radius = 15, optional = true, note = "Alterac Mountains: 9 stops. Treasure: Manual (inside: Defensive Magics 101)." },
@@ -214,7 +216,7 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1428, x = 18.2, y = 46.8, radius = 40, optional = true, note = "Rare: Hematos, level 60. It has 4 spawn points around Burning Steppes; this is one." },
         { action = "TRAVEL", zoneMapId = 1428, x = 16.0, y = 30.2, radius = 40, optional = true, note = "Rare: Gruklash, level 59. It has 4 spawn points around Burning Steppes; this is one." },
         { action = "TRAVEL", zoneMapId = 1428, x = 16.4, y = 24.2, radius = 40, optional = true, note = "Rare: Terrorspark, level 55. It has 6 spawn points around Burning Steppes; this is one." },
-        { action = "TRAVEL", zoneMapId = 1430, x = 52.4, y = 34.4, radius = 15, optional = true, note = "Deadwind Pass: 1 stops. Treasure: Recipe: Raw Plated Armorfish (inside: Recipe: Plated Armorfish)." },
+        { action = "TRAVEL", zoneMapId = 1430, x = 52.4, y = 34.4, radius = 15, optional = true, note = "Deadwind Pass: 1 stop. Treasure: Recipe: Raw Plated Armorfish (inside: Recipe: Plated Armorfish)." },
         { action = "TRAVEL", zoneMapId = 1422, x = 54.9, y = 27.1, radius = 15, optional = true, note = "Western Plaguelands: 14 stops. Treasure: Blood of Heroes (inside: Blood of Heroes)." },
         { action = "TRAVEL", zoneMapId = 1422, x = 55.0, y = 23.6, radius = 40, optional = true, note = "Rare: Scarlet High Clerist, level 63." },
         { action = "TRAVEL", zoneMapId = 1422, x = 45.6, y = 9.4, radius = 40, optional = true, note = "Rare: Foreman Jerris, level 62. It has 4 spawn points around Western Plaguelands; this is one." },
@@ -258,6 +260,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1411, x = 59.3, y = 57.7, radius = 60, optional = true, note = "Treasures and rares: Kalimdor (0-29): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1411, x = 59.3, y = 57.7, radius = 15, optional = true, note = "Durotar: 9 stops. Treasure: Benedict's Chest (inside: Aged Envelope)." },
@@ -278,7 +281,7 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1412, x = 35.4, y = 47.2, radius = 40, optional = true, note = "Rare: Mazzranache, level 9, drops Sleek Feathered Tunic. It has 6 spawn points around Mulgore; this is one." },
         { action = "TRAVEL", zoneMapId = 1412, x = 39.5, y = 23.9, radius = 40, optional = true, note = "Rare: Ghost Howl, level 12. It has 2 spawn points around Mulgore; this is one. For this rare mob to appear at one of its random spawn points, you must first speak to Skorn Whitecloud in Bloodhoof Village. It will then appear within 5 to 30 minutes." },
         { action = "TRAVEL", zoneMapId = 1412, x = 29.2, y = 20.6, radius = 40, optional = true, note = "Rare: Sister Hatelash, level 11, drops Warm Cloak. It has 20 spawn points around Mulgore; this is one." },
-        { action = "TRAVEL", zoneMapId = 1454, x = 38.7, y = 78.4, radius = 15, optional = true, note = "Orgrimmar: 1 stops. Treasure: Mural of Ta'zo (inside: The Lessons of Ta'zo)." },
+        { action = "TRAVEL", zoneMapId = 1454, x = 38.7, y = 78.4, radius = 15, optional = true, note = "Orgrimmar: 1 stop. Treasure: Mural of Ta'zo (inside: The Lessons of Ta'zo)." },
         { action = "TRAVEL", zoneMapId = 1438, x = 42.8, y = 25.8, radius = 40, optional = true, note = "Teldrassil: 8 stops. Rare: Blackmoss the Fetid, level 13. It has 9 spawn points around Teldrassil; this is one. This is one of the only drops from a rare spawn in the game that start a quest. Good luck!" },
         { action = "TRAVEL", zoneMapId = 1438, x = 37.6, y = 28.2, radius = 40, optional = true, note = "Rare: Nightscreech, drops Wisesight Wand. It has 2 spawn points around Teldrassil; this is one." },
         { action = "TRAVEL", zoneMapId = 1438, x = 34.8, y = 34.4, radius = 40, optional = true, note = "Rare: Fury Shelda, level 8, drops Bloody Chain Boots. It has 7 spawn points around Teldrassil; this is one." },
@@ -375,6 +378,7 @@ AetherGuide:RegisterGuide({
     minLevel = 30,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 1443, x = 55.1, y = 26.2, radius = 60, optional = true, note = "Treasures and rares: Kalimdor (30-60): a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 1443, x = 55.1, y = 26.2, radius = 15, optional = true, note = "Desolace: 8 stops. Treasure: Mysterious Book (inside: Demons and You)." },
@@ -476,6 +480,7 @@ AetherGuide:RegisterGuide({
     minLevel = 1,
     maxLevel = 60,
     protected = true,
+    repeatable = true,
     steps = {
         { action = "TRAVEL", zoneMapId = 2521, x = 48.9, y = 72.7, radius = 60, optional = true, note = "Treasures and rares: Forever's new zones: a loop per zone. Rares aren't always up: if one's not there, move on and check again next time you pass." },
         { action = "TRAVEL", zoneMapId = 2521, x = 48.9, y = 72.7, radius = 15, optional = true, note = "Zephras Isle: 12 stops. Treasure: Ancient Sword (inside: Ancient Skyborne Blade)." },
@@ -494,5 +499,7 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 2548, x = 62.5, y = 36.0, radius = 40, optional = true, note = "Rare: Mosh'gra, drops Rog'mar Trainee Shoulderpads." },
         { action = "TRAVEL", zoneMapId = 2548, x = 45.4, y = 56.0, radius = 40, optional = true, note = "Rare: Mad Marrius, drops Corrupted Riverglades Pendant. It has 2 spawn points around Riverglades; this is one." },
         { action = "TRAVEL", zoneMapId = 2548, x = 30.4, y = 72.2, radius = 40, optional = true, note = "Rare: Scaldaron, drops Dragonscale Buckler. It has 3 spawn points around Riverglades; this is one." },
+        { action = "TRAVEL", zoneMapId = 2652, x = 42.4, y = 78.0, radius = 40, optional = true, note = "Shen'dralas: no rares or treasures are known here yet. Rares you see are noted (/ag raretimes) and can go on your watch list (/ag rarewatch). Worth looting: Corpsefeeder's Carapace (from Corpsefeeder); Partially Digested Collar (from Prowler); Tattered Journal (from Magram Necromancer or Outcast Necromancer)." },
+        { action = "TRAVEL", zoneMapId = 2482, x = 68.6, y = 44.0, radius = 40, optional = true, note = "Mount Hyjal: no rares or treasures are known here yet. Rares you see are noted (/ag raretimes) and can go on your watch list (/ag rarewatch). Worth looting: Cat Carrier (Corrupted Kitten) (from Ashen Acolyte); Recipe: Flank au Poivre (from Ghostfang Alpha); Recipe: Savory Turtle Stew (from Child of Tortolla); Recoiling Gnarlybark Staff (from Blackthorne Adept or Blackthorne Priest); Wicked Ritualist's Kris (from Blackthorne Cultist or Blackthorne Outrunner); Unerring Purpose (from Forgotten Soldier)." },
     },
 })

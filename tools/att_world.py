@@ -3,8 +3,8 @@
 Reads all of .contrib/.db/forever (zones, dungeons, class and profession
 files) as text with att_import's parser; nothing is executed. Writes one JSON
 file with each quest's giver and its position, faction, races, classes,
-minimum level, prerequisites, objective providers (creatures and items), and
-the flight masters.
+minimum level, prerequisites, objective providers (creatures and items) and
+where AllTheThings places each objective, and the flight masters.
 
 Usage:
     python3 tools/att_world.py --att PATH/TO/AllTheThings --out tools/data/att_world.json
@@ -54,6 +54,13 @@ def providers(obj):
     for x in obj.get("crs") or []:
         if isinstance(x, (int, float)):
             out["npcs"].append(int(x))
+    # Where AllTheThings says the objective is done (only where it gives one):
+    # the routers use it when QuestieDB has no spawn for the objective (Dagun the
+    # Ravenous, summoned in Dustwallow Marsh for The Star, the Hand and the Heart).
+    pts = [p for p in (point(c) for c in ([obj["coord"]] if obj.get("coord") else []) +
+                       (obj.get("coords") if isinstance(obj.get("coords"), list) else [])) if p]
+    if pts:
+        out["points"] = pts
     return out
 
 

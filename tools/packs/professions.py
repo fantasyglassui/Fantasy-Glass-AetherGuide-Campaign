@@ -29,12 +29,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.1.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.3.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
 CAT_PROF, CAT_ROUTES, CAT_FISH = "Professions", "Gathering routes", "Fishing and cooking"
 import professions_more as M  # noqa: E402  (4.0: endgame crafts, specializations, recipe vendors, lockpicking)
+import professions_45 as X  # noqa: E402  (4.5: enchants by slot, engineering schematics, Forever's First Aid)
 # The engine needs 2.0 (engine 20006) for the profession step types (AdaptiveProgress.lua).
 MIN_ENGINE = 20006
 CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"]
@@ -203,6 +204,11 @@ ARTISAN_QUESTS = {  # profession: (Alliance lead-in, Horde lead-in, the artisan 
 }
 TRIAGE = {"Alliance": 6624, "Horde": 6622}
 SKILL_IDS = {186: "Mining", 182: "Herbalism", 393: "Skinning", 129: "First Aid", 185: "Cooking", 356: "Fishing"}
+# Crafting profession quests that are in no other guide, placed in that profession's
+# 1-300 guide right after the stage that reaches the skill they need (QuestieDB's
+# requiredSkill), for the faction that can take them. Barbaric Battlements (Horde,
+# Blacksmithing 140) used to be in the elite quest guides.
+CRAFT_QUESTS = {"Blacksmithing": [2751]}
 # Fishing: the skill range a zone's water suits, by the zone's lowest level.
 FISH_BANDS = [(1, 75, 1, 10), (75, 150, 10, 20), (150, 225, 20, 35), (225, 300, 35, 61)]
 
@@ -376,13 +382,14 @@ class Pack:
         pts.sort(key=lambda p: (p[0] != near_area, p))
         return pts[0]
 
-    def densest_spot(self, sources, faction, home=None):
+    def densest_spot(self, sources, faction, home=None, elites=False):
         """Real spawn point at the middle of the busiest group of these sources'
-        spawns, in the quest's own zone if it has some, else the zone with most."""
+        spawns, in the quest's own zone if it has some, else the zone with most.
+        Elite monsters only count with elites=True (when nothing else has it)."""
         by_area = {}
         for kind, eid in sources:
             rec = (self.db.npcs if kind == "npc" else self.db.objects).get(eid) or {}
-            if kind == "npc" and (rec.get("rank") or 0) in (1, 2):
+            if kind == "npc" and (rec.get("rank") or 0) in (1, 2) and not elites:
                 continue
             for area, x, y in C.spawn_list(self.db, kind, eid):
                 if area in C.ZONES and C.safe_for(area, faction):
@@ -393,6 +400,17 @@ class Pack:
         best = C.clusters(by_area[area], 5.0, 1, 1)
         rep = best[0][0]
         return area, rep[0], rep[1], sorted({p[2] for p in best[0][1]})
+
+    def dungeon_spot(self, sources):
+        """(entrance area, x, y, ids, dungeon name) when the sources are only met
+        inside a dungeon (Shadow Hunter Vosh'gajin, Blackrock Spire)."""
+        for kind, eid in sources:
+            for area in sorted(self.db.spawn_areas(kind, eid)):
+                d = self.db.dungeon_area.get(area)
+                if d and self.db.dungeons[d][3]:
+                    z, x, y = self.db.dungeons[d][3][0]
+                    return z, round(x, 2), round(y, 2), [eid], self.db.dungeons[d][0]
+        return None
 
     def quest_steps(self, qid, faction, prof=None, optional=None, giver_note=None):
         """ACCEPT, COMPLETE and TURNIN steps for a quest, or None if it can't be placed."""
@@ -454,10 +472,21 @@ class Pack:
             sources = [("npc", n) for n in item.get("npcDrops") or []] + \
                       [("object", o) for o in item.get("objectDrops") or []]
             spot = self.densest_spot(sources, faction, home) if sources else None
-            if spot:
+            elite = False
+            if not spot and sources:
+                # Only elites drop it (Worn Dragonscale, from the dragons' guards).
+                spot = self.densest_spot(sources, faction, home, elites=True)
+                elite = bool(spot)
+            if not spot and sources:
+                spot = self.dungeon_spot(sources)
+            if spot and len(spot) > 4:
+                who = C.name_list([db.name(k, e) for k, e in sources[:2]])
+                targets.append((spot, f"collect {iname} from {who} inside {spot[4]}", iname, "item", slot))
+            elif spot:
                 who = C.name_list([db.name("npc" if any(k == "npc" and e == i for k, e in sources) else "object", i)
                                    for i in spot[3][:2]])
-                targets.append((spot, f"collect {iname} from {who}", iname, "item", slot))
+                targets.append((spot, f"collect {iname} from {who}" + (" (elite: bring a group)" if elite else ""),
+                                iname, "item", slot))
             elif iid == q.get("sourceItemId"):
                 continue
             else:
@@ -470,6 +499,7 @@ class Pack:
             return None
         for i, (spot, text, oname, otype, slot) in enumerate(targets):
             s = self.step("COMPLETE", spot[0], spot[1], spot[2], questId=qid, **fields,
+                          dungeon=spot[4] if len(spot) > 4 else None,
                           note=f"{name}: {text[0].upper() + text[1:]}.")
             if len(targets) > 1:
                 s["objective"], s["objectiveType"], s["objectiveSlot"] = oname, otype, slot
@@ -964,6 +994,31 @@ class Pack:
         return guides
 
     # ------------------------------------------------------------------
+    def add_craft_quests(self, guides):
+        """CRAFT_QUESTS into the 1-300 crafting guides (faction "Both"): optional steps for
+        the faction that can take each quest, after the stage that reaches its skill."""
+        by_prof = {g["id"]: (g, steps) for g, steps in guides}
+        for prof, qids in CRAFT_QUESTS.items():
+            g, steps = by_prof[f"professions_crafting_{prof.lower()}"]
+            for qid in qids:
+                q = self.db.quest(qid)
+                need = (q.get("requiredSkill") or [0, 0])[1] or 0
+                rewards = [it["name"] for it in self.db.items.values() if qid in (it.get("questRewards") or [])]
+                for faction in FACTIONS:
+                    qs = self.quest_steps(qid, faction, prof, optional=True)
+                    if not qs:
+                        continue
+                    for s in qs:
+                        s["faction"] = faction
+                        if need > 1:
+                            s["minSkill"] = need
+                    qs[0]["note"] = (f"At {prof} {need} ({faction}): " + qs[0]["note"]
+                                     + (f" It rewards {C.name_list(rewards)}." if rewards else ""))
+                    qs = self.more.crafted_note([{k: s[k] for k in C.STEP_ORDER if k in s} for s in qs], prof)
+                    at = next((i + 1 for i, s in enumerate(steps) if s.get("action") == "SKILL_TARGET"
+                               and (s.get("skillTarget") or 0) >= need), len(steps))
+                    steps[at:at] = qs
+
     def build(self):
         prof_guides = {f: [] for f in FACTIONS}
         fish_guides = {f: [] for f in FACTIONS}
@@ -1002,8 +1057,14 @@ class Pack:
         self.files["Specializations.lua"] = more.spec_guides()
         self.files["RecipeVendors.lua"] = more.vendor_guides()
         self.files["Lockpicking.lua"] = more.lockpicking_guides()
+        extra = X.Extra(more)
+        self.files["EnchantingEngineering.lua"] = [extra.enchanting_guide(), extra.engineering_guide()]
+        self.report = extra.report
         apply_adaptive(self.files)
         apply_guide_steps(self.files)
+        extra.first_aid_forever(self.files)
+        X.add_disenchant_steps(self.files)
+        self.add_craft_quests(self.files["CraftingStarter.lua"])
         for name, guides in self.files.items():
             for g, s in guides:
                 assert s, f"{g['id']} has no steps"
@@ -1035,8 +1096,8 @@ class Pack:
             "## Interface: 16001",
             "## Title: AetherGuide - Professions pack",
             "## Notes: Profession guides (Mining, Herbalism, Skinning, First Aid, Cooking, Fishing, crafting, "
-            "Lockpicking), endgame crafts, specializations, recipe vendors, herb and ore gathering loops, and the "
-            "Stranglethorn fishing contest.",
+            "Lockpicking), endgame crafts, specializations, recipe vendors, enchants by slot, engineering "
+            "schematics, herb and ore gathering loops, and the Stranglethorn fishing contest.",
             "## Author: Jon",
             f"## Version: {PACK_VERSION}",
             "## Dependencies: AetherGuide",
@@ -1089,6 +1150,8 @@ def main():
         for g, s in guides:
             print(f"  {g['id']:<45} {len(s):4d} steps  {g['title']}")
     print(f"{len(ids)} guides")
+    for line in getattr(pack, "report", []):
+        print("  " + line)
     if pack.log:
         print("Left out:")
         for line in sorted(set(pack.log)):

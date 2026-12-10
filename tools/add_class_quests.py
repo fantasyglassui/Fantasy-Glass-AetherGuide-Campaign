@@ -189,8 +189,9 @@ def process(db, path, cfg, report):
 
 def main():
     ap = argparse.ArgumentParser()
+    import starter_dir
     ap.add_argument("--questiedb", required=True)
-    ap.add_argument("--starter", required=True)
+    ap.add_argument("--starter", type=starter_dir.resolve, required=True)
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
     for name, cfg in ROUTES.items():

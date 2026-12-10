@@ -6,7 +6,7 @@ if not AetherGuide.RegisterPack then return end
 AetherGuide:RegisterPack({
     id = "professions",
     title = "Professions pack",
-    version = "1.1.0",
+    version = "1.3.0",
     kind = "pack",
     addon = "AetherGuide_Professions",
     routeSchema = 2,
@@ -85,5 +85,7 @@ AetherGuide:RegisterPack({
         "professions_vendors_cooking_horde",
         "professions_lockpicking_alliance",
         "professions_lockpicking_horde",
+        "professions_enchanting_slots",
+        "professions_engineering_schematics",
     },
 })

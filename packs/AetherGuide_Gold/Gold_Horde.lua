@@ -124,3 +124,45 @@ AetherGuide:RegisterGuide({
         { action = "TRAVEL", zoneMapId = 1452, x = 61.45, y = 37.2, radius = 15, optional = true, note = "Auctioneer Grizzlin runs the neutral auction house in Everlook: both factions buy and sell here. Browse it to note its prices, then type /ag prices trade to see what sells better here or on the other faction's house. The neutral house takes a bigger cut of each sale." },
     },
 })
+
+AetherGuide:RegisterGuide({
+    id = "gold_flip_horde",
+    title = "Gold: flipping between auction houses",
+    category = "Gold maker",
+    faction = "Horde",
+    minLevel = 20,
+    maxLevel = 60,
+    pack = "gold",
+    repeatable = true,
+    flips = true,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1454, x = 55.9, y = 62.71, radius = 15, note = "Flipping: buy where an item is cheap and sell where it pays more. Auctioneer Thathung runs the auction house in Orgrimmar. Search the auction house for what you trade in (or browse a few pages of trade goods): every page you look at is saved with today's prices." },
+        { action = "TRAVEL", zoneMapId = 1446, x = 51.96, y = 29.65, radius = 15, note = "Auctioneer Beardo runs the neutral auction house in Gadgetzan. Search the auction house for what you trade in (or browse a few pages of trade goods): every page you look at is saved with today's prices. The flips under this step compare it with your own house; buy what's cheap here to sell at home, and list what pays more here. The neutral house takes a bigger cut, which the list already counts." },
+        { action = "TRAVEL", zoneMapId = 1454, x = 55.9, y = 62.71, radius = 15, note = "Back in Orgrimmar: list what sells for more here. Prices change from day to day, so check a flip with a fresh search before you buy a lot." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "gold_daily_horde",
+    title = "Gold: daily loop at 60 (Burning Steppes)",
+    category = "Gold maker",
+    faction = "Horde",
+    minLevel = 58,
+    maxLevel = 60,
+    pack = "gold",
+    repeatable = true,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1428, x = 64.13, y = 24.73, radius = 30, profession = "Mining", minSkill = 230, note = "Daily gold loop in Burning Steppes: Runecloth from the humanoids and Thorium and herb nodes for your gathering professions, one round of about 30 minutes by our time model (riding between stops, about two minutes at each). What you loot and how long you take are saved, and this step shows your gold an hour at your own prices. Stop 1 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (36 spawn points). Passed over if you don't have Mining or the skill for it." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 45.25, y = 37.08, radius = 30, profession = "Mining", minSkill = 230, note = "Stop 2 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (44 spawn points). Passed over if you don't have Mining or the skill for it." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 41.14, y = 34.92, radius = 30, note = "Stop 3 of 9: Blackrock Warlock and Blackrock Battlemaster drop Runecloth here." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 39.68, y = 41.28, radius = 30, profession = "Mining", minSkill = 230, note = "Stop 4 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (31 spawn points). Passed over if you don't have Mining or the skill for it." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 25.72, y = 65.05, radius = 30, profession = "Mining", minSkill = 230, note = "Stop 5 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (28 spawn points). Passed over if you don't have Mining or the skill for it." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 51.42, y = 54.43, radius = 30, note = "Stop 6 of 9: Blackrock Sorcerer and Blackrock Soldier drop Runecloth here." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 81.78, y = 48.5, radius = 30, profession = "Mining", minSkill = 230, note = "Stop 7 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (37 spawn points). Passed over if you don't have Mining or the skill for it." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 80.39, y = 45.11, radius = 30, note = "Stop 8 of 9: Firegut Brute and Krom'Grul drop Runecloth here." },
+        { action = "TRAVEL", zoneMapId = 1428, x = 80.17, y = 43.53, radius = 30, profession = "Mining", minSkill = 230, note = "Stop 9 of 9: Rich Thorium Vein, Small Thorium Vein, Truesilver Deposit and Dark Iron Deposit (129 spawn points). Passed over if you don't have Mining or the skill for it. That's one round: sell at the auction house next, or go round again tomorrow." },
+        { action = "TRAVEL", zoneMapId = 1458, x = 65.93, y = 43.43, radius = 20, note = "Sell what you farmed at the auction house in the Undercity, next to the bank (Randolph Montague the banker stands here), or bank it for later. Sell grey items to any vendor on the way." },
+    },
+})
