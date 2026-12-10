@@ -15,4 +15,5 @@ Horde_Endgame.lua
 Raids.lua
 Both_Endgame.lua
 PreRaid.lua
+Consumables.lua
 Pack.lua

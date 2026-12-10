@@ -32,6 +32,7 @@ import corrections  # noqa: E402
 import dungeons_classes as dc  # noqa: E402
 import endgame_guides as eg  # noqa: E402
 import endgame_preraid as epr  # noqa: E402
+import endgame_consumables as ecs  # noqa: E402
 import endgame_reps as er  # noqa: E402
 import questdata as qd  # noqa: E402
 
@@ -571,7 +572,11 @@ def main():
     files.append(("Both_Endgame.lua", both))
     # 4.5: pre-raid gear candidates for the engine's planner (/ag preraid).
     pre = epr.candidates(db, att, args.att, quest_picks, report)
-    write_pack(files, [("PreRaid.lua", epr.lua(pre, pl.file_header(f"{FOLDER}/PreRaid.lua", "tools/packs/endgame.py")))])
+    # 4.5: what to bring to each raid and where it comes from (/ag consumables).
+    cons = ecs.plan(db, att, raids, report)
+    write_pack(files, [("PreRaid.lua", epr.lua(pre, pl.file_header(f"{FOLDER}/PreRaid.lua", "tools/packs/endgame.py"))),
+                       ("Consumables.lua", ecs.lua(cons, pl.file_header(f"{FOLDER}/Consumables.lua",
+                                                                        "tools/packs/endgame.py")))])
     for line in report:
         print(line)
 
