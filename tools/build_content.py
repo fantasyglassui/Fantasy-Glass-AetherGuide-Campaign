@@ -177,9 +177,14 @@ def build(version, out, full_zip=False):
     if full_zip:
         import zipfile
         with zipfile.ZipFile(out / f"{FOLDER}-{version}-full.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            # The same bytes every build (5.0 #145): a fixed time and mode on
+            # every entry, not the files' own.
             for p in sorted(folder.rglob("*")):
                 if p.is_file():
-                    z.write(p, p.relative_to(out).as_posix())
+                    info = zipfile.ZipInfo(p.relative_to(out).as_posix(), date_time=(2023, 11, 14, 22, 13, 20))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info.external_attr = 0o644 << 16
+                    z.writestr(info, p.read_bytes())
     return manifest
 
 

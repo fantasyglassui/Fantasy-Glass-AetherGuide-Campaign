@@ -128,6 +128,10 @@ fi
 # stitches into each buyer's folder build, and stitched zips are whole.
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/content_test.py; then fail=1; fi
+  # The content build gives the same bytes every time (5.0 #145).
+  if ! python3 tests/reproducible_build_test.py >/dev/null; then
+    echo "BUILD: python3 tests/reproducible_build_test.py fails (two builds differ)"; fail=1
+  fi
   # Every crafting profession's checked stages run 1 to 300 (5.0 #51).
   if ! python3 tests/profession_ledger_test.py >/dev/null; then
     echo "PROFESSIONS: python3 tests/profession_ledger_test.py fails"; fail=1
