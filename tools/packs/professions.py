@@ -29,7 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 from common import qd  # noqa: E402
 
-PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.3.0"
+PACK_ID, PACK_TITLE, PACK_VERSION = "professions", "Professions pack", "1.4.0"
 ADDON = "AetherGuide_Professions"
 FOLDER = C.ROOT / "packs" / ADDON
 GEN = "tools/packs/professions.py"
@@ -1063,6 +1063,7 @@ class Pack:
         apply_adaptive(self.files)
         apply_guide_steps(self.files)
         extra.first_aid_forever(self.files)
+        X.add_disenchant_steps(self.files)
         self.add_craft_quests(self.files["CraftingStarter.lua"])
         for name, guides in self.files.items():
             for g, s in guides:

@@ -71,7 +71,7 @@ Generate with:
 python3 tools/packs/professions.py --questiedb ../QuestieDB --att ../AllTheThings
 ```
 
-Version 1.3.0 (4.5). The 1.0 ones, in three categories:
+Version 1.4.0 (4.5). The 1.0 ones, in three categories:
 
 - **Professions**: Mining, Herbalism, Skinning and First Aid (1-300), one guide per faction (`Professions_Alliance.lua`, `Professions_Horde.lua`). Each starts with the trainer (picked from NPC data by faction, nearest the first farm zone; Expert and Artisan in a capital) and the tool to buy (Mining Pick, Skinning Knife, from a vendor in the data), then one farm loop per skill range and a TRAIN step at each rank (Journeyman 50, Expert 125, Artisan 200).
   - Mining and Herbalism: the zone with the most spawns of the nodes for that range (among zones that suit the character level and are safe for the faction), and a loop through its busiest node spots.
@@ -96,6 +96,10 @@ Steps use the 2.0 contract fields: `profession` on everything after the "learn i
 - **Recipe vendors** (`RecipeVendors.lua`, "Recipe vendors"): every recipe a friendly or neutral vendor sells, per profession (the six crafts and Cooking) and faction, in order of the skill it needs. Limited stock and restock times aren't in the data: the engine notes them at the merchant and shows them on the BUY step.
 - **Lockpicking** (`Lockpicking.lua`, Rogues, per faction): the footlockers and strongboxes AllTheThings lists with the skill they need (left out: ones for one race, ones that need a key, fewer than three spawns), one loop per skill band through the zone (safe for the faction) with most spawns, each ending in a `GATHER_LOOP` on the Lockpicking skill. The rules in the notes (Pick Lock at 16, skill up to five times your level) are the game's.
 - **`ProfessionData.lua`**: `AetherGuide:RegisterProfessionData({...})` for the engine's profession helpers: the 1-300 guides' recipes with reagents per craft (from `tools/offline_checks/CraftingSources.csv`), where every trade good and reagent comes from (vendors, objects, the three most common droppers), recipe vendors with what they sell, recipe items (spell, skill, what they make), world-drop recipes (more than eight kinds of monster), gathering node names and items with a cooldown (the Salt Shaker). No prices: the engine only shows prices the player has seen.
+
+### Added in 1.4.0 (4.5, `DISENCHANT` in `tools/packs/professions_45.py`)
+
+- **What to disenchant** in Enchanting (1-300): before each stage that uses a disenchanted material (Strange, Soul, Vision, Dream and Illusion Dust; the rods' Lesser Magic, Greater Astral and Greater Mystic Essence), an optional GATHER for about what the stage takes (one point a craft; counts from the guide's own reagent notes), which ticks off in your bags or at the stage's skill (`stageTarget`). The note says which greens to disenchant (armor for dust, weapons for essence) by required and item level. The table is Classic's (warcraft.wiki.gg's disenchanting tables, and a WoW: Forever guide at wow-professions.com that gives the same table by required level); no source confirms it for Forever, so the notes say so.
 
 ### Added in 1.2.0 (4.5, `tools/packs/professions_45.py`)
 

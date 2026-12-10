@@ -278,3 +278,89 @@ class Extra:
                     if s.get("action") == "SKILL_TARGET" and s.get("skillTarget") == 40 and "Linen Bandage" in s.get("note", ""):
                         s["note"] = s["note"].replace("Make Linen Bandage until First Aid reaches 40.",
                                                       f"Make Linen Bandage from {need} until First Aid reaches 40.")
+
+
+# ----------------------------------------------------------------------
+# Disenchanting (Professions 1.4.0): what to disenchant for each stage of the Enchanting (1-300) guide.
+# The table is Classic's, as two sources give it; neither says Forever changed it, and none confirms it for
+# Forever, so the steps say "as in Classic". Sources (December 2026; agents/source-research/SOURCES.md):
+#   https://warcraft.wiki.gg/wiki/Disenchanting_tables  item level ranges -> dust/essence/shard, quantities,
+#       and the split: uncommon armor about 75% dust / 20% essence, weapons the other way round, rare = shard
+#   https://www.wow-professions.com/forever/disenchanting-guide  (a WoW: Forever guide) the same table by
+#       required level (item level minus about 5), and that disenchanting needs Enchanting 1 at any level
+#   https://www.warcrafttavern.com/forever/guides/disenchanting/  Forever moves Disenchant to the Professions
+#       tab (K) instead of the spellbook
+# (material item ID, uncommon item levels, required levels, "armor" or "weapons")
+DISENCHANT = {
+    10940: ((5, 25), (1, 20), "armor"),      # Strange Dust
+    11083: ((26, 35), (21, 30), "armor"),    # Soul Dust
+    11137: ((36, 45), (31, 40), "armor"),    # Vision Dust
+    11176: ((46, 55), (41, 50), "armor"),    # Dream Dust
+    16204: ((56, 65), (51, 60), "armor"),    # Illusion Dust
+    10938: ((5, 15), (1, 10), "weapons"),    # Lesser Magic Essence
+    11082: ((26, 30), (21, 25), "weapons"),  # Greater Astral Essence
+    11135: ((36, 40), (31, 35), "weapons"),  # Greater Mystic Essence
+}
+DE_NAMES = {10940: "Strange Dust", 11083: "Soul Dust", 11137: "Vision Dust", 11176: "Dream Dust",
+            16204: "Illusion Dust", 10938: "Lesser Magic Essence", 11082: "Greater Astral Essence",
+            11135: "Greater Mystic Essence"}
+DE_NAME_TO_ID = {v: k for k, v in DE_NAMES.items()}
+
+
+def disenchant_note(item, count, why):
+    (il, ih), (rl, rh), kind = DISENCHANT[item]
+    other = ("weapons give mostly essence instead" if kind == "armor" else "armor gives mostly dust instead")
+    return (f"What to disenchant: about {count} {DE_NAMES[item]} {why}. Disenchant green (uncommon) {kind} that "
+            f"{'needs' if kind == 'armor' else 'need'} level {rl}-{rh} (item level {il}-{ih}); {other}, and blue items give a shard. "
+            f"Disenchant is in your Professions tab (K). Buying it at the auction house works too. This table is "
+            f"as in Classic; not confirmed for Forever.")
+
+
+def add_disenchant_steps(files):
+    """Before each stage of the Enchanting (1-300) guide that uses a new disenchanted material, an optional
+    GATHER (no map position; done when the bags hold it) for about what the stage takes (one skill point a craft, so a little more in practice), which
+    ticks off when it's in your bags or the stage's skill is reached. Counts come from the guide's own
+    reagent notes ("Each craft uses N X") and skill spans."""
+    for guides in files.values():
+        for g, steps in guides:
+            if g["id"] != "professions_crafting_enchanting":
+                continue
+            out, skill, seen = [], 1, set()
+            targets = [s for s in steps if s.get("action") == "SKILL_TARGET"]
+            last = {}            # a recipe's stages split by a trainer visit count as one
+            for s in targets:
+                last[s["recipeId"]] = s["skillTarget"]
+            done = set()
+            for s in steps:
+                if s.get("action") == "SKILL_TARGET":
+                    if s["recipeId"] in done:
+                        skill = max(skill, s["skillTarget"])
+                        out.append(s)
+                        continue
+                    done.add(s["recipeId"])
+                    end = last[s["recipeId"]]
+                    span = end - skill
+                    m = re.search(r"Each craft uses ([^.]*)\.", s.get("note") or "")
+                    for part in (m.group(1).split(", ") if m else []):
+                        q = re.match(r"(\d+) (.+)$", part.strip())
+                        item = q and DE_NAME_TO_ID.get(q.group(2))
+                        if item and span > 0:
+                            out.append({"action": "GATHER", "skillName": "Enchanting",
+                                        "stageTarget": end, "itemId": item,
+                                        "count": int(q.group(1)) * span, "optional": True,
+                                        "note": disenchant_note(item, int(q.group(1)) * span,
+                                                                f"for skill {skill} to {end}")})
+                            seen.add(item)
+                    skill = max(skill, s["skillTarget"])
+                elif s.get("action") == "CRAFT" and "To make one, use" in (s.get("note") or ""):
+                    m = re.search(r"To make one, use ([^.]*)\.", s["note"])
+                    for part in re.split(r", | and ", m.group(1)):
+                        q = re.match(r"(\d+) (.+)$", part.strip())
+                        item = q and DE_NAME_TO_ID.get(q.group(2))
+                        if item and item not in seen:
+                            out.append({"action": "GATHER", "skillName": "Enchanting",
+                                        "stageTarget": s.get("stageTarget"), "itemId": item,
+                                        "count": int(q.group(1)), "optional": True,
+                                        "note": disenchant_note(item, int(q.group(1)), "for the rod")})
+                out.append(s)
+            steps[:] = [{k: s[k] for k in C.STEP_ORDER if k in s} for s in out]
