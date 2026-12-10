@@ -28,7 +28,7 @@ PICKS = [("campaign", "The 12-60 campaign", "AetherGuide_Campaign_Campaign/Allia
          ("treasure", "Treasure and rare hunter", "packs/AetherGuide_Treasure/Treasure_Alliance.lua", "treasure_alliance_ek_high"),
          ("world_events", "World events", "packs/AetherGuide_WorldEvents/WorldEvents_Alliance.lua", "events_alliance_lunar_festival"),
          ("endgame", "Endgame", "packs/AetherGuide_Endgame/Alliance_Endgame.lua", None),
-         ("dungeons_classes", "Dungeons and classes", "packs/AetherGuide_DungeonsAndClasses", None),
+         ("dungeons_classes", "Dungeons and classes", "packs/AetherGuide_DungeonsAndClasses/Class_Druid.lua", None),
          ]
 
 
@@ -45,10 +45,10 @@ def main():
     out = []
     for key, title, f, gid in PICKS:
         p = ROOT / f
-        if not p.is_file():
-            p = [x for x in sorted((p if p.is_dir() else p.parent).glob("*.lua"))
-                 if x.name != "Pack.lua" and "Horde" not in x.name][0]
-        g = next(gg for gg in load(p).values() if gid is None or gg.id == gid)
+        files = [p] if p.is_file() else [x for x in sorted(p.glob("*.lua"))
+                                         if x.name != "Pack.lua" and "Horde" not in x.name]
+        # The first file that registers the guide (some pack files only hold data).
+        g = next(gg for x in files for gg in load(x).values() if gid is None or gg.id == gid)
         steps = [s for s in g.steps.values() if s.zoneMapId and not (s.action == "TRAVEL" and s.optional and s.radius == 60)]
         best, cur = [], []
         for s in steps[:200]:
