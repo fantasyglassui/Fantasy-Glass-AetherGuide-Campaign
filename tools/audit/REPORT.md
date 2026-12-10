@@ -1,6 +1,6 @@
 # Guide audit
 
-832 guides, 134540 steps in 108 files.
+832 guides, 134227 steps in 108 files.
 
 | Kind | Found |
 | --- | --- |
@@ -18,7 +18,7 @@
 | excl | 0 |
 | reqlevel | 0 |
 | vague | 0 |
-| split | 137 |
+| split | 136 |
 
 Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
@@ -27,23 +27,22 @@ Known, looked at by hand (tools/audit/known.json):
 - stray 109 (14 steps): Report to Gryan Stoutmantle: a breadcrumb some players pick up in Elwynn; the tracker passes over the turn-in when you don't have it.
 
 ## AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua
-9 guides, 4088 steps, 6 findings.
-- **split** (6)
-  - campaign_alliance_westfall_12_20 #376: COMPLETE 958 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - campaign_alliance_westfall_12_20 #377: COMPLETE 963 and COMPLETE 953 (#390) are side by side, with a walk away between
-  - campaign_alliance_westfall_12_20 #555: COMPLETE 96394 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - campaign_alliance_westfall_12_20 #556: COMPLETE 96403 and COMPLETE 96395 (#567) are side by side, with a walk away between
-  - campaign_alliance_stv_30_37 #464: COMPLETE 684 and COMPLETE 682 (#471) are side by side, with a walk away between
+9 guides, 4073 steps, 5 findings.
+- **split** (5)
+  - campaign_alliance_westfall_12_20 #373: COMPLETE 958 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - campaign_alliance_westfall_12_20 #374: COMPLETE 963 and COMPLETE 953 (#387) are side by side, with a walk away between
+  - campaign_alliance_westfall_12_20 #552: COMPLETE 96394 and COMPLETE 96395 (#564) are side by side, with a walk away between
+  - campaign_alliance_westfall_12_20 #553: COMPLETE 96403 and COMPLETE 96395 (#564) are side by side, with a walk away between
   - campaign_alliance_endgame_48_55 #594: COMPLETE 8419 and COMPLETE 8420 (#597) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua
-10 guides, 3998 steps, 5 findings.
+10 guides, 3965 steps, 5 findings.
 - **split** (5)
-  - campaign_horde_endgame_48_55 #699: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - campaign_horde_endgame_48_55 #700: COMPLETE 8410 and COMPLETE 8411 (#707) are side by side, with a walk away between
-  - campaign_horde_endgame_48_55 #701: COMPLETE 8410 and COMPLETE 8411 (#706) are side by side, with a walk away between
-  - campaign_horde_endgame_48_55 #702: COMPLETE 8410 and COMPLETE 8411 (#705) are side by side, with a walk away between
-  - campaign_horde_endgame_48_55 #713: COMPLETE 8419 and COMPLETE 8420 (#716) are side by side, with a walk away between
+  - campaign_horde_endgame_48_55 #694: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - campaign_horde_endgame_48_55 #695: COMPLETE 8410 and COMPLETE 8411 (#702) are side by side, with a walk away between
+  - campaign_horde_endgame_48_55 #696: COMPLETE 8410 and COMPLETE 8411 (#701) are side by side, with a walk away between
+  - campaign_horde_endgame_48_55 #697: COMPLETE 8410 and COMPLETE 8411 (#700) are side by side, with a walk away between
+  - campaign_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Speed/Speed_Alliance.lua
 9 guides, 3932 steps, 6 findings.
@@ -326,10 +325,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 255 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons.lua
-19 guides, 584 steps, 0 findings.
+19 guides, 373 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Forever.lua
-9 guides, 129 steps, 0 findings.
+9 guides, 75 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Dungeons_Tribute.lua
 1 guides, 10 steps, 0 findings.

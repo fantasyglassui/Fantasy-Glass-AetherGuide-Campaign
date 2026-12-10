@@ -8,7 +8,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | --- | --- | ---: | --- |
 | campaign_alliance_westfall_12_20 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 741 | split 4 |
 | campaign_alliance_duskwood_20_30 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 580 | nothing |
-| campaign_alliance_stv_30_37 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 514 | split 1 |
+| campaign_alliance_stv_30_37 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 514 | nothing |
 | campaign_alliance_shendralas_48 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 86 | nothing |
 | campaign_alliance_riverglades_37_42 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 298 | nothing |
 | campaign_alliance_scarlet_42_48 | AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua | 428 | nothing |
