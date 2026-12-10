@@ -170,6 +170,29 @@ AetherGuide:RegisterGuide({
 })
 
 AetherGuide:RegisterGuide({
+    id = "looks_alliance",
+    title = "Matching looks while leveling",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 10,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1436, x = 42.5, y = 71.7, radius = 60, optional = true, note = "Matching looks while leveling: rare armor that shares a name and an armor type, piece by piece in level order, with where each one comes from. Every stop is optional and ticks off when the piece is in your bags. Set bonuses aren't in our data, so none are promised; the dungeon sets are in the Dungeons and classes pack." },
+        { action = "ACQUIRE", itemId = 10400, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10400, name = "Blackened Defias Leggings", mobIds = { 634, 4417 } }, note = "Blackened Defias Leggings (legs, level 14), part of the Blackened Defias leather look: drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10401, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10401, name = "Blackened Defias Gloves", mobIds = { 634, 4417 } }, note = "Blackened Defias Gloves (hands, level 14), part of the Blackened Defias leather look: drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10402, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10402, name = "Blackened Defias Boots", mobIds = { 4416 } }, note = "Blackened Defias Boots (feet, level 15), part of the Blackened Defias leather look: drops from Defias Strip Miner in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10399, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10399, name = "Blackened Defias Armor", mobIds = { 639 } }, note = "Blackened Defias Armor (chest, level 17), part of the Blackened Defias leather look: drops from Edwin VanCleef in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10403, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10403, name = "Blackened Defias Belt", mobIds = { 647 } }, note = "Blackened Defias Belt (waist, level 17), part of the Blackened Defias leather look: drops from Captain Greenskin in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10413, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10413, name = "Gloves of the Fang", mobIds = { 3840 } }, note = "Gloves of the Fang (hands, level 14), part of the \"...of the Fang\" leather look: drops from Druid of the Fang in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10410, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10410, name = "Leggings of the Fang", mobIds = { 3669 } }, note = "Leggings of the Fang (legs, level 17), part of the \"...of the Fang\" leather look: drops from Lord Cobrahn in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10411, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10411, name = "Footpads of the Fang", mobIds = { 3673 } }, note = "Footpads of the Fang (feet, level 17), part of the \"...of the Fang\" leather look: drops from Lord Serpentis in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 6473, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 6473, name = "Armor of the Fang", mobIds = { 3670 } }, note = "Armor of the Fang (chest, level 18), part of the \"...of the Fang\" leather look: drops from Lord Pythas in Wailing Caverns. Your attempts are counted (/ag luck)." },
+    },
+})
+
+AetherGuide:RegisterGuide({
     id = "mounts_alliance_other_races",
     title = "Other races' mounts",
     category = "Mounts and pets",

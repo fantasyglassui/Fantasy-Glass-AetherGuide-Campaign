@@ -22,6 +22,13 @@ Guides, one set per faction:
   race's city is left out (race filter).
 - Drop luck (4.0): pet drop stops carry luck = { itemId, mobIds } so the
   engine counts your attempts (/ag luck). No drop chances: the data has none.
+- Matching looks while leveling (1.2.0): rare armor families (pieces that
+  share a name stem, such as "...of the Fang" or "Blackened Defias", and an
+  armor type, in three or more slots, worn from 10 to 59), every piece with its
+  source: a boss or monster (ACQUIRE at the dungeon entrance or a spawn, with
+  luck) or a vendor of your faction (BUY). Found by name in AllTheThings' item
+  export; the item set table isn't in the data, so set bonuses aren't claimed.
+  The dungeon sets are left out (Dungeons and classes pack).
 - Rare mount farm routes (1.2.0): one guide per rare mount drop (or group of
   mounts with the same droppers): the nearest friendly flight master, the
   entrance with the bosses on the way (our own words from the dungeon and raid
@@ -329,6 +336,118 @@ def rare_mounts_guide(db, att, faction, report):
              "pack": PACK["id"], "faction": faction, "minLevel": 58, "maxLevel": 60, "protected": True}, steps)
 
 
+# --------------------------------------------------------------------------- looks collector (1.2.0)
+LOOK_SLOTS = {1: "head", 3: "shoulders", 5: "chest", 20: "chest", 6: "waist", 7: "legs", 8: "feet", 9: "wrists",
+              10: "hands"}
+ARMOR_NAMES = {1: "cloth", 2: "leather", 3: "mail", 4: "plate"}
+
+
+def look_stem(name):
+    """The shared part of a matching piece's name: "of the Fang", "Blackened Defias"."""
+    if " of " in name:
+        return name[name.index(" of "):].strip()
+    words = name.split()
+    return " ".join(words[:-1]) if len(words) > 1 else name
+
+
+def look_sets(db, att, att_root, faction, report):
+    """Rare-quality armor families (same name stem and armor type, three or more slots) worn while leveling,
+    whose pieces all come from a known boss or monster, or a vendor of this faction. The dungeon sets
+    (Dungeons and classes pack) are left out."""
+    import dungeons_classes_dungeon_extras as DX
+    tier0 = {i for ids in DX.set_pieces(att_root).values() for i in ids}
+    fams = {}
+    for iid, a in sorted(att.items()):
+        if a.get("class") != 4 or a.get("subclass") not in ARMOR_NAMES or a.get("q", 0) < 2 or iid in tier0:
+            continue
+        if not 10 <= (a.get("lvl") or 0) < 60 or a.get("inventoryType") not in LOOK_SLOTS:
+            continue
+        fams.setdefault((look_stem(a["name"]), a["subclass"]), []).append(iid)
+    out = []
+    for (stem, armor), ids in sorted(fams.items()):
+        pieces, missing = {}, []
+        for iid in ids:
+            it, a = db.items.get(iid) or {}, att[iid]
+            vend = [v for v in it.get("vendors") or [] if v in db.npcs and C.friendly(db, v, faction)
+                    and C.spawn_list(db, "npc", v)]
+            drop = [n for n in it.get("npcDrops") or [] if n in db.npcs]
+            src = None
+            if vend:
+                src = ("vendor", vend[0])
+            elif 0 < len(drop) <= 6:
+                areas = {(db.npcs[n].get("zoneID") or 0) for n in drop}
+                dung = {db.dungeon_area[z] for z in areas if z in db.dungeon_area}
+                if len(dung) == 1 and areas <= set(db.dungeon_area):
+                    src = ("dungeon", dung.pop(), drop)
+                elif not dung and a.get("q", 0) >= 3:      # outdoor greens are random world drops
+                    pts = [(z, x, y) for n in drop for z, x, y in C.spawn_list(db, "npc", n)
+                           if z in C.ZONES and C.safe_for(z, faction)]
+                    if pts:
+                        src = ("world", pts[0], drop)
+            if it.get("vendors") and not vend:
+                continue                               # the other faction's vendor
+            if src is None:
+                missing.append(a["name"])
+                continue
+            pieces.setdefault(a["name"], []).append((a.get("lvl"), iid, src))
+        slots = {LOOK_SLOTS[att[v[0][1]]["inventoryType"]] for v in pieces.values()}
+        if len(slots) < 3:
+            if len(ids) >= 3 and pieces:
+                report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}) left out: {len(slots)} pieces we can place"
+                              + (f" (no source for {', '.join(missing[:4])})" if missing else ""))
+            continue
+        out.append((stem, armor, pieces))
+    return out
+
+
+def looks_guide(db, att, att_root, faction, report):
+    sets = look_sets(db, att, att_root, faction, report)
+    steps = []
+    for stem, armor, pieces in sorted(sets, key=lambda s: min(min(v[0] for v in vs) for vs in s[2].values())):
+        look = f"the \"...{stem}\" {ARMOR_NAMES[armor]} look" if stem.startswith("of ") else f"the {stem} {ARMOR_NAMES[armor]} look"
+        for name, versions in sorted(pieces.items(), key=lambda kv: min(v[0] for v in kv[1])):
+            versions.sort()
+            lvl, iid, src = versions[0]
+            more = (f" Also sold for levels {C.name_list([str(v[0]) for v in versions[1:]])}." if len(versions) > 1 else "")
+            head = f"{name} ({LOOK_SLOTS[att[iid]['inventoryType']]}, level {lvl}), part of {look}"
+            if src[0] == "vendor":
+                z, x, y = C.spawn_list(db, "npc", src[1])[0]
+                steps.append({"action": "BUY", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x, "y": y,
+                              "optional": True, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
+                                                        f"says any reputation it needs.{more}"})
+                continue
+            mobs = C.name_list(sorted({db.name("npc", n) for n in src[2]})[:3])
+            luck = {"itemId": iid, "name": name, "mobIds": sorted(src[2])[:12]}
+            if src[0] == "dungeon":
+                name_d, _, _, locs = db.dungeons[src[1]][:4]
+                locs = [(z, x, y) for z, x, y in locs if z in db.area_to_map]
+                if not locs:
+                    continue
+                z, x, y = locs[0]
+                steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
+                              "y": y, "dungeon": name_d, "optional": True, "luck": luck,
+                              "note": f"{head}: drops from {mobs} in {name_d}. Your attempts are counted (/ag luck)."})
+            else:
+                z, x, y = src[1]
+                steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
+                              "y": y, "optional": True, "luck": luck,
+                              "note": f"{head}: drops from {mobs} here in {C.zone_name(z)}. Your attempts are counted "
+                                      f"(/ag luck)."})
+        report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}), {len(pieces)} pieces")
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    first = steps[0]
+    steps.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
+                     "radius": 60, "optional": True,
+                     "note": "Matching looks while leveling: rare armor that shares a name and an armor type, piece by "
+                             "piece in level order, with where each one comes from. Every stop is optional and ticks "
+                             "off when the piece is in your bags. Set bonuses aren't in our data, so none are promised; "
+                             "the dungeon sets are in the Dungeons and classes pack."})
+    return ({"id": f"looks_{slug(faction)}", "title": "Matching looks while leveling", "category": CATEGORY,
+             "pack": PACK["id"], "faction": faction, "minLevel": 10, "maxLevel": 60, "protected": True}, steps)
+
+
 # --------------------------------------------------------------------------- rare mount farm routes (1.2.0)
 ATT_RAIDS_DIR = ".contrib/.db/forever/dungeons & raids/"
 
@@ -495,6 +614,9 @@ def main():
         if g:
             guides.append(g)
         guides += rare_mount_routes(db, att, args.att, faction, report)
+        g = looks_guide(db, att, args.att, faction, report)
+        if g:
+            guides.append(g)
         g = other_mounts_guide(db, att, faction, aw, report)
         if g:
             guides.append(g)
