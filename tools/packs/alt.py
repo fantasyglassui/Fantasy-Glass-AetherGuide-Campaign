@@ -23,14 +23,17 @@ ATTUNEMENT_QUESTS = {"Dragonkin Menace", "Warlord's Command", "Seal of Ascension
                      "The Key to Scholomance"}
 KEY_ITEM_CLASS = 13
 # A story chain is "long" with this many quests whose givers are in this many zones,
-# and it's skipped when it pays less XP a minute than a dungeon run at its level
-# (estimate.py: 1.5 times killing monsters alone), which is what the alt route
-# does instead when it needs levels.
+# and it's skipped when it pays less XP a minute than KEEP_MARGIN times killing
+# monsters alone at its level (estimate.py's grind rate); a zone is left out the
+# same way. The margin covers the travel and waiting a quest has that killing
+# monsters doesn't.
 LONG_CHAIN, CHAIN_ZONES = 5, 3
+KEEP_MARGIN = 1.5
 
 
 def dungeon_rate(level):
-    return estimate.grind_rate(level) * estimate.DUNGEON_SPEEDUP
+    """The XP a minute a zone or long chain must beat (the name is historical)."""
+    return estimate.grind_rate(level) * KEEP_MARGIN
 
 
 def one_time_chains(db, faction):

@@ -48,6 +48,7 @@ class Group(rt.FastTravel, rt.Variant):
     key, stem, category = "group", "Group", "Group route (12-60)"
     title_prefix = "Group: "
     planner_cls = GroupPlanner
+    group_runs = True
 
     def grind_note(self, level):
         return f"Reach level {level} before the next part: run a dungeon together, or kill monsters near here."

@@ -163,7 +163,11 @@ class Runs:
         race = "Human" if self.faction == "Alliance" else "Orc"
         for t in range(clock.level, min(top, 60) + 1):
             c = copy.copy(clock)
-            c.grind_to(t, dungeon=True)
+            if t > c.level:
+                # The run stop, as build() writes it: at the way in, so the objectives
+                # after it are done on those runs.
+                c.step({"action": "GRIND", "zoneMapId": self.way_in["zoneMapId"], "x": self.way_in["x"],
+                        "y": self.way_in["y"], "level": t, "dungeon": self.dungeon})
             for s in steps:
                 if estimate.applies(s, race=race):
                     c.step(s)
@@ -199,6 +203,7 @@ class Runs:
             start = clock.level
             steps, entrance, quests = self.dungeon_steps(faction, r, area, name, clock.level, done)
             after = steps[entrance + 1:]
+            self.dungeon, self.way_in = name, steps[entrance]
             t = self.run_level(clock, after, target, hi if nxt else 60)
             if t > clock.level:
                 way_in = steps[entrance]

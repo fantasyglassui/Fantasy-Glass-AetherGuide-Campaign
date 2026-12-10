@@ -12,7 +12,7 @@ AetherGuide:RegisterGuide({
     nextGuideId = "runs_horde_ragefire_chasm",
     protected = true,
     steps = {
-        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { ammo = true, water = true, food = true, reagents = true }, note = "Talk to Devrak to learn this flight path." },
+        { action = "FLY", zoneMapId = 1413, x = 51.5, y = 30.3, vendor = { reagents = true, ammo = true, water = true, food = true }, note = "Talk to Devrak to learn this flight path." },
         { action = "HEARTH", zoneMapId = 1413, x = 52.0, y = 29.9, hearth = "SET", note = "Make Innkeeper Boorand Plainswind your home: the route comes back here later." },
         { action = "ACCEPT", questId = 844, zoneMapId = 1413, x = 52.2, y = 31.0, minLevel = 10, note = "Accept Plainstrider Menace from Sergra Darkthorn." },
         { action = "ACCEPT", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, minLevel = 10, note = "Accept The Forgotten Pools from Tonga Runetotem." },
@@ -35,7 +35,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, minLevel = 11, pre = { 850 }, preNeed = 1, note = "Accept Verog the Dervish from Regthar Deathgate." },
         { action = "COMPLETE", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, gameWaypoint = true, note = "Verog the Dervish: Collect Verog's Head from Verog the Dervish." },
         { action = "TURNIN", questId = 851, zoneMapId = 1413, x = 45.3, y = 28.4, note = "Turn in Verog the Dervish to Regthar Deathgate." },
-        { action = "TURNIN", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, vendor = { ammo = true, water = true, food = true, reagents = true }, note = "Turn in The Forgotten Pools to Tonga Runetotem." },
+        { action = "TURNIN", questId = 870, zoneMapId = 1413, x = 52.3, y = 31.9, vendor = { reagents = true, ammo = true, water = true, food = true }, note = "Turn in The Forgotten Pools to Tonga Runetotem." },
     },
 })
 
@@ -407,7 +407,7 @@ AetherGuide:RegisterGuide({
         { action = "COMPLETE", questId = 4134, zoneMapId = 1418, x = 2.9, y = 47.8, gameWaypoint = true, note = "Lost Thunderbrew Recipe: Collect Lost Thunderbrew Recipe from Hurley Blackbreath and Blackbreath Crony." },
         { action = "TURNIN", questId = 4134, zoneMapId = 1418, x = 2.9, y = 47.8, note = "Turn in Lost Thunderbrew Recipe to Shadowmage Vivian Lagrave." },
         { action = "TRAVEL", zoneMapId = 1427, x = 34.8, y = 85.3, radius = 40, dungeon = "Blackrock Depths", note = "That's every quest for Blackrock Depths you can take now. Head in." },
-        { action = "GRIND", zoneMapId = 1427, x = 34.8, y = 85.3, level = 54, dungeon = "Blackrock Depths", note = "Run Blackrock Depths with a group until you reach level 54, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
+        { action = "GRIND", zoneMapId = 1427, x = 34.8, y = 85.3, level = 53, dungeon = "Blackrock Depths", note = "Run Blackrock Depths with a group until you reach level 53, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
         { action = "COMPLETE", questId = 4081, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", note = "Dungeon (Blackrock Depths): KILL ON SIGHT: Dark Iron Dwarves: Kill Anvilrage Guardsman; kill Anvilrage Warden; kill Anvilrage Footman." },
         { action = "COMPLETE", questId = 4123, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", note = "Dungeon (Blackrock Depths): The Heart of the Mountain: Collect The Heart of the Mountain from Heart of the Mountain." },
         { action = "COMPLETE", questId = 4132, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Depths", note = "Dungeon (Blackrock Depths): Operation: Death to Angerforge: Kill General Angerforge." },

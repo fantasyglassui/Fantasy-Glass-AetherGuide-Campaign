@@ -136,6 +136,7 @@ class Healer(rt.FastTravel, rt.Variant):
     key, stem, category = "healer", "Healer", "Healer route (12-60)"
     title_prefix = "Healer: "
     planner_cls = HealerPlanner
+    group_runs = True
 
     def grind_note(self, level):
         return (f"Reach level {level} before the next part: run a dungeon at your level (groups look for "
