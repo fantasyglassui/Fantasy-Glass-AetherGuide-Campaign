@@ -14,4 +14,5 @@ Alliance_Endgame.lua
 Horde_Endgame.lua
 Raids.lua
 Both_Endgame.lua
+PreRaid.lua
 Pack.lua

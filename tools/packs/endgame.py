@@ -31,6 +31,7 @@ import build_route as br  # noqa: E402
 import corrections  # noqa: E402
 import dungeons_classes as dc  # noqa: E402
 import endgame_guides as eg  # noqa: E402
+import endgame_preraid as epr  # noqa: E402
 import endgame_reps as er  # noqa: E402
 import questdata as qd  # noqa: E402
 
@@ -164,6 +165,23 @@ def gear_guide(db, att, faction, att_world, report, used):
     return finish(db, faction, f"endgame_{slug(faction)}_gear", "Pre-raid gear quests", steps,
                   "Pre-raid gear: quests that reward rare and epic gear, no raid needed. Dungeon steps "
                   "are optional; skip any reward you don't need.")
+
+
+def preraid_quests(db, faction, att_world):
+    """{questId: [reward items]} for the pre-raid planner: quests of level 55+ for the faction that need
+    no raid kill (attunement quests included; endgame_preraid.py keeps only rare+ gear)."""
+    r = pl.Router(db, faction, att_world=att_world)
+    out = {}
+    for iid, it in sorted(db.items.items()):
+        for q in it.get("questRewards") or []:
+            v = db.quest(q)
+            if not v or (v["questLevel"] or 0) < 55 or not db.faction_ok(q, faction) or not plain_quest(db, q) \
+                    or v["requiredClasses"]:
+                continue
+            if q not in out and blocked_by_raid(r, q):
+                continue
+            out.setdefault(q, []).append(iid)
+    return out
 
 
 def rep_guides(db, faction, att_world, report, facts=None):
@@ -484,7 +502,7 @@ def progression(guide, steps):
 
 
 # -- output ------------------------------------------------------------------------------
-def write_pack(guides_by_file):
+def write_pack(guides_by_file, extra=()):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/endgame.py"
     ids = []
@@ -493,6 +511,9 @@ def write_pack(guides_by_file):
         body = "\n\n".join(eg.guide_lua(g, s) for g, s in guides)
         (OUT / fname).write_text(pl.file_header(f"{FOLDER}/{fname}", gen) + body + "\n")
         ids += [g["id"] for g, _ in guides]
+        files.append(fname)
+    for fname, text in extra:
+        (OUT / fname).write_text(text)
         files.append(fname)
     (OUT / "Pack.lua").write_text(pl.file_header(f"{FOLDER}/Pack.lua", gen) + pl.pack_lua(PACK, ids) + "\n")
     toc = [
@@ -524,11 +545,13 @@ def main():
     report = []
     files = []
     facts = er.att_quest_facts(args.att)
+    quest_picks = {}
     ATT_ITEMS.update(att)
     for faction in ("Alliance", "Horde"):
         used = set()
         guides = attunement_guides(db, faction, att_world, report, used)
         guides.append(gear_guide(db, att, faction, att_world, report, used))
+        quest_picks[faction] = preraid_quests(db, faction, att_world)
         guides += rep_guides(db, faction, att_world, report, facts)
         guides.append(hyjal_guide(db, att, args.att, faction, report))
         guides.append(raid_prep_guide(db, att, faction, att_world, report))
@@ -546,7 +569,9 @@ def main():
     both.append(progression(*eg.tier_guide(db, att, args.att, loot, report)))
     files.append(("Raids.lua", raids))
     files.append(("Both_Endgame.lua", both))
-    write_pack(files)
+    # 4.5: pre-raid gear candidates for the engine's planner (/ag preraid).
+    pre = epr.candidates(db, att, args.att, quest_picks, report)
+    write_pack(files, [("PreRaid.lua", epr.lua(pre, pl.file_header(f"{FOLDER}/PreRaid.lua", "tools/packs/endgame.py")))])
     for line in report:
         print(line)
 
