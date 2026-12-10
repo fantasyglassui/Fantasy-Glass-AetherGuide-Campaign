@@ -19,6 +19,7 @@ classic data and the guides say it isn't confirmed for WoW: Forever.
 import pathlib
 import re
 
+import endgame_checklists as ecl
 import packlib as pl
 import questdata as qd
 from endgame_raids import DRAGON_PORTALS, RAIDS, UNCONFIRMED_NOTE, WORLD_BOSSES
@@ -133,6 +134,15 @@ def item_name(db, att, iid):
 
 
 # -- raid walkthroughs ---------------------------------------------------------------------------
+def checklist(npc, report, raid, boss_name):
+    """4.5: the role checklist for a boss (endgame_checklists.py): { all, tank, healer, damage }."""
+    roles = ecl.CHECKLISTS.get(npc)
+    if not roles:
+        report.append(f"  {raid}: no role checklist for {boss_name}")
+        return None
+    out = {"all": ecl.EVERYONE.get(npc)} if ecl.EVERYONE.get(npc) else {}
+    out.update({k: v for k, v in zip(("tank", "healer", "damage"), roles) if v})
+    return out
 def raid_guides(db, att, att_root, iids, report):
     out, loot_by_raid = [], {}
     world_maps = {m for a, m in db.area_to_map.items() if a not in db.dungeon_area}
@@ -156,7 +166,7 @@ def raid_guides(db, att, att_root, iids, report):
                 report.append(f"  {name}: no loot for {b['name']} in AllTheThings")
             loot_by_raid.setdefault(area, []).append((b["name"], loot))
             bosses.append({"name": b["name"], "npcId": b["npcId"], "where": b["where"], "tactics": b["tactics"],
-                           "loot": loot or None})
+                           "loot": loot or None, "checklist": checklist(b["npcId"], report, name, b["name"])})
             steps.append({"action": "BOSS", "bossIndex": i, "stepId": f"{area}:{i}",
                           "note": f"{b['name']}: {b['where']}. {b['tactics']['all']}"})
         tips = [{"text": t, "role": role} if role != "all" else {"text": t} for role, t in r["tips"]]
