@@ -1153,7 +1153,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 1384, zoneMapId = 1443, x = 36.2, y = 79.2, note = "Turn in Raid on the Kolkar to Uthek the Wise." },
         { action = "ACCEPT", questId = 1370, zoneMapId = 1443, x = 36.2, y = 79.2, minLevel = 30, pre = { 1384 }, preNeed = 1, note = "Accept Stealing Supplies from Uthek the Wise." },
         { action = "COMPLETE", questId = 1370, zoneMapId = 1443, x = 70.8, y = 76.7, note = "Stealing Supplies: Collect Crudely Dried Meat from Sack of Meat." },
-        { action = "TURNIN", questId = 1370, zoneMapId = 1443, x = 36.2, y = 79.2, note = "Turn in Stealing Supplies to Uthek the Wise. Bracket reward: Silver Star (thrown thrown)." },
+        { action = "TURNIN", questId = 1370, zoneMapId = 1443, x = 36.2, y = 79.2, note = "Turn in Stealing Supplies to Uthek the Wise. Bracket reward: Silver Star (thrown)." },
         { action = "ACCEPT", questId = 2969, zoneMapId = 1444, x = 65.9, y = 45.6, minLevel = 38, note = "Accept Freedom for All Creatures from Kindal Moonweaver." },
         { action = "COMPLETE", questId = 2969, zoneMapId = 1444, x = 65.9, y = 45.6, note = "Freedom for All Creatures: Do the task in your quest log, then come back." },
         { action = "TURNIN", questId = 2969, zoneMapId = 1444, x = 65.9, y = 45.6, note = "Turn in Freedom for All Creatures to Kindal Moonweaver." },

@@ -926,7 +926,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 5581, zoneMapId = 1443, x = 25.8, y = 68.2, note = "Turn in Portals of the Legion to Taiga Wisemane. Bracket reward: Gripsteel Wristguards (mail wrists)." },
         { action = "ACCEPT", questId = 6142, zoneMapId = 1443, x = 22.6, y = 72.0, minLevel = 31, note = "Accept Clam Bait from Mai'Lahii." },
         { action = "COMPLETE", questId = 1370, zoneMapId = 1443, x = 70.8, y = 76.7, note = "Stealing Supplies: Collect Crudely Dried Meat from Sack of Meat." },
-        { action = "TURNIN", questId = 1370, zoneMapId = 1443, x = 36.2, y = 79.2, note = "Turn in Stealing Supplies to Uthek the Wise. Bracket reward: Silver Star (thrown thrown)." },
+        { action = "TURNIN", questId = 1370, zoneMapId = 1443, x = 36.2, y = 79.2, note = "Turn in Stealing Supplies to Uthek the Wise. Bracket reward: Silver Star (thrown)." },
         { action = "COMPLETE", questId = 1383, zoneMapId = 1443, x = 66.3, y = 32.8, groupSize = 5, optional = true, note = "Group quest: Nothing But The Truth: Collect Deepstrider Tumor from Deepstrider Giant and Deepstrider Searcher." },
         { action = "COMPLETE", questId = 6142, zoneMapId = 1443, x = 34.2, y = 23.9, note = "Clam Bait: Collect Soft-shelled Clam Meat from Slitherblade Naga and Slitherblade Sorceress." },
         { action = "TURNIN", questId = 6142, zoneMapId = 1443, x = 22.6, y = 72.0, note = "Turn in Clam Bait to Mai'Lahii. Bracket reward: Bracesteel Belt (mail waist)." },

@@ -142,7 +142,7 @@ def gear_kind(it):
         return f"{armor} {slot}" if armor else None
     if it.get("class") == 2:
         w = WEAPON.get(it.get("subclass"))
-        return f"{slot} {w}" if w else None
+        return (slot if w == slot else f"{slot} {w}") if w else None
     return slot
 
 
