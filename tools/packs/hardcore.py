@@ -93,7 +93,7 @@ class Hardcore(rt.Variant):
     key, stem, category = "hardcore", "Hardcore", "Hardcore-safe route (12-60)"
     title_prefix = "Hardcore-safe: "
     planner_cls = HardcorePlanner
-    zone_mastery = False                  # 4.5 Hardcore mastery: danger spots, safe grinding spots, escape plans
+    zone_mastery = True                   # 4.5 Hardcore mastery: danger spots, safe grinding spots, escape plans
 
     def __init__(self, db):
         super().__init__(db)
