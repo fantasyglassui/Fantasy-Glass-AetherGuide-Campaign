@@ -344,5 +344,5 @@ end
 table.sort(ids)
 E.CampaignCatalog={families=families,byId=byId,addons=addons,guides=guides,order={"campaign","speed","alt","hardcore","group","dungeon","duo","hardcoreduo","healer","pvp","quiet","runs","nogrind","gather"}}
 if E.RegisterPack then
-    E:RegisterPack({id="campaign",addon="AetherGuide_Campaign",title="Complete Campaign (12-60)",kind="campaign",version="4.0.0",guides=ids,families=families,routeSchema=1})
+    E:RegisterPack({id="campaign",addon="AetherGuide_Campaign",title="Complete Campaign (12-60)",kind="campaign",version="4.5.0",guides=ids,families=families,routeSchema=1})
 end
