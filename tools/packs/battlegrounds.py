@@ -19,7 +19,9 @@ Guides, one set per faction:
 - World PvP objectives (4.0): the Eastern Plaguelands towers and the Silithyst
   in Silithus, from AllTheThings' quests (giver and tower positions).
 - Battleground plans (4.0, Plans.lua): a simple plan per battleground by role,
-  in our own words; the engine shows it when you enter (/ag plan).
+  in our own words; the engine shows it when you enter (/ag plan). 1.3.0 adds
+  premade plans for a group of ten (roles "Premade setup" and "Premade
+  call-outs", /ag plan premade): who does what and the short calls to agree on.
 - Darkspear Islands (1.2.0), WoW: Forever's own battleground from level 30:
   its quests in the bracket guides (The Battle for Darkspear Islands! in the
   Barrens and the Marks of Honor hand-in at each level band), a reputation
@@ -29,10 +31,19 @@ Guides, one set per faction:
   and QuestieDB's zone tables (instance id, place names); QuestieDB has none of
   its quests. Not in the data: reputation amounts, quest rewards, the care
   package quests' givers and which copy of each hand-in repeats.
+- Objective drills (1.3.0): practice routes inside a battle, per faction,
+  repeatable: Warsong Gulch flag runs (the two graveyards: the data has no
+  flag room spots), an Arathi Basin loop through the five banners from your
+  side's own graveyard, and the Alterac Valley push (your graveyard, your
+  captain, Snowfall, their captain, their general). Spots are QuestieDB's
+  spirit guide, banner and NPC spawns; the level is the lowest any of the
+  battleground's quests asks for. Darkspear Islands has no spots in the data,
+  so its drill is a "Defense drill" line in its plan instead.
 
     python3 tools/packs/battlegrounds.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
 import argparse
+import math
 import pathlib
 import re
 import sys
@@ -40,11 +51,12 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import packlib as pl  # noqa: E402
 import common  # noqa: E402
+import common as C  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 from endgame import blocked_by_raid, plain_quest  # noqa: E402
 
-PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.2.0", "kind": "pack",
+PACK = {"id": "battlegrounds", "title": "Battlegrounds", "version": "1.3.0", "kind": "pack",
         "addon": "AetherGuide_Battlegrounds", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_Battlegrounds"
 CATEGORY = "Battlegrounds"
@@ -556,6 +568,110 @@ def darkspear_rep_guide(db, di, faction, report):
                   f"each step shows how far you are.", 30, 60)
 
 
+# --------------------------------------------------------------------------- objective drills (1.3.0)
+SPIRIT = {"Alliance": 13116, "Horde": 13117}
+CAPTAINS = {"Alliance": 11949, "Horde": 11947}       # Captain Balinda Stonehearth, Captain Galvangar
+GENERALS = {"Alliance": 11948, "Horde": 11946}       # Vanndar Stormpike, Drek'Thar
+MIDDLE_BANNER = 180418                               # Snowfall Banner (Alterac Valley)
+WSG, AB, AV = 3277, 3358, 2597
+
+
+def other(faction):
+    return "Horde" if faction == "Alliance" else "Alliance"
+
+
+def bg_min_level(db, area):
+    """The lowest level a battleground's quests ask for (1 = no level): when you can queue."""
+    lv = [v["requiredLevel"] for v in db.quests.values() if v["zoneOrSort"] == area and (v["requiredLevel"] or 0) > 1]
+    return min(lv) if lv else 10
+
+
+def own_graveyard(db, area, faction):
+    """The spirit guide spot only this faction has in a battleground: its own graveyard."""
+    mine = [tuple(p) for p in db.spawns("npc", SPIRIT[faction]).get(area, [])]
+    theirs = {tuple(p) for p in db.spawns("npc", SPIRIT[other(faction)]).get(area, [])}
+    only = [p for p in mine if p not in theirs]
+    return only[0] if len(only) == 1 else None
+
+
+def drill_guide(db, faction, gid, title, area, steps, intro, report):
+    m = db.area_to_map[area]
+    for st in steps:
+        st.setdefault("action", "TRAVEL")
+        st["zoneMapId"] = m
+        st.setdefault("radius", 12)
+    pl.check_coords(steps)
+    steps[0]["note"] = intro + " " + steps[0]["note"]
+    report.append(f"{faction} {title}: {len(steps)} steps")
+    return ({"id": gid, "title": title, "category": CATEGORY, "pack": PACK["id"], "faction": faction,
+             "minLevel": bg_min_level(db, area), "maxLevel": 60, "repeatable": True, "protected": True}, steps)
+
+
+def drill_guides(db, faction, report):
+    """Practice routes inside Warsong Gulch, Arathi Basin and Alterac Valley, on spots from the data."""
+    out = []
+    # Warsong Gulch: the two graveyards are the only spots in the data; the flag rooms aren't.
+    home, away = own_graveyard(db, WSG, faction), own_graveyard(db, WSG, other(faction))
+    if home and away:
+        out.append(drill_guide(db, faction, f"bg_{slug(faction)}_drill_wsg", "Drill: Warsong Gulch flag runs", WSG, [
+            {"x": home[0], "y": home[1], "note": "Start at your side's own graveyard, which the enemy can't take; "
+                                                 "your flag room is in the base behind it. Walk to the enemy end now "
+                                                 "and learn the ways through: the middle, and each side."},
+            {"x": away[0], "y": away[1], "note": "The enemy's graveyard, by their base. Carrier drill: from their "
+                                                 "flag room, choose your way home before you take the flag, and tell "
+                                                 "your team which way you'll come. The quickest way isn't always "
+                                                 "the safest."},
+            {"x": home[0], "y": home[1], "note": "Home again. Defense drill: when your flag goes, two players chase "
+                                                 "the enemy carrier and say where they're heading; the rest keep "
+                                                 "your own carrier alive."}],
+            "Warsong Gulch drill, for the quiet moments of a battle. The battleground map shows where the flags "
+            "are; the data has no spot for the flag rooms, so the steps use the two graveyards.", report))
+    # Arathi Basin: the five banners, a loop from your side's graveyard.
+    start = own_graveyard(db, AB, faction)
+    banners = [(db.name("object", o)[:-len(" Banner")], p) for o in sorted(db.objects)
+               if (db.name("object", o) or "").endswith(" Banner") for p in db.spawns("object", o).get(AB, [])[:1]]
+    if start and len(banners) >= 3:
+        mid = min(banners, key=lambda b: math.hypot(b[1][0] - 50, b[1][1] - 50))[0]
+        order = C.tour([((p[0], p[1]), n) for n, p in banners], start_near=start)
+        if C.d2(order[-1][0], start) < C.d2(order[1][0], start):
+            order = order[:1] + order[1:][::-1]          # go round the shorter way first
+        steps = [{"x": start[0], "y": start[1], "note": "Start at your side's own graveyard, which the enemy can't take."}]
+        for i, ((x, y), name) in enumerate(order):
+            where = (", the base nearest your start: take it first every battle." if i == 0 else
+                     ", the base in the middle: every road passes near it, so it's the hardest to hold." if name == mid else ".")
+            steps.append({"x": x, "y": y, "note": f"The {name} banner{where} Defense drill: stand on the flag, not "
+                                                  f"beside it, so you see anyone who comes to click it, and hit them to stop "
+                                                  f"the click. Say \"inc\" before you fight. Then look along the road to the "
+                                                  f"next base: that's where attackers come from."})
+        out.append(drill_guide(db, faction, f"bg_{slug(faction)}_drill_ab", "Drill: Arathi Basin bases", AB, steps,
+                               "Arathi Basin drill: a loop through every base, to learn the roads between them and "
+                               "practice defending. It starts over after the last base.", report))
+    # Alterac Valley: the push from your graveyard to the enemy general.
+    start = own_graveyard(db, AV, faction)
+    pts = {}
+    for key, kind, eid in (("mine", "npc", CAPTAINS[faction]), ("middle", "object", MIDDLE_BANNER),
+                           ("theirs", "npc", CAPTAINS[other(faction)]), ("general", "npc", GENERALS[other(faction)])):
+        sp = db.spawns(kind, eid).get(AV)
+        if sp:
+            pts[key] = (sp[0], db.name(kind, eid))
+    if start and len(pts) == 4:
+        (p1, n1), (p2, n2), (p3, n3), (p4, n4) = pts["mine"], pts["middle"], pts["theirs"], pts["general"]
+        out.append(drill_guide(db, faction, f"bg_{slug(faction)}_drill_av", "Drill: Alterac Valley push", AV, [
+            {"x": start[0], "y": start[1], "note": "Start at your side's own graveyard, which the enemy can't take."},
+            {"x": p1[0], "y": p1[1], "note": f"{n1}, your captain. Defense drill: when the enemy comes here, hold "
+                                             f"them off together; losing your captain costs your side reinforcements."},
+            {"x": p2[0], "y": p2[1], "note": f"The {n2[:-len(' Banner')]} graveyard in the middle of the valley. "
+                                             f"Whoever holds it comes back closer to the fight: take it early "
+                                             f"and keep someone on it."},
+            {"x": p3[0], "y": p3[1], "note": f"{n3}, the enemy captain. Push with the raid; killing the captain "
+                                             f"costs them reinforcements."},
+            {"x": p4[0], "y": p4[1], "note": f"{n4}, the enemy general. Kill the general to win. Wait until the "
+                                             f"raid is here: a few players alone won't do it."}],
+            "Alterac Valley drill: the push from your end of the valley to the enemy general, with the places to "
+            "defend on the way.", report))
+    return out
+
+
 # Our own words: simple plans that hold whatever the realm.
 PLANS = [
     ("Warsong Gulch", 489, [
@@ -565,13 +681,26 @@ PLANS = [
                          "flag is gone. Call out where you are."),
         ("Healer", "Stay near your flag carrier and keep them alive; that matters more than anything else."),
         ("Defender", "Two or three stay home. Stop the enemy carrier and say where they're heading."),
-        ("Attacker", "Clear the way for your carrier and kill the enemy carrier so your flag comes home.")]),
+        ("Attacker", "Clear the way for your carrier and kill the enemy carrier so your flag comes home."),
+        ("Premade setup", "Ten players: one flag carrier who is hard to kill and quick to move, two healers who "
+                          "follow the carrier, two or three defenders who stay home, and the rest as attackers. "
+                          "Pick a back-up carrier too."),
+        ("Premade call-outs", "Before the gates open, agree on the carrier's way home. In the fight: \"EFC\" "
+                              "(enemy flag carrier) and where they are, \"inc\" and how many are heading for "
+                              "your base, your carrier's health when it drops, and \"cap\" just before a "
+                              "capture.")]),
     ("Arathi Basin", 529, [
         ("Everyone", "Hold more bases than the other side. Three bases held is enough to win; don't chase a "
                      "fifth and lose two."),
         ("Healer", "Stay with the group heading for a base and fight near your own banner."),
         ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
-        ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]),
+        ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group."),
+        ("Premade setup", "A group of ten: most of you take the base nearest your start and the Blacksmith in "
+                          "the middle together, then one more. Leave one or two at each base you hold and keep "
+                          "a healer with the main group."),
+        ("Premade call-outs", "Name the base and the count: \"Blacksmith 3\" means three enemies there. Say "
+                              "\"inc\" as soon as you see anyone coming, even one; a late call loses the base. "
+                              "Say when a base is clear so defenders can move.")]),
     ("Alterac Valley", 30, [
         ("Everyone", "Kill the enemy general to win, or bring their reinforcements to zero. Towers and captains "
                      "you take cost them reinforcements."),
@@ -579,7 +708,13 @@ PLANS = [
         ("Defender", "Guard your own towers and graveyards; retaking one in time keeps it yours."),
         ("Attacker", "Push with the group, burn towers on the way and take graveyards so you come back closer."),
         ("Hand-ins", "Pick up armor scraps, supplies and medals as you go: they're the reputation hand-ins in "
-                     "the Alterac Valley reputation guide.")]),
+                     "the Alterac Valley reputation guide."),
+        ("Premade setup", "A group of ten inside the raid: stay together as one strike team with two healers. "
+                          "Take one job and keep it: push with the raid, hold a graveyard near the front, or "
+                          "defend your towers when the enemy runs past."),
+        ("Premade call-outs", "Name the place and what's happening there: a tower or graveyard and \"inc\", "
+                              "\"taken\" or \"lost\". Say when your captain or the enemy's is pulled, and when "
+                              "your strike team moves.")]),
 ]
 
 
@@ -597,6 +732,15 @@ def darkspear_plan(di):
              ("Healer", "Stay with the group heading for a base and fight near your own banner."),
              ("Defender", "Stay at a base you hold, even when it's quiet, and call out attackers early."),
              ("Attacker", "Move together. Take a base, leave a defender, and go to the next one as a group.")]
+    roles += [("Premade setup", "A group of ten: split between the two bases nearest your start and keep a "
+                                "healer with each half. Move as one group to a third base only when the first "
+                                "two are safe."),
+              ("Premade call-outs", "Name the base and the count, and call \"inc\" early, even for one enemy. "
+                                    "Say when a base is clear so defenders can move."),
+              ("Defense drill", "There's no drill guide here (the data has no spots on the island). Practice in a "
+                                "battle instead: pick one base, stay on its flag the whole battle and call every "
+                                "attacker early." + (" Afterwards, compare your bases defended in the game's "
+                                "statistics with your last battle." if "bases defended" in counts else ""))]
     if di["places"]:
         roles.append(("Map", f"The island's places: {pl_names(di['places'])}."))
     if di["mark"]:
@@ -669,6 +813,7 @@ def main():
         guides += [g for g in (av_rep_guide(db, faction, att_world, args.att, report),
                                world_pvp_guide(db, faction, att_world, args.att, report),
                                darkspear_rep_guide(db, di, faction, report)) if g]
+        guides += drill_guides(db, faction, report)
         files.append((f"Battlegrounds_{faction}.lua", guides))
     write_pack(files, di)
     for line in report:

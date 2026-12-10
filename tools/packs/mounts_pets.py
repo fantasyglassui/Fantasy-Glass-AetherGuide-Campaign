@@ -22,11 +22,27 @@ Guides, one set per faction:
   race's city is left out (race filter).
 - Drop luck (4.0): pet drop stops carry luck = { itemId, mobIds } so the
   engine counts your attempts (/ag luck). No drop chances: the data has none.
+- Matching looks while leveling (1.2.0): rare armor families (pieces that
+  share a name stem, such as "...of the Fang" or "Blackened Defias", and an
+  armor type, in three or more slots, worn from 10 to 59), every piece with its
+  source: a boss or monster (ACQUIRE at the dungeon entrance or a spawn, with
+  luck) or a vendor of your faction (BUY). Found by name in AllTheThings' item
+  export; the item set table isn't in the data, so set bonuses aren't claimed.
+  The dungeon sets are left out (Dungeons and classes pack).
+- Rare mount farm routes (1.2.0): one guide per rare mount drop (or group of
+  mounts with the same droppers): the nearest friendly flight master, the
+  entrance with the bosses on the way (our own words from the dungeon and raid
+  notes), and an ACQUIRE step per mount with its luck counter, which stays
+  until the mount is in your bags. No drop chances: neither QuestieDB nor
+  AllTheThings has them, so the notes say "rare drop" and the engine counts
+  attempts. Drops from raids whose AllTheThings Forever file is commented out
+  say they aren't confirmed on WoW: Forever.
 
     python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
 import argparse
 import json
+import math
 import pathlib
 import re
 import sys
@@ -37,7 +53,7 @@ import packlib as pl  # noqa: E402
 import corrections  # noqa: E402
 import questdata as qd  # noqa: E402
 
-PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.1.0", "kind": "pack",
+PACK = {"id": "mounts_pets", "title": "Mounts and pets", "version": "1.2.0", "kind": "pack",
         "addon": "AetherGuide_MountsPets", "routeSchema": 2, "author": "Fantasy Glass UI"}
 FOLDER = "AetherGuide_MountsPets"
 CATEGORY = "Mounts and pets"
@@ -320,6 +336,230 @@ def rare_mounts_guide(db, att, faction, report):
              "pack": PACK["id"], "faction": faction, "minLevel": 58, "maxLevel": 60, "protected": True}, steps)
 
 
+# --------------------------------------------------------------------------- looks collector (1.2.0)
+LOOK_SLOTS = {1: "head", 3: "shoulders", 5: "chest", 20: "chest", 6: "waist", 7: "legs", 8: "feet", 9: "wrists",
+              10: "hands"}
+ARMOR_NAMES = {1: "cloth", 2: "leather", 3: "mail", 4: "plate"}
+
+
+def look_stem(name):
+    """The shared part of a matching piece's name: "of the Fang", "Blackened Defias"."""
+    if " of " in name:
+        return name[name.index(" of "):].strip()
+    words = name.split()
+    return " ".join(words[:-1]) if len(words) > 1 else name
+
+
+def look_sets(db, att, att_root, faction, report):
+    """Rare-quality armor families (same name stem and armor type, three or more slots) worn while leveling,
+    whose pieces all come from a known boss or monster, or a vendor of this faction. The dungeon sets
+    (Dungeons and classes pack) are left out."""
+    import dungeons_classes_dungeon_extras as DX
+    tier0 = {i for ids in DX.set_pieces(att_root).values() for i in ids}
+    fams = {}
+    for iid, a in sorted(att.items()):
+        if a.get("class") != 4 or a.get("subclass") not in ARMOR_NAMES or a.get("q", 0) < 2 or iid in tier0:
+            continue
+        if not 10 <= (a.get("lvl") or 0) < 60 or a.get("inventoryType") not in LOOK_SLOTS:
+            continue
+        fams.setdefault((look_stem(a["name"]), a["subclass"]), []).append(iid)
+    out = []
+    for (stem, armor), ids in sorted(fams.items()):
+        pieces, missing = {}, []
+        for iid in ids:
+            it, a = db.items.get(iid) or {}, att[iid]
+            vend = [v for v in it.get("vendors") or [] if v in db.npcs and C.friendly(db, v, faction)
+                    and C.spawn_list(db, "npc", v)]
+            drop = [n for n in it.get("npcDrops") or [] if n in db.npcs]
+            src = None
+            if vend:
+                src = ("vendor", vend[0])
+            elif 0 < len(drop) <= 6:
+                areas = {(db.npcs[n].get("zoneID") or 0) for n in drop}
+                dung = {db.dungeon_area[z] for z in areas if z in db.dungeon_area}
+                if len(dung) == 1 and areas <= set(db.dungeon_area):
+                    src = ("dungeon", dung.pop(), drop)
+                elif not dung and a.get("q", 0) >= 3:      # outdoor greens are random world drops
+                    pts = [(z, x, y) for n in drop for z, x, y in C.spawn_list(db, "npc", n)
+                           if z in C.ZONES and C.safe_for(z, faction)]
+                    if pts:
+                        src = ("world", pts[0], drop)
+            if it.get("vendors") and not vend:
+                continue                               # the other faction's vendor
+            if src is None:
+                missing.append(a["name"])
+                continue
+            pieces.setdefault(a["name"], []).append((a.get("lvl"), iid, src))
+        slots = {LOOK_SLOTS[att[v[0][1]]["inventoryType"]] for v in pieces.values()}
+        if len(slots) < 3:
+            if len(ids) >= 3 and pieces:
+                report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}) left out: {len(slots)} pieces we can place"
+                              + (f" (no source for {', '.join(missing[:4])})" if missing else ""))
+            continue
+        out.append((stem, armor, pieces))
+    return out
+
+
+def looks_guide(db, att, att_root, faction, report):
+    sets = look_sets(db, att, att_root, faction, report)
+    steps = []
+    for stem, armor, pieces in sorted(sets, key=lambda s: min(min(v[0] for v in vs) for vs in s[2].values())):
+        look = f"the \"...{stem}\" {ARMOR_NAMES[armor]} look" if stem.startswith("of ") else f"the {stem} {ARMOR_NAMES[armor]} look"
+        for name, versions in sorted(pieces.items(), key=lambda kv: min(v[0] for v in kv[1])):
+            versions.sort()
+            lvl, iid, src = versions[0]
+            more = (f" Also sold for levels {C.name_list([str(v[0]) for v in versions[1:]])}." if len(versions) > 1 else "")
+            head = f"{name} ({LOOK_SLOTS[att[iid]['inventoryType']]}, level {lvl}), part of {look}"
+            if src[0] == "vendor":
+                z, x, y = C.spawn_list(db, "npc", src[1])[0]
+                steps.append({"action": "BUY", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x, "y": y,
+                              "optional": True, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
+                                                        f"says any reputation it needs.{more}"})
+                continue
+            mobs = C.name_list(sorted({db.name("npc", n) for n in src[2]})[:3])
+            luck = {"itemId": iid, "name": name, "mobIds": sorted(src[2])[:12]}
+            if src[0] == "dungeon":
+                name_d, _, _, locs = db.dungeons[src[1]][:4]
+                locs = [(z, x, y) for z, x, y in locs if z in db.area_to_map]
+                if not locs:
+                    continue
+                z, x, y = locs[0]
+                steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
+                              "y": y, "dungeon": name_d, "optional": True, "luck": luck,
+                              "note": f"{head}: drops from {mobs} in {name_d}. Your attempts are counted (/ag luck)."})
+            else:
+                z, x, y = src[1]
+                steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
+                              "y": y, "optional": True, "luck": luck,
+                              "note": f"{head}: drops from {mobs} here in {C.zone_name(z)}. Your attempts are counted "
+                                      f"(/ag luck)."})
+        report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}), {len(pieces)} pieces")
+    if not steps:
+        return None
+    pl.check_coords(steps)
+    first = steps[0]
+    steps.insert(0, {"action": "TRAVEL", "zoneMapId": first["zoneMapId"], "x": first["x"], "y": first["y"],
+                     "radius": 60, "optional": True,
+                     "note": "Matching looks while leveling: rare armor that shares a name and an armor type, piece by "
+                             "piece in level order, with where each one comes from. Every stop is optional and ticks "
+                             "off when the piece is in your bags. Set bonuses aren't in our data, so none are promised; "
+                             "the dungeon sets are in the Dungeons and classes pack."})
+    return ({"id": f"looks_{slug(faction)}", "title": "Matching looks while leveling", "category": CATEGORY,
+             "pack": PACK["id"], "faction": faction, "minLevel": 10, "maxLevel": 60, "protected": True}, steps)
+
+
+# --------------------------------------------------------------------------- rare mount farm routes (1.2.0)
+ATT_RAIDS_DIR = ".contrib/.db/forever/dungeons & raids/"
+
+
+def att_confirmed(att_root, dungeon):
+    """False when AllTheThings' Forever file for the dungeon is commented out (not confirmed in game)."""
+    f = pathlib.Path(att_root) / ATT_RAIDS_DIR / (dungeon.lower() + ".lua")
+    if not f.exists():
+        return None
+    return "--[=[" not in f.read_text()[:400]
+
+
+def flight_master(db, area, faction, near):
+    """(map, x, y, name) of the friendly flight master in the zone nearest `near` (x, y), or None."""
+    best = None
+    for nid, n in sorted(db.npcs.items()):
+        if not (n.get("npcFlags") or 0) & qd.NPC_FLIGHTMASTER or not C.friendly(db, nid, faction):
+            continue
+        for x, y in db.spawns("npc", nid).get(area, []):
+            d = math.hypot(x - near[0], y - near[1])
+            if best is None or d < best[0]:
+                best = (d, (db.area_to_map[area], x, y, n["name"]))
+    return best and best[1]
+
+
+def boss_path(area, boss_names):
+    """Our own words from the dungeon and raid notes: the bosses on the way to these bosses, and where they are."""
+    import dungeons_classes_dungeons as DD
+    import endgame_raids as ER
+    if area in DD.DUNGEONS:
+        rows = DD.DUNGEONS[area]["bosses"]
+        tips = DD.DUNGEONS[area].get("tips") or []
+    elif area in ER.RAIDS:
+        rows = [(b["name"], b["where"]) for b in ER.RAIDS[area]["bosses"]]
+        tips = []
+    else:
+        return None, None, []
+    where = {n: w for n, w in rows}
+    hit = [n for n, _ in rows if n in boss_names]
+    if not hit:
+        return None, None, tips
+    last = hit[-1]
+    side = where[last].split(":")[0] if ":" in where[last] else None
+    before = [n for n, w in rows[:[n for n, _ in rows].index(last)] if side is None or w.startswith(side + ":")]
+    return where[last], before, [t for t in tips if side and side.lower() in t.lower()]
+
+
+def rare_mount_routes(db, att, att_root, faction, report):
+    """A farm route per rare mount drop: fly in, the way to the boss, and the drop with its attempt counter."""
+    groups = {}
+    for iid, a in sorted(att.items()):
+        if a.get("class") != 15 or a.get("subclass") != 5:
+            continue
+        it = db.items.get(iid) or {}
+        droppers = [n for n in it.get("npcDrops") or [] if n in db.npcs and n not in (it.get("vendors") or [])
+                    and not (db.npcs[n].get("npcFlags") or 0) & 128 and n not in (13218, 13216)]
+        areas = {(db.npcs[n].get("zoneID") or 0) for n in droppers}
+        dungeons = {db.dungeon_area[a] for a in areas if a in db.dungeon_area}
+        if not droppers or len(dungeons) != 1:
+            continue
+        groups.setdefault((dungeons.pop(), tuple(sorted(droppers))), []).append(iid)
+    out = []
+    for (d, droppers), items in sorted(groups.items(), key=lambda kv: kv[1][0]):
+        name_d, _, area, locs = db.dungeons[d][:4]
+        locs = [(z, x, y) for z, x, y in locs if z in db.area_to_map]
+        if not locs:
+            continue
+        z, x, y = locs[0]
+        entrance = {"zoneMapId": db.area_to_map[z], "x": x, "y": y}
+        names = [pl.item_name(db, att, i) for i in items]
+        bosses = sorted({db.name("npc", n) for n in droppers})
+        mobs = C.name_list(bosses[:3])
+        raid = d in __import__("endgame_raids").RAIDS
+        where, before, tips = boss_path(d, set(bosses))
+        steps = []
+        fm = flight_master(db, z, faction, (x, y))
+        if fm:
+            steps.append({"action": "TRAVEL", "zoneMapId": fm[0], "x": fm[1], "y": fm[2], "radius": 20, "optional": True,
+                          "note": f"Fly to {C.zone_name(z)} ({fm[3]}), the nearest flight point to {name_d}, or "
+                                  f"hearth there if you set your home nearby for the farm."})
+        path = ""
+        if before:
+            path = f" On the way: {' > '.join(before)}, then {bosses[0]} ({where})."
+        elif where:
+            path = f" {bosses[0]} is {where}."
+        else:
+            path = " They aren't bosses: you meet them on the way through."
+        steps.append(dict(action="TRAVEL", radius=40, dungeon=name_d, **entrance,
+                          note=f"The {name_d} entrance (QuestieDB's spot for it)." + path + (" " + " ".join(tips) if tips else "")))
+        unconfirmed = att_confirmed(att_root, name_d) is False
+        again = ("A raid: one try per raid lockout, so come back each reset." if raid else
+                 "After the kill, leave, reset the instance (right-click your portrait: Reset all instances) "
+                 "and run it again.")
+        for iid, nm in zip(items, names):
+            steps.append(dict(action="ACQUIRE", itemId=iid, count=1, radius=40, dungeon=name_d, **entrance,
+                              luck={"itemId": iid, "name": nm, "mobIds": list(droppers)[:12]},
+                              note=f"{nm}: a rare drop from {mobs}. The data has no drop chance, so none is given: "
+                                   f"AetherGuide counts your attempts (/ag luck). {again}"
+                                   + (" This drop is from the classic loot list; it isn't confirmed on WoW: Forever "
+                                      "yet." if unconfirmed else "")))
+        pl.check_coords(steps)
+        key = re.sub(r"[^a-z0-9]+", "_", (names[0] if len(names) == 1 else bosses[0]).lower()).strip("_")
+        title = f"Farm: {names[0]}" if len(names) == 1 else f"Farm: {C.name_list(names)}"
+        if len(names) > 2:
+            title = f"Farm: {len(names)} mounts in {name_d}"
+        report.append(f"{faction} {title}: {len(steps)} steps")
+        out.append(({"id": f"mounts_{slug(faction)}_farm_{key}", "title": title, "category": CATEGORY,
+                     "pack": PACK["id"], "faction": faction, "minLevel": 60 if raid else 58, "maxLevel": 60,
+                     "protected": True}, steps))
+    return out
+
+
 def write_pack(files):
     OUT.mkdir(parents=True, exist_ok=True)
     gen = "tools/packs/mounts_pets.py"
@@ -371,6 +611,10 @@ def main():
                 guides.append(g)
         guides += class_mount_guides(db, faction, aw, report)
         g = rare_mounts_guide(db, att, faction, report)
+        if g:
+            guides.append(g)
+        guides += rare_mount_routes(db, att, args.att, faction, report)
+        g = looks_guide(db, att, args.att, faction, report)
         if g:
             guides.append(g)
         g = other_mounts_guide(db, att, faction, aw, report)

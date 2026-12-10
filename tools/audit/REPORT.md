@@ -1,6 +1,6 @@
 # Guide audit
 
-807 guides, 147344 steps in 107 files.
+805 guides, 147966 steps in 102 files.
 
 | Kind | Found |
 | --- | --- |
@@ -118,10 +118,10 @@ Known, looked at by hand (tools/audit/known.json):
 10 guides, 4093 steps, 0 findings.
 
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua
-12 guides, 1180 steps, 0 findings.
+15 guides, 1194 steps, 0 findings.
 
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Horde.lua
-12 guides, 897 steps, 0 findings.
+15 guides, 911 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/ClassEpic.lua
 9 guides, 160 steps, 0 findings.
@@ -137,6 +137,9 @@ Known, looked at by hand (tools/audit/known.json):
 
 ## packs/AetherGuide_DungeonsAndClasses/ClassServices.lua
 6 guides, 24 steps, 0 findings.
+
+## packs/AetherGuide_DungeonsAndClasses/ClassTrial.lua
+16 guides, 404 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/ClassWeapons.lua
 2 guides, 86 steps, 0 findings.
@@ -207,35 +210,11 @@ Known, looked at by hand (tools/audit/known.json):
 ## packs/AetherGuide_Explorer/Explorer_Horde.lua
 5 guides, 630 steps, 0 findings.
 
-## packs/AetherGuide_Explorer/ForeverSecrets_Alliance.lua
-3 guides, 17 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/ForeverSecrets_Horde.lua
-3 guides, 19 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Lore_Alliance.lua
-9 guides, 228 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Lore_Horde.lua
-7 guides, 155 steps, 0 findings.
-
 ## packs/AetherGuide_Explorer/Secret_Alliance.lua
 4 guides, 650 steps, 0 findings.
 
 ## packs/AetherGuide_Explorer/Secret_Horde.lua
 4 guides, 499 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Secrets_Alliance.lua
-1 guides, 19 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Secrets_Horde.lua
-1 guides, 19 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Skyborne_Alliance.lua
-2 guides, 21 steps, 0 findings.
-
-## packs/AetherGuide_Explorer/Skyborne_Horde.lua
-2 guides, 23 steps, 0 findings.
 
 ## packs/AetherGuide_ForeverExtras/CraftsmansWrits.lua
 2 guides, 588 steps, 0 findings.
@@ -244,22 +223,31 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 221 steps, 0 findings.
 
 ## packs/AetherGuide_ForeverExtras/WaylaidCrates.lua
-2 guides, 16 steps, 0 findings.
+12 guides, 96 steps, 0 findings.
 
 ## packs/AetherGuide_Gold/Gold_Alliance.lua
-6 guides, 40 steps, 0 findings.
+8 guides, 53 steps, 0 findings.
 
 ## packs/AetherGuide_Gold/Gold_Horde.lua
-6 guides, 40 steps, 0 findings.
+8 guides, 53 steps, 0 findings.
+
+## packs/AetherGuide_Gold/Quests_Alliance.lua
+2 guides, 123 steps, 0 findings.
+
+## packs/AetherGuide_Gold/Quests_Horde.lua
+2 guides, 107 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Alliance.lua
-6 guides, 151 steps, 0 findings.
+11 guides, 176 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Horde.lua
-6 guides, 143 steps, 0 findings.
+11 guides, 168 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
 7 guides, 181 steps, 0 findings.
+
+## packs/AetherGuide_Professions/EnchantingEngineering.lua
+2 guides, 547 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/EndgameCrafts.lua
 4 guides, 406 steps, 0 findings.
@@ -280,10 +268,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 45 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/Professions_Alliance.lua
-4 guides, 197 steps, 0 findings.
+4 guides, 200 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/Professions_Horde.lua
-4 guides, 197 steps, 0 findings.
+4 guides, 200 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/RecipeVendors.lua
 14 guides, 481 steps, 0 findings.
@@ -297,14 +285,11 @@ Known, looked at by hand (tools/audit/known.json):
 ## packs/AetherGuide_Treasure/Bounties_Horde.lua
 10 guides, 725 steps, 0 findings.
 
-## packs/AetherGuide_Treasure/Chests.lua
-33 guides, 895 steps, 0 findings.
-
 ## packs/AetherGuide_Treasure/Treasure_Alliance.lua
-5 guides, 430 steps, 0 findings.
+5 guides, 428 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Treasure_Horde.lua
-5 guides, 432 steps, 0 findings.
+5 guides, 430 steps, 0 findings.
 
 ## packs/AetherGuide_Treasure/Vendors_Alliance.lua
 3 guides, 124 steps, 0 findings.
@@ -313,10 +298,10 @@ Known, looked at by hand (tools/audit/known.json):
 3 guides, 108 steps, 0 findings.
 
 ## packs/AetherGuide_WorldEvents/WorldEvents_Alliance.lua
-13 guides, 577 steps, 0 findings.
+16 guides, 857 steps, 0 findings.
 
 ## packs/AetherGuide_WorldEvents/WorldEvents_Horde.lua
-13 guides, 529 steps, 0 findings.
+17 guides, 900 steps, 0 findings.
 
 ## engine:Alliance_DunMorogh.lua
 1 guides, 253 steps, 0 findings.

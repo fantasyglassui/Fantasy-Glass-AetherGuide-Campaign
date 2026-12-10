@@ -103,6 +103,96 @@ AetherGuide:RegisterGuide({
 })
 
 AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_deathcharger_s_reins",
+    title = "Farm: Deathcharger's Reins",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 58,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1423, x = 71.81, y = 49.6, radius = 20, optional = true, note = "Fly to Eastern Plaguelands (Khaelyn Steelwing), the nearest flight point to Stratholme, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", note = "The Stratholme entrance (QuestieDB's spot for it). On the way: Magistrate Barthilas > Nerub'enkan > Baroness Anastari > Maleki the Pallid > Ramstein the Gorger, then Baron Rivendare (Undead side: in the slaughter house). Two sides: the living (Scarlet) side from the main gate, and the undead side from the service gate." },
+        { action = "ACQUIRE", itemId = 13335, count = 1, zoneMapId = 1423, x = 26.52, y = 10.36, radius = 40, dungeon = "Stratholme", luck = { itemId = 13335, name = "Deathcharger's Reins", mobIds = { 10440 } }, note = "Deathcharger's Reins: a rare drop from Baron Rivendare. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). After the kill, leave, reset the instance (right-click your portrait: Reset all instances) and run it again." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_swift_razzashi_raptor",
+    title = "Farm: Swift Razzashi Raptor",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.53, y = 77.79, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Gyll), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance (QuestieDB's spot for it). On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li, then Bloodlord Mandokir (riding his raptor Ohgan, past the spider temple)." },
+        { action = "ACQUIRE", itemId = 19872, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19872, name = "Swift Razzashi Raptor", mobIds = { 11382 } }, note = "Swift Razzashi Raptor: a rare drop from Bloodlord Mandokir. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_swift_zulian_tiger",
+    title = "Farm: Swift Zulian Tiger",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1434, x = 27.53, y = 77.79, radius = 20, optional = true, note = "Fly to Stranglethorn Vale (Gyll), the nearest flight point to Zul'Gurub, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", note = "The Zul'Gurub entrance (QuestieDB's spot for it). On the way: High Priestess Jeklik > High Priest Venoxis > High Priestess Mar'li > Bloodlord Mandokir > Edge of Madness, then High Priest Thekal (in the tiger temple)." },
+        { action = "ACQUIRE", itemId = 19902, count = 1, zoneMapId = 1434, x = 53.89, y = 17.6, radius = 40, dungeon = "Zul'Gurub", luck = { itemId = 19902, name = "Swift Zulian Tiger", mobIds = { 14509 } }, note = "Swift Zulian Tiger: a rare drop from High Priest Thekal. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "mounts_alliance_farm_anubisath_defender",
+    title = "Farm: 4 mounts in Temple of Ahn'Qiraj",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 60,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1451, x = 50.58, y = 34.45, radius = 20, optional = true, note = "Fly to Silithus (Cloud Skydancer), the nearest flight point to Temple of Ahn'Qiraj, or hearth there if you set your home nearby for the farm." },
+        { action = "TRAVEL", zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", note = "The Temple of Ahn'Qiraj entrance (QuestieDB's spot for it). They aren't bosses: you meet them on the way through." },
+        { action = "ACQUIRE", itemId = 21218, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21218, name = "Blue Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Blue Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21321, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21321, name = "Red Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Red Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21323, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21323, name = "Green Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Green Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+        { action = "ACQUIRE", itemId = 21324, count = 1, zoneMapId = 1451, x = 28.6, y = 92.3, radius = 40, dungeon = "Temple of Ahn'Qiraj", luck = { itemId = 21324, name = "Yellow Qiraji Resonating Crystal", mobIds = { 15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312 } }, note = "Yellow Qiraji Resonating Crystal: a rare drop from Anubisath Defender, Anubisath Sentinel and Anubisath Warder. The data has no drop chance, so none is given: AetherGuide counts your attempts (/ag luck). A raid: one try per raid lockout, so come back each reset. This drop is from the classic loot list; it isn't confirmed on WoW: Forever yet." },
+    },
+})
+
+AetherGuide:RegisterGuide({
+    id = "looks_alliance",
+    title = "Matching looks while leveling",
+    category = "Mounts and pets",
+    pack = "mounts_pets",
+    faction = "Alliance",
+    minLevel = 10,
+    maxLevel = 60,
+    protected = true,
+    steps = {
+        { action = "TRAVEL", zoneMapId = 1436, x = 42.5, y = 71.7, radius = 60, optional = true, note = "Matching looks while leveling: rare armor that shares a name and an armor type, piece by piece in level order, with where each one comes from. Every stop is optional and ticks off when the piece is in your bags. Set bonuses aren't in our data, so none are promised; the dungeon sets are in the Dungeons and classes pack." },
+        { action = "ACQUIRE", itemId = 10400, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10400, name = "Blackened Defias Leggings", mobIds = { 634, 4417 } }, note = "Blackened Defias Leggings (legs, level 14), part of the Blackened Defias leather look: drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10401, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10401, name = "Blackened Defias Gloves", mobIds = { 634, 4417 } }, note = "Blackened Defias Gloves (hands, level 14), part of the Blackened Defias leather look: drops from Defias Overseer and Defias Taskmaster in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10402, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10402, name = "Blackened Defias Boots", mobIds = { 4416 } }, note = "Blackened Defias Boots (feet, level 15), part of the Blackened Defias leather look: drops from Defias Strip Miner in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10399, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10399, name = "Blackened Defias Armor", mobIds = { 639 } }, note = "Blackened Defias Armor (chest, level 17), part of the Blackened Defias leather look: drops from Edwin VanCleef in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10403, count = 1, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", optional = true, luck = { itemId = 10403, name = "Blackened Defias Belt", mobIds = { 647 } }, note = "Blackened Defias Belt (waist, level 17), part of the Blackened Defias leather look: drops from Captain Greenskin in The Deadmines. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10413, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10413, name = "Gloves of the Fang", mobIds = { 3840 } }, note = "Gloves of the Fang (hands, level 14), part of the \"...of the Fang\" leather look: drops from Druid of the Fang in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10410, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10410, name = "Leggings of the Fang", mobIds = { 3669 } }, note = "Leggings of the Fang (legs, level 17), part of the \"...of the Fang\" leather look: drops from Lord Cobrahn in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 10411, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 10411, name = "Footpads of the Fang", mobIds = { 3673 } }, note = "Footpads of the Fang (feet, level 17), part of the \"...of the Fang\" leather look: drops from Lord Serpentis in Wailing Caverns. Your attempts are counted (/ag luck)." },
+        { action = "ACQUIRE", itemId = 6473, count = 1, zoneMapId = 1413, x = 46, y = 36.5, dungeon = "Wailing Caverns", optional = true, luck = { itemId = 6473, name = "Armor of the Fang", mobIds = { 3670 } }, note = "Armor of the Fang (chest, level 18), part of the \"...of the Fang\" leather look: drops from Lord Pythas in Wailing Caverns. Your attempts are counted (/ag luck)." },
+    },
+})
+
+AetherGuide:RegisterGuide({
     id = "mounts_alliance_other_races",
     title = "Other races' mounts",
     category = "Mounts and pets",
