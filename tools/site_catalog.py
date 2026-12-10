@@ -131,6 +131,26 @@ def main():
         if g["id"] in played:
             g["badges"].append("gameplay")
             g["played"] = played[g["id"]].get("date")
+    # The add-on shows the same badges (5.0 #30): GuideChecks.lua in the campaign
+    # (campaign and pack guides) and in the engine's starter routes (free guides).
+    def checks_lua(ids, played_map):
+        def q(x):
+            return '"' + str(x).replace('\\', '\\\\').replace('"', '\\"') + '"'
+        lines = ["-- Which guides passed the quest data check and which were played through.",
+                 "-- Built by the campaign repo's tools/site_catalog.py; don't edit.",
+                 "if not (AetherGuide and AetherGuide.RegisterGuideChecks) then return end",
+                 "AetherGuide:RegisterGuideChecks({"]
+        lines += [f"    {q(i)}," for i in sorted(ids)]
+        lines.append("}, {")
+        lines += [f"    [{q(i)}] = {q(d)}," for i, d in sorted(played_map.items())]
+        lines.append("})")
+        return "\n".join(lines) + "\n"
+    paid = [g for g in guides if g["source"] != "free"]
+    free = [g for g in guides if g["source"] == "free"]
+    (ROOT / "GuideChecks.lua").write_text(checks_lua([g["id"] for g in paid if "reference" in g["badges"]],
+        {g["id"]: g["played"] for g in paid if g.get("played")}), encoding="utf-8")
+    (engine / "AetherGuide_Starter" / "GuideChecks.lua").write_text(checks_lua([g["id"] for g in free if "reference" in g["badges"]],
+        {g["id"]: g["played"] for g in free if g.get("played")}), encoding="utf-8")
     order = {"free": 0, "campaign": 1, "pack": 2}
     guides.sort(key=lambda g: (order[g["source"]], g["product"], (g["levels"] or [0])[0], g["title"]))
     counts = collections.Counter(g["source"] for g in guides)

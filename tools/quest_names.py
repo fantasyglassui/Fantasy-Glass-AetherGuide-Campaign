@@ -6,6 +6,9 @@ one of Forever's own quests, could show as "Quest #94214". The engine asks the
 game first (that name is in your language), then this table (English), then
 falls back to the number.
 
+Each quest's level and the level needed to take it go in the same file
+(RegisterQuestLevels), for grey quests, prerequisites and difficulty.
+
 Names come from QuestieDB, and for Forever's own quests (new zones, new
 dungeons, writs, crates, library missions) from tools/data/*.json. Every
 questId in the campaign, the packs and the engine's starter routes must have
@@ -94,6 +97,20 @@ def build(db, engine):
              "-- tools/quest_names.py from QuestieDB and Forever's own quest data; don't edit.",
              "AetherGuide:RegisterQuestNames({"]
     lines += [f"    [{qid}] = {lua_str(name)}," for qid, name in names.items()]
+    lines.append("})")
+    # 5.0: each quest's level and the level needed to take it (QuestieDB), so the
+    # engine knows them before you pick the quest up.
+    levels = []
+    for qid in names:
+        q = db.quest(qid) or {}
+        lvl, req = q.get("questLevel"), q.get("requiredLevel")
+        lvl = int(lvl) if isinstance(lvl, (int, float)) and lvl > 0 else None
+        req = int(req) if isinstance(req, (int, float)) and req > 0 else None
+        if lvl or req:
+            levels.append(f"    [{qid}] = {{{lvl if lvl else 'nil'}, {req if req else 'nil'}}},")
+    lines.append("-- Quest level and the level needed to take it (QuestieDB).")
+    lines.append("AetherGuide:RegisterQuestLevels({")
+    lines += levels
     lines.append("})")
     return "\n".join(lines) + "\n", missing, len(names)
 
