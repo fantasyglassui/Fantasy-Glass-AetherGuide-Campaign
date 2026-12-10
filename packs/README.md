@@ -262,6 +262,10 @@ python3 -I tools/packs/forever_extras.py --questiedb ../QuestieDB
 
 The generator prints every gap it knows about.
 
+### Crate farm loops (1.2.0, 4.5)
+
+`fx_crate_loop_<faction>_<level>` ("Crate farm: levels 10-19" ... "50-60", repeatable, in `WaylaidCrates.lua`). Waylaid Crates drop from any creature level 10 and up, so AllTheThings has no crate spawn points and neither does this pack: each loop goes through the busiest spots (up to eight, `common.clusters` then `common.tour` from the flight master) of plain, non-elite monsters at that level in the zone safe for the faction with the most of them (QuestieDB spawns, `class_extras.hostile_spawns`). Every stop carries `luck` for the Waylaid Crate (248549), so the engine counts kills until one drops. No drop rate (not in the data) and no crate tier per level (still a gap, see below).
+
 ### Filling the gaps in game
 
 Facts recorded in game go in `tools/data/forever_extras_overrides.json`, then

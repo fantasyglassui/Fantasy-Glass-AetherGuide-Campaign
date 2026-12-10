@@ -1,6 +1,6 @@
 # Guide audit
 
-769 guides, 146673 steps in 98 files.
+779 guides, 146753 steps in 98 files.
 
 | Kind | Found |
 | --- | --- |
@@ -220,7 +220,7 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 221 steps, 0 findings.
 
 ## packs/AetherGuide_ForeverExtras/WaylaidCrates.lua
-2 guides, 16 steps, 0 findings.
+12 guides, 96 steps, 0 findings.
 
 ## packs/AetherGuide_Gold/Gold_Alliance.lua
 6 guides, 40 steps, 0 findings.
