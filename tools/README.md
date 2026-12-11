@@ -429,3 +429,26 @@ Each product ships as its own add-on zip, attached to the same GitHub release by
 - `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
 
 Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.
+
+## Guide drafts (8.0)
+
+```
+python3 tools/draft_guides.py KIND --questiedb ../QuestieDB [--att-world tools/data/att_world.json] [--faction Horde] ...
+```
+
+One entry point for drafting guides from the verified data, with the same planners the packs use (`packs/packlib.py`'s Router, `dungeon_quests.py`, the hardcore rules, `packs/estimate.py`):
+
+| Kind | Options | What it drafts |
+| --- | --- | --- |
+| `quests` | `--quests 123,456` | those quests and the quests they need first |
+| `leveling` | `--class MAGE --race Gnome --from 10 --to 14` | a class, race and level route; quests more than two levels under `--from` count as done (pickups keep them as `pre`) |
+| `zone` | `--zone 1436` (or a zone name) | every quest QuestieDB files under the zone |
+| `rep` | `--rep-faction 59` | the quests that give a faction's reputation |
+| `dungeon` | `--dungeon deadmines` | the dungeon's quests: pick up, run, hand in (bosses come from the Dungeons and classes pack in game) |
+| `variant` | `--style hardcore\|speed\|complete --route FILE --guide ID` | a Hardcore (the hardcore pack's rules), speed (no optional steps, no quests far under the level) or completionist (optional steps kept, the zones' other quests added) version of a route |
+| `bench` | `FILE [FILE ...] [--guide ID] [--questiedb ...]` | the same measures for routes and drafts side by side: steps, quests, zones, zone changes, walking in map units, and with QuestieDB the estimate model's XP and minutes (estimates, for comparing) |
+
+Drafts are never finished routes. Each file goes to `tools/drafts/` (ignored by git, in no TOC), starts with `-- DRAFT, NOT REVIEWED.`, and every guide in it has an id starting `draft_`, a title starting `Draft: `, category `Drafts` and `generated = { kind, tool, reviewed = false, sources }`. A `.md` review list next to it says what was left out and why, which places are guesses (`gameWaypoint`) and which objective places came from AllTheThings. `tests/check.sh` fails if a shipped file holds a `generated` guide or anything under `tools/drafts/` is committed. To ship part of a draft, review it and move it into a generator. The engine reads the same label: an unreviewed `generated` guide can't be published from the studio.
+
+Professions and collections are drafted in the game (`/ag studio gen profession`, `/ag studio gen collect`), where the player's skill, known recipes and goals are.
+
