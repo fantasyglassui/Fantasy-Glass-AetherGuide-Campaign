@@ -221,6 +221,13 @@ def av_vendor_items(att_root, npc):
     return re.findall(r"i\(\d+\),\s*--\s*([^\n]+)", m.group(1)) if m else []
 
 
+def av_vendor_ids(att_root, npc):
+    """Item ids the supply officer sells (7.0: for the engine's reward explorer)."""
+    text = (pathlib.Path(att_root) / AV_FILE).read_text()
+    m = re.search(r"n\(%d,\s*\{[^\n]*\n(.*?)\n\t\t\t\}\)," % npc, text, re.S)
+    return [int(i) for i in re.findall(r"i\((\d+)\),", m.group(1))] if m else []
+
+
 def av_rep_guide(db, faction, att_world, att_root, report):
     fid, fname = AV_FACTION[faction]
     goal = {"factionId": fid, "standing": 8}
@@ -265,6 +272,7 @@ def av_rep_guide(db, faction, att_world, att_root, report):
     if pts and items:
         z, x, y = pts[0]
         steps.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 30, "optional": True,
+                      "sells": av_vendor_ids(att_root, vendor)[:12] or None,
                       "note": f"{db.name('npc', vendor)}, the supply officer, sells the {fname} rewards: "
                               + ", ".join(i.replace("(MOUNT!)", "(mount)").strip() for i in items[:12]) + ". The item tooltip says the standing "
                               "each one needs."})

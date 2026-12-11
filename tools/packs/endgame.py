@@ -361,8 +361,12 @@ def hyjal_guide(db, att, att_root, faction, report):
                                                 f"standing goes up."})
         for i in stock:
             cost = (f" Costs {i['cost'][1]} {pl.item_name(db, att, i['cost'][0])}." if i["cost"] else "")
+            # 7.0: the standing it needs, by the faction's name (the data has no faction id
+            # for these Forever factions), for the engine's reward explorer.
+            rank = {n: k for k, n in STANDING_NAMES.items()}.get(i["rep"][1])
             steps.append({"action": "BUY", "itemId": i["id"], "count": 1, "zoneMapId": data["uiMapId"],
                           "x": v["point"][0], "y": v["point"][1], "optional": True,
+                          "repReward": {"name": i["rep"][0], "standing": rank} if rank else None,
                           "note": f"Optional: {pl.item_name(db, att, i['id'])} from {v['name']} "
                                   f"(needs {i['rep'][1]} with {i['rep'][0]}).{cost}"})
     pl.check_coords(steps)
