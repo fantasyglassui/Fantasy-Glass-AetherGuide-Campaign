@@ -287,6 +287,22 @@ python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-Aeth
 
 Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
 
+## Reference data report
+
+```
+python3 tools/reference_report.py conflicts [--questiedb ../QuestieDB]   # where routes and sources disagree on a pickup or hand-in spot
+python3 tools/reference_report.py missing [--questiedb ../QuestieDB]     # quests with no name, or a pickup/hand-in nobody can place
+python3 tools/reference_report.py coverage [--questiedb ../QuestieDB]    # named, placed and confirmed quests, per zone map
+python3 tools/reference_report.py snapshot OUT.json                      # the reference fields of every route quest, for later
+python3 tools/reference_report.py compare OLD.json                       # what changed since a snapshot, and the guides it touches
+python3 tools/reference_report.py affected quest|object|item|zone ID     # guides and steps that use one entity
+python3 tools/reference_report.py corrections PASTE.txt                  # read players' "AGFIX 1" lines (/ag studio data export)
+```
+
+The repo side of the engine's 8.0 data screens (`/ag studio data`, `DataSources.lua` and `DataIntel.lua` in the engine repo). The sources are the route files of every family (trust 0.9), the givers in `att_world.json` and `new_zones.json` (with `corrections.json` applied, 0.6) and, with `--questiedb`, the giver's and the ender's spawn when that NPC stands in one spot (0.6). Spots more than 1.0 map unit apart disagree, the engine's rule. Each side's routes are compared among themselves, since a quest both sides share can be given by a different NPC to each (class quests). Add `--json` for machine-readable output and `--limit N` to cut a long list.
+
+Keep a snapshot from each release (`snapshot`) and `compare` the next one against it before shipping: the changes list says which quests moved or were renamed and which guides use them. `corrections` only lists what players sent as candidates; a giver move still goes through `tools/data/corrections.json` and QuestieDB as above, and a field fix through `python3 tools/refdb.py set ... --source` (which keeps where it came from); `python3 tools/refdb.py show quest ID` shows one quest as each import has it. `tests/reference_report_test.py` covers it without QuestieDB.
+
 ## Route variants: speed, alt and hardcore-safe
 
 The campaign also carries three other ways through 12-60, each in its own category so players can pick one, and each its own route family add-on: **Speed route (12-60)** (`AetherGuide_Campaign_Speed/Speed_*.lua`), **Alt route (12-60)** (`AetherGuide_Campaign_Alt/Alt_*.lua`) and **Hardcore-safe route (12-60)** (`AetherGuide_Campaign_Hardcore/Hardcore_*.lua`). Their guide ids start with `speed_`, `alt_` and `hardcore_`. Like the campaign files they're generated, so don't edit them by hand:
