@@ -150,6 +150,15 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# The 8.0 content tools (tools/studio.py, tools/refdb.py), and every reference
+# override has its source and its line in the change log.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/content_tools_test.py >/dev/null 2>&1; then
+    echo "CONTENT TOOLS: python3 tests/content_tools_test.py fails"; fail=1
+  fi
+  if ! python3 tools/refdb.py check; then fail=1; fi
+fi
+
 # The 4.1 route variants' rules (duo, hardcore duo, healer, PvP realm, quiet; the speed route's gear names).
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/route_variants_41_test.py >/dev/null; then
