@@ -251,6 +251,33 @@ Added in 1.3.0 (4.5):
   No skip routes or positions: the data has none. Forever's new dungeons have no boss levels in
   QuestieDB, so they get no solo line.
 
+Added in 5.0:
+
+- **Boss by boss** (#71, #72): every walkthrough now has a `BOSS` step per boss (`bossIndex`,
+  `stepId = "boss:<n>"`), in the roster's order, done when that boss dies. Quest steps tied to a
+  boss come before its step, turn-ins there after it. Where each boss is comes from the floor
+  data (`tools/data/dungeons/DungeonFloorData.lua`, read by `tools/packs/dungeon_routes.py`): the
+  step's note names the floor, the way from the boss before it (the floors in between, or the
+  other part of the dungeon, such as Scarlet Monastery's Library), and the step carries the
+  boss's spot as its position when the floor is one of the dungeon's maps in QuestieDB. Optional
+  `TRAVEL` steps mark where you leave a floor when the drawn paths show it (Blackrock Spire) and
+  the main bend of a long winding way on one floor. Optional bosses and rares in the floor data
+  get optional steps. A boss the floor data doesn't name, a floor QuestieDB doesn't have as a map,
+  and Forever's new dungeons (approximate floors on stand-in IDs) get no position and no
+  invented way; `tools/dungeon_coverage.py` lists them. The floor data numbers its stops floor
+  by floor, so the boss order stays the checked roster's (`encounters.json`).
+- **Boss loot** (#73): `DungeonExtras.lua` now gives a shared encounter's drops to each roster
+  boss in it (the Sunken Temple's dragons) and takes an encounter's drops for a roster boss
+  AllTheThings files under another creature, by encounter ID only then (AllTheThings' Maraudon
+  encounter numbers are off by one).
+- **Leveling advice** (#91, #92): each class guide has `guide.advice = { all = { { kind, text }, ... },
+  [<build id>] = { ... } }` from `tools/data/class_advice.json` (our words for 1.12): `kind` is
+  `skip` (what to leave out), `group` (what to find a group for) or `play` (how to play it). The
+  generator stops if a line names a talent its spec's build doesn't take, or any talent in `all`.
+- **Coverage** (`tools/dungeon_coverage.py --att ../AllTheThings`, `--check` in `tests/check.sh`
+  when `ATT` is set): `tools/audit/DUNGEONS.md`, every 5-man dungeon and raid with its walkthrough,
+  bosses, boss steps, spots, ways and each boss's loot against AllTheThings.
+
 Run on their own: `python3 tools/packs/class_cards.py --questiedb ../QuestieDB --att ../AllTheThings`
 and `python3 tools/packs/dungeon_master.py --questiedb ../QuestieDB` (after the dungeon extras).
 
@@ -432,6 +459,7 @@ Each has its generator in `tools/packs/` (see the docstring at the top for what 
 - **Mounts and pets 1.2.0** (sources: Wowhead's WoW: Forever database, see `ITEM_SETS` in `mounts_pets.py`): the looks guide now has four real item sets ahead of the name families: Defias Leather, Embrace of the Viper (with Belt of the Fang from Lady Anacondra, which QuestieDB has with no zone), Chain of the Scarlet Crusade (each piece with the monster its Wowhead Forever page names, plus QuestieDB's other droppers for the attempt counter) and The Gladiator (Ring of Law, including Forever's new Savage Gladiator Shoulders from Grizzle). Set bonuses differ on Forever, so the guide points to the tooltip.
 - **World events 1.2.0 (4.5)**: *speed routes* (`events_<faction>_<event>_speed`, "<event>: speed route") beside the event guides that spread over four or more zones: the event's quests without the ones that go into dungeons or enemy cities (and whatever leads to them), planned again, with a FLY step wherever the route changes zone on one continent and both zones have a friendly flight master ("No flight path there yet? Ride instead."). The intro compares both times from `estimate.py`'s model at level 60; a speed route that saves under ten minutes isn't written. Today: Lunar Festival, Darkmoon Faire and Midsummer for both factions, and the Ahn'Qiraj war effort for the Horde.
 - `packlib.py`: guides can now carry `repeatable`, `eventTitle` and `rewards`, steps `repGoal` and `luck` (before, `repeatable` on the event guides was dropped).
+- 7.0 (engine's reputation reward explorer and collection planners): steps can carry `repReward = { factionId or name, standing }` (what a vendor sells needs that standing), `sells = { itemIds }` (the items a vendor stop is about) and `rewardItems = { itemIds }` (the collectible a turn-in gives). Mounts and pets: the city mount vendors get `sells` and `repReward` (exalted), quest pets' turn-ins get `rewardItems`. Endgame: Mount Hyjal's quartermaster wares get `repReward` by faction name (the data has no faction id for Barkskin Burrow and the Guardians of Hyjal). Battlegrounds: the Alterac Valley supply officer gets `sells` (still no standing per item in the data).
 
 Battlegrounds 1.2.0 adds **Darkspear Islands**, WoW: Forever's own battleground (from level 30), from AllTheThings' Forever file for it and the DB2 tables it ships (QuestieDB has none of its quests; its zone tables give the instance id, 2997, and the place names). The bracket guides from 30-39 to 60 get *The Battle for Darkspear Islands!* (Nizook Boof or Brelinda McFarry in the Barrens; the objective, a win, comes from the quest's objective tree) and the Marks of Honor hand-in (*Conflict at Darkspear Islands* or *Darkspear Islands Clash*: the giver's spot nearest the Barrens, the other places named). New *Darkspear Islands reputation* guide per faction (Darkspear Raiders or Theramore Expeditionary Force, `repGoal` on every step): the quartermaster's wares, the Friendly-only rations and bandages behind a `rep` filter, *Conquering the Island* for the Horde (win holding three bases; turned in to Nizook Boof, giver not in the data) and the exalted achievement. `Plans.lua` gets a Darkspear Islands plan (`instanceId = 2997`): four bases, the statistics the game keeps (bases assaulted and defended, flags captured), the place names and the general base tips. Not in the data: reputation amounts, quest rewards, the care package quests' givers and which copy of each same-named hand-in repeats (the guides use the first; only the level 30 Alliance one is marked repeatable).
 

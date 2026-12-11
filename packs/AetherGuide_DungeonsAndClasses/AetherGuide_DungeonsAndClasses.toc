@@ -35,4 +35,5 @@ ClassEscapes.lua
 ClassCards.lua
 ClassTrial.lua
 DungeonMaster.lua
+Translations.lua
 Pack.lua

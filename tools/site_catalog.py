@@ -20,6 +20,7 @@ import datetime
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -77,15 +78,15 @@ def collect(engine):
     for path in layout.files():
         fam = layout.FAMILY_OF[path.name]
         for g in verify.load_guides(path):
-            out.append(summary(g, "campaign", FAMILY_TITLES[fam], fam))
+            out.append(dict(summary(g, "campaign", FAMILY_TITLES[fam], fam), _file=path))
     for path in sorted(p for p in (ROOT / "packs").glob("*/*.lua") if p.name != "Pack.lua"):
         guides, _ = verify_packs.load([path])
         for g in guides:
-            out.append(summary(g, "pack", PACK_TITLES[path.parent.name]))
+            out.append(dict(summary(g, "pack", PACK_TITLES[path.parent.name]), _file=path))
     if engine:
         for path in sorted((engine / "AetherGuide_Starter").glob("*.lua")):
             for g in verify.load_guides(path):
-                out.append(summary(g, "free", "Free starting zones"))
+                out.append(dict(summary(g, "free", "Free starting zones"), _file=path))
     seen, unique = set(), []
     for g in out:                          # a guide registered by two files counts once
         if g["id"] not in seen:
@@ -108,9 +109,40 @@ def audited(questiedb, engine):
     a.run(starter_done)
     flagged = set()
     for items in a.findings.values():
-        for _kind, where, _text in items:
-            flagged.add(str(where).split(" ")[0])
+        for kind, where, _text in items:
+            if kind not in audit_guides.HINTS:
+                flagged.add(str(where).split(" ")[0])
     return flagged
+
+
+def generator_of(path):
+    """The tool a guide file says made it ("tools/generate.py"), or None (written by hand)."""
+    head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:4])
+    m = re.search(r"\b(tools/[\w/]+\.py)", head)
+    return m.group(1) if m else None
+
+
+def built_on(path):
+    """The date the file was last committed, or today if it has changes."""
+    try:
+        dirty = subprocess.run(["git", "-C", str(path.parent), "status", "--porcelain", "--", path.name],
+                               capture_output=True, text=True).stdout.strip()
+        if not dirty:
+            d = subprocess.run(["git", "-C", str(path.parent), "log", "-1", "--format=%cs", "--", path.name],
+                               capture_output=True, text=True).stdout.strip()
+            if d:
+                return d
+    except OSError:
+        pass
+    return datetime.date.today().isoformat()
+
+
+def hand_quests():
+    """Quests whose steps carry notes written by hand (tools/data/class_walkthroughs.json)."""
+    d = json.loads((ROOT / "tools" / "data" / "class_walkthroughs.json").read_text(encoding="utf-8"))
+    out = {int(q) for q in d.get("by_quest", {})}
+    out |= {int(q) for q, name in d.get("names", {}).items() if name in d.get("by_name", {})}
+    return sorted(out)
 
 
 def main():
@@ -131,6 +163,52 @@ def main():
         if g["id"] in played:
             g["badges"].append("gameplay")
             g["played"] = played[g["id"]].get("date")
+    # The add-on shows the same badges (5.0 #30): GuideChecks.lua in the campaign
+    # (campaign and pack guides) and in the engine's starter routes (free guides).
+    data = "QuestieDB " + audit_guides.qdb_commit(args.questiedb)
+    today = datetime.date.today().isoformat()
+    built = {}
+
+    def sources_of(group):
+        """Where each guide's steps come from (5.0 #40): grouped by generator and build date."""
+        by = collections.defaultdict(list)
+        for g in group:
+            path = g["_file"]
+            if path not in built:
+                built[path] = (generator_of(path), built_on(path))
+            by[built[path]].append(g["id"])
+        return [dict(by=gen or "written by hand", data=data, built=day, checked=today, ids=sorted(ids))
+                for (gen, day), ids in sorted(by.items(), key=lambda kv: (kv[0][0] or "", kv[0][1]))]
+
+    def checks_lua(ids, played_map, sources=(), hand=()):
+        def q(x):
+            return '"' + str(x).replace('\\', '\\\\').replace('"', '\\"') + '"'
+        lines = ["-- Which guides passed the quest data check, which were played through, and where each guide's steps come from.",
+                 "-- Built by the campaign repo's tools/site_catalog.py; don't edit.",
+                 "if not (AetherGuide and AetherGuide.RegisterGuideChecks) then return end",
+                 "AetherGuide:RegisterGuideChecks({"]
+        lines += [f"    {q(i)}," for i in sorted(ids)]
+        lines.append("}, {")
+        lines += [f"    [{q(i)}] = {q(d)}," for i, d in sorted(played_map.items())]
+        lines.append("}, {")
+        for src in sources:
+            lines.append(f"    {{ by = {q(src['by'])}, data = {q(src['data'])}, built = {q(src['built'])}, "
+                         f"checked = {q(src['checked'])}, ids = {{")
+            lines += [f"        {q(i)}," for i in src["ids"]]
+            lines.append("    } },")
+        if hand:
+            lines.append("    hand = { " + ", ".join(str(x) for x in hand) + " },")
+        lines.append("})")
+        return "\n".join(lines) + "\n"
+    paid = [g for g in guides if g["source"] != "free"]
+    free = [g for g in guides if g["source"] == "free"]
+    hand = hand_quests()
+    (ROOT / "GuideChecks.lua").write_text(checks_lua([g["id"] for g in paid if "reference" in g["badges"]],
+        {g["id"]: g["played"] for g in paid if g.get("played")}, sources_of(paid), hand), encoding="utf-8")
+    (engine / "AetherGuide_Starter" / "GuideChecks.lua").write_text(checks_lua([g["id"] for g in free if "reference" in g["badges"]],
+        {g["id"]: g["played"] for g in free if g.get("played")}, sources_of(free), hand), encoding="utf-8")
+    for g in guides:
+        g.pop("_file", None)
     order = {"free": 0, "campaign": 1, "pack": 2}
     guides.sort(key=lambda g: (order[g["source"]], g["product"], (g["levels"] or [0])[0], g["title"]))
     counts = collections.Counter(g["source"] for g in guides)

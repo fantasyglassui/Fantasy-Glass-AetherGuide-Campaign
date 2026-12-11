@@ -23,6 +23,9 @@ Guides, one set per faction:
   repeatable runecloth hand-in where the data has one, and the mount vendor.
   Every step has repGoal, so the engine shows the reputation bar; your own
   race's city is left out (race filter).
+  7.0: the vendor stop carries sells = { mount item ids } and repReward =
+  { factionId, standing = 8 } for the engine's reward explorer and mount
+  planner; a quest pet's turn-in carries rewardItems = { pet item ids }.
 - Drop luck (4.0): pet drop stops carry luck = { itemId, mobIds } so the
   engine counts your attempts (/ag luck). No drop chances: the data has none.
 - Matching looks while leveling (1.2.0): rare armor families (pieces that
@@ -191,7 +194,7 @@ def class_mount_guides(db, faction, att_world, report):
 
 def pet_guide(db, att, faction, att_world, report):
     pets = sorted(i for i, a in att.items() if a.get("class") == 15 and a.get("subclass") == 2)
-    steps, quest_pets = [], {}
+    steps, quest_pets, quest_pet_ids = [], {}, {}
     for iid in pets:
         it = db.items.get(iid) or {}
         name = pl.item_name(db, att, iid)
@@ -209,6 +212,7 @@ def pet_guide(db, att, faction, att_world, report):
         for q in it.get("questRewards") or []:
             if db.quest(q) and db.faction_ok(q, faction):
                 quest_pets.setdefault(q, []).append(name)
+                quest_pet_ids.setdefault(q, set()).add(iid)
         droppers = [n for n in (it.get("npcDrops") or []) if n in db.npcs]
         if droppers and not it.get("vendors"):
             pts = [(x, y, area) for n in droppers for area, x, y in C.spawn_list(db, "npc", n)
@@ -231,6 +235,10 @@ def pet_guide(db, att, faction, att_world, report):
     if targets:
         order = r.closure(targets)
         steps += r.route(order, extra_notes={("TURNIN", q): "Reward: " + ", ".join(n) + "." for q, n in quest_pets.items()})
+        # 7.0: the pet items a quest gives, on its turn-in, for the engine's pet planner.
+        for st in steps:
+            if st.get("action") == "TURNIN" and st.get("questId") in quest_pet_ids:
+                st["rewardItems"] = sorted(quest_pet_ids[st["questId"]])
     report.append(f"{faction} pets: {len(steps)} steps ({len(targets)} quest pets)")
     if not steps:
         return None
@@ -279,11 +287,15 @@ def other_mounts_guide(db, att, faction, att_world, report):
                          "note": f"{db.quest(q)['name']}: a hand-in you can repeat for {amount[q]} {city} reputation "
                                  f"each, the way to exalted once the donations are done."})
         pts = [(db.area_to_map[a], x, y) for a, x, y in C.spawn_list(db, "npc", vendor) if a in db.area_to_map]
-        mounts = [pl.item_name(db, att, i) for i, a in sorted(att.items())
-                  if a.get("class") == 15 and a.get("subclass") == 5 and vendor in ((db.items.get(i) or {}).get("vendors") or [])]
+        mount_ids = [i for i, a in sorted(att.items())
+                     if a.get("class") == 15 and a.get("subclass") == 5 and vendor in ((db.items.get(i) or {}).get("vendors") or [])]
+        mounts = [pl.item_name(db, att, i) for i in mount_ids]
         if pts and mounts:
             z, x, y = pts[0]
+            # 7.0: what the vendor sells and the standing it needs, for the engine's
+            # reward explorer and mount planner (the same items the note names).
             part.append({"action": "TRAVEL", "zoneMapId": z, "x": x, "y": y, "radius": 20, "optional": True,
+                         "sells": mount_ids[:6], "repReward": {"factionId": fid, "standing": 8},
                          "note": f"At exalted with {city}: {db.name('npc', vendor)} sells {C.name_list(mounts[:6])}. "
                                  f"You need riding skill too."})
         if not part:

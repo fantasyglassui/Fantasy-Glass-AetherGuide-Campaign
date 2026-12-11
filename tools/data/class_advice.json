@@ -1,0 +1,204 @@
+{
+"_about": "Leveling advice per class (5.0 #91) and per spec (5.0 #92), our own words for Classic 1.12 rules as WoW: Forever plays them. Keys: class file name, then 'all' (every spec) or a build id from tools/packs/talent_builds.py. Each line is { kind, text }: kind is 'skip' (what to leave out), 'group' (what to find a group for) or 'play' (how to play it). tools/packs/dungeons_classes.py puts them in each class guide as guide.advice = { all = {...}, <build id> = {...} } and stops if a line names a talent the spec's build doesn't take (or, in 'all', any talent).",
+"WARRIOR": {
+  "all": [
+    {"kind": "play", "text": "Warriors lean on their gear more than any other class. Upgrade your weapon first: it matters more than any other slot."},
+    {"kind": "play", "text": "You can't heal yourself. Eat after most fights, and learn First Aid: bandages save a lot of waiting."},
+    {"kind": "play", "text": "Open with Charge for rage, and use Hamstring on enemies that run for help."},
+    {"kind": "play", "text": "Do the stance quests: Defensive Stance at level 10 and Berserker Stance at level 30."},
+    {"kind": "skip", "text": "Alone, skip quests that send you into packs of casters: they keep you at range and you run out of rage."},
+    {"kind": "group", "text": "Groups always want a tank. Keep a one-handed weapon and a shield in your bags for dungeon runs."}
+  ],
+  "arms": [
+    {"kind": "play", "text": "Use the slowest two-handed weapon you can find: your biggest hits scale with weapon speed."},
+    {"kind": "play", "text": "Use Overpower right after an enemy dodges: it can't be dodged and hits hard."},
+    {"kind": "play", "text": "From 40, Mortal Strike is your main attack. Sweeping Strikes makes pulling two enemies at once worth it."}
+  ],
+  "fury": [
+    {"kind": "play", "text": "Learn Dual Wield from your trainer at level 20 and use two fast one-handed weapons, or a slow main hand and a fast off-hand."},
+    {"kind": "play", "text": "Fury takes more damage than Arms: pull one enemy at a time until Bloodthirst at 40 gives some health back."},
+    {"kind": "skip", "text": "With poor weapons, Fury levels slower than Arms. If your weapons are weak, the Arms build is the easier way up."}
+  ],
+  "protection": [
+    {"kind": "play", "text": "Protection levels slowly alone. Quest with a friend or a group, and tank dungeons on the way."},
+    {"kind": "play", "text": "Stack Sunder Armor on the target and use Revenge whenever it lights up. Shield Slam from 40 is your strongest hit."},
+    {"kind": "group", "text": "Take every elite quest and dungeon quest you can: they need a tank and you're built for it."}
+  ]
+},
+"PALADIN": {
+  "all": [
+    {"kind": "play", "text": "Keep a seal on and judge it, then put the seal back on. Blessing of Might suits leveling; Blessing of Wisdom saves mana."},
+    {"kind": "play", "text": "You heal yourself, so you rarely need to eat. Drink instead: your mana is what runs out."},
+    {"kind": "play", "text": "Redemption, to bring dead players back, comes from a class quest around level 12, not from the trainer."},
+    {"kind": "skip", "text": "Alone, skip quests against casters and runners: you have few ways to pull or slow them."},
+    {"kind": "group", "text": "Groups are glad of a paladin in any spec: you can heal a dungeon, and your blessings help everyone."}
+  ],
+  "retribution": [
+    {"kind": "play", "text": "Use a slow two-handed weapon with Seal of Command: it procs more often per hit on slow weapons."},
+    {"kind": "play", "text": "Seal of the Crusader, judge it, then Seal of Command for the rest of the fight."},
+    {"kind": "play", "text": "Repentance at 40 takes an extra enemy out of the fight for a while."}
+  ],
+  "protection": [
+    {"kind": "play", "text": "Protection is slow against one enemy but good against several: Blessing of Sanctuary and Holy Shield hurt enemies whenever you block."},
+    {"kind": "play", "text": "Pull two or three enemies at a time once you have Blessing of Sanctuary, and keep Righteous Fury on in groups."},
+    {"kind": "group", "text": "Tank dungeons: with Holy Shield you hold groups of enemies well."}
+  ],
+  "holy": [
+    {"kind": "play", "text": "Holy is the slowest way to level alone. Use Seal of Righteousness and judge it; Consecration helps with packs."},
+    {"kind": "group", "text": "Heal dungeons and group quests: groups level you fast as a healer, and they're always looking for one."},
+    {"kind": "play", "text": "Holy Shock at 40 heals or hurts from range, and Divine Favor makes your next heal a critical one."}
+  ]
+},
+"HUNTER": {
+  "all": [
+    {"kind": "play", "text": "Your pet does much of the work: keep it fed and happy, and tame a stronger beast as you level. The hunter pets guide shows which beast teaches what."},
+    {"kind": "play", "text": "Let the pet get the enemy's attention, then shoot. Use Wing Clip and step back if something reaches you."},
+    {"kind": "play", "text": "Carry plenty of arrows or bullets and a quiver or ammo pouch. Running out far from town is the most common time-waster."},
+    {"kind": "skip", "text": "With a good pet you can solo many elite quests. Skip the ones with several elites together."},
+    {"kind": "group", "text": "In groups, turn your pet's Growl off so it doesn't take enemies from the tank."}
+  ],
+  "beast_mastery": [
+    {"kind": "play", "text": "Beast Mastery is the easiest way to level: your pet tanks, and Bestial Wrath at 40 makes it hit much harder."},
+    {"kind": "play", "text": "Pick a pet that keeps enemies on it, such as a boar or a bear; Intimidation helps it take enemies back."}
+  ],
+  "marksmanship": [
+    {"kind": "play", "text": "Marksmanship needs a good bow or gun: upgrade your ranged weapon first."},
+    {"kind": "play", "text": "Open with Aimed Shot while the pet runs in, then Arcane Shot and Auto Shot."}
+  ],
+  "survival": [
+    {"kind": "play", "text": "Survival is the hardest to level with: it pays off up close and in fights against players."},
+    {"kind": "play", "text": "Lay a Freezing Trap before you pull a second enemy. Deterrence buys time when something reaches you."},
+    {"kind": "play", "text": "Monster Slaying and Humanoid Slaying add damage against the enemies you meet most while questing."}
+  ]
+},
+"ROGUE": {
+  "all": [
+    {"kind": "play", "text": "Use Stealth to walk past enemies you don't need to kill: it saves more time than any talent."},
+    {"kind": "play", "text": "Do the poisons quest at level 20 and keep poison on your weapons."},
+    {"kind": "play", "text": "Pick Pocket humanoids before you open on them: it's free money."},
+    {"kind": "play", "text": "You can't heal yourself. Eat after hard fights, and learn First Aid: bandages are your heals."},
+    {"kind": "skip", "text": "Skip quests that need you to kill packs of three or more at once: you fight best one at a time."},
+    {"kind": "group", "text": "In dungeons, Sap and Distract keep pulls small; you can also open locked boxes and doors."}
+  ],
+  "combat": [
+    {"kind": "play", "text": "Combat is the easiest way to level: Sinister Strike, then Slice and Dice and Eviscerate."},
+    {"kind": "play", "text": "Use a slow main-hand weapon for Sinister Strike; swords suit Sword Specialization."},
+    {"kind": "play", "text": "Blade Flurry and Adrenaline Rush deal with a second enemy or a bad pull."}
+  ],
+  "assassination": [
+    {"kind": "play", "text": "Assassination wants daggers or fast weapons and big finishers: build five combo points, then Eviscerate."},
+    {"kind": "play", "text": "Cold Blood makes your next attack a sure critical hit: use it on a big Eviscerate."}
+  ],
+  "subtlety": [
+    {"kind": "play", "text": "Subtlety is slower to level: it's built for openers and fights against players."},
+    {"kind": "play", "text": "Open from Stealth with Ambush or Cheap Shot, then Hemorrhage. Preparation resets your escapes."}
+  ]
+},
+"PRIEST": {
+  "all": [
+    {"kind": "play", "text": "Use a wand as your main attack once the enemy is low: it costs no mana. Upgrade it whenever you can."},
+    {"kind": "play", "text": "Power Word: Shield before you pull, and keep Power Word: Fortitude on yourself."},
+    {"kind": "skip", "text": "Alone, skip quests with several melee enemies at once: you're easy to hit and slow to kill."},
+    {"kind": "group", "text": "Groups always want a healer. Heal dungeons on the way in any spec; you level fast that way."}
+  ],
+  "shadow": [
+    {"kind": "play", "text": "Shadow is the way to level: Shadow Word: Pain, Mind Blast, then Mind Flay or your wand."},
+    {"kind": "play", "text": "Spirit Tap after a kill refills your mana fast: pull the next enemy while it lasts."},
+    {"kind": "play", "text": "Shadowform at 45 cuts the physical damage you take and makes your shadow spells hit harder."}
+  ],
+  "holy": [
+    {"kind": "play", "text": "Holy levels slowly alone: Smite and Holy Fire, then the wand. Holy Nova helps against packs."},
+    {"kind": "group", "text": "Group up for quests and dungeons: you're the healer every group is looking for."}
+  ],
+  "discipline": [
+    {"kind": "play", "text": "Discipline is safe but slow alone: a stronger shield and more mana. Spend the time on your wand and shield."},
+    {"kind": "group", "text": "Heal groups and dungeons: Power Infusion and Divine Spirit help the whole party."}
+  ]
+},
+"SHAMAN": {
+  "all": [
+    {"kind": "play", "text": "Do the totem quests: Earth at level 4, Fire at 10, Water at 20 and Air at 30. Without them you can't use those totems."},
+    {"kind": "play", "text": "Heal yourself between fights instead of eating, and drink for mana."},
+    {"kind": "play", "text": "Use Earth Shock to stop enemy casters and healers."},
+    {"kind": "play", "text": "Ghost Wolf at level 20 makes the walk between quests much faster."},
+    {"kind": "group", "text": "Groups welcome a shaman in any spec: you can heal a dungeon, and your totems help everyone."}
+  ],
+  "enhancement": [
+    {"kind": "play", "text": "Enhancement is the easiest way to level: a slow two-handed weapon with Rockbiter or Windfury Weapon."},
+    {"kind": "play", "text": "Flurry and Stormstrike at 40 make your melee hits count; keep Lightning Shield up."}
+  ],
+  "elemental": [
+    {"kind": "play", "text": "Elemental kills from range: open with Lightning Bolt, then shocks. Mana runs out fast, so drink often."},
+    {"kind": "play", "text": "Elemental Mastery makes your next spell a sure critical hit: use it on the opener."}
+  ],
+  "restoration": [
+    {"kind": "play", "text": "Restoration levels slowly alone: fight in melee with a weapon buff and heal yourself."},
+    {"kind": "group", "text": "Heal groups and dungeons: Nature's Swiftness saves a wipe, and Mana Tide Totem helps the healers."}
+  ]
+},
+"MAGE": {
+  "all": [
+    {"kind": "play", "text": "Conjure your own food and water: you never need to buy any."},
+    {"kind": "play", "text": "Frost Nova and step back when an enemy reaches you; Polymorph a second one if you pull two."},
+    {"kind": "play", "text": "Learn the portals and teleports to your faction's cities: they save long trips."},
+    {"kind": "skip", "text": "Alone, skip quests with several casters at once: you can't keep them all at range."},
+    {"kind": "group", "text": "In groups, Polymorph the target the tank marks and give everyone Arcane Intellect."}
+  ],
+  "frost": [
+    {"kind": "play", "text": "Frost is the safest way to level: Frostbolt slows the enemy, so most never reach you."},
+    {"kind": "play", "text": "From the 20s, pull several enemies, Frost Nova them and use Blizzard or Cone of Cold to kill them together."},
+    {"kind": "play", "text": "Ice Barrier at 40 absorbs damage: put it up before every pull."}
+  ],
+  "fire": [
+    {"kind": "play", "text": "Fire hits hardest but has fewer slows: open with Pyroblast or Fireball and finish with Fire Blast."},
+    {"kind": "play", "text": "Blast Wave knocks back and slows the enemies around you when a pull goes wrong."}
+  ],
+  "arcane": [
+    {"kind": "play", "text": "Arcane gives you more mana and fewer stops to drink; Presence of Mind makes your next spell instant."},
+    {"kind": "play", "text": "Frostbolt stays your main spell while leveling: its slow keeps enemies off you."}
+  ]
+},
+"WARLOCK": {
+  "all": [
+    {"kind": "play", "text": "Your voidwalker tanks for you while leveling: send it in first, then curse and dot the enemy."},
+    {"kind": "play", "text": "Life Tap for mana, then Drain Life or a bandage for health: you rarely need to drink."},
+    {"kind": "play", "text": "Do the demon quests: voidwalker at level 10, succubus at 20 and felhunter at 30. Your Felsteed mount comes from the trainer at 40."},
+    {"kind": "play", "text": "Keep a few Soul Shards: Drain Soul an enemy as it dies to get one."},
+    {"kind": "group", "text": "In groups, make a Healthstone for everyone and summon late players with the Ritual of Summoning."}
+  ],
+  "affliction": [
+    {"kind": "play", "text": "Affliction is the easiest way to level: Corruption, Curse of Agony, then Drain Life while they tick."},
+    {"kind": "play", "text": "Dot two or three enemies and let your voidwalker hold them. Nightfall makes your next Shadow Bolt instant now and then."}
+  ],
+  "demonology": [
+    {"kind": "play", "text": "Demonology makes your demons tougher: your voidwalker can hold several enemies."},
+    {"kind": "play", "text": "Soul Link shares the damage you take with your demon, so you're very hard to kill."}
+  ],
+  "destruction": [
+    {"kind": "play", "text": "Destruction kills fast with Shadow Bolt and Immolate, but your demon has to hold the enemy for you."},
+    {"kind": "play", "text": "Shadowburn finishes a low enemy and gives a Soul Shard if it dies soon after."}
+  ]
+},
+"DRUID": {
+  "all": [
+    {"kind": "play", "text": "Do the form quests: Bear Form at level 10 and Aquatic Form at 16. Cat Form at 20 and Travel Form at 30 come from your trainer."},
+    {"kind": "play", "text": "Heal yourself out of form between fights, and drink for mana."},
+    {"kind": "play", "text": "Travel Form makes the walk between quests much faster: use it everywhere outdoors."},
+    {"kind": "group", "text": "Groups take a druid in any role: you can tank in bear form, fight in cat form, or heal."}
+  ],
+  "feral": [
+    {"kind": "play", "text": "Feral is the easiest way to level a druid: Cat Form for damage, Bear Form when you pull more than one."},
+    {"kind": "play", "text": "In cat form, open from Prowl, then Claw and Rip. Your weapon's damage doesn't count in form, but its stats do."},
+    {"kind": "group", "text": "Tank dungeons in bear form: Thick Hide gives you more armor."}
+  ],
+  "balance": [
+    {"kind": "play", "text": "Balance fights from range with Wrath, Moonfire and Starfire, but mana runs out fast: drink often."},
+    {"kind": "play", "text": "Root an enemy with Entangling Roots and step back; Nature's Grasp roots whoever hits you."},
+    {"kind": "play", "text": "Moonkin Form at 40 adds armor and helps your group's spells."}
+  ],
+  "restoration": [
+    {"kind": "play", "text": "Restoration levels slowly alone: fight in cat form or with Wrath and heal between fights."},
+    {"kind": "group", "text": "Heal groups and dungeons: Nature's Swiftness and Swiftmend save the tank in a bad moment."}
+  ]
+}
+}

@@ -39,6 +39,7 @@ import verify as campaign_verify  # noqa: E402
 from dungeons_classes_classes import CLASSES  # noqa: E402
 from dungeons_classes_dungeons import DUNGEONS  # noqa: E402
 import dungeons_classes_dungeon_extras as dungeon_extras  # noqa: E402
+import dungeon_routes  # noqa: E402
 from talent_builds import BUILDS, validate  # noqa: E402
 
 SPEC_LINE = ("Pick your spec on your talent window (N) or with /ag spec. "
@@ -69,6 +70,13 @@ def ordinal(n):
 
 
 # --------------------------------------------------------------------------- Lua output
+def lua_key(k):
+    """A table key: bare when it's a Lua name, else ["..."]."""
+    if isinstance(k, str) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", k):
+        return k
+    return "[" + lua_val(k) + "]"
+
+
 def lua_val(v, indent="    "):
     if isinstance(v, bool):
         return "true" if v else "false"
@@ -77,15 +85,79 @@ def lua_val(v, indent="    "):
     if isinstance(v, (list, tuple)):
         return "{ " + ", ".join(lua_val(x, indent) for x in v) + " }"
     if isinstance(v, dict):
-        return "{ " + ", ".join(f"{k} = {lua_val(x, indent)}" for k, x in v.items() if x is not None) + " }"
+        return "{ " + ", ".join(f"{lua_key(k)} = {lua_val(x, indent)}" for k, x in v.items() if x is not None) + " }"
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
 
 STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level",
               "radius", "class", "race", "faction", "optional", "gameWaypoint", "item", "dungeon", "minLevel", "pre",
-              "preNeed", "excl", "routeGuide", "bossIndex", "stepId", "warn", "note"]
+              "preNeed", "excl", "routeGuide", "bossIndex", "stepId", "wing", "warn", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "kind", "class", "dungeon",
-               "instanceId", "encounterRoster", "mapIds", "entrance", "protected"]
+               "instanceId", "encounterRoster", "mapIds", "entrance", "protected", "advice"]
+
+
+TALENT_WHY = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "talent_why.json").read_text(encoding="utf-8"))
+
+
+CLASS_ADVICE = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "class_advice.json")
+                          .read_text(encoding="utf-8"))
+ADVICE_KINDS = ("skip", "group", "play")
+
+
+def class_advice(cls):
+    """guide.advice (5.0 #91, #92): { all = { {kind, text}, ... }, <build id> = {...} } from
+    tools/data/class_advice.json. Stops when a line names a talent its spec's build doesn't
+    take (or, for every spec, any talent), or a kind or spec isn't known."""
+    from talent_builds import TREES
+    raw = CLASS_ADVICE.get(cls) or {}
+    builds = {b["id"]: b for b in BUILDS[cls]}
+    talents = {t for tree in TREES[cls].values() for t in _talent_names(tree)}
+    out, problems = {}, []
+    for spec, lines in raw.items():
+        if spec != "all" and spec not in builds:
+            problems.append(f"{cls}: no build {spec!r}")
+            continue
+        taken = set() if spec == "all" else {p.split(": ", 1)[1] for p in builds[spec]["picks"]}
+        for ln in lines:
+            if ln.get("kind") not in ADVICE_KINDS or not ln.get("text"):
+                problems.append(f"{cls} {spec}: bad line {ln}")
+            for t in talents:
+                if re.search(r"(?<![A-Za-z])" + re.escape(t) + r"(?![A-Za-z])", ln.get("text", "")) and t not in taken:
+                    problems.append(f"{cls} {spec}: names {t}, which {'not every spec takes' if spec == 'all' else 'the build doesn' + chr(39) + 't take'}")
+        out[spec] = [dict(kind=ln["kind"], text=ln["text"]) for ln in lines]
+    missing = [b for b in builds if b not in out]
+    if missing or "all" not in out:
+        problems.append(f"{cls}: no advice for {', '.join((['all'] if 'all' not in out else []) + missing)}")
+    if problems:
+        raise SystemExit("class_advice.json:\n  " + "\n  ".join(problems))
+    return out
+
+
+def _talent_names(tree):
+    """Talent names in one of talent_builds.TREES' trees (a dict or list of talents)."""
+    items = tree.items() if isinstance(tree, dict) else enumerate(tree)
+    out = []
+    for k, v in items:
+        if isinstance(v, dict) and v.get("name"):
+            out.append(v["name"])
+        elif isinstance(k, str):
+            out.append(k)
+        elif isinstance(v, (list, tuple)) and v and isinstance(v[0], str):
+            out.append(v[0])
+    return out
+
+
+def builds_with_why(cls):
+    """The class's builds, each with why = { [pick] = "why it's taken" } for its talents (5.0 #95)."""
+    why = TALENT_WHY.get(cls, {})
+    out = []
+    for b in BUILDS[cls]:
+        b = dict(b)
+        lines = {p: why[p] for p in dict.fromkeys(b.get("picks") or []) if p in why}
+        if lines:
+            b["why"] = lines
+        out.append(b)
+    return out
 
 
 def guide_lua(guide, steps, extra=()):
@@ -115,6 +187,37 @@ def file_header(name, what):
             f"-- {what}\n"
             "-- Generated by tools/packs/dungeons_classes.py. Edit the generator, not this file.\n"
             "if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end\n\n")
+
+
+PACK_TEXT_LOCALES = ("deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW")
+
+
+def write_pack_text(out, report):
+    """Translations.lua: class tips and talent reasons in the nine other
+    languages, from tools/data/pack_text_i18n.json ([[english, {locale: text}]])."""
+    src = pathlib.Path(__file__).resolve().parent.parent / "data" / "pack_text_i18n.json"
+    if not src.exists():
+        return []
+    rows = json.loads(src.read_text(encoding="utf-8"))
+    by = {code: {} for code in PACK_TEXT_LOCALES}
+    for english, tr in rows:
+        for code in PACK_TEXT_LOCALES:
+            if tr.get(code):
+                by[code][english] = tr[code]
+    lines = ["if not AetherGuide.RegisterPackText then return end",
+             "local code = AetherGuide.LOCALE or (GetLocale and GetLocale()) or \"enUS\"",
+             "local T = {}"]
+    for code in PACK_TEXT_LOCALES:
+        lines.append(f"if code == {lua_val(code)} or AetherGuide.keepAllLocales then T[{lua_val(code)}] = {{")
+        for english in sorted(by[code]):
+            lines.append(f"    [{lua_val(english)}] = {lua_val(by[code][english])},")
+        lines.append("} end")
+    lines.append("AetherGuide:RegisterPackText(T)")
+    (out / "Translations.lua").write_text(
+        file_header("Translations.lua", "Class tips and talent reasons in the other languages.")
+        + "\n".join(lines) + "\n", encoding="utf-8")
+    report.append(f"pack text translations: {len(rows)} lines x {len(PACK_TEXT_LOCALES)} languages")
+    return ["Translations.lua"]
 
 
 # --------------------------------------------------------------------------- shared helpers
@@ -178,6 +281,10 @@ def add_requirements(db, faction, steps):
 
 
 # --------------------------------------------------------------------------- dungeons
+# QuestieDB's zone constants that aren't the dungeon's name (its table has [531] = AHN_QIRAJ).
+INSTANCE_CONSTS = {"Temple of Ahn'Qiraj": "AHN_QIRAJ"}
+
+
 def instance_ids(db, qdb_root):
     """{dungeon area: instance ID} from QuestieDB's instanceIdToAreaId table (matched by name)."""
     text = (pathlib.Path(qdb_root) / "support/Forever/Zones/instanceIdToAreaId.lua").read_text()
@@ -186,6 +293,7 @@ def instance_ids(db, qdb_root):
     for area, (name, _, _, _) in db.dungeons.items():
         keys = {re.sub(r"[^A-Z0-9]+", "_", name.upper().replace("'", "")).strip("_"),
                 re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")}
+        keys |= {INSTANCE_CONSTS[name]} if name in INSTANCE_CONSTS else set()
         for iid, const in pairs:
             if const in keys:
                 out[area] = int(iid)
@@ -216,9 +324,11 @@ def att_encounters(att_root):
 
 
 class Dungeons:
-    def __init__(self, db, qdb_root, report, encounters=None):
+    def __init__(self, db, qdb_root, report, encounters=None, fixes=None, floors=None):
         self.db, self.report = db, report
         self.encounters = encounters or {}
+        self.fixes = fixes or {}
+        self.floors = floors or {}
         self.skip = excluded_chains(db)
         self.iids = instance_ids(db, qdb_root)
         self.world_maps = {m for a, m in db.area_to_map.items() if a not in db.dungeon_area}
@@ -337,6 +447,12 @@ class Dungeons:
             self.report.append(f"  {name}: no instance map ID in the data, skipped")
             return None
         boss_list = self.bosses(area, areas, notes["bosses"])
+        gid = "pack_dc_dungeon_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+        fix = self.fixes.get(gid)
+        if fix:
+            # The checked roster (encounters.json) is what the guide ends up with, so the
+            # quest steps and the boss steps are placed against it.
+            boss_list = [(b["name"], b.get("where") or "", b.get("npcId")) for b in fix["bosses"]]
         enc = self.encounters.get(norm_name(name), {})
         boss_idx = {nid: i for i, (_, _, nid) in enumerate(boss_list, 1) if nid}
         entr = [(z, x, y) for z, x, y in locs if db.area_to_map.get(z)]
@@ -410,6 +526,14 @@ class Dungeons:
                 pos, _ = where(end_in)
                 entries.append((max(pos, last_pos), 2, dict(action="TURNIN", questId=qid, **base,
                                                           note=f"Turn in {qn} to {db.name(*end_in[0])} inside {name}.")))
+        # One step per boss in order, with the way there from the boss before it (5.0 #71, #72):
+        # the path steps come before that boss's quest steps, the boss step after its
+        # objectives and before anything handed in there.
+        walk = boss_walk(self.floors.get(self.iids.get(area)) or [], [(b[0], b[1]) for b in boss_list], name, map_ids)
+        for k, (path_steps, boss_step) in enumerate(walk, 1):
+            for j, ps in enumerate(path_steps):
+                entries.append((k, -1 + j / 100, ps))
+            entries.append((k, 1.5, boss_step))
         # Steps of a quest stay in order: pickups before objectives before turn-ins.
         entries.sort(key=lambda e: (e[0], e[1]))
         steps = [e[2] for e in entries]
@@ -433,7 +557,6 @@ class Dungeons:
                     note=f"{name}: the entrance is here. Bosses in the usual order: {order}.",
                     warn=" ".join(notes["tips"]))
         add_requirements(db, None, steps)
-        gid = "pack_dc_dungeon_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
         guide = dict(id=gid, title=f"{name} walkthrough", category="Dungeon walkthroughs", faction="Both",
                      minLevel=lo, maxLevel=hi, pack=PACK_ID, kind="walkthrough", dungeon=name,
                      instanceId=self.iids.get(area), mapIds=map_ids,
@@ -446,8 +569,84 @@ class Dungeons:
                            f"instance {self.iids.get(area)}")
         # The engine suggests a guide when you enter the zone of its first step, so the first
         # step is inside (on the instance map), not the entrance outside: entering the dungeon
-        # suggests the walkthrough, and questing in the zone outside doesn't.
+        # suggests the walkthrough, and questing in the zone outside doesn't. A boss step with
+        # no spot has no map, so the first step with one inside goes first.
+        if steps and not steps[0].get("zoneMapId"):
+            self.report.append(f"  {name}: first step has no map; boss spots missing at the start")
         return guide, (steps[:1] + [head] + steps[1:]) if steps else [head]
+
+
+def wing_name(route, dungeon):
+    """A floor data route's name without the dungeon's: "Dire Maul: North - Full clear" -> "North"."""
+    short = re.sub(r"\s*-\s*(Full clear|Tribute run)$", "", route)
+    for sep in (": ", " - "):
+        if short.startswith(dungeon + sep):
+            return short[len(dungeon + sep):]
+    return short
+
+
+def boss_walk(routes, bosses, dungeon, maps=()):
+    """[(path steps, BOSS step)] per boss (name, where) in the walkthrough's order, from the
+    floor data (dungeon_routes): the boss's spot as the step's position on its floor (only on
+    real map floors), the floor it's on, and the way from the boss before it: a step where
+    you leave each floor when the drawn paths show where (Blackrock Spire), else the floors
+    named; a step at the bend of a long winding way on one floor; or the wing it's in.
+    Optional bosses and rares on the floor data's list get optional steps. A boss the floor
+    data doesn't name gets a plain step (no spot, no way): dungeon_coverage.py reports it.
+    maps: the dungeon's map IDs in QuestieDB; a floor that isn't one of them gets no positions
+    (its floor ID can't be checked as a map the game has)."""
+    spots, graphs = dungeon_routes.plan(routes, [n for n, _ in bosses])
+    # In a dungeon whose bosses are in several parts (Scarlet Monastery's wings), each step
+    # names its part (wing), so the engine can pass the steps of parts you aren't in.
+    wings = len({sp.route for sp in spots if sp is not None}) > 1
+
+    def on_map(route, floor):
+        return dungeon_routes.real_map(route, floor, maps)
+    out = []
+    for k, ((name, where), sp) in enumerate(zip(bosses, spots), 1):
+        prev = spots[k - 2] if k > 1 else None
+        text = f"Kill {name}" + (f", {where}" if where else "") + "."
+        path, told = [], False
+        if sp is not None:
+            route = routes[sp.route]
+            floor = route.floors[sp.floor]
+            many = len(route.floors) > 1
+            if k > 1 and prev is not None:
+                lg = dungeon_routes.leg(routes, graphs, prev, sp)
+                proute = routes[prev.route]
+                if lg["kind"] == "wing" and wing_name(route.name, dungeon).lower() not in (where or "").lower():
+                    text += f" {name} is in another part of {dungeon}: {wing_name(route.name, dungeon)}."
+                elif lg["kind"] == "floors":
+                    for fi, at, ti in lg["changes"]:
+                        f_from, f_to = proute.floors[fi], proute.floors[ti]
+                        if at and on_map(proute, f_from):
+                            path.append(dict(action="TRAVEL", zoneMapId=f_from.id, x=round(at[0] / 10, 1),
+                                             y=round(at[1] / 10, 1), optional=True, dungeon=dungeon,
+                                             note=f"Go on from {f_from.name} to {f_to.name} here, "
+                                                  f"on the way to {name}."))
+                    names = [proute.floors[lg["changes"][0][0]].name] + [proute.floors[c[2]].name for c in lg["changes"]]
+                    text += " The way there: " + ", then ".join(names) + "."
+                    told = True
+                elif lg["kind"] == "same floor" and lg["bend"] and on_map(route, floor):
+                    bx, by = lg["bend"]
+                    path.append(dict(action="TRAVEL", zoneMapId=floor.id, x=round(bx / 10, 1), y=round(by / 10, 1),
+                                     optional=True, dungeon=dungeon,
+                                     note=f"Walk through here on the way from {bosses[k - 2][0]} to {name}."))
+            if many and not told:
+                text += f" Floor: {floor.name}."
+            step = dict(action="BOSS", bossIndex=k, stepId=f"boss:{k}", dungeon=dungeon, note=text)
+            if wings:
+                step["wing"] = wing_name(route.name, dungeon)
+                for ps in path:
+                    ps["wing"] = step["wing"]
+            if on_map(route, floor):
+                step.update(zoneMapId=floor.id, x=round(sp.x / 10, 1), y=round(sp.y / 10, 1))
+            if sp.kind in ("optional", "rare"):
+                step["optional"] = True
+        else:
+            step = dict(action="BOSS", bossIndex=k, stepId=f"boss:{k}", dungeon=dungeon, note=text)
+        out.append((path, step))
+    return out
 
 
 def forever_dungeons(db, att, report):
@@ -806,7 +1005,7 @@ class ClassGuide:
         guide = dict(id=gid, title=f"{self.who}: talents and class quests",
                      category="Class guides", faction=self.faction, minLevel=1, maxLevel=60, pack=PACK_ID,
                      kind="class", protected=True, **{"class": cls},
-                     talentBuilds=BUILDS[cls])
+                     talentBuilds=builds_with_why(cls), advice=class_advice(cls))
         self.report.append(f"  {cls} {self.faction}: {len(chosen)} quests, {len(steps)} steps, "
                            f"{len(skipped)} left out")
         for s in skipped:
@@ -878,7 +1077,8 @@ def main():
 
     report.append("Dungeon walkthroughs:")
     fixes, extra_guides = load_encounters()
-    dg = Dungeons(db, args.questiedb, report, att_encounters(args.att))
+    floors = dungeon_routes.load_floors()
+    dg = Dungeons(db, args.questiedb, report, att_encounters(args.att), fixes, floors)
     chunks = []
     for area in DUNGEONS:
         r = dg.build(area)
@@ -900,6 +1100,12 @@ def main():
         built.sort(key=lambda r: r[0]["dungeon"].lower().removeprefix("the "))
         for g, s in built:
             apply_encounters(g, s, fixes)
+            if g.get("bosses") and not any(x["action"] == "BOSS" for x in s):
+                # Forever's new dungeons: the boss steps after the entrance, then the quests.
+                walk = boss_walk(floors.get(g.get("instanceId")) or [],
+                                 [(b["name"], b.get("where") or "") for b in g["bosses"]], g["dungeon"],
+                                 g.get("mapIds") or ())
+                s[1:1] = [x for ps, bs in walk for x in ps + [bs]]
             ids.append(g["id"])
             chunks.append(guide_lua(g, s, extra=("bosses",)))
         if chunks:
@@ -949,6 +1155,8 @@ def main():
     import dungeon_master  # level 60 dungeon notes (4.5)
     more_files = dungeon_master.write(db, out, report)
     files += more_files
+
+    files += write_pack_text(out, report)
 
     pack = ("AetherGuide.RegisterPack is new in AetherGuide 2.0; older versions still get the guides.\n"
             "if AetherGuide.RegisterPack then\n"

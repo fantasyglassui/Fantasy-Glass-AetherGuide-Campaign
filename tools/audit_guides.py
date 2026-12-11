@@ -21,6 +21,19 @@ against QuestieDB and Forever's own quest data:
   zone       a map ID the game doesn't have
   dupe       the same step twice in a row
   text       a note with a placeholder left in it ({...}, nil, TODO)
+  after      an objective step after the quest's own turn-in, on the same path
+             (the turn-in step can't be done yet, or the objective is wasted)
+  excl       two quests the game only lets you take one of (exclusiveTo), both
+             picked up on the same path
+  reqlevel   a pickup whose minLevel is below the level the game asks for, so
+             the tracker would send you to it too early
+  vague      a note that doesn't say what to do: "do the task in your quest
+             log", or "from the <object> here"
+  split      (report only) two objective steps a few map units apart, for
+             quests you hold at both, with a long walk away in between
+
+Also writes docs/GUIDE_REVIEW.md: every guide, one line each, with what the
+checks found in it and the QuestieDB commit it was checked against.
 
     python3 tools/audit_guides.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide
     python3 tools/audit_guides.py ... --report tools/audit/REPORT.md
@@ -44,6 +57,12 @@ import layout  # noqa: E402
 import verify_packs  # noqa: E402
 
 OBJECTIVE_FAR = 18.0
+SPLIT_NEAR, SPLIT_AWAY, SPLIT_WINDOW = 4.0, 25.0, 25
+KINDS = ("name", "objective", "class", "race", "stray", "orphan", "level", "zone", "dupe", "text",
+         "after", "excl", "reqlevel", "vague", "split")
+HINTS = {"split"}           # reported, but not something to fix
+SAME_PATH = ("choice", "class", "race", "rep")
+VAGUE = re.compile(r"do the task in your quest log|\bfrom the [^.]+ here\.$", re.I)
 LEVEL_OVER = 3
 QUEST_ACTIONS = {"ACCEPT", "COMPLETE", "TURNIN"}
 CLASS_OF_BIT = {v: k for k, v in qd.CLASS_BITS.items()}
@@ -62,6 +81,7 @@ class Audit:
         self.findings = collections.defaultdict(list)       # file -> [(kind, where, text)]
         self.counts = collections.Counter()
         self.files = collections.OrderedDict()               # file -> (guides, steps)
+        self.guides = []                                     # (file, guide), every guide checked
         self.known = json.loads((ROOT / "tools" / "audit" / "known.json").read_text(encoding="utf-8"))["known"]
         self.known_seen = collections.Counter()
         # Where AllTheThings says each objective is done (tools/att_world.py), for
@@ -181,6 +201,8 @@ class Audit:
             prev = key
             if re.search(r"\{[a-z_]+\}|\bnil\b|TODO|FIXME", note):
                 self.add(file, "text", where, f"placeholder in note: {note[:90]}")
+            if VAGUE.search(note):
+                self.add(file, "vague", where, f"{a} {qid}: note doesn't say what to do: {note[:90]}")
             if a not in QUEST_ACTIONS or not qid or qid <= 0:
                 continue
             name = self.quest_name(qid)
@@ -210,6 +232,8 @@ class Audit:
             if races and races & full not in (qd.ALLIANCE_MASK, qd.HORDE_MASK, full) and (races & full) \
                     and not s.get("race") and a == "ACCEPT":
                 self.add(file, "race", where, f"ACCEPT {qid} \"{name}\" is race-only (mask {races}), the step has no race")
+            if a == "ACCEPT" and s.get("minLevel") and (q.get("requiredLevel") or 0) > s["minLevel"]:
+                self.add(file, "reqlevel", where, f"ACCEPT {qid} \"{name}\" needs level {q['requiredLevel']}, step says {s['minLevel']}")
             if a == "ACCEPT" and guide.get("maxLevel") and (q.get("requiredLevel") or 0) > guide["maxLevel"] + LEVEL_OVER:
                 self.add(file, "level", where, f"ACCEPT {qid} \"{name}\" needs level {q['requiredLevel']}, guide tops out at {guide['maxLevel']}")
             # Objectives.
@@ -227,6 +251,74 @@ class Audit:
                         d = min(math.hypot(x - s["x"], y - s["y"]) for x, y in pts)
                         if d > OBJECTIVE_FAR:
                             self.add(file, "objective", where, f"COMPLETE {qid} \"{name}\": {d:.0f} map units from the nearest thing it needs")
+
+    @staticmethod
+    def overlap(a, b):
+        full = qd.ALLIANCE_MASK | qd.HORDE_MASK
+        ra, rb = (a.get("requiredRaces") or full) & full, (b.get("requiredRaces") or full) & full
+        ca, cb = a.get("requiredClasses") or 0, b.get("requiredClasses") or 0
+        return bool(ra & rb) and (not ca or not cb or bool(ca & cb))
+
+    def check_order(self, file, guide, steps):
+        """Objective steps after the turn-in, exclusive quests taken together, and
+        objectives split by a long walk (report only)."""
+        def path(s):
+            return tuple(str(s.get(k)) for k in SAME_PATH)
+
+        def same(a, b):
+            return all(a.get(k) is None or b.get(k) is None or a.get(k) == b.get(k) for k in ("choice", "rep")) \
+                and str(a.get("class")) == str(b.get("class")) and str(a.get("race")) == str(b.get("race"))
+
+        def pt(s):
+            return (s.get("zoneMapId"), s.get("x"), s.get("y"))
+
+        def dist(a, b):
+            if a[0] != b[0] or a[1] is None or b[1] is None:
+                return 1e9
+            return math.hypot(a[1] - b[1], a[2] - b[2])
+        turned, taken = {}, {}
+        for i, s in enumerate(steps, 1):
+            a, q = s.get("action"), s.get("questId")
+            if not q:
+                continue
+            if a == "TURNIN":
+                turned.setdefault(q, []).append(s)
+            elif a == "COMPLETE" and any(same(t, s) for t in turned.get(q, ())):
+                self.add(file, "after", f"{guide['id']} #{i}", f"COMPLETE {q} \"{self.quest_name(q)}\" comes after its turn-in")
+            elif a == "ACCEPT":
+                taken.setdefault(q, []).append(s)
+                mine = self.db.quests.get(q) or {}
+                for other in mine.get("exclusiveTo") or []:
+                    theirs = self.db.quests.get(other) or {}
+                    # Race or class versions of one quest (The Tome of Valor for
+                    # humans and for dwarves): no character can see both.
+                    if not self.overlap(mine, theirs):
+                        continue
+                    # The step says so itself (excl): the tracker skips the
+                    # one you didn't take.
+                    if other in (s.get("excl") or ()):
+                        continue
+                    if any(same(t, s) for t in taken.get(other, ())):
+                        self.add(file, "excl", f"{guide['id']} #{i}",
+                                 f"ACCEPT {q} \"{self.quest_name(q)}\": the game only lets you take one of it and {other}")
+        held = set()
+        for i, s in enumerate(steps):
+            if s.get("action") == "ACCEPT":
+                held.add(s.get("questId"))
+            if s.get("action") != "COMPLETE" or s.get("x") is None:
+                continue
+            away = False
+            for j in range(i + 1, min(len(steps), i + SPLIT_WINDOW)):
+                t = steps[j]
+                if path(t) != path(s):
+                    continue
+                if dist(pt(t), pt(s)) > SPLIT_AWAY:
+                    away = True
+                elif away and t.get("action") == "COMPLETE" and t.get("questId") in held \
+                        and t.get("questId") != s.get("questId") and dist(pt(t), pt(s)) < SPLIT_NEAR:
+                    self.add(file, "split", f"{guide['id']} #{i + 1}",
+                             f"COMPLETE {s.get('questId')} and COMPLETE {t.get('questId')} (#{j + 1}) are side by side, with a walk away between")
+                    break
 
     def check_flow(self, file, guide_steps, starter_done, walkthrough=False):
         """Picked up and never handed in, handed in and never picked up, along the default path."""
@@ -267,6 +359,8 @@ class Audit:
             for g in guides:
                 defaults = {c["options"][0]["id"] for c in g.get("choices") or [] if c.get("options")}
                 self.check_steps(name, g, g["steps"], g["faction"])
+                self.check_order(name, g, g["steps"])
+                self.guides.append((name, g))
                 seq.append((g["id"], g["steps"], defaults))
             self.check_flow(name, seq, starter_done)
             self.files[name] = (len(guides), sum(len(g["steps"]) for g in guides))
@@ -278,6 +372,8 @@ class Audit:
             name = str(path.relative_to(ROOT))
             for g in guides:
                 self.check_steps(name, g, g["steps"], g.get("faction"))
+                self.check_order(name, g, g["steps"])
+                self.guides.append((name, g))
                 if not g.get("repeatable"):
                     self.check_flow(name, [(g["id"], g["steps"], set())], starter_done | self.campaign_done,
                                     walkthrough=g.get("kind") == "walkthrough")
@@ -288,6 +384,8 @@ class Audit:
                 name = "engine:" + path.name
                 for g in guides:
                     self.check_steps(name, g, g["steps"], g.get("faction"))
+                    self.check_order(name, g, g["steps"])
+                    self.guides.append((name, g))
                 self.check_flow(name, [(g["id"], g["steps"], set()) for g in guides], set())
                 self.files[name] = (len(guides), sum(len(g["steps"]) for g in guides))
 
@@ -295,7 +393,7 @@ class Audit:
         lines = ["# Guide audit", "",
                  f"{sum(g for g, _ in self.files.values())} guides, {sum(s for _, s in self.files.values())} steps in {len(self.files)} files.", "",
                  "| Kind | Found |", "| --- | --- |"]
-        for kind in ("name", "objective", "class", "race", "stray", "orphan", "level", "zone", "dupe", "text"):
+        for kind in KINDS:
             lines.append(f"| {kind} | {self.counts.get(kind, 0)} |")
         lines.append("")
         if self.known_seen:
@@ -319,6 +417,42 @@ class Audit:
         return "\n".join(lines) + "\n"
 
 
+def _review(self, commit):
+    """docs/GUIDE_REVIEW.md: every guide on one line, with what the checks found."""
+    per = collections.defaultdict(collections.Counter)
+    for file, items in self.findings.items():
+        for kind, where, _ in items:
+            per[where.rpartition(" #")[0]][kind] += 1
+    lines = ["# Guide review", "",
+             f"Every guide, checked step by step by tools/audit_guides.py against QuestieDB {commit} "
+             f"(and Forever's own data in tools/data). {len(self.guides)} guides.", "",
+             "Found: what the checks found in the guide (see tools/audit/REPORT.md for each step). "
+             "\"split\" is a hint about the walk, not a mistake.", "",
+             "| Guide | File | Steps | Found |", "| --- | --- | ---: | --- |"]
+    clean = 0
+    for file, g in self.guides:
+        found = per.get(g["id"])
+        hard = {k: n for k, n in (found or {}).items() if k not in HINTS}
+        clean += not hard
+        text = ", ".join(f"{k} {n}" for k, n in sorted(found.items())) if found else "nothing"
+        lines.append(f"| {g['id']} | {file} | {len(g['steps'])} | {text} |")
+    lines[2] += f" {clean} with nothing to fix."
+    return "\n".join(lines) + "\n"
+
+
+Audit.review = _review
+
+
+def qdb_commit(root):
+    """The QuestieDB checkout's commit, short, or "unknown"."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", str(root), "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True)
+        return out.stdout.strip() or "unknown"
+    except OSError:
+        return "unknown"
+
+
 def campaign_turnins():
     out = set()
     for path in layout.files(["Campaign"]) if hasattr(layout, "files") else []:
@@ -331,6 +465,7 @@ def main():
     ap.add_argument("--questiedb", required=True)
     ap.add_argument("--engine", help="engine repo, for the starter routes")
     ap.add_argument("--report", default=str(ROOT / "tools" / "audit" / "REPORT.md"))
+    ap.add_argument("--review", default=str(ROOT / "docs" / "GUIDE_REVIEW.md"))
     ap.add_argument("--fail-on", default="")
     args = ap.parse_args()
     db = qd.DB(args.questiedb)
@@ -347,7 +482,10 @@ def main():
     out = pathlib.Path(args.report)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(a.report(), encoding="utf-8")
-    print(" ".join(f"{k}={a.counts.get(k, 0)}" for k in ("name", "objective", "class", "race", "stray", "orphan", "level", "zone", "dupe", "text")))
+    review = pathlib.Path(args.review)
+    review.parent.mkdir(parents=True, exist_ok=True)
+    review.write_text(a.review(qdb_commit(args.questiedb)), encoding="utf-8")
+    print(" ".join(f"{k}={a.counts.get(k, 0)}" for k in KINDS))
     fail = [k for k in args.fail_on.split(",") if k and a.counts.get(k)]
     sys.exit(1 if fail else 0)
 

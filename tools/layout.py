@@ -62,7 +62,7 @@ ROUTE_FAMILIES += ("runs", "nogrind", "gather")   # 4.1 routes-41a
 # What the campaign's own add-on (the repo root) loads: the engine check, the
 # catalog, the "Leveling with friends" setting for the group routes, short sessions
 # and the route data (grinding spots, quest chains, pictures; tools/route_data.py).
-ROOT_FILES = ["EngineCheck.lua", "Manifest.lua", "Group.lua", "ShortSessions.lua", "RouteData.lua"]
+ROOT_FILES = ["EngineCheck.lua", "Manifest.lua", "Group.lua", "ShortSessions.lua", "RouteData.lua", "GuideChecks.lua"]
 
 PACK_ID = "campaign"
 PACK_TITLE = "Complete Campaign (12-60)"

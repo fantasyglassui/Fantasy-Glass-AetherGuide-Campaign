@@ -86,10 +86,25 @@ The planner simulates a character for each guide: it walks between quest givers,
 
 After planning, the whole route gets two passes (`Hooks.after_route`):
 
+- **Fewer trips between zones** (`zone_regroup.py`, run first by `route_polish.polish`): a short visit to a zone (up to six quest steps, along the default path) moves as a whole into another visit to the same zone, in the same guide or, between guides without route choices, the guide before or after, where it adds the least walking: an errand into Elwynn between two stretches of Westfall waits until the route is in Elwynn anyway. A move is kept only when it saves time (each border crossed costs 6 minutes, XP lost to a later hand-in costs the time to kill monsters for it) and the whole default path still keeps the order rules below, the quest log limit (20) and the guide's level (a pickup isn't moved into a guide whose top level is more than 3 under the quest's required level). Class, race, reputation, travel, flight, training and level-up steps stay put.
 - **Shorter walks** (`route_polish.py`): inside each zone visit, steps move, alone or in blocks of up to three, to wherever they make the walk shorter, as long as every quest is still accepted before its objectives and handed in after them, prerequisites (QuestieDB's, and `pre` on new-zone steps) are handed in first, and an accept with `minLevel` still comes after enough turn-ins to reach it by the time model. The first and last step of a visit, and class, race, reputation and route-choice steps, stay where they are.
+- **Nearby objectives together** (`objective_group.py`, run last by `route_polish.polish`): where two objective steps are a few map units apart with a long walk away between them (the audit's `split` hint), along the default path and each route choice, the later one (with up to two steps after it) moves next to the earlier one, or the earlier one (with up to two steps before it, and its own hand-in if it would pass it) next to the later one. A move is kept only when no path through the guide gets a longer walk and the moved steps' paths get a shorter one in all, and the whole chain still keeps the order rules above, the quest log limit and item pickups never earlier. Steps stay in their guide and zone; class, race, reputation, travel, flight and training steps stay put.
 - **Flights and hearthstones** (`packs/routes.py: tighten_travel`): a "Fly to (zone)" step whenever the route changes zone and has learned a flight path in both zones on the same continent, and a hearthstone back to an inn the route returns to.
 
 Level-up stops at the end of a part only go as far as the next part starts (`grind_to`), since the next part's quests level you faster than killing monsters. Quests up to five levels under a part (`TOO_LOW` in `build_route.py`) are still taken: they give full XP.
+
+### Zone travel
+
+```
+python3 tools/zone_travel.py
+```
+
+Counts, for every route family file and guide, the zone changes along the default path, the borders crossed on foot or by boat (`ZONE_LINKS`), the flights and hearthstones, and the minutes they take, and writes `tools/audit/ZONE_TRAVEL.md`. With the zone visit pass (5.0, #42), the campaign went from:
+
+| Route | Zone changes | Borders crossed | Flights | Travel minutes | Estimated hours to 60 |
+| --- | --- | --- | --- | --- | --- |
+| Alliance campaign | 204 to 154 | 545 to 403 | 47 to 33 | 3433 to 2534 | 84.1 to 81.2 |
+| Horde campaign | 212 to 152 | 414 to 322 | 77 to 49 | 2745 to 2098 | 84.0 to 81.0 |
 
 ### 3.2 route tuning
 
@@ -210,7 +225,21 @@ The generators' class quest notes only say what to accept and hand in. `tools/da
 python3 tools/audit_guides.py --questiedb ../Questie --engine ../Fantasy-Glass-AetherGuide
 ```
 
-Goes through every guide (the route families, every pack and the engine's starter routes) step by step and writes `tools/audit/REPORT.md`: notes that name a different quest than the step, objectives far from anything the quest needs, quests picked up and never handed in (or handed in without a pickup), class- or race-only quests without a class or race on the step, quests far above the guide's level, map IDs the game doesn't have, repeated steps and placeholders left in notes. Findings looked at and left as they are go in `tools/audit/known.json` with the reason. `tests/check.sh` runs it when ENGINE and QUESTIEDB are set.
+Goes through every guide (the route families, every pack and the engine's starter routes) step by step and writes `tools/audit/REPORT.md`: notes that name a different quest than the step, objectives far from anything the quest needs, quests picked up and never handed in (or handed in without a pickup), class- or race-only quests without a class or race on the step, quests far above the guide's level, map IDs the game doesn't have, repeated steps and placeholders left in notes. Since 5.0 it also finds objective steps that come after their quest's turn-in, two quests the game only lets you take one of picked up on the same path, pickups set to a lower level than the game asks for, and notes that don't say what to do; and, as a hint about the walk rather than a mistake, objectives side by side with a long walk between them ("split"). It writes `docs/GUIDE_REVIEW.md` too: every guide on one line with what the checks found in it and the QuestieDB commit. Findings looked at and left as they are go in `tools/audit/known.json` with the reason. `tests/check.sh` runs it when ENGINE and QUESTIEDB are set.
+
+### Dungeon and raid coverage
+
+```
+python3 tools/dungeon_coverage.py --att ../AllTheThings           # writes tools/audit/DUNGEONS.md
+python3 tools/dungeon_coverage.py --att ../AllTheThings --check
+```
+
+For every 5-man dungeon and raid (1.12 and Forever's new dungeons): the walkthrough, every boss in
+order with its `BOSS` step, its floor and spot (`tools/data/dungeons/DungeonFloorData.lua`), the way
+from the boss before it, and its loot in the pack against AllTheThings' dungeon and raid files
+(switched-off loot, such as Onyxia's, is noted). What the data doesn't have is listed as missing.
+`--check` fails when the report is out of date, a boss step is missing or out of order, or the
+pack's loot and AllTheThings' differ. Run it after the Dungeons and classes and Endgame packs.
 
 ### Website guide catalog
 
@@ -220,7 +249,7 @@ python3 tools/site_catalog.py --questiedb ../Questie --engine ../Fantasy-Glass-A
 python3 ../Fantasy-Glass-AetherGuide/site-src/guides/build.py
 ```
 
-Writes the list behind the website's Guides page: every guide's name, where it comes from, faction, levels, steps, quests, zones and tags. No step text, positions or notes leave this repo. Each guide gets the "Checked" badge when the guide audit above finds nothing in it, and the "Played" badge when it's in `tools/data/played.json` (kept by hand: `{"guide_id": {"date": "2026-12-10", "by": "DustyMouse"}}`, for guides someone played from start to finish). Run it before each release, after the routes and packs are regenerated, and commit `guides.json` and the page in the engine repo.
+It also writes `GuideChecks.lua` here and in the engine's starter routes: the badges, and where each guide's steps come from (the generator named in the file's header, the QuestieDB commit, when the file was built and when it was checked; the quests whose notes come from `tools/data/class_walkthroughs.json` are marked as written by hand). The add-on shows it on the guide check page. Writes the list behind the website's Guides page: every guide's name, where it comes from, faction, levels, steps, quests, zones and tags. No step text, positions or notes leave this repo. Each guide gets the "Checked" badge when the guide audit above finds nothing in it, and the "Played" badge when it's in `tools/data/played.json` (kept by hand: `{"guide_id": {"date": "2026-12-10", "by": "DustyMouse"}}`, for guides someone played from start to finish). Run it before each release, after the routes and packs are regenerated, and commit `guides.json` and the page in the engine repo.
 
 ### Quest names
 

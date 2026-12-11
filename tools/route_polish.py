@@ -1,4 +1,8 @@
-"""Shorter walks inside each zone visit, after the route is planned.
+"""Fewer trips between zones, then shorter walks inside each zone visit, after the route is planned.
+
+First zone_regroup.regroup moves short visits to a zone into another visit to
+the same zone (see zone_regroup.py), then this file's own pass shortens the
+walks inside each visit.
 
 The planner (build_route.py) goes to the nearest useful thing next, which is
 quick to plan but leaves zig-zags: it walks past a giver to reach something
@@ -7,8 +11,8 @@ one zone (one visit) and moves steps, alone or in short blocks, to where they
 make the walk shorter, as long as everything still happens in an order that
 works:
 
-- a quest is accepted before its objectives, and its objectives are done
-  before it's turned in;
+- a quest is accepted before its objectives, and all of its objectives are
+  done before it's turned in (not just one of them);
 - a quest's prerequisites (QuestieDB, and the step's own `pre` for Forever's
   new zones) are turned in before it's accepted;
 - an accept that needs a level (minLevel) still comes after enough turn-ins
@@ -20,11 +24,14 @@ way in and out of the zone doesn't change. Steps of different route choices,
 reputation sections, level-up stops, training, flights and hearths end a run.
 """
 import math
+import os
 import sys
 import pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "packs"))
 import estimate  # noqa: E402
+import zone_regroup  # noqa: E402
+import objective_group  # noqa: E402
 
 MOVABLE = {"ACCEPT", "COMPLETE", "TURNIN"}
 MAX_BLOCK = 3
@@ -70,13 +77,17 @@ class Order:
     def __init__(self, db, run, level, xp):
         self.db, self.level, self.xp = db, level, xp
         self.in_run = {}
+        self.completes = {}             # questId -> objective steps for it in this run
         for s in run:
             q = s.get("questId")
             if q:
                 self.in_run.setdefault(q, set()).add(s["action"])
+                if s["action"] == "COMPLETE":
+                    self.completes[q] = self.completes.get(q, 0) + 1
 
     def ok(self, seq):
         stage = {}                      # questId -> furthest stage seen in this run
+        done = {}                       # questId -> objective steps done so far
         turned = set()
         level, xp = self.level, self.xp
         for s in seq:
@@ -94,11 +105,15 @@ class Order:
             elif a == "COMPLETE":
                 if "ACCEPT" in have and stage.get(q, 0) < 1:
                     return False
+                if q in turned:
+                    return False
+                done[q] = done.get(q, 0) + 1
                 stage[q] = max(stage.get(q, 0), 2)
             elif a == "TURNIN":
                 if "ACCEPT" in have and stage.get(q, 0) < 1:
                     return False
-                if "COMPLETE" in have and stage.get(q, 0) < 2:
+                # Every objective step for it first, not just one of them.
+                if done.get(q, 0) < self.completes.get(q, 0):
                     return False
                 turned.add(q)
                 xp += estimate.quest_xp(self.db, q, level)
@@ -141,10 +156,16 @@ def improve(seq, before, after, order):
     return seq
 
 
-def polish(db, parts, start_level=12):
+def polish(db, parts, start_level=12, regroup=True, group=True):
     """parts: [(guide, steps)] for one faction, in route order. Returns new parts, and
-    the map units of walking saved. The model character's level is followed along
-    the default path, so a run is checked at the level it starts at."""
+    the map units of walking saved. Short visits to a zone move into another visit
+    to it first (zone_regroup.py; regroup=False leaves them). The model character's
+    level is followed along the default path, so a run is checked at the level it
+    starts at. Last, objective steps a few map units apart but split by a walk away
+    go next to each other where that shortens the walk (objective_group.py;
+    group=False leaves them)."""
+    if regroup:
+        parts, _, _ = zone_regroup.regroup(db, parts, start_level)
     clock = estimate.Clock(db, level=start_level)
     saved, out = 0.0, []
     for g, steps in parts:
@@ -180,4 +201,10 @@ def polish(db, parts, start_level=12):
                 clock.step(steps[i])
             i += 1
         out.append((g, steps))
+    if group:
+        log = []
+        out, _, _ = objective_group.group(db, out, start_level, log=log)
+        if os.environ.get("AG_GROUP_LOG"):
+            for line in log:
+                print("  objective_group:", *line, file=sys.stderr)
     return out, saved
