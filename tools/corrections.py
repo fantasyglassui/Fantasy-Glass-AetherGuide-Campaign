@@ -43,22 +43,32 @@ def fix_quest(q, fixes=None):
     return changed
 
 
+def overrides():
+    """tools/data/reference_overrides.json (tools/refdb.py): field fixes with their sources."""
+    import refdb
+    return refdb.load_overrides()
+
+
 def load_new_zones(path=None):
-    """tools/data/new_zones.json with the corrections applied."""
+    """tools/data/new_zones.json with the corrections and the reference overrides applied."""
+    import refdb
     data = json.loads(pathlib.Path(path or DATA / "new_zones.json").read_text())
-    fixes = giver_positions()
+    fixes, ov = giver_positions(), overrides()
     for z in data["zones"].values():
         for q in z["quests"]:
             fix_quest(q, fixes)
+            refdb.apply(q, ov)
     return data
 
 
 def load_att_world(path=None):
-    """tools/data/att_world.json (or the given import) with the corrections applied."""
+    """tools/data/att_world.json (or the given import) with the corrections and the reference overrides applied."""
+    import refdb
     data = json.loads(pathlib.Path(path or DATA / "att_world.json").read_text())
-    fixes = giver_positions()
+    fixes, ov = giver_positions(), overrides()
     for q in data["quests"].values():
         fix_quest(q, fixes)
+        refdb.apply(q, ov)
     return data
 
 

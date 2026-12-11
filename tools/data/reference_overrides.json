@@ -1,0 +1,4 @@
+{
+  "about": "Field-by-field fixes to the quest records in att_world.json and new_zones.json, each with where it comes from, who made it and when. tools/corrections.py applies them whenever a tool loads the imports. Change them with tools/refdb.py, which also writes reference_log.json. See tools/README.md, 'Reference records'.",
+  "quests": {}
+}

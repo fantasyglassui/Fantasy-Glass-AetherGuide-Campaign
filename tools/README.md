@@ -38,6 +38,22 @@ Reviewed so far (the 21 proposed in the 2.0.0-DEV5 test build, checked against Q
 - Not applied: the seven minimum level raises (Uldaman Reagent Run 17 to 38, Knowledge in the Deeps 971 to 18, Shadowshard Fragments 7068 and 7070 to 39). QuestieDB's required levels are 36, 10 and 38, which is what the routes already use.
 - The ten giver and turn-in moves in the free starter routes (Elwynn, Dun Morogh, Tirisfal, Mulgore) match QuestieDB; those files are in the public repo's `AetherGuide_Starter/`, so they're fixed there, not here.
 
+## Reference records: overrides with their sources
+
+`tools/refdb.py` (8.0) looks after the quest records the generators read and says where each fact came from. Three layers: the AllTheThings imports (`att_world.json`, `new_zones.json`), the QuestieDB-confirmed fixes in `corrections.json` (above), and `tools/data/reference_overrides.json`, field-by-field fixes that each carry their source, who made them and the date. `tools/corrections.py` applies the overrides whenever a tool loads an import, so every route and pack built from it gets the fix. Every change is also added to `tools/data/reference_log.json`, which only grows: who changed what, when, from what to what, and why.
+
+```
+python3 tools/refdb.py show quest 96676 [--questiedb ../QuestieDB]   # each layer's record, and which one wins
+python3 tools/refdb.py set quest 96676 minLevel 54 --source "QuestieDB questDB requiredLevel, checked in game" [--by NAME]
+python3 tools/refdb.py unset quest 96676 minLevel --source "Fixed in the AllTheThings import"
+python3 tools/refdb.py log [quest 96676]
+python3 tools/refdb.py check        # tests/check.sh runs it
+```
+
+Fields an override can change: `name`, `giverName`, `minLevel`, `faction`, `repeatable`, `breadcrumb`, `pre`, `preNeeded`. Positions stay in `corrections.json`, where `tools/verify.py --questiedb` checks each one against QuestieDB. An override changes only a quest the imports have, needs a source of at least a few words, and is refused if the value has the wrong type. `check` fails on a hand edit: a value the log doesn't record, a field that can't be overridden, a missing source or a quest the imports don't have. Only override from a source you can name (QuestieDB, the game, a report you checked), never from memory, then regenerate what uses it.
+
+In game, `/ag studio source quest <id>` shows the same idea for the records the add-on merges at runtime (the 8.0 data layer): each field, the source it came from, how far that source is trusted, and where sources disagree. It only reads.
+
 ## Data
 
 Quest, NPC, object and item data comes from [QuestieDB](https://github.com/Questie/QuestieDB)'s Forever tables (GPLv3), used with the Questie team's permission (credited in `THIRD_PARTY_NOTICES.txt`). The routes use individual facts from it (quest IDs, NPC positions, objective locations); none of its files are copied into this repo. Fetch it next to this repo:
@@ -369,6 +385,26 @@ Free updates for Campaign owners, built into the families above rather than new 
 ## Guide packs
 
 Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).
+
+## Content workflow: tools/studio.py
+
+One command for making, checking and playing guides outside the game (8.0). It runs the repo's own tools and the engine's simulator; it adds no rule the game doesn't have.
+
+```
+python3 tools/studio.py new my_route --title "Westfall loop" --faction Alliance --levels 12-16   # tools/drafts/my_route.lua
+python3 tools/studio.py validate FILE... [--engine ../Fantasy-Glass-AetherGuide]
+python3 tools/studio.py simulate FILE... --engine ../Fantasy-Glass-AetherGuide [--strict] [-v]
+python3 tools/studio.py build [--check] [--full --questiedb $Q --att $ATT --starter $S] [--dry-run]
+python3 tools/studio.py diff [--since v7.0.0] [FILE...]
+```
+
+- **new** writes a guide skeleton (id, title, side, levels and one placeholder step) to `tools/drafts/` (or `--out`). `tools/` isn't shipped, so a draft can't reach a release by accident; to ship a guide, give it a generator or put it in a pack.
+- **validate** loads each file (Lua is read by the same stand-in the generators use, nothing else runs) and checks every guide: the engine's import rules (`RouteCodec.lua`'s `ValidateRouteData`, what the game runs on an imported route, when an engine checkout is found: `--engine`, `ENGINE`, or `../Fantasy-Glass-AetherGuide`), unique ids, a next guide in the files given, known actions, and no quest finished or handed in before the step that takes it. Campaign route files also get `tools/verify.py`'s structure checks. Exits 1 on any problem.
+- **simulate** plays the files with the engine's `tests/simulate.lua` (from the engine checkout) and fails on a stuck step or a Lua error. `--strict` plays in strict route order.
+- **build** rewrites `Manifest.lua` and the family TOCs (`tools/layout.py`) and runs `tests/check.sh`; `--full` first runs every generator in the order of "Regenerate everything" below (read from this file, so there is one list). `--dry-run` prints the commands.
+- **diff** compares every guide in the campaign families and the packs (or the files given) with the newest `v*` release tag (or `--since`): guides new or gone, steps before and after, quests in and out, steps that differ.
+
+In game, `/ag studio workbench [route]` is the same idea for a route you are making: its quality score from the guide checks, the route check, what it names that the data doesn't know, test players, saved versions, its published revision and whether the community library reviewed it, with buttons for the test run, the route check, the summary and publishing.
 
 ## Regenerate everything
 
