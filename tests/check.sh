@@ -171,5 +171,12 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# The reference data report (reference_report.py): conflicts, missing, coverage, history.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/reference_report_test.py >/dev/null; then
+    echo "REFERENCE REPORT: python3 tests/reference_report_test.py fails"; fail=1
+  fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail
