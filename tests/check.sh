@@ -164,6 +164,10 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/route_variants_41_test.py >/dev/null; then
     echo "VARIANTS: python3 tests/route_variants_41_test.py fails"; fail=1
   fi
+  # Quest experience for the engine's leveling lab (route_data.py quest_xp).
+  if ! python3 tests/route_data_xp_test.py >/dev/null; then
+    echo "QUEST XP: python3 tests/route_data_xp_test.py fails"; fail=1
+  fi
 fi
 
 # Zone travel and the pass that moves short zone visits (zone_travel.py, zone_regroup.py).
