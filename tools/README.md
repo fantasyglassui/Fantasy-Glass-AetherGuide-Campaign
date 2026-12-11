@@ -301,7 +301,7 @@ python3 tools/reference_report.py corrections PASTE.txt                  # read 
 
 The repo side of the engine's 8.0 data screens (`/ag studio data`, `DataSources.lua` and `DataIntel.lua` in the engine repo). The sources are the route files of every family (trust 0.9), the givers in `att_world.json` and `new_zones.json` (with `corrections.json` applied, 0.6) and, with `--questiedb`, the giver's and the ender's spawn when that NPC stands in one spot (0.6). Spots more than 1.0 map unit apart disagree, the engine's rule. Each side's routes are compared among themselves, since a quest both sides share can be given by a different NPC to each (class quests). Add `--json` for machine-readable output and `--limit N` to cut a long list.
 
-Keep a snapshot from each release (`snapshot`) and `compare` the next one against it before shipping: the changes list says which quests moved or were renamed and which guides use them. `corrections` only lists what players sent as candidates; a giver move still goes through `tools/data/corrections.json` and QuestieDB as above. `tests/reference_report_test.py` covers it without QuestieDB.
+Keep a snapshot from each release (`snapshot`) and `compare` the next one against it before shipping: the changes list says which quests moved or were renamed and which guides use them. `corrections` only lists what players sent as candidates; a giver move still goes through `tools/data/corrections.json` and QuestieDB as above, and a field fix through `python3 tools/refdb.py set ... --source` (which keeps where it came from); `python3 tools/refdb.py show quest ID` shows one quest as each import has it. `tests/reference_report_test.py` covers it without QuestieDB.
 
 ## Route variants: speed, alt and hardcore-safe
 
