@@ -1,0 +1,81 @@
+{
+ "about": "Where each module's data comes from, on what terms it may be redistributed and what attribution it needs (9.0, 9114). tools/build_content.py refuses to package a module that isn't listed here, that uses a dataset not listed, or a dataset whose licence is unknown, and checks that each module's THIRD_PARTY_NOTICES.txt (or its parent module's) names every dataset that needs attribution. Datasets marked pendingReview shipped before this list existed: they are packaged with a warning until the owner records their terms.",
+ "datasets": {
+  "aetherguide": {
+   "name": "AetherGuide's own writing and route planning",
+   "license": "own",
+   "redistribution": "ours to ship",
+   "attribution": null
+  },
+  "questiedb": {
+   "name": "QuestieDB (https://github.com/Questie/QuestieDB)",
+   "license": "GPL-3.0",
+   "redistribution": "individual facts (quest, NPC, object and item IDs, positions, chains) used with the Questie team's permission; no QuestieDB files are copied",
+   "attribution": "Thank the Questie team and say Questie's name and logo are theirs",
+   "mention": "Questie"
+  },
+  "allthethings": {
+   "name": "AllTheThings contributor database (https://github.com/ATTWoWAddon/AllTheThings)",
+   "license": "MIT",
+   "redistribution": "allowed with the copyright and permission notice",
+   "attribution": "Include the MIT licence text with its copyright line, or name the licence and link the repository",
+   "mention": "AllTheThings"
+  },
+  "forever-xp": {
+   "name": "forever-xp quest export (https://github.com/Jweyant/forever-xp)",
+   "license": "unknown",
+   "pendingReview": "A few quest level requirements (corrections.json min_levels); the repository's licence hasn't been recorded",
+   "redistribution": "unknown",
+   "attribution": "Named in THIRD_PARTY_NOTICES.txt",
+   "mention": "forever-xp"
+  },
+  "wowhead-forever-guides": {
+   "name": "Wowhead's WoW: Forever leveling guides and item set pages (talent order per level; set pieces)",
+   "license": "unknown",
+   "pendingReview": "Talent orders in tools/data/forever_talents.json (class guides) and item set pieces in tools/packs/mounts_pets.py; terms not recorded and not credited in the packs' notices",
+   "redistribution": "unknown",
+   "attribution": null
+  },
+  "talent-calculators": {
+   "name": "WoW: Forever talent trees (timesaver.gg calculator, checked against allthings.how and warcraft.wiki.gg)",
+   "license": "unknown",
+   "pendingReview": "Tree layouts in tools/data/forever_talents.json; terms not recorded",
+   "redistribution": "unknown",
+   "attribution": null
+  },
+  "warcraft-wiki": {
+   "name": "warcraft.wiki.gg (disenchanting tables)",
+   "license": "unknown",
+   "pendingReview": "Item level ranges and quantities in tools/packs/professions_45.py; the wiki's licence hasn't been recorded for this use",
+   "redistribution": "unknown",
+   "attribution": null
+  }
+ },
+ "modules": {
+  "AetherGuide_Campaign": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Alt": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Campaign": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Dungeon": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Duo": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Gather": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Group": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Hardcore": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Hardcoreduo": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Healer": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Nogrind": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Pvp": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Quiet": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Runs": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Campaign_Speed": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Battlegrounds": ["aetherguide", "questiedb", "allthethings"],
+  "AetherGuide_DungeonsAndClasses": ["aetherguide", "questiedb", "allthethings", "wowhead-forever-guides", "talent-calculators"],
+  "AetherGuide_Endgame": ["aetherguide", "questiedb", "allthethings"],
+  "AetherGuide_Explorer": ["aetherguide", "questiedb", "allthethings"],
+  "AetherGuide_ForeverExtras": ["aetherguide", "questiedb", "allthethings", "forever-xp"],
+  "AetherGuide_Gold": ["aetherguide", "questiedb", "allthethings"],
+  "AetherGuide_MountsPets": ["aetherguide", "questiedb", "allthethings", "wowhead-forever-guides"],
+  "AetherGuide_Professions": ["aetherguide", "questiedb", "allthethings", "warcraft-wiki"],
+  "AetherGuide_Treasure": ["aetherguide", "questiedb", "allthethings"],
+  "AetherGuide_WorldEvents": ["aetherguide", "questiedb", "allthethings"]
+ }
+}

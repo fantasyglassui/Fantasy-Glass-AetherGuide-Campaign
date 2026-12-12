@@ -159,6 +159,16 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tools/refdb.py check; then fail=1; fi
 fi
 
+# 9.0 content release engineering (tools/content_release.py, build_content.py's
+# lock and licences, refdb.py's approvals).
+if command -v python3 >/dev/null 2>&1; then
+  for t in guide_manifest release_changes minimal_guide content_licenses approval_log pinned_build; do
+    if ! python3 "tests/${t}_test.py" >/dev/null 2>&1; then
+      echo "RELEASE: python3 tests/${t}_test.py fails"; fail=1
+    fi
+  done
+fi
+
 # The 4.1 route variants' rules (duo, hardcore duo, healer, PvP realm, quiet; the speed route's gear names).
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/route_variants_41_test.py >/dev/null; then

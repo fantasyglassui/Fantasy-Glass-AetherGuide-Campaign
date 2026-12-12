@@ -483,6 +483,23 @@ Each product ships as its own add-on zip, attached to the same GitHub release by
 
 Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.
 
+### Content releases (9.0)
+
+`tools/build_content.py` also writes, beside the parts, `content-lock-<version>.json` (every input and output with its SHA-256; `--verify OLD_LOCK` rebuilds and fails when the same inputs give different bytes, and names inputs that changed), `guide-manifest-<version>.json` (every packaged guide: stable step ids, hashes, dependencies) and `content-licenses-<version>.json` (each module's datasets and terms, from `tools/data/content_licenses.json`; a module not listed there, or using a dataset with an unknown licence, isn't packaged). The release workflow attaches all three.
+
+```
+python3 tools/content_release.py compare OLD_MANIFEST NEW_MANIFEST
+python3 tools/content_release.py migrate check OLD_MANIFEST NEW_MANIFEST     # steps that went away need a mapping
+python3 tools/content_release.py migrate set GUIDE OLD_STEP NEW_STEP         # or: migrate retire GUIDE OLD_STEP
+python3 tools/content_release.py digest OLD_MANIFEST NEW_MANIFEST --names ../engine/AetherGuide_QuestNames/QuestNames.lua
+python3 tools/content_release.py scenarios --characters chars.json [--covered covered.json]
+python3 tools/content_release.py minimize FILE.lua GUIDE_ID --out small.lua
+python3 tools/refdb.py pending                                               # corrections nobody has approved
+python3 tools/refdb.py approve KEY --reviewer NAME --evidence "what was checked, where"
+```
+
+Every accepted correction (`corrections.json`, the overrides) needs an approval in `tools/data/approvals.json` with a named reviewer and evidence; `tools/refdb.py check` fails without one. Datasets marked `pendingReview` in `content_licenses.json` (forever-xp, the Wowhead guides, the talent calculators, warcraft.wiki.gg) shipped before the list: the build warns about them until their terms are recorded.
+
 ## Guide drafts (8.0)
 
 ```
