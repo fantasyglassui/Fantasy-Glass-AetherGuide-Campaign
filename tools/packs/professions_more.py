@@ -638,6 +638,9 @@ class More:
             "worldDrops": self.world_drops(),
             "itemNames": names,
             "nodes": sorted(node_names),
+            # 8.2: the skill each node needs (the game's rule, professions.NODE_SKILL)
+            # for the engine's gathering skill map.
+            "nodeSkill": dict(node_names) if isinstance(node_names, dict) else {},
             "cooldownItems": cooldown_items,
         }
         lines = ["-- AetherGuide_Professions/ProfessionData.lua",
@@ -647,12 +650,13 @@ class More:
                  "if not AetherGuide.RegisterProfessionData then return end",
                  "", "AetherGuide:RegisterProfessionData({"]
         for k in ["pack", "recipes", "sources", "npcs", "recipeVendors", "recipeItems", "worldDrops", "itemNames",
-                  "nodes", "cooldownItems"]:
+                  "nodes", "nodeSkill", "cooldownItems"]:
             v = data[k]
             if isinstance(v, dict) and v and k != "pack":
                 lines.append(f"    {k} = {{")
                 for kk in sorted(v):
-                    lines.append(f"        [{kk}] = {lua(v[kk])},")
+                    key = C.lua_val(kk) if isinstance(kk, str) else kk
+                    lines.append(f"        [{key}] = {lua(v[kk])},")
                 lines.append("    },")
             else:
                 lines.append(f"    {k} = {lua(v)},")

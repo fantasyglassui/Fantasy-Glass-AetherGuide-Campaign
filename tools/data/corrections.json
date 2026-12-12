@@ -1,30 +1,1290 @@
 {
-  "about": "Fixes to the AllTheThings imports (new_zones.json, att_world.json), applied by tools/corrections.py whenever a tool loads them, so every route built from them gets the fix. Each one is confirmed against QuestieDB (our licensed source): tools/verify.py --questiedb checks that the position is still where QuestieDB has the NPC. See tools/README.md, 'Corrections'.",
-  "giver_positions": [
-    {
-      "quest": 96676,
-      "questName": "Unsealing Blackthorne Pact",
-      "npc": 332,
-      "npcName": "Master Mathias Shaw",
-      "map": 1453,
-      "x": 78.3,
-      "y": 70.7,
-      "was": [
-        75.8,
-        59.8
-      ],
-      "source": "QuestieDB foreverNpcDB: NPC 332 spawns in Stormwind City (area 1519, map 1453) at 78.31, 70.74",
-      "reported": "2.0.0-DEV5 corrections.tsv (REFERENCE_COORDINATE_REVIEW): the giver stands at 78.3, 70.7, not where AllTheThings puts the quest"
-    }
-  ],
-  "min_levels": {
-    "about": "Quest level requirements where WoW: Forever differs from QuestieDB, from the DEV6 audit against the forever-xp quest export (Jweyant/forever-xp gamedata/quests.json). tools/questdata.py applies them, so every generated route gets them. 82208 (Greater Friend of the Library 2/3) is from the DEV7 audit; tools/packs/forever_extras.py applies these to library milestones too.",
-    "quests": {
-      "971": 18,
-      "17": 38,
-      "7068": 39,
-      "7070": 39,
-      "82208": 35
-    }
+ "about": "Fixes to the AllTheThings imports (new_zones.json, att_world.json), applied by tools/corrections.py whenever a tool loads them, so every route built from them gets the fix. Each one is confirmed against QuestieDB (our licensed source): tools/verify.py --questiedb checks that the position is still where QuestieDB has the NPC. See tools/README.md, 'Corrections'.",
+ "giver_positions": [
+  {
+   "quest": 96676,
+   "questName": "Unsealing Blackthorne Pact",
+   "npc": 332,
+   "npcName": "Master Mathias Shaw",
+   "map": 1453,
+   "x": 78.3,
+   "y": 70.7,
+   "was": [
+    75.8,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 332 spawns in Stormwind City (area 1519, map 1453) at 78.31, 70.74",
+   "reported": "2.0.0-DEV5 corrections.tsv (REFERENCE_COORDINATE_REVIEW): the giver stands at 78.3, 70.7, not where AllTheThings puts the quest"
+  },
+  {
+   "quest": 5542,
+   "questName": "Demon Dogs",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.6,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1803,
+   "questName": "Tome of the Cabal",
+   "npc": 6293,
+   "npcName": "Jorah Annison",
+   "map": 1458,
+   "x": 75.9,
+   "y": 37.9,
+   "was": [
+    76.6,
+    36.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 6293 spawns on map 1458 at 75.92, 37.89",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5212,
+   "questName": "The Flesh Does Not Lie",
+   "npc": 11035,
+   "npcName": "Betina Bigglezink <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 49.9,
+   "was": [
+    81.4,
+    59.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11035 spawns on map 1423 at 71.66, 49.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5213,
+   "questName": "The Active Agent",
+   "npc": 11035,
+   "npcName": "Betina Bigglezink <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 49.9,
+   "was": [
+    81.4,
+    59.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11035 spawns on map 1423 at 71.66, 49.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5243,
+   "questName": "Houses of the Holy",
+   "npc": 11036,
+   "npcName": "Leonid Barthalomew the Revered <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.9,
+   "y": 48.3,
+   "was": [
+    81.6,
+    57.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11036 spawns on map 1423 at 71.89, 48.29",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5251,
+   "questName": "The Archivist",
+   "npc": 11039,
+   "npcName": "Duke Nicholas Zverenhoff <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.6,
+   "y": 50.1,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11039 spawns on map 1423 at 71.63, 50.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5282,
+   "questName": "The Restless Souls",
+   "npc": 11140,
+   "npcName": "Egan",
+   "map": 1423,
+   "x": 11.4,
+   "y": 26.6,
+   "was": [
+    14.4,
+    33.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11140 spawns on map 1423 at 11.36, 26.60",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5529,
+   "questName": "Plagued Hatchlings",
+   "npc": 11035,
+   "npcName": "Betina Bigglezink <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 49.9,
+   "was": [
+    81.47,
+    59.66
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11035 spawns on map 1423 at 71.66, 49.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5149,
+   "questName": "Pamela's Doll",
+   "npc": 10926,
+   "npcName": "Pamela Redpath",
+   "map": 1423,
+   "x": 31.1,
+   "y": 78.0,
+   "was": [
+    36.4,
+    90.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 10926 spawns on map 1423 at 31.15, 77.98",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5211,
+   "questName": "Defenders of Darrowshire",
+   "npc": 11063,
+   "npcName": "Carlin Redpath",
+   "map": 1423,
+   "x": 71.7,
+   "y": 50.0,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11063 spawns on map 1423 at 71.70, 50.04",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5543,
+   "questName": "Blood Tinged Skies",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.6,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5544,
+   "questName": "Carrion Grubbage",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.6,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5723,
+   "questName": "Testing an Enemy's Strength",
+   "npc": 11833,
+   "npcName": "Rahauro <Magatha's Servant>",
+   "map": 1456,
+   "x": 70.1,
+   "y": 29.5,
+   "was": [
+    70.6,
+    31.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11833 spawns on map 1456 at 70.14, 29.52",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6021,
+   "questName": "Zaeldarr the Outcast",
+   "npc": 11038,
+   "npcName": "Caretaker Alen <The Argent Dawn>",
+   "map": 1423,
+   "x": 69.9,
+   "y": 53.7,
+   "was": [
+    79.4,
+    63.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11038 spawns on map 1423 at 69.93, 53.72",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6026,
+   "questName": "That's Asking A Lot",
+   "npc": 11033,
+   "npcName": "Smokey LaRue",
+   "map": 1423,
+   "x": 70.9,
+   "y": 48.4,
+   "was": [
+    80.6,
+    58.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11033 spawns on map 1423 at 70.88, 48.43",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6041,
+   "questName": "When Smokey Sings, I Get Violent",
+   "npc": 11033,
+   "npcName": "Smokey LaRue",
+   "map": 1423,
+   "x": 70.9,
+   "y": 48.4,
+   "was": [
+    80.6,
+    58.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11033 spawns on map 1423 at 70.88, 48.43",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6164,
+   "questName": "Augustus' Receipt Book",
+   "npc": 12384,
+   "npcName": "Augustus the Touched",
+   "map": 1423,
+   "x": 11.4,
+   "y": 26.4,
+   "was": [
+    14.4,
+    33.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 12384 spawns on map 1423 at 11.36, 26.37",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9124,
+   "questName": "Cryptstalker Armor Doesn't Make Itself...",
+   "npc": 16132,
+   "npcName": "Huntsman Leopold <The Scarlet Crusade>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 48.9,
+   "was": [
+    82.5,
+    58.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16132 spawns on map 1423 at 71.69, 48.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9126,
+   "questName": "Bonescythe Digs",
+   "npc": 16131,
+   "npcName": "Rohan the Assassin",
+   "map": 1423,
+   "x": 71.6,
+   "y": 48.9,
+   "was": [
+    81.4,
+    58.5
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16131 spawns on map 1423 at 71.62, 48.91",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9128,
+   "questName": "The Elemental Equation",
+   "npc": 16116,
+   "npcName": "Archmage Angela Dosantos <Brotherhood of the Light>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 48.7,
+   "was": [
+    81.5,
+    58.3
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16116 spawns on map 1423 at 71.70, 48.69",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9131,
+   "questName": "Binding the Dreadnaught",
+   "npc": 16112,
+   "npcName": "Korfax, Champion of the Light",
+   "map": 1423,
+   "x": 72.0,
+   "y": 48.5,
+   "was": [
+    81.8,
+    58.1
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16112 spawns on map 1423 at 71.95, 48.52",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9136,
+   "questName": "Savage Flora",
+   "npc": 16135,
+   "npcName": "Rayne <Cenarion Circle>",
+   "map": 1423,
+   "x": 71.4,
+   "y": 49.4,
+   "was": [
+    81.2,
+    59.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16135 spawns on map 1423 at 71.41, 49.35",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9141,
+   "questName": "They Call Me \"The Rooster\"",
+   "npc": 16212,
+   "npcName": "Dispatch Commander Metz <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.3,
+   "y": 48.0,
+   "was": [
+    81.1,
+    57.5
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16212 spawns on map 1423 at 71.28, 48.04",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9664,
+   "questName": "Establishing New Outposts",
+   "npc": 17069,
+   "npcName": "Emissary Whitebeard",
+   "map": 1423,
+   "x": 71.5,
+   "y": 49.7,
+   "was": [
+    81.3,
+    59.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 17069 spawns on map 1423 at 71.51, 49.66",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9665,
+   "questName": "Bolstering Our Defenses",
+   "npc": 17072,
+   "npcName": "Emmisary Gormok",
+   "map": 1423,
+   "x": 70.4,
+   "y": 47.9,
+   "was": [
+    80.0,
+    57.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 17072 spawns on map 1423 at 70.37, 47.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1805,
+   "questName": "Tome of the Cabal",
+   "npc": 6293,
+   "npcName": "Jorah Annison",
+   "map": 1458,
+   "x": 75.9,
+   "y": 37.9,
+   "was": [
+    76.6,
+    36.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 6293 spawns on map 1458 at 75.92, 37.89",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 79940,
+   "questName": "A Lost Brother",
+   "npc": 5492,
+   "npcName": "Katherine the Pure",
+   "map": 1453,
+   "x": 48.5,
+   "y": 49.1,
+   "was": [
+    37.4,
+    32.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5492 spawns on map 1453 at 48.48, 49.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1998,
+   "questName": "Fenwick Thatros",
+   "npc": 6467,
+   "npcName": "Mennet Carkad",
+   "map": 1458,
+   "x": 83.5,
+   "y": 69.1,
+   "was": [
+    83.6,
+    67.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 6467 spawns on map 1458 at 83.51, 69.11",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5214,
+   "questName": "The Great Fras Siabi",
+   "npc": 11033,
+   "npcName": "Smokey LaRue",
+   "map": 1423,
+   "x": 70.9,
+   "y": 48.4,
+   "was": [
+    81.6,
+    58.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11033 spawns on map 1423 at 70.88, 48.43",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 9223,
+   "questName": "Superior Armaments of Battle - Honored Amongst the Dawn",
+   "npc": 11536,
+   "npcName": "Quartermaster Miranda Breechlock <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.8,
+   "y": 50.2,
+   "was": [
+    81.6,
+    60.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11536 spawns on map 1423 at 71.79, 50.25",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1560,
+   "questName": "Tooga's Quest",
+   "npc": 5955,
+   "npcName": "Tooga",
+   "map": 1446,
+   "x": 31.8,
+   "y": 74.2,
+   "was": [
+    29.6,
+    60.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5955 spawns on map 1446 at 31.80, 74.15",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1951,
+   "questName": "Rituals of Power",
+   "npc": 6548,
+   "npcName": "Magus Tirth",
+   "map": 1441,
+   "x": 78.3,
+   "y": 75.7,
+   "was": [
+    47.82,
+    75.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 6548 spawns on map 1441 at 78.29, 75.70",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5742,
+   "questName": "Redemption",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.4,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5781,
+   "questName": "Of Forgotten Memories",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.4,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5821,
+   "questName": "Bodyguard for Hire",
+   "npc": 11625,
+   "npcName": "Cork Gizelton",
+   "map": 1443,
+   "x": 66.8,
+   "y": 58.1,
+   "was": [
+    60.2,
+    38.2
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11625 spawns on map 1443 at 66.78, 58.13",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5845,
+   "questName": "Of Lost Honor",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.4,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5281,
+   "questName": "The Restless Souls",
+   "npc": 11038,
+   "npcName": "Caretaker Alen <The Argent Dawn>",
+   "map": 1423,
+   "x": 69.9,
+   "y": 53.7,
+   "was": [
+    79.6,
+    63.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11038 spawns on map 1423 at 69.93, 53.72",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 2980,
+   "questName": "The Ogres of Feralas",
+   "npc": 7777,
+   "npcName": "Rok Orhan",
+   "map": 1444,
+   "x": 75.8,
+   "y": 43.6,
+   "was": [
+    74.2,
+    44.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 7777 spawns on map 1444 at 75.80, 43.58",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5152,
+   "questName": "Auntie Marlene",
+   "npc": 10926,
+   "npcName": "Pamela Redpath",
+   "map": 1423,
+   "x": 31.1,
+   "y": 78.0,
+   "was": [
+    36.4,
+    90.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 10926 spawns on map 1423 at 31.15, 77.98",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5241,
+   "questName": "Uncle Carlin",
+   "npc": 10926,
+   "npcName": "Pamela Redpath",
+   "map": 1423,
+   "x": 31.1,
+   "y": 78.0,
+   "was": [
+    36.4,
+    90.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 10926 spawns on map 1423 at 31.15, 77.98",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6042,
+   "questName": "Un-Life's Little Annoyances",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 7667,
+   "questName": "Material Assistance",
+   "npc": 13417,
+   "npcName": "Sagorne Creststrider <Shaman Trainer>",
+   "map": 1454,
+   "x": 38.7,
+   "y": 35.9,
+   "was": [
+    39.2,
+    48.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 13417 spawns on map 1454 at 38.66, 35.92",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 79365,
+   "questName": "With Wind Beneath Your Wings",
+   "npc": 6176,
+   "npcName": "Bath'rah the Windwatcher",
+   "map": 1416,
+   "x": 80.5,
+   "y": 66.9,
+   "was": [
+    80.4,
+    63.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 6176 spawns on map 1416 at 80.50, 66.92",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 96438,
+   "questName": "Battle at the Mannoroc Coven",
+   "npc": 5492,
+   "npcName": "Katherine the Pure",
+   "map": 1453,
+   "x": 48.5,
+   "y": 49.1,
+   "was": [
+    37.4,
+    32.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5492 spawns on map 1453 at 48.48, 49.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5846,
+   "questName": "Of Love and Family",
+   "npc": 1855,
+   "npcName": "Tirion Fordring",
+   "map": 1423,
+   "x": 5.2,
+   "y": 35.6,
+   "was": [
+    7.4,
+    43.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1855 spawns on map 1423 at 5.16, 35.57",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 388,
+   "questName": "The Color of Blood",
+   "npc": 1721,
+   "npcName": "Nikova Raskol",
+   "map": 1453,
+   "x": 73.8,
+   "y": 54.6,
+   "was": [
+    76.6,
+    60.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1721 spawns on map 1453 at 73.78, 54.65",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 2975,
+   "questName": "The Ogres of Feralas",
+   "npc": 7777,
+   "npcName": "Rok Orhan",
+   "map": 1444,
+   "x": 75.8,
+   "y": 43.6,
+   "was": [
+    74.2,
+    44.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 7777 spawns on map 1444 at 75.80, 43.58",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5513,
+   "questName": "Mantles of the Dawn",
+   "npc": 11536,
+   "npcName": "Quartermaster Miranda Breechlock <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.8,
+   "y": 50.2,
+   "was": [
+    81.6,
+    60.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11536 spawns on map 1423 at 71.79, 50.25",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5517,
+   "questName": "Chromatic Mantle of the Dawn",
+   "npc": 11536,
+   "npcName": "Quartermaster Miranda Breechlock <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.8,
+   "y": 50.2,
+   "was": [
+    81.6,
+    60.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11536 spawns on map 1423 at 71.79, 50.25",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6022,
+   "questName": "To Kill With Purpose",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6133,
+   "questName": "The Ranger Lord's Behest",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 78091,
+   "questName": "Earning Your Salt",
+   "npc": 5495,
+   "npcName": "Ursula Deline <Warlock Trainer>",
+   "map": 1453,
+   "x": 39.9,
+   "y": 84.2,
+   "was": [
+    26.2,
+    77.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5495 spawns on map 1453 at 39.89, 84.19",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 78092,
+   "questName": "It Must Be Destroyed",
+   "npc": 5495,
+   "npcName": "Ursula Deline <Warlock Trainer>",
+   "map": 1453,
+   "x": 39.9,
+   "y": 84.2,
+   "was": [
+    26.2,
+    77.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5495 spawns on map 1453 at 39.89, 84.19",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6135,
+   "questName": "Duskwing, Oh How I Hate Thee...",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6163,
+   "questName": "Ramstein",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6136,
+   "questName": "The Corpulent One",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1490,
+   "questName": "Nara Wildmane",
+   "npc": 5769,
+   "npcName": "Arch Druid Hamuul Runetotem",
+   "map": 1456,
+   "x": 78.6,
+   "y": 28.6,
+   "was": [
+    74.7,
+    30.2
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5769 spawns on map 1456 at 78.62, 28.56",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 215,
+   "questName": "Jungle Secrets",
+   "npc": 738,
+   "npcName": "Private Thorsen",
+   "map": 1434,
+   "x": 38.0,
+   "y": 3.4,
+   "was": [
+    40.0,
+    8.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 738 spawns on map 1434 at 37.98, 3.41",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 2986,
+   "questName": "Call of Water",
+   "npc": 3066,
+   "npcName": "Narm Skychaser <Shaman Trainer>",
+   "map": 1412,
+   "x": 47.4,
+   "y": 62.5,
+   "was": [
+    48.4,
+    59.2
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 3066 spawns on map 1412 at 47.40, 62.54",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5048,
+   "questName": "Good Natured Emma",
+   "npc": 10782,
+   "npcName": "Royal Factor Bathrilor <Stormwind Census>",
+   "map": 1453,
+   "x": 57.2,
+   "y": 48.1,
+   "was": [
+    48.6,
+    30.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 10782 spawns on map 1453 at 57.17, 48.07",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5503,
+   "questName": "Argent Dawn Commission",
+   "npc": 11039,
+   "npcName": "Duke Nicholas Zverenhoff <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.6,
+   "y": 50.1,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11039 spawns on map 1423 at 71.63, 50.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5673,
+   "questName": "Elune's Grace",
+   "npc": 376,
+   "npcName": "High Priestess Laurena <Priest Trainer>",
+   "map": 1453,
+   "x": 49.5,
+   "y": 44.6,
+   "was": [
+    38.8,
+    26.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 376 spawns on map 1453 at 49.53, 44.60",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5676,
+   "questName": "Arcane Feedback",
+   "npc": 376,
+   "npcName": "High Priestess Laurena <Priest Trainer>",
+   "map": 1453,
+   "x": 49.5,
+   "y": 44.6,
+   "was": [
+    38.8,
+    26.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 376 spawns on map 1453 at 49.53, 44.60",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5677,
+   "questName": "Arcane Feedback",
+   "npc": 11406,
+   "npcName": "High Priest Rohan <Priest Trainer>",
+   "map": 1455,
+   "x": 24.7,
+   "y": 8.2,
+   "was": [
+    26.4,
+    7.6
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11406 spawns on map 1455 at 24.73, 8.16",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 78090,
+   "questName": "A Second Opinion",
+   "npc": 5492,
+   "npcName": "Katherine the Pure",
+   "map": 1453,
+   "x": 48.5,
+   "y": 49.1,
+   "was": [
+    37.4,
+    32.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5492 spawns on map 1453 at 48.48, 49.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 94819,
+   "questName": "Contingency Plan",
+   "npc": 376,
+   "npcName": "High Priestess Laurena <Priest Trainer>",
+   "map": 1453,
+   "x": 49.5,
+   "y": 44.6,
+   "was": [
+    38.8,
+    26.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 376 spawns on map 1453 at 49.53, 44.60",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 96476,
+   "questName": "In Search of Aeonas",
+   "npc": 5492,
+   "npcName": "Katherine the Pure",
+   "map": 1453,
+   "x": 48.5,
+   "y": 49.1,
+   "was": [
+    37.4,
+    32.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5492 spawns on map 1453 at 48.48, 49.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 98731,
+   "questName": "Blessings of the Great Cat Spirit",
+   "npc": 11957,
+   "npcName": "Great Cat Spirit",
+   "map": 1450,
+   "x": 58.4,
+   "y": 73.5,
+   "was": [
+    54.5,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11957 spawns on map 1450 at 58.39, 73.52",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 6144,
+   "questName": "The Call to Command",
+   "npc": 11878,
+   "npcName": "Nathanos Blightcaller <Champion of the Banshee Queen>",
+   "map": 1423,
+   "x": 22.2,
+   "y": 63.5,
+   "was": [
+    26.6,
+    74.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11878 spawns on map 1423 at 22.23, 63.51",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 121,
+   "questName": "Messenger to Stormwind",
+   "npc": 466,
+   "npcName": "General Marcus Jonathan",
+   "map": 1453,
+   "x": 69.2,
+   "y": 82.7,
+   "was": [
+    63.8,
+    75.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 466 spawns on map 1453 at 69.17, 82.72",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 4771,
+   "questName": "Dawn's Gambit",
+   "npc": 11035,
+   "npcName": "Betina Bigglezink <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.7,
+   "y": 49.9,
+   "was": [
+    81.5,
+    59.7
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11035 spawns on map 1423 at 71.66, 49.94",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5531,
+   "questName": "Betina Bigglezink",
+   "npc": 11036,
+   "npcName": "Leonid Barthalomew the Revered <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.9,
+   "y": 48.3,
+   "was": [
+    81.73,
+    57.83
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11036 spawns on map 1423 at 71.89, 48.29",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5263,
+   "questName": "Above and Beyond",
+   "npc": 11039,
+   "npcName": "Duke Nicholas Zverenhoff <The Argent Dawn>",
+   "map": 1423,
+   "x": 71.6,
+   "y": 50.1,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11039 spawns on map 1423 at 71.63, 50.09",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 8945,
+   "questName": "Dead Man's Plea",
+   "npc": 16016,
+   "npcName": "Anthion Harmon",
+   "map": 1423,
+   "x": 26.1,
+   "y": 11.3,
+   "was": [
+    30.85,
+    16.75
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16016 spawns on map 1423 at 26.11, 11.30",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 8954,
+   "questName": "Anthion's Parting Words",
+   "npc": 16016,
+   "npcName": "Anthion Harmon",
+   "map": 1423,
+   "x": 26.1,
+   "y": 11.3,
+   "was": [
+    30.9,
+    16.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16016 spawns on map 1423 at 26.11, 11.30",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 8957,
+   "questName": "Anthion's Parting Words",
+   "npc": 16016,
+   "npcName": "Anthion Harmon",
+   "map": 1423,
+   "x": 26.1,
+   "y": 11.3,
+   "was": [
+    30.9,
+    16.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16016 spawns on map 1423 at 26.11, 11.30",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5168,
+   "questName": "Heroes of Darrowshire",
+   "npc": 11063,
+   "npcName": "Carlin Redpath",
+   "map": 1423,
+   "x": 71.7,
+   "y": 50.0,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11063 spawns on map 1423 at 71.70, 50.04",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5181,
+   "questName": "Villains of Darrowshire",
+   "npc": 11063,
+   "npcName": "Carlin Redpath",
+   "map": 1423,
+   "x": 71.7,
+   "y": 50.0,
+   "was": [
+    81.4,
+    59.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11063 spawns on map 1423 at 71.70, 50.04",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5722,
+   "questName": "Searching for the Lost Satchel",
+   "npc": 11833,
+   "npcName": "Rahauro <Magatha's Servant>",
+   "map": 1456,
+   "x": 70.1,
+   "y": 29.5,
+   "was": [
+    70.6,
+    31.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11833 spawns on map 1456 at 70.14, 29.52",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 8948,
+   "questName": "Anthion's Old Friend",
+   "npc": 16016,
+   "npcName": "Anthion Harmon",
+   "map": 1423,
+   "x": 26.1,
+   "y": 11.3,
+   "was": [
+    30.9,
+    16.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 16016 spawns on map 1423 at 26.11, 11.30",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 1475,
+   "questName": "Into The Temple of Atal'Hakkar",
+   "npc": 5384,
+   "npcName": "Brohann Caskbelly <Explorers' League>",
+   "map": 1453,
+   "x": 69.5,
+   "y": 40.4,
+   "was": [
+    64.2,
+    20.8
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 5384 spawns on map 1453 at 69.45, 40.40",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 3636,
+   "questName": "Bring the Light",
+   "npc": 1284,
+   "npcName": "Archbishop Benedictus",
+   "map": 1453,
+   "x": 50.3,
+   "y": 45.5,
+   "was": [
+    39.6,
+    27.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 1284 spawns on map 1453 at 50.31, 45.47",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 5943,
+   "questName": "Gizelton Caravan",
+   "npc": 11626,
+   "npcName": "Rigger Gizelton",
+   "map": 1443,
+   "x": 66.7,
+   "y": 58.6,
+   "was": [
+    40.4,
+    79.4
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 11626 spawns on map 1443 at 66.72, 58.62",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
+  },
+  {
+   "quest": 4766,
+   "questName": "Mayara Brightwing",
+   "npc": 2285,
+   "npcName": "Count Remington Ridgewell <House of Nobles>",
+   "map": 1453,
+   "x": 76.9,
+   "y": 47.8,
+   "was": [
+    74.0,
+    30.0
+   ],
+   "source": "QuestieDB foreverNpcDB: NPC 2285 spawns on map 1453 at 76.94, 47.83",
+   "reported": "8.0 reference conflicts report: the routes and QuestieDB agree, AllTheThings puts the giver elsewhere"
   }
+ ],
+ "min_levels": {
+  "about": "Quest level requirements where WoW: Forever differs from QuestieDB, from the DEV6 audit against the forever-xp quest export (Jweyant/forever-xp gamedata/quests.json). tools/questdata.py applies them, so every generated route gets them. 82208 (Greater Friend of the Library 2/3) is from the DEV7 audit; tools/packs/forever_extras.py applies these to library milestones too.",
+  "quests": {
+   "971": 18,
+   "17": 38,
+   "7068": 39,
+   "7070": 39,
+   "82208": 35
+  }
+ }
 }

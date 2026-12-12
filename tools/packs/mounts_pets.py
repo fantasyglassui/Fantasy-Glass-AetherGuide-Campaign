@@ -39,6 +39,8 @@ Guides, one set per faction:
   Viper, Chain of the Scarlet Crusade, The Gladiator) from Wowhead's WoW:
   Forever database, every piece with the monster its page names; Belt of the
   Fang now has its source (Lady Anacondra, whom QuestieDB has with no zone).
+  8.2: every piece's step also carries look = { set, slot, armor, level,
+  itemSet } (the same facts as its note) for the engine's wardrobe planner.
 - Rare mount farm routes (1.2.0): one guide per rare mount drop (or group of
   mounts with the same droppers): the nearest friendly flight master, the
   entrance with the bosses on the way (our own words from the dungeon and raid
@@ -46,7 +48,8 @@ Guides, one set per faction:
   until the mount is in your bags. No drop chances: neither QuestieDB nor
   AllTheThings has them, so the notes say "rare drop" and the engine counts
   attempts. Drops from raids whose AllTheThings Forever file is commented out
-  say they aren't confirmed on WoW: Forever.
+  aren't confirmed on WoW: Forever, so they get no guide (this pack is for
+  WoW: Forever only).
 
     python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
@@ -317,7 +320,7 @@ def other_mounts_guide(db, att, faction, att_world, report):
              "pack": PACK["id"], "faction": faction, "minLevel": 12, "maxLevel": 60, "protected": True}, steps)
 
 
-def rare_mounts_guide(db, att, faction, report):
+def rare_mounts_guide(db, att, faction, report, att_root=None):
     """Mounts that drop from dungeon and raid bosses: a stop at the entrance, with the luck counter."""
     steps = []
     for iid, a in sorted(att.items()):
@@ -335,6 +338,8 @@ def rare_mounts_guide(db, att, faction, report):
         locs = [(db.area_to_map[z], x, y) for z, x, y in locs if z in db.area_to_map]
         if not locs:
             continue
+        if att_root and att_confirmed(att_root, name_d) is False:
+            continue  # WoW: Forever only: not confirmed on this game
         z, x, y = locs[0]
         name = pl.item_name(db, att, iid)
         mobs = C.name_list(sorted({db.name("npc", n) for n in droppers})[:3])
@@ -498,10 +503,15 @@ def looks_guide(db, att, att_root, faction, report):
             more = (f" Also sold for levels {C.name_list([str(v[0]) for v in versions[1:]])}." if len(versions) > 1 else "")
             slot = src[4] if len(src) > 4 else LOOK_SLOTS[att[iid]['inventoryType']]
             head = f"{name} ({slot}, level {lvl}), part of {look}"
+            # 1.4.0: the same facts as a table, for the engine's wardrobe planner.
+            tag = {"set": stem[4:] if stem.startswith("set:") else ("..." + stem if stem.startswith("of ") else stem),
+                   "slot": slot, "armor": ARMOR_NAMES[armor], "level": lvl}
+            if stem.startswith("set:"):
+                tag["itemSet"] = True
             if src[0] == "vendor":
                 z, x, y = C.spawn_list(db, "npc", src[1])[0]
                 steps.append({"action": "BUY", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x, "y": y,
-                              "optional": True, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
+                              "optional": True, "look": tag, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
                                                         f"says any reputation it needs.{more}"})
                 continue
             named = len(src) > 3 and src[3]
@@ -514,13 +524,13 @@ def looks_guide(db, att, att_root, faction, report):
                     continue
                 z, x, y = locs[0]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
-                              "y": y, "dungeon": name_d, "optional": True, "luck": luck,
+                              "y": y, "dungeon": name_d, "optional": True, "luck": luck, "look": tag,
                               "note": (f"{head}: drops from {mobs} in {name_d}, {named}." if named else
                                        f"{head}: drops from {mobs} in {name_d}.") + " Your attempts are counted (/ag luck)."})
             else:
                 z, x, y = src[1]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
-                              "y": y, "optional": True, "luck": luck,
+                              "y": y, "optional": True, "luck": luck, "look": tag,
                               "note": f"{head}: drops from {mobs} here in {C.zone_name(z)}. Your attempts are counted "
                                       f"(/ag luck)."})
         report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}), {len(pieces)} pieces")
@@ -628,7 +638,12 @@ def rare_mount_routes(db, att, att_root, faction, report):
             path = " They aren't bosses: you meet them on the way through."
         steps.append(dict(action="TRAVEL", radius=40, dungeon=name_d, **entrance,
                           note=f"The {name_d} entrance." + path + (" " + " ".join(tips) if tips else "")))
-        unconfirmed = att_confirmed(att_root, name_d) is False
+        # WoW: Forever only: a drop whose raid isn't in AllTheThings' Forever
+        # files isn't confirmed on this game, so it gets no guide.
+        if att_confirmed(att_root, name_d) is False:
+            report.append(f"{faction} skipped {name_d}: not confirmed on WoW: Forever")
+            continue
+        unconfirmed = False
         again = ("A raid: one try per raid lockout, so come back each reset." if raid else
                  "After the kill, leave, reset the instance (right-click your portrait: Reset all instances) "
                  "and run it again.")
@@ -709,7 +724,7 @@ def main():
             if g:
                 guides.append(g)
         guides += class_mount_guides(db, faction, aw, report)
-        g = rare_mounts_guide(db, att, faction, report)
+        g = rare_mounts_guide(db, att, faction, report, args.att)
         if g:
             guides.append(g)
         guides += rare_mount_routes(db, att, args.att, faction, report)

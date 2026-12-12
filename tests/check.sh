@@ -150,10 +150,23 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# The 8.0 content tools (tools/studio.py, tools/refdb.py), and every reference
+# override has its source and its line in the change log.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/content_tools_test.py >/dev/null 2>&1; then
+    echo "CONTENT TOOLS: python3 tests/content_tools_test.py fails"; fail=1
+  fi
+  if ! python3 tools/refdb.py check; then fail=1; fi
+fi
+
 # The 4.1 route variants' rules (duo, hardcore duo, healer, PvP realm, quiet; the speed route's gear names).
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/route_variants_41_test.py >/dev/null; then
     echo "VARIANTS: python3 tests/route_variants_41_test.py fails"; fail=1
+  fi
+  # Quest experience for the engine's leveling lab (route_data.py quest_xp).
+  if ! python3 tests/route_data_xp_test.py >/dev/null; then
+    echo "QUEST XP: python3 tests/route_data_xp_test.py fails"; fail=1
   fi
 fi
 
@@ -164,10 +177,33 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# Guide drafts (tools/draft_guides.py): the tool works, and a generated, unreviewed
+# guide never reaches a shipped file (drafts live in tools/drafts/, outside git and every TOC).
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/draft_guides_test.py >/dev/null; then
+    echo "DRAFTS: python3 tests/draft_guides_test.py fails"; fail=1
+  fi
+fi
+while IFS= read -r f; do
+  if grep -q "^[[:space:]]*generated = {" "$f"; then
+    echo "DRAFT: $f holds a generated draft guide; review it and move it into a generator instead"; fail=1
+  fi
+done < <(git ls-files '*.lua' | grep -v '^tests/\|^tools/')
+if [[ -n "$(git ls-files 'tools/drafts/*')" ]]; then
+  echo "DRAFT: tools/drafts/ is for local drafts only; don't commit it"; fail=1
+fi
+
 # Nearby objectives done together (objective_group.py).
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/objective_group_test.py >/dev/null; then
     echo "OBJECTIVE GROUP: python3 tests/objective_group_test.py fails"; fail=1
+  fi
+fi
+
+# The reference data report (reference_report.py): conflicts, missing, coverage, history.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/reference_report_test.py >/dev/null; then
+    echo "REFERENCE REPORT: python3 tests/reference_report_test.py fails"; fail=1
   fi
 fi
 

@@ -541,7 +541,7 @@ STEP_ORDER = ["action", "factionId", "questId", "objective", "objectiveType", "o
               "itemName", "object", "objectName",
               "zoneMapId", "x", "y", "level", "hearth", "radius", "class", "race", "faction", "rep", "dungeon",
               "groupSize", "optional", "gameWaypoint", "minLevel", "pre", "preNeed", "excl", "warn", "repGoal",
-              "repReward", "sells", "rewardItems", "luck", "note"]
+              "repReward", "sells", "rewardItems", "luck", "look", "note"]
 GUIDE_ORDER = ["id", "title", "category", "pack", "kind", "purpose", "reputationFactionId", "autoSelect", "faction", "minLevel", "maxLevel", "nextGuideId",
                "protected", "repeatable", "eventTitle", "rewards"]
 

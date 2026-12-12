@@ -33,7 +33,9 @@ def test_every_build_is_valid():
 
 def test_validate_catches_tier_rank_and_count():
     good = BUILDS["MAGE"][0]
-    assert any("51" in p for p in validate("MAGE", dict(good, picks=good["picks"][:50])))
+    assert any("51" in p for p in validate("MAGE", dict(good, picks=good["picks"] + ["Frost: Frostbite"])))
+    assert any("51" in p for p in validate("MAGE", dict(good, picks=good["picks"][:20])))
+    assert not validate("MAGE", dict(good, picks=good["picks"][:44])), "a guide can leave the last points free"
     over = dict(good, picks=["Frost: Improved Frostbolt"] * 6 + good["picks"][6:])
     assert any("rank" in p for p in validate("MAGE", over))
     early = dict(good, picks=["Frost: Ice Barrier"] + good["picks"][1:])

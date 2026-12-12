@@ -38,6 +38,22 @@ Reviewed so far (the 21 proposed in the 2.0.0-DEV5 test build, checked against Q
 - Not applied: the seven minimum level raises (Uldaman Reagent Run 17 to 38, Knowledge in the Deeps 971 to 18, Shadowshard Fragments 7068 and 7070 to 39). QuestieDB's required levels are 36, 10 and 38, which is what the routes already use.
 - The ten giver and turn-in moves in the free starter routes (Elwynn, Dun Morogh, Tirisfal, Mulgore) match QuestieDB; those files are in the public repo's `AetherGuide_Starter/`, so they're fixed there, not here.
 
+## Reference records: overrides with their sources
+
+`tools/refdb.py` (8.0) looks after the quest records the generators read and says where each fact came from. Three layers: the AllTheThings imports (`att_world.json`, `new_zones.json`), the QuestieDB-confirmed fixes in `corrections.json` (above), and `tools/data/reference_overrides.json`, field-by-field fixes that each carry their source, who made them and the date. `tools/corrections.py` applies the overrides whenever a tool loads an import, so every route and pack built from it gets the fix. Every change is also added to `tools/data/reference_log.json`, which only grows: who changed what, when, from what to what, and why.
+
+```
+python3 tools/refdb.py show quest 96676 [--questiedb ../QuestieDB]   # each layer's record, and which one wins
+python3 tools/refdb.py set quest 96676 minLevel 54 --source "QuestieDB questDB requiredLevel, checked in game" [--by NAME]
+python3 tools/refdb.py unset quest 96676 minLevel --source "Fixed in the AllTheThings import"
+python3 tools/refdb.py log [quest 96676]
+python3 tools/refdb.py check        # tests/check.sh runs it
+```
+
+Fields an override can change: `name`, `giverName`, `minLevel`, `faction`, `repeatable`, `breadcrumb`, `pre`, `preNeeded`. Positions stay in `corrections.json`, where `tools/verify.py --questiedb` checks each one against QuestieDB. An override changes only a quest the imports have, needs a source of at least a few words, and is refused if the value has the wrong type. `check` fails on a hand edit: a value the log doesn't record, a field that can't be overridden, a missing source or a quest the imports don't have. Only override from a source you can name (QuestieDB, the game, a report you checked), never from memory, then regenerate what uses it.
+
+In game, `/ag studio source quest <id>` shows the same idea for the records the add-on merges at runtime (the 8.0 data layer): each field, the source it came from, how far that source is trusted, and where sources disagree. It only reads.
+
 ## Data
 
 Quest, NPC, object and item data comes from [QuestieDB](https://github.com/Questie/QuestieDB)'s Forever tables (GPLv3), used with the Questie team's permission (credited in `THIRD_PARTY_NOTICES.txt`). The routes use individual facts from it (quest IDs, NPC positions, objective locations); none of its files are copied into this repo. Fetch it next to this repo:
@@ -271,6 +287,22 @@ python3 tools/verify.py --questiedb ../QuestieDB --starter ../Fantasy-Glass-Aeth
 
 Both check each route choice as its own path through its guide, that every alternative option hands in what it picks up, and the shape of the `rep` and `vendor` fields. The full check confirms every quest exists and is available to the faction, its prerequisites are turned in earlier in the route, and each ACCEPT and TURNIN is within 1% of the map from where the quest giver stands.
 
+## Reference data report
+
+```
+python3 tools/reference_report.py conflicts [--questiedb ../QuestieDB]   # where routes and sources disagree on a pickup or hand-in spot
+python3 tools/reference_report.py missing [--questiedb ../QuestieDB]     # quests with no name, or a pickup/hand-in nobody can place
+python3 tools/reference_report.py coverage [--questiedb ../QuestieDB]    # named, placed and confirmed quests, per zone map
+python3 tools/reference_report.py snapshot OUT.json                      # the reference fields of every route quest, for later
+python3 tools/reference_report.py compare OLD.json                       # what changed since a snapshot, and the guides it touches
+python3 tools/reference_report.py affected quest|object|item|zone ID     # guides and steps that use one entity
+python3 tools/reference_report.py corrections PASTE.txt                  # read players' "AGFIX 1" lines (/ag studio data export)
+```
+
+The repo side of the engine's 8.0 data screens (`/ag studio data`, `DataSources.lua` and `DataIntel.lua` in the engine repo). The sources are the route files of every family (trust 0.9), the givers in `att_world.json` and `new_zones.json` (with `corrections.json` applied, 0.6) and, with `--questiedb`, the giver's and the ender's spawn when that NPC stands in one spot (0.6). Spots more than 1.0 map unit apart disagree, the engine's rule. Each side's routes are compared among themselves, since a quest both sides share can be given by a different NPC to each (class quests). Add `--json` for machine-readable output and `--limit N` to cut a long list.
+
+Keep a snapshot from each release (`snapshot`) and `compare` the next one against it before shipping: the changes list says which quests moved or were renamed and which guides use them. `corrections` only lists what players sent as candidates; a giver move still goes through `tools/data/corrections.json` and QuestieDB as above, and a field fix through `python3 tools/refdb.py set ... --source` (which keeps where it came from); `python3 tools/refdb.py show quest ID` shows one quest as each import has it. `tests/reference_report_test.py` covers it without QuestieDB.
+
 ## Route variants: speed, alt and hardcore-safe
 
 The campaign also carries three other ways through 12-60, each in its own category so players can pick one, and each its own route family add-on: **Speed route (12-60)** (`AetherGuide_Campaign_Speed/Speed_*.lua`), **Alt route (12-60)** (`AetherGuide_Campaign_Alt/Alt_*.lua`) and **Hardcore-safe route (12-60)** (`AetherGuide_Campaign_Hardcore/Hardcore_*.lua`). Their guide ids start with `speed_`, `alt_` and `hardcore_`. Like the campaign files they're generated, so don't edit them by hand:
@@ -354,6 +386,26 @@ Free updates for Campaign owners, built into the families above rather than new 
 
 Paid guide packs live in `packs/`, with their generators in `tools/packs/`. See [packs/README.md](../packs/README.md).
 
+## Content workflow: tools/studio.py
+
+One command for making, checking and playing guides outside the game (8.0). It runs the repo's own tools and the engine's simulator; it adds no rule the game doesn't have.
+
+```
+python3 tools/studio.py new my_route --title "Westfall loop" --faction Alliance --levels 12-16   # tools/drafts/my_route.lua
+python3 tools/studio.py validate FILE... [--engine ../Fantasy-Glass-AetherGuide]
+python3 tools/studio.py simulate FILE... --engine ../Fantasy-Glass-AetherGuide [--strict] [-v]
+python3 tools/studio.py build [--check] [--full --questiedb $Q --att $ATT --starter $S] [--dry-run]
+python3 tools/studio.py diff [--since v7.0.0] [FILE...]
+```
+
+- **new** writes a guide skeleton (id, title, side, levels and one placeholder step) to `tools/drafts/` (or `--out`). `tools/` isn't shipped, so a draft can't reach a release by accident; to ship a guide, give it a generator or put it in a pack.
+- **validate** loads each file (Lua is read by the same stand-in the generators use, nothing else runs) and checks every guide: the engine's import rules (`RouteCodec.lua`'s `ValidateRouteData`, what the game runs on an imported route, when an engine checkout is found: `--engine`, `ENGINE`, or `../Fantasy-Glass-AetherGuide`), unique ids, a next guide in the files given, known actions, and no quest finished or handed in before the step that takes it. Campaign route files also get `tools/verify.py`'s structure checks. Exits 1 on any problem.
+- **simulate** plays the files with the engine's `tests/simulate.lua` (from the engine checkout) and fails on a stuck step or a Lua error. `--strict` plays in strict route order.
+- **build** rewrites `Manifest.lua` and the family TOCs (`tools/layout.py`) and runs `tests/check.sh`; `--full` first runs every generator in the order of "Regenerate everything" below (read from this file, so there is one list). `--dry-run` prints the commands.
+- **diff** compares every guide in the campaign families and the packs (or the files given) with the newest `v*` release tag (or `--since`): guides new or gone, steps before and after, quests in and out, steps that differ.
+
+In game, `/ag studio workbench [route]` is the same idea for a route you are making: its quality score from the guide checks, the route check, what it names that the data doesn't know, test players, saved versions, its published revision and whether the community library reviewed it, with buttons for the test run, the route check, the summary and publishing.
+
 ## Regenerate everything
 
 After a change to the tools or the data, regenerate every file from its generator, in this order (the alt and speed routes time the campaign's zones, and the class guides place their pickups against the campaign):
@@ -419,6 +471,7 @@ python3 tools/route_data.py --questiedb ../QuestieDB --check   # tests/check.sh 
 - **Quest chains** (engine `QuestChains.lua`, `/ag chain`): route quests linked by QuestieDB's prerequisites and `nextQuestInChain`, four or more together, ordered so each quest follows what it needs; named after the last quest.
 - **Zone mastery tips** (engine `ZoneTips.lua`, 4.5): per zone of each campaign guide, the three things that save the most time by the time model: monsters that count for two quests, a quest item that drops from monsters another quest has you kill (items fewer than ten kinds of monster drop), and the slowest quest (less XP a minute than killing monsters of its level, and no later route quest needs it). Only monsters living on that map count. The engine shows a tip only on guides that have all its quests.
 - **Time estimates** (engine `RouteReview.lua`, 4.5, `/ag review`): the time model's minutes, steps and starting level per zone of every guide of every family (default path, model character), keyed like the engine's pace log, so the review can compare your time in each zone with the route's.
+- **Quest experience** (engine `LevelingLab.lua`, 8.0, `/ag lab`): for every quest any route family has a step for, QuestieDB's XP table entry as `{ quest level, full XP }` (`questXP`). The engine's leveling lab plays routes forward with it (strategy comparison, route benchmark, campaign simulator, zone advice); a quest the table doesn't have is left out and the engine counts it as unknown or estimates it from the player's own hand-ins, saying so.
 - **Tricky-spot pictures** (engine `SpotPictures.lua`, `/ag picture`): the engine shows a picture for a step when this add-on has one. Pictures go in `Art/Spots/<key>.tga` (256x128, a power-of-two size the game can load); `tools/data/spot_pictures.json` holds an optional hint line per key (`{"dungeon_wailing_caverns": "..."}`, only things checked in game). The keys the routes can use, with the map and position of each spot, are in `tools/data/spot_pictures_wanted.json` (dungeon entrances, objects a quest starts from, objectives that are objects); `"have"` says which have art. None are made yet: they have to be screenshots from the game. In game, `/ag picture key` prints the keys of the current step.
 
 ## Packaging
@@ -429,3 +482,26 @@ Each product ships as its own add-on zip, attached to the same GitHub release by
 - `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
 
 Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.
+
+## Guide drafts (8.0)
+
+```
+python3 tools/draft_guides.py KIND --questiedb ../QuestieDB [--att-world tools/data/att_world.json] [--faction Horde] ...
+```
+
+One entry point for drafting guides from the verified data, with the same planners the packs use (`packs/packlib.py`'s Router, `dungeon_quests.py`, the hardcore rules, `packs/estimate.py`):
+
+| Kind | Options | What it drafts |
+| --- | --- | --- |
+| `quests` | `--quests 123,456` | those quests and the quests they need first |
+| `leveling` | `--class MAGE --race Gnome --from 10 --to 14` | a class, race and level route; quests more than two levels under `--from` count as done (pickups keep them as `pre`) |
+| `zone` | `--zone 1436` (or a zone name) | every quest QuestieDB files under the zone |
+| `rep` | `--rep-faction 59` | the quests that give a faction's reputation |
+| `dungeon` | `--dungeon deadmines` | the dungeon's quests: pick up, run, hand in (bosses come from the Dungeons and classes pack in game) |
+| `variant` | `--style hardcore\|speed\|complete --route FILE --guide ID` | a Hardcore (the hardcore pack's rules), speed (no optional steps, no quests far under the level) or completionist (optional steps kept, the zones' other quests added) version of a route |
+| `bench` | `FILE [FILE ...] [--guide ID] [--questiedb ...]` | the same measures for routes and drafts side by side: steps, quests, zones, zone changes, walking in map units, and with QuestieDB the estimate model's XP and minutes (estimates, for comparing) |
+
+Drafts are never finished routes. Each file goes to `tools/drafts/` (ignored by git, in no TOC), starts with `-- DRAFT, NOT REVIEWED.`, and every guide in it has an id starting `draft_`, a title starting `Draft: `, category `Drafts` and `generated = { kind, tool, reviewed = false, sources }`. A `.md` review list next to it says what was left out and why, which places are guesses (`gameWaypoint`) and which objective places came from AllTheThings. `tests/check.sh` fails if a shipped file holds a `generated` guide or anything under `tools/drafts/` is committed. To ship part of a draft, review it and move it into a generator. The engine reads the same label: an unreviewed `generated` guide can't be published from the studio.
+
+Professions and collections are drafted in the game (`/ag studio gen profession`, `/ag studio gen collect`), where the player's skill, known recipes and goals are.
+
