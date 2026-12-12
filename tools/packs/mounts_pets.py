@@ -48,7 +48,8 @@ Guides, one set per faction:
   until the mount is in your bags. No drop chances: neither QuestieDB nor
   AllTheThings has them, so the notes say "rare drop" and the engine counts
   attempts. Drops from raids whose AllTheThings Forever file is commented out
-  say they aren't confirmed on WoW: Forever.
+  aren't confirmed on WoW: Forever, so they get no guide (this pack is for
+  WoW: Forever only).
 
     python3 tools/packs/mounts_pets.py --questiedb ../QuestieDB --att ../AllTheThings --att-world tools/data/att_world.json
 """
@@ -319,7 +320,7 @@ def other_mounts_guide(db, att, faction, att_world, report):
              "pack": PACK["id"], "faction": faction, "minLevel": 12, "maxLevel": 60, "protected": True}, steps)
 
 
-def rare_mounts_guide(db, att, faction, report):
+def rare_mounts_guide(db, att, faction, report, att_root=None):
     """Mounts that drop from dungeon and raid bosses: a stop at the entrance, with the luck counter."""
     steps = []
     for iid, a in sorted(att.items()):
@@ -337,6 +338,8 @@ def rare_mounts_guide(db, att, faction, report):
         locs = [(db.area_to_map[z], x, y) for z, x, y in locs if z in db.area_to_map]
         if not locs:
             continue
+        if att_root and att_confirmed(att_root, name_d) is False:
+            continue  # WoW: Forever only: not confirmed on this game
         z, x, y = locs[0]
         name = pl.item_name(db, att, iid)
         mobs = C.name_list(sorted({db.name("npc", n) for n in droppers})[:3])
@@ -635,7 +638,12 @@ def rare_mount_routes(db, att, att_root, faction, report):
             path = " They aren't bosses: you meet them on the way through."
         steps.append(dict(action="TRAVEL", radius=40, dungeon=name_d, **entrance,
                           note=f"The {name_d} entrance." + path + (" " + " ".join(tips) if tips else "")))
-        unconfirmed = att_confirmed(att_root, name_d) is False
+        # WoW: Forever only: a drop whose raid isn't in AllTheThings' Forever
+        # files isn't confirmed on this game, so it gets no guide.
+        if att_confirmed(att_root, name_d) is False:
+            report.append(f"{faction} skipped {name_d}: not confirmed on WoW: Forever")
+            continue
+        unconfirmed = False
         again = ("A raid: one try per raid lockout, so come back each reset." if raid else
                  "After the kill, leave, reset the instance (right-click your portrait: Reset all instances) "
                  "and run it again.")
@@ -716,7 +724,7 @@ def main():
             if g:
                 guides.append(g)
         guides += class_mount_guides(db, faction, aw, report)
-        g = rare_mounts_guide(db, att, faction, report)
+        g = rare_mounts_guide(db, att, faction, report, args.att)
         if g:
             guides.append(g)
         guides += rare_mount_routes(db, att, args.att, faction, report)
