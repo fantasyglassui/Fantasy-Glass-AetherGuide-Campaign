@@ -28,7 +28,8 @@ against QuestieDB and Forever's own quest data:
   reqlevel   a pickup whose minLevel is below the level the game asks for, so
              the tracker would send you to it too early
   vague      a note that doesn't say what to do: "do the task in your quest
-             log", or "from the <object> here"
+             log", or "from the <object> here", or the game's progress text
+             ("Kodos Tamed") where tools/note_clarity.py has an instruction
   split      (report only) two objective steps a few map units apart, for
              quests you hold at both, with a long walk away in between
 
@@ -55,6 +56,7 @@ sys.path.insert(0, str(ROOT / "tools" / "packs"))
 import questdata as qd  # noqa: E402
 import layout  # noqa: E402
 import verify_packs  # noqa: E402
+import note_clarity  # noqa: E402
 
 OBJECTIVE_FAR = 18.0
 SPLIT_NEAR, SPLIT_AWAY, SPLIT_WINDOW = 4.0, 25.0, 25
@@ -66,6 +68,17 @@ VAGUE = re.compile(r"do the task in your quest log|\bfrom the [^.]+ here\.$", re
 LEVEL_OVER = 3
 QUEST_ACTIONS = {"ACCEPT", "COMPLETE", "TURNIN"}
 CLASS_OF_BIT = {v: k for k, v in qd.CLASS_BITS.items()}
+
+
+def audited_files():
+    """(route files read as one route, stand-alone guide files read guide by guide).
+    9.0 (9021): the dungeon quest guides (AetherGuide_Campaign_Dungeon) are
+    stand-alone guides like a pack's; they register in the game, so they're
+    audited too (tools/library_audit.py found them missing from this list)."""
+    routes = list(layout.files(layout.ROUTE_FAMILIES))
+    alone = sorted(layout.files(["dungeon"]))
+    alone += sorted(p for p in (ROOT / "packs").glob("*/*.lua") if p.name != "Pack.lua")
+    return routes, alone
 
 
 def norm(s):
@@ -203,6 +216,12 @@ class Audit:
                 self.add(file, "text", where, f"placeholder in note: {note[:90]}")
             if VAGUE.search(note):
                 self.add(file, "vague", where, f"{a} {qid}: note doesn't say what to do: {note[:90]}")
+            # 9.0 (9022): the game's progress text ("Kodos Tamed") as the instruction.
+            if a == "COMPLETE" and qid and qid > 0:
+                for old, new in note_clarity.state_texts(self.db, qid):
+                    if re.search(r"(?<=: |; )" + re.escape(old) + r"(?=[.;])", note):
+                        self.add(file, "vague", where, f"COMPLETE {qid}: \"{old}\" is the game's progress text; "
+                                                         f"say \"{new}\" (tools/note_clarity.py)")
             if a not in QUEST_ACTIONS or not qid or qid <= 0:
                 continue
             name = self.quest_name(qid)
@@ -352,7 +371,7 @@ class Audit:
     # -- files ----------------------------------------------------------------
     def run(self, starter_done):
         import verify
-        for path in layout.files(layout.ROUTE_FAMILIES):
+        for path in audited_files()[0]:
             guides = verify.load_guides(path)
             name = str(path.relative_to(ROOT))
             seq = []
@@ -364,8 +383,7 @@ class Audit:
                 seq.append((g["id"], g["steps"], defaults))
             self.check_flow(name, seq, starter_done)
             self.files[name] = (len(guides), sum(len(g["steps"]) for g in guides))
-        pack_files = sorted(p for p in (ROOT / "packs").glob("*/*.lua") if p.name != "Pack.lua")
-        for path in pack_files:
+        for path in audited_files()[1]:
             guides, _ = verify_packs.load([path])
             if not guides:
                 continue

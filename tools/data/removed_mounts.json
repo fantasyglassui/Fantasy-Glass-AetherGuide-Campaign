@@ -1,0 +1,62 @@
+{
+  "about": "9.0 (9024): every mount route taken out of the Mounts and pets pack, with what the data says about it. Checked by tools/packs/removed_mounts.py, which writes docs/REMOVED_MOUNTS.md. Verdicts: unavailable (not in WoW: Forever as far as the data shows), incorrect (the removed content was wrong), restore (should come back).",
+  "removed_in": "f66e571 Mounts and pets: WoW: Forever only, so drops from raids not confirmed on Forever (Zul'Gurub, Temple of Ahn'Qiraj) get no guide",
+  "mounts": [
+    {
+      "item": 19872, "name": "Swift Razzashi Raptor", "dungeon": "Zul'Gurub", "droppers": [11382],
+      "guides": ["mounts_alliance_farm_swift_razzashi_raptor", "mounts_horde_farm_swift_razzashi_raptor"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Zul'Gurub is commented out, so the raid and its loot aren't confirmed in the game. QuestieDB has the drop from Bloodlord Mandokir, but its data is the classic loot list.",
+      "restore_when": "AllTheThings' Forever file for Zul'Gurub is no longer commented out: tools/packs/mounts_pets.py then builds the guide again by itself."
+    },
+    {
+      "item": 19902, "name": "Swift Zulian Tiger", "dungeon": "Zul'Gurub", "droppers": [14509],
+      "guides": ["mounts_alliance_farm_swift_zulian_tiger", "mounts_horde_farm_swift_zulian_tiger"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Zul'Gurub is commented out, so the raid and its loot aren't confirmed in the game. QuestieDB has the drop from High Priest Thekal, but its data is the classic loot list.",
+      "restore_when": "AllTheThings' Forever file for Zul'Gurub is no longer commented out: tools/packs/mounts_pets.py then builds the guide again by itself."
+    },
+    {
+      "item": 21218, "name": "Blue Qiraji Resonating Crystal", "dungeon": "Temple of Ahn'Qiraj",
+      "droppers": [15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312],
+      "guides": ["mounts_alliance_farm_anubisath_defender", "mounts_horde_farm_anubisath_defender"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Temple of Ahn'Qiraj is commented out, so the raid and its loot aren't confirmed in the game.",
+      "incorrect": "The removed steps named 3 of the 10 monsters QuestieDB has the crystal dropping from (Anubisath Defender, Anubisath Sentinel and Anubisath Warder) as if they were all. The generator now names three and says how many more (mounts_pets.dropper_words).",
+      "restore_when": "AllTheThings' Forever file for Temple of Ahn'Qiraj is no longer commented out: tools/packs/mounts_pets.py then builds the guide again by itself, with the fixed dropper list."
+    },
+    {
+      "item": 21321, "name": "Red Qiraji Resonating Crystal", "dungeon": "Temple of Ahn'Qiraj",
+      "droppers": [15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312],
+      "guides": ["mounts_alliance_farm_anubisath_defender", "mounts_horde_farm_anubisath_defender"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Temple of Ahn'Qiraj is commented out, so the raid and its loot aren't confirmed in the game.",
+      "incorrect": "The removed steps named 3 of the 10 monsters QuestieDB has the crystal dropping from as if they were all.",
+      "restore_when": "AllTheThings' Forever file for Temple of Ahn'Qiraj is no longer commented out."
+    },
+    {
+      "item": 21323, "name": "Green Qiraji Resonating Crystal", "dungeon": "Temple of Ahn'Qiraj",
+      "droppers": [15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312],
+      "guides": ["mounts_alliance_farm_anubisath_defender", "mounts_horde_farm_anubisath_defender"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Temple of Ahn'Qiraj is commented out, so the raid and its loot aren't confirmed in the game.",
+      "incorrect": "The removed steps named 3 of the 10 monsters QuestieDB has the crystal dropping from as if they were all.",
+      "restore_when": "AllTheThings' Forever file for Temple of Ahn'Qiraj is no longer commented out."
+    },
+    {
+      "item": 21324, "name": "Yellow Qiraji Resonating Crystal", "dungeon": "Temple of Ahn'Qiraj",
+      "droppers": [15246, 15247, 15249, 15250, 15252, 15262, 15264, 15277, 15311, 15312],
+      "guides": ["mounts_alliance_farm_anubisath_defender", "mounts_horde_farm_anubisath_defender"],
+      "steps": ["mounts_alliance_rare_drops", "mounts_horde_rare_drops"],
+      "verdict": "unavailable",
+      "why": "AllTheThings' WoW: Forever file for Temple of Ahn'Qiraj is commented out, so the raid and its loot aren't confirmed in the game.",
+      "incorrect": "The removed steps named 3 of the 10 monsters QuestieDB has the crystal dropping from as if they were all.",
+      "restore_when": "AllTheThings' Forever file for Temple of Ahn'Qiraj is no longer commented out."
+    }
+  ]
+}

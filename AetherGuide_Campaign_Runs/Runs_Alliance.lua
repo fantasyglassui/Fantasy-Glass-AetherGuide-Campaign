@@ -537,7 +537,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 7070, zoneMapId = 1445, x = 66.4, y = 49.3, minLevel = 39, groupSize = 5, note = "Group quest: Accept Shadowshard Fragments from Archmage Tervosh." },
         { action = "TRAVEL", zoneMapId = 1443, x = 29.1, y = 62.5, radius = 40, dungeon = "Maraudon", note = "Head to Maraudon." },
         { action = "GRIND", zoneMapId = 1443, x = 29.1, y = 62.5, level = 50, dungeon = "Maraudon", note = "Run Maraudon with a group until you reach level 50, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
-        { action = "COMPLETE", questId = 7041, zoneMapId = 1443, x = 68.5, y = 8.9, gameWaypoint = true, note = "Vyletongue Corruption: Vylestem Vines healed; collect Filled Cerulean Vial." },
+        { action = "COMPLETE", questId = 7041, zoneMapId = 1443, x = 68.5, y = 8.9, gameWaypoint = true, note = "Vyletongue Corruption: Heal Vylestem Vines; collect Filled Cerulean Vial." },
         { action = "TURNIN", questId = 7041, zoneMapId = 1443, x = 68.5, y = 8.9, note = "Turn in Vyletongue Corruption to Talendria." },
         { action = "COMPLETE", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, gameWaypoint = true, note = "The Pariah's Instructions: Collect Amulet of Union." },
         { action = "TURNIN", questId = 7067, zoneMapId = 1443, x = 50.4, y = 86.7, note = "Turn in The Pariah's Instructions to Centaur Pariah." },

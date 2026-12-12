@@ -126,6 +126,26 @@ if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
   if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
       --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text,after,excl,reqlevel,vague; then fail=1; fi
+  # 9.0 (9022, 9023): notes say what to do; no legal walk saving left between nearby objectives.
+  if ! python3 tools/note_clarity.py --questiedb "$QUESTIEDB" --check > /dev/null; then
+    echo "NOTES: run python3 tools/note_clarity.py --questiedb ..."; fail=1
+  fi
+  if ! python3 tools/cluster_pass.py --questiedb "$QUESTIEDB" --check > /dev/null; then
+    echo "CLUSTERS: run python3 tools/cluster_pass.py --questiedb ..."; fail=1
+  fi
+fi
+
+# 9.0 (9021, 9024): the whole library run as the game runs it, every registered
+# guide audited; every removed mount route reviewed.
+if command -v python3 >/dev/null 2>&1 && command -v lua5.1 >/dev/null 2>&1; then
+  if ! python3 tools/library_audit.py --check > /dev/null; then
+    echo "LIBRARY: python3 tools/library_audit.py --check fails"; fail=1
+  fi
+  for t in library_audit removed_mounts note_clarity cluster_pass; do
+    if ! QUESTIEDB="${QUESTIEDB:-}" python3 "tests/${t}_test.py" >/dev/null 2>&1; then
+      echo "9.0: python3 tests/${t}_test.py fails"; fail=1
+    fi
+  done
 fi
 
 # AetherGuide_Content (tools/build_content.py): the parts the download service

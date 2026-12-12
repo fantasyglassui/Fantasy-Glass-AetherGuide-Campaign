@@ -1,5 +1,6 @@
 {
  "source": "WoW: Forever talent trees (timesaver.gg calculator, checked against allthings.how and warcraft.wiki.gg) and Wowhead WoW: Forever leveling guides (talent order per level), read December 12 2026",
+ "interface": 16001,
  "classes": {
   "WARRIOR": {
    "trees": {
