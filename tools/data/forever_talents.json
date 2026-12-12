@@ -1,0 +1,4555 @@
+{
+ "source": "WoW: Forever talent trees (timesaver.gg calculator, checked against allthings.how and warcraft.wiki.gg) and Wowhead WoW: Forever leveling guides (talent order per level), read December 12 2026",
+ "classes": {
+  "WARRIOR": {
+   "trees": {
+    "Arms": [
+     [
+      "Improved Heroic Strike",
+      1,
+      3,
+      null
+     ],
+     [
+      "Deflection",
+      1,
+      5,
+      null
+     ],
+     [
+      "Improved Rend",
+      1,
+      3,
+      null
+     ],
+     [
+      "Improved Charge",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Tactical Mastery",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Overpower",
+      2,
+      2,
+      null
+     ],
+     [
+      "Anger Management",
+      3,
+      1,
+      "Improved Tactical Mastery"
+     ],
+     [
+      "Deep Wounds",
+      3,
+      3,
+      "Improved Rend"
+     ],
+     [
+      "Spearing Strike",
+      4,
+      1,
+      null
+     ],
+     [
+      "Two-Handed Weapon Specialization",
+      4,
+      3,
+      null
+     ],
+     [
+      "Impale",
+      4,
+      2,
+      "Deep Wounds"
+     ],
+     [
+      "Bloodthrill",
+      5,
+      2,
+      null
+     ],
+     [
+      "Sweeping Strikes",
+      5,
+      1,
+      null
+     ],
+     [
+      "Weaponmaster",
+      5,
+      5,
+      null
+     ],
+     [
+      "Improved Slam",
+      6,
+      2,
+      null
+     ],
+     [
+      "Improved Hamstring",
+      6,
+      3,
+      null
+     ],
+     [
+      "Mortal Strike",
+      7,
+      1,
+      "Sweeping Strikes"
+     ]
+    ],
+    "Fury": [
+     [
+      "Booming Voice",
+      1,
+      5,
+      null
+     ],
+     [
+      "Cruelty",
+      1,
+      5,
+      null
+     ],
+     [
+      "Lingering Rage",
+      2,
+      5,
+      null
+     ],
+     [
+      "Unbridled Wrath",
+      2,
+      5,
+      null
+     ],
+     [
+      "Furious Precision",
+      3,
+      3,
+      null
+     ],
+     [
+      "Piercing Howl",
+      3,
+      1,
+      null
+     ],
+     [
+      "Blood Craze",
+      3,
+      3,
+      null
+     ],
+     [
+      "Enrage",
+      3,
+      5,
+      null
+     ],
+     [
+      "Dual Wield Specialization",
+      4,
+      5,
+      null
+     ],
+     [
+      "Reckless Swings",
+      4,
+      1,
+      null
+     ],
+     [
+      "Improved Execute",
+      4,
+      2,
+      null
+     ],
+     [
+      "Improved Berserker Rage",
+      5,
+      2,
+      null
+     ],
+     [
+      "Death Wish",
+      5,
+      1,
+      null
+     ],
+     [
+      "Gore Drinker",
+      5,
+      2,
+      "Blood Craze"
+     ],
+     [
+      "Improved Intercept",
+      5,
+      2,
+      null
+     ],
+     [
+      "Improved Whirlwind",
+      6,
+      2,
+      null
+     ],
+     [
+      "Flurry",
+      6,
+      3,
+      null
+     ],
+     [
+      "Bloodthirst",
+      7,
+      1,
+      "Death Wish"
+     ]
+    ],
+    "Protection": [
+     [
+      "Improved Bloodrage",
+      1,
+      2,
+      null
+     ],
+     [
+      "Shield Specialization",
+      1,
+      5,
+      null
+     ],
+     [
+      "Iron Will",
+      1,
+      5,
+      null
+     ],
+     [
+      "Anticipation",
+      2,
+      5,
+      null
+     ],
+     [
+      "Improved Revenge",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Thunder Clap",
+      2,
+      3,
+      null
+     ],
+     [
+      "Last Stand",
+      3,
+      1,
+      null
+     ],
+     [
+      "Master of Defense",
+      3,
+      2,
+      "Shield Specialization"
+     ],
+     [
+      "Improved Disarm",
+      3,
+      3,
+      null
+     ],
+     [
+      "Defiance",
+      3,
+      3,
+      null
+     ],
+     [
+      "Improved Sunder Armor",
+      4,
+      3,
+      null
+     ],
+     [
+      "Vanguard",
+      4,
+      1,
+      null
+     ],
+     [
+      "Improved Shield Bash",
+      4,
+      2,
+      null
+     ],
+     [
+      "Improved Shield Wall",
+      5,
+      2,
+      null
+     ],
+     [
+      "Concussion Blow",
+      5,
+      1,
+      null
+     ],
+     [
+      "Focused Rage",
+      5,
+      3,
+      null
+     ],
+     [
+      "Bastion",
+      6,
+      5,
+      null
+     ],
+     [
+      "Shield Slam",
+      7,
+      1,
+      "Concussion Blow"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "arms",
+     "name": "Arms",
+     "default": true,
+     "role": "damage",
+     "desc": "Two-handed hits, Deep Wounds, Weaponmaster and Mortal Strike. The easy way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warrior/arms/dps-leveling-tips",
+     "picks": [
+      "Arms: Improved Rend",
+      "Arms: Improved Rend",
+      "Arms: Improved Rend",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Arms: Improved Overpower",
+      "Arms: Improved Overpower",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Deep Wounds",
+      "Arms: Deep Wounds",
+      "Arms: Deep Wounds",
+      "Arms: Anger Management",
+      "Arms: Deflection",
+      "Arms: Spearing Strike",
+      "Arms: Two-Handed Weapon Specialization",
+      "Arms: Two-Handed Weapon Specialization",
+      "Arms: Two-Handed Weapon Specialization",
+      "Arms: Impale",
+      "Arms: Bloodthrill",
+      "Arms: Impale",
+      "Arms: Sweeping Strikes",
+      "Arms: Bloodthrill",
+      "Arms: Weaponmaster",
+      "Arms: Weaponmaster",
+      "Arms: Weaponmaster",
+      "Arms: Weaponmaster",
+      "Arms: Weaponmaster",
+      "Arms: Improved Slam",
+      "Arms: Mortal Strike",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Lingering Rage",
+      "Fury: Lingering Rage",
+      "Fury: Lingering Rage",
+      "Fury: Lingering Rage",
+      "Fury: Lingering Rage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Arms: Improved Slam",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Arms: Improved Charge",
+      "Arms: Improved Charge"
+     ]
+    },
+    {
+     "id": "fury",
+     "name": "Fury",
+     "default": false,
+     "role": "damage",
+     "desc": "Two weapons, Flurry, Death Wish and Bloodthirst: fast hits that grow with your gear.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warrior/fury/dps-leveling-tips",
+     "picks": [
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Unbridled Wrath",
+      "Fury: Unbridled Wrath",
+      "Fury: Unbridled Wrath",
+      "Fury: Unbridled Wrath",
+      "Fury: Unbridled Wrath",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Blood Craze",
+      "Fury: Blood Craze",
+      "Fury: Blood Craze",
+      "Fury: Reckless Swings",
+      "Fury: Dual Wield Specialization",
+      "Fury: Dual Wield Specialization",
+      "Fury: Dual Wield Specialization",
+      "Fury: Dual Wield Specialization",
+      "Fury: Death Wish",
+      "Fury: Gore Drinker",
+      "Fury: Gore Drinker",
+      "Fury: Dual Wield Specialization",
+      "Fury: Enrage",
+      "Fury: Flurry",
+      "Fury: Flurry",
+      "Fury: Flurry",
+      "Fury: Improved Whirlwind",
+      "Fury: Improved Whirlwind",
+      "Fury: Bloodthirst",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Furious Precision",
+      "Fury: Furious Precision",
+      "Fury: Furious Precision",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Arms: Deflection",
+      "Fury: Improved Execute",
+      "Fury: Improved Execute",
+      "Fury: Improved Berserker Rage",
+      "Fury: Improved Berserker Rage",
+      "Arms: Improved Overpower",
+      "Arms: Improved Overpower",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Improved Tactical Mastery",
+      "Arms: Anger Management"
+     ]
+    },
+    {
+     "id": "protection",
+     "name": "Protection",
+     "default": false,
+     "role": "tank",
+     "desc": "Shield Specialization, Defiance, Bastion and Shield Slam to hold enemies on you.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warrior/protection/tank-leveling-tips",
+     "picks": [
+      "Protection: Shield Specialization",
+      "Protection: Shield Specialization",
+      "Protection: Shield Specialization",
+      "Protection: Shield Specialization",
+      "Protection: Shield Specialization",
+      "Protection: Improved Revenge",
+      "Protection: Improved Revenge",
+      "Protection: Improved Revenge",
+      "Protection: Improved Thunder Clap",
+      "Protection: Improved Thunder Clap",
+      "Protection: Master of Defense",
+      "Protection: Master of Defense",
+      "Protection: Improved Thunder Clap",
+      "Protection: Last Stand",
+      "Protection: Defiance",
+      "Protection: Vanguard",
+      "Protection: Defiance",
+      "Protection: Defiance",
+      "Protection: Improved Bloodrage",
+      "Protection: Improved Bloodrage",
+      "Protection: Concussion Blow",
+      "Protection: Focused Rage",
+      "Protection: Focused Rage",
+      "Protection: Focused Rage",
+      "Protection: Improved Shield Wall",
+      "Protection: Bastion",
+      "Protection: Bastion",
+      "Protection: Bastion",
+      "Protection: Bastion",
+      "Protection: Bastion",
+      "Protection: Shield Slam",
+      "Protection: Improved Shield Wall",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Cruelty",
+      "Fury: Booming Voice",
+      "Fury: Booming Voice",
+      "Fury: Booming Voice",
+      "Fury: Booming Voice",
+      "Fury: Booming Voice",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Enrage",
+      "Fury: Piercing Howl",
+      "Fury: Blood Craze",
+      "Fury: Blood Craze",
+      "Fury: Blood Craze"
+     ]
+    }
+   ]
+  },
+  "PALADIN": {
+   "trees": {
+    "Holy": [
+     [
+      "Spiritual Focus",
+      1,
+      5,
+      null
+     ],
+     [
+      "Divine Strength",
+      1,
+      5,
+      null
+     ],
+     [
+      "Healing Light",
+      2,
+      3,
+      null
+     ],
+     [
+      "Reverence",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Seals",
+      2,
+      5,
+      null
+     ],
+     [
+      "Purifying Power",
+      2,
+      2,
+      null
+     ],
+     [
+      "Divine Favor",
+      3,
+      1,
+      null
+     ],
+     [
+      "Illumination",
+      3,
+      5,
+      "Reverence"
+     ],
+     [
+      "Holy Conduit",
+      3,
+      2,
+      null
+     ],
+     [
+      "Divine Precision",
+      4,
+      2,
+      null
+     ],
+     [
+      "Infusion of Light",
+      4,
+      2,
+      null
+     ],
+     [
+      "Oath of Light",
+      4,
+      1,
+      null
+     ],
+     [
+      "Consecrated Ground",
+      5,
+      2,
+      null
+     ],
+     [
+      "Holy Shock",
+      5,
+      1,
+      null
+     ],
+     [
+      "Boundless Light",
+      5,
+      2,
+      "Holy Shock"
+     ],
+     [
+      "Holy Power",
+      6,
+      5,
+      null
+     ],
+     [
+      "Light's Vigil",
+      7,
+      1,
+      "Holy Shock"
+     ]
+    ],
+    "Protection": [
+     [
+      "Divine Intellect",
+      1,
+      5,
+      null
+     ],
+     [
+      "Redoubt",
+      1,
+      5,
+      null
+     ],
+     [
+      "Precision",
+      2,
+      3,
+      null
+     ],
+     [
+      "Guardian's Favor",
+      2,
+      2,
+      null
+     ],
+     [
+      "Sacred Duty",
+      2,
+      2,
+      null
+     ],
+     [
+      "Templar's Bulwark",
+      3,
+      1,
+      null
+     ],
+     [
+      "Improved Hammer of Justice",
+      3,
+      3,
+      null
+     ],
+     [
+      "Shield Specialization",
+      3,
+      2,
+      "Redoubt"
+     ],
+     [
+      "Toughness",
+      3,
+      5,
+      null
+     ],
+     [
+      "Swift Judgement",
+      4,
+      1,
+      "Templar's Bulwark"
+     ],
+     [
+      "Improved Righteous Fury",
+      4,
+      3,
+      null
+     ],
+     [
+      "Anticipation",
+      4,
+      5,
+      null
+     ],
+     [
+      "Stoicism",
+      5,
+      2,
+      null
+     ],
+     [
+      "Holy Shield",
+      5,
+      1,
+      null
+     ],
+     [
+      "Reckoning",
+      5,
+      5,
+      null
+     ],
+     [
+      "Iron Creed",
+      6,
+      3,
+      null
+     ],
+     [
+      "Shieldsworn",
+      7,
+      1,
+      "Holy Shield"
+     ]
+    ],
+    "Retribution": [
+     [
+      "Deflection",
+      1,
+      5,
+      null
+     ],
+     [
+      "Benediction",
+      1,
+      5,
+      null
+     ],
+     [
+      "Improved Judgement",
+      2,
+      2,
+      null
+     ],
+     [
+      "Conviction",
+      2,
+      3,
+      null
+     ],
+     [
+      "Sanctified Judgement",
+      2,
+      3,
+      null
+     ],
+     [
+      "Vindication",
+      3,
+      3,
+      null
+     ],
+     [
+      "Unyielding Faith",
+      3,
+      2,
+      null
+     ],
+     [
+      "Seal of Command",
+      3,
+      1,
+      null
+     ],
+     [
+      "Pursuit of Justice",
+      3,
+      2,
+      null
+     ],
+     [
+      "Eye for an Eye",
+      4,
+      2,
+      null
+     ],
+     [
+      "Sacred Arbiter",
+      4,
+      1,
+      null
+     ],
+     [
+      "Two-Handed Weapon Specialization",
+      4,
+      3,
+      null
+     ],
+     [
+      "Turn Evil",
+      5,
+      2,
+      null
+     ],
+     [
+      "Repentance",
+      5,
+      1,
+      null
+     ],
+     [
+      "Vengeance",
+      5,
+      3,
+      "Seal of Command"
+     ],
+     [
+      "Champion of the Light",
+      6,
+      5,
+      null
+     ],
+     [
+      "Unsealed Wrath",
+      7,
+      1,
+      "Repentance"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "holy",
+     "name": "Holy",
+     "default": false,
+     "role": "healer",
+     "desc": "Illumination, Holy Shock, Holy Power and Light's Vigil for healing groups.",
+     "source": "https://www.wowhead.com/forever/guide/classes/paladin/holy/healer-leveling-tips",
+     "picks": [
+      "Holy: Spiritual Focus",
+      "Holy: Spiritual Focus",
+      "Holy: Spiritual Focus",
+      "Holy: Spiritual Focus",
+      "Holy: Spiritual Focus",
+      "Holy: Reverence",
+      "Holy: Reverence",
+      "Holy: Healing Light",
+      "Holy: Healing Light",
+      "Holy: Healing Light",
+      "Holy: Illumination",
+      "Holy: Illumination",
+      "Holy: Illumination",
+      "Holy: Illumination",
+      "Holy: Illumination",
+      "Holy: Oath of Light",
+      "Holy: Infusion of Light",
+      "Holy: Infusion of Light",
+      "Holy: Divine Favor",
+      "Holy: Divine Precision",
+      "Holy: Holy Shock",
+      "Holy: Boundless Light",
+      "Holy: Boundless Light",
+      "Holy: Divine Precision",
+      "Holy: Holy Conduit",
+      "Holy: Holy Power",
+      "Holy: Holy Power",
+      "Holy: Holy Power",
+      "Holy: Holy Power",
+      "Holy: Holy Power",
+      "Holy: Light's Vigil",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Conviction",
+      "Retribution: Conviction",
+      "Retribution: Conviction",
+      "Retribution: Improved Judgement",
+      "Retribution: Improved Judgement",
+      "Retribution: Pursuit of Justice",
+      "Retribution: Pursuit of Justice",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Holy: Holy Conduit",
+      "Holy: Consecrated Ground",
+      "Holy: Consecrated Ground"
+     ]
+    },
+    {
+     "id": "protection",
+     "name": "Protection",
+     "default": false,
+     "role": "tank",
+     "desc": "Redoubt, Templar's Bulwark, Holy Shield and Shieldsworn to hold groups of enemies.",
+     "source": "https://www.wowhead.com/forever/guide/classes/paladin/protection/tank-leveling-tips",
+     "picks": [
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Conviction",
+      "Retribution: Conviction",
+      "Retribution: Pursuit of Justice",
+      "Retribution: Pursuit of Justice",
+      "Protection: Redoubt",
+      "Protection: Redoubt",
+      "Protection: Redoubt",
+      "Protection: Redoubt",
+      "Protection: Redoubt",
+      "Protection: Precision",
+      "Protection: Precision",
+      "Protection: Precision",
+      "Protection: Guardian's Favor",
+      "Protection: Guardian's Favor",
+      "Protection: Templar's Bulwark",
+      "Protection: Shield Specialization",
+      "Protection: Shield Specialization",
+      "Protection: Toughness",
+      "Protection: Toughness",
+      "Protection: Swift Judgement",
+      "Protection: Improved Righteous Fury",
+      "Protection: Improved Righteous Fury",
+      "Protection: Improved Righteous Fury",
+      "Protection: Toughness",
+      "Protection: Holy Shield",
+      "Protection: Reckoning",
+      "Protection: Reckoning",
+      "Protection: Reckoning",
+      "Protection: Reckoning",
+      "Protection: Reckoning",
+      "Protection: Iron Creed",
+      "Protection: Iron Creed",
+      "Protection: Iron Creed",
+      "Protection: Sacred Duty",
+      "Protection: Shieldsworn",
+      "Retribution: Improved Judgement",
+      "Retribution: Improved Judgement",
+      "Retribution: Vindication",
+      "Retribution: Sacred Arbiter",
+      "Retribution: Vindication",
+      "Retribution: Vindication",
+      "Retribution: Conviction",
+      "Protection: Sacred Duty"
+     ]
+    },
+    {
+     "id": "retribution",
+     "name": "Retribution",
+     "default": true,
+     "role": "damage",
+     "desc": "A two-handed weapon, Seal of Command, Repentance and Unsealed Wrath. Steady and safe.",
+     "source": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-leveling-tips",
+     "picks": [
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Benediction",
+      "Retribution: Improved Judgement",
+      "Retribution: Improved Judgement",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Sanctified Judgement",
+      "Retribution: Seal of Command",
+      "Retribution: Pursuit of Justice",
+      "Retribution: Pursuit of Justice",
+      "Retribution: Conviction",
+      "Retribution: Conviction",
+      "Retribution: Sacred Arbiter",
+      "Retribution: Two-Handed Weapon Specialization",
+      "Retribution: Two-Handed Weapon Specialization",
+      "Retribution: Two-Handed Weapon Specialization",
+      "Retribution: Conviction",
+      "Retribution: Vengeance",
+      "Retribution: Vengeance",
+      "Retribution: Vengeance",
+      "Retribution: Repentance",
+      "Retribution: Unyielding Faith",
+      "Retribution: Champion of the Light",
+      "Retribution: Champion of the Light",
+      "Retribution: Champion of the Light",
+      "Retribution: Champion of the Light",
+      "Retribution: Champion of the Light",
+      "Retribution: Unsealed Wrath",
+      "Holy: Divine Strength",
+      "Holy: Divine Strength",
+      "Holy: Divine Strength",
+      "Holy: Divine Strength",
+      "Holy: Divine Strength",
+      "Holy: Improved Seals",
+      "Holy: Improved Seals",
+      "Holy: Improved Seals",
+      "Holy: Improved Seals",
+      "Holy: Improved Seals",
+      "Holy: Holy Conduit",
+      "Holy: Holy Conduit",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Divine Intellect",
+      "Protection: Precision",
+      "Protection: Precision",
+      "Protection: Precision"
+     ]
+    }
+   ]
+  },
+  "HUNTER": {
+   "trees": {
+    "Beast Mastery": [
+     [
+      "Deadly Aspects",
+      1,
+      5,
+      null
+     ],
+     [
+      "Endurance Training",
+      1,
+      5,
+      null
+     ],
+     [
+      "Focused Fire",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Aspect of the Monkey",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Revive Pet",
+      2,
+      2,
+      null
+     ],
+     [
+      "Pathfinding",
+      3,
+      2,
+      null
+     ],
+     [
+      "Bestial Swiftness",
+      3,
+      1,
+      null
+     ],
+     [
+      "Unleashed Fury",
+      3,
+      5,
+      null
+     ],
+     [
+      "Improved Mend Pet",
+      4,
+      2,
+      null
+     ],
+     [
+      "Ferocity",
+      4,
+      5,
+      null
+     ],
+     [
+      "Summon Hawk",
+      4,
+      1,
+      null
+     ],
+     [
+      "Spirit Bond",
+      5,
+      2,
+      null
+     ],
+     [
+      "Intimidation",
+      5,
+      1,
+      "Bestial Swiftness"
+     ],
+     [
+      "Bestial Discipline",
+      5,
+      2,
+      null
+     ],
+     [
+      "Frenzy",
+      6,
+      5,
+      "Ferocity"
+     ],
+     [
+      "Bestial Wrath",
+      7,
+      1,
+      "Intimidation"
+     ]
+    ],
+    "Marksmanship": [
+     [
+      "Hawk Eye",
+      1,
+      3,
+      null
+     ],
+     [
+      "Improved Concussive Shot",
+      1,
+      5,
+      null
+     ],
+     [
+      "Lethal Attacks",
+      1,
+      5,
+      null
+     ],
+     [
+      "Improved Stings",
+      2,
+      3,
+      null
+     ],
+     [
+      "Efficiency",
+      2,
+      5,
+      null
+     ],
+     [
+      "Careful Aim",
+      2,
+      5,
+      null
+     ],
+     [
+      "Rapid Killing",
+      3,
+      2,
+      null
+     ],
+     [
+      "Improved Arcane Shot",
+      3,
+      5,
+      null
+     ],
+     [
+      "Lone Wolf",
+      3,
+      1,
+      null
+     ],
+     [
+      "Trueshot Aura",
+      4,
+      1,
+      null
+     ],
+     [
+      "Mortal Shots",
+      4,
+      5,
+      "Careful Aim"
+     ],
+     [
+      "Rapid Recuperation",
+      5,
+      2,
+      "Rapid Killing"
+     ],
+     [
+      "Barrage",
+      5,
+      3,
+      null
+     ],
+     [
+      "Scatter Shot",
+      5,
+      1,
+      null
+     ],
+     [
+      "Ranged Weapon Specialization",
+      6,
+      5,
+      null
+     ],
+     [
+      "Sniper Shot",
+      7,
+      1,
+      "Trueshot Aura"
+     ]
+    ],
+    "Survival": [
+     [
+      "Improved Tracking",
+      1,
+      5,
+      null
+     ],
+     [
+      "Deflection",
+      1,
+      5,
+      null
+     ],
+     [
+      "Entrapment",
+      2,
+      5,
+      null
+     ],
+     [
+      "Savage Strikes",
+      2,
+      2,
+      null
+     ],
+     [
+      "Survivalist",
+      2,
+      5,
+      null
+     ],
+     [
+      "Improved Wing Clip",
+      2,
+      3,
+      null
+     ],
+     [
+      "Clever Traps",
+      3,
+      2,
+      null
+     ],
+     [
+      "Surefooted",
+      3,
+      3,
+      null
+     ],
+     [
+      "Deterrence",
+      3,
+      1,
+      null
+     ],
+     [
+      "Survival Tactics",
+      4,
+      2,
+      null
+     ],
+     [
+      "Predator's Edge",
+      4,
+      5,
+      null
+     ],
+     [
+      "Counterattack",
+      4,
+      1,
+      "Deterrence"
+     ],
+     [
+      "Resourcefulness",
+      5,
+      2,
+      null
+     ],
+     [
+      "Expose Prey",
+      5,
+      2,
+      null
+     ],
+     [
+      "Survivalist's Discipline",
+      5,
+      2,
+      null
+     ],
+     [
+      "Strider Kick",
+      5,
+      1,
+      null
+     ],
+     [
+      "Lightning Reflexes",
+      6,
+      5,
+      null
+     ],
+     [
+      "Lacerating Strikes",
+      7,
+      1,
+      "Expose Prey"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "beast_mastery",
+     "name": "Beast Mastery",
+     "default": true,
+     "role": "damage",
+     "desc": "A stronger pet, Intimidation, Frenzy and Bestial Wrath. The easy way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/dps-leveling-tips",
+     "picks": [
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Bestial Swiftness",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Summon Hawk",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Ferocity",
+      "Beast Mastery: Ferocity",
+      "Beast Mastery: Ferocity",
+      "Beast Mastery: Intimidation",
+      "Beast Mastery: Bestial Discipline",
+      "Beast Mastery: Bestial Discipline",
+      "Beast Mastery: Ferocity",
+      "Beast Mastery: Ferocity",
+      "Beast Mastery: Frenzy",
+      "Beast Mastery: Frenzy",
+      "Beast Mastery: Frenzy",
+      "Beast Mastery: Frenzy",
+      "Beast Mastery: Frenzy",
+      "Beast Mastery: Bestial Wrath",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Improved Stings",
+      "Marksmanship: Improved Stings",
+      "Marksmanship: Improved Stings",
+      "Marksmanship: Rapid Killing",
+      "Marksmanship: Rapid Killing",
+      "Marksmanship: Trueshot Aura",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking"
+     ]
+    },
+    {
+     "id": "marksmanship",
+     "name": "Marksmanship",
+     "default": false,
+     "role": "damage",
+     "desc": "Careful Aim, Mortal Shots, Trueshot Aura and Ranged Weapon Specialization.",
+     "source": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/dps-leveling-tips",
+     "picks": [
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Rapid Killing",
+      "Marksmanship: Rapid Killing",
+      "Marksmanship: Efficiency",
+      "Marksmanship: Efficiency",
+      "Marksmanship: Efficiency",
+      "Marksmanship: Trueshot Aura",
+      "Marksmanship: Mortal Shots",
+      "Marksmanship: Mortal Shots",
+      "Marksmanship: Mortal Shots",
+      "Marksmanship: Mortal Shots",
+      "Marksmanship: Rapid Recuperation",
+      "Marksmanship: Rapid Recuperation",
+      "Marksmanship: Mortal Shots",
+      "Marksmanship: Efficiency",
+      "Marksmanship: Efficiency",
+      "Marksmanship: Ranged Weapon Specialization",
+      "Marksmanship: Ranged Weapon Specialization",
+      "Marksmanship: Ranged Weapon Specialization",
+      "Marksmanship: Ranged Weapon Specialization",
+      "Marksmanship: Ranged Weapon Specialization",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Bestial Swiftness",
+      "Marksmanship: Scatter Shot",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Marksmanship: Improved Arcane Shot",
+      "Marksmanship: Improved Arcane Shot",
+      "Marksmanship: Improved Arcane Shot",
+      "Marksmanship: Improved Arcane Shot",
+      "Marksmanship: Improved Arcane Shot"
+     ]
+    },
+    {
+     "id": "survival",
+     "name": "Survival",
+     "default": false,
+     "role": "damage",
+     "desc": "Survivalist, Deterrence, Counterattack, Predator's Edge and Strider Kick.",
+     "source": "https://www.wowhead.com/forever/guide/classes/hunter/survival/dps-leveling-tips",
+     "picks": [
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Improved Tracking",
+      "Survival: Savage Strikes",
+      "Survival: Savage Strikes",
+      "Survival: Survivalist",
+      "Survival: Survivalist",
+      "Survival: Survivalist",
+      "Survival: Deterrence",
+      "Survival: Surefooted",
+      "Survival: Surefooted",
+      "Survival: Surefooted",
+      "Survival: Clever Traps",
+      "Survival: Counterattack",
+      "Survival: Predator's Edge",
+      "Survival: Predator's Edge",
+      "Survival: Predator's Edge",
+      "Survival: Predator's Edge",
+      "Survival: Strider Kick",
+      "Survival: Resourcefulness",
+      "Survival: Resourcefulness",
+      "Survival: Predator's Edge",
+      "Survival: Expose Prey",
+      "Survival: Expose Prey",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Deadly Aspects",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Focused Fire",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Endurance Training",
+      "Beast Mastery: Bestial Swiftness",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Unleashed Fury",
+      "Beast Mastery: Summon Hawk",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Lethal Attacks",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim",
+      "Marksmanship: Careful Aim"
+     ]
+    }
+   ]
+  },
+  "ROGUE": {
+   "trees": {
+    "Assassination": [
+     [
+      "Improved Gouge",
+      1,
+      3,
+      null
+     ],
+     [
+      "Remorseless Attacks",
+      1,
+      2,
+      null
+     ],
+     [
+      "Malice",
+      1,
+      5,
+      null
+     ],
+     [
+      "Ruthlessness",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Expose Armor",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Slice and Dice",
+      2,
+      3,
+      null
+     ],
+     [
+      "Vigor",
+      3,
+      2,
+      null
+     ],
+     [
+      "Blood Splatter",
+      3,
+      1,
+      null
+     ],
+     [
+      "Lethality",
+      3,
+      2,
+      "Malice"
+     ],
+     [
+      "Vile Poisons",
+      4,
+      5,
+      null
+     ],
+     [
+      "Cold Blood",
+      4,
+      1,
+      null
+     ],
+     [
+      "Improved Poisons",
+      4,
+      5,
+      null
+     ],
+     [
+      "Relentless Strikes",
+      5,
+      5,
+      null
+     ],
+     [
+      "Venom",
+      5,
+      1,
+      null
+     ],
+     [
+      "Improved Kidney Shot",
+      5,
+      2,
+      null
+     ],
+     [
+      "Seal Fate",
+      6,
+      3,
+      null
+     ],
+     [
+      "Mutilate",
+      7,
+      1,
+      "Venom"
+     ]
+    ],
+    "Combat": [
+     [
+      "Coup de Grace",
+      1,
+      3,
+      null
+     ],
+     [
+      "Efficient Strikes",
+      1,
+      2,
+      null
+     ],
+     [
+      "Lightning Reflexes",
+      1,
+      5,
+      null
+     ],
+     [
+      "Puncturing Wounds",
+      2,
+      3,
+      null
+     ],
+     [
+      "Deflection",
+      2,
+      3,
+      null
+     ],
+     [
+      "Precision",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Sprint",
+      2,
+      2,
+      null
+     ],
+     [
+      "Endurance",
+      3,
+      2,
+      null
+     ],
+     [
+      "Riposte",
+      3,
+      1,
+      "Deflection"
+     ],
+     [
+      "Composure",
+      3,
+      2,
+      null
+     ],
+     [
+      "Improved Kick",
+      4,
+      2,
+      null
+     ],
+     [
+      "Flawless Execution",
+      4,
+      1,
+      null
+     ],
+     [
+      "Weapon Expertise",
+      4,
+      2,
+      "Precision"
+     ],
+     [
+      "Aggression",
+      4,
+      3,
+      null
+     ],
+     [
+      "Dual Wield Specialization",
+      5,
+      2,
+      null
+     ],
+     [
+      "Blade Flurry",
+      5,
+      1,
+      null
+     ],
+     [
+      "Hack and Slash",
+      5,
+      5,
+      null
+     ],
+     [
+      "Flash of Steel",
+      6,
+      5,
+      null
+     ],
+     [
+      "Adrenaline Rush",
+      7,
+      1,
+      "Blade Flurry"
+     ]
+    ],
+    "Subtlety": [
+     [
+      "Setup",
+      1,
+      3,
+      null
+     ],
+     [
+      "Master of Deception",
+      1,
+      3,
+      null
+     ],
+     [
+      "Opportunity",
+      1,
+      5,
+      null
+     ],
+     [
+      "Dirty Deeds",
+      2,
+      2,
+      null
+     ],
+     [
+      "Camouflage",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Ambush",
+      2,
+      3,
+      null
+     ],
+     [
+      "Dirty Tricks",
+      2,
+      2,
+      null
+     ],
+     [
+      "Initiative",
+      3,
+      3,
+      null
+     ],
+     [
+      "Premeditation",
+      3,
+      1,
+      null
+     ],
+     [
+      "Serrated Blades",
+      3,
+      3,
+      null
+     ],
+     [
+      "Elusiveness",
+      4,
+      2,
+      null
+     ],
+     [
+      "Ghostly Strike",
+      4,
+      1,
+      null
+     ],
+     [
+      "Quick Getaway",
+      4,
+      2,
+      "Dirty Tricks"
+     ],
+     [
+      "Heightened Senses",
+      5,
+      2,
+      null
+     ],
+     [
+      "Preparation",
+      5,
+      1,
+      null
+     ],
+     [
+      "Hemorrhage",
+      5,
+      1,
+      "Serrated Blades"
+     ],
+     [
+      "Boot Knife",
+      6,
+      5,
+      null
+     ],
+     [
+      "Death Mark",
+      7,
+      1,
+      "Preparation"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "assassination",
+     "name": "Assassination",
+     "default": false,
+     "role": "damage",
+     "desc": "Malice, Lethality, Cold Blood and Improved Poisons, then Combat talents.",
+     "source": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/dps-leveling-tips",
+     "picks": [
+      "Combat: Efficient Strikes",
+      "Combat: Efficient Strikes",
+      "Assassination: Remorseless Attacks",
+      "Assassination: Remorseless Attacks",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Lethality",
+      "Assassination: Lethality",
+      "Assassination: Vigor",
+      "Assassination: Vigor",
+      "Assassination: Blood Splatter",
+      "Assassination: Cold Blood",
+      "Assassination: Improved Poisons",
+      "Assassination: Improved Poisons",
+      "Assassination: Improved Poisons",
+      "Assassination: Improved Poisons",
+      "Assassination: Venom",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Precision",
+      "Combat: Precision",
+      "Combat: Riposte",
+      "Combat: Composure",
+      "Combat: Composure",
+      "Combat: Precision",
+      "Combat: Endurance",
+      "Combat: Weapon Expertise",
+      "Combat: Weapon Expertise",
+      "Combat: Aggression",
+      "Combat: Aggression",
+      "Combat: Aggression",
+      "Combat: Blade Flurry",
+      "Combat: Dual Wield Specialization",
+      "Combat: Dual Wield Specialization",
+      "Combat: Flawless Execution",
+      "Combat: Hack and Slash",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel"
+     ]
+    },
+    {
+     "id": "combat",
+     "name": "Combat",
+     "default": true,
+     "role": "damage",
+     "desc": "Riposte, Blade Flurry, Flash of Steel and Adrenaline Rush. The easy way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/rogue/combat/dps-leveling-tips",
+     "picks": [
+      "Combat: Efficient Strikes",
+      "Combat: Efficient Strikes",
+      "Assassination: Remorseless Attacks",
+      "Assassination: Remorseless Attacks",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Precision",
+      "Combat: Precision",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Riposte",
+      "Combat: Composure",
+      "Combat: Composure",
+      "Combat: Precision",
+      "Combat: Endurance",
+      "Combat: Weapon Expertise",
+      "Combat: Weapon Expertise",
+      "Combat: Aggression",
+      "Combat: Aggression",
+      "Combat: Aggression",
+      "Combat: Blade Flurry",
+      "Combat: Dual Wield Specialization",
+      "Combat: Dual Wield Specialization",
+      "Combat: Flawless Execution",
+      "Combat: Hack and Slash",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel",
+      "Combat: Adrenaline Rush",
+      "Combat: Hack and Slash",
+      "Combat: Hack and Slash",
+      "Combat: Hack and Slash",
+      "Combat: Hack and Slash",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Improved Slice and Dice",
+      "Assassination: Malice",
+      "Assassination: Malice",
+      "Assassination: Vigor",
+      "Assassination: Vigor",
+      "Assassination: Lethality",
+      "Assassination: Lethality",
+      "Assassination: Ruthlessness",
+      "Assassination: Cold Blood"
+     ]
+    },
+    {
+     "id": "subtlety",
+     "name": "Subtlety",
+     "default": false,
+     "role": "damage",
+     "desc": "Opportunity, Initiative, Ghostly Strike, Hemorrhage and Preparation.",
+     "source": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/dps-leveling-tips",
+     "picks": [
+      "Combat: Efficient Strikes",
+      "Combat: Efficient Strikes",
+      "Assassination: Remorseless Attacks",
+      "Assassination: Remorseless Attacks",
+      "Subtlety: Opportunity",
+      "Subtlety: Opportunity",
+      "Subtlety: Opportunity",
+      "Subtlety: Opportunity",
+      "Subtlety: Opportunity",
+      "Subtlety: Improved Ambush",
+      "Subtlety: Improved Ambush",
+      "Subtlety: Improved Ambush",
+      "Subtlety: Master of Deception",
+      "Subtlety: Camouflage",
+      "Subtlety: Serrated Blades",
+      "Subtlety: Serrated Blades",
+      "Subtlety: Serrated Blades",
+      "Subtlety: Initiative",
+      "Subtlety: Initiative",
+      "Subtlety: Ghostly Strike",
+      "Subtlety: Initiative",
+      "Subtlety: Premeditation",
+      "Subtlety: Camouflage",
+      "Subtlety: Master of Deception",
+      "Subtlety: Hemorrhage",
+      "Subtlety: Preparation",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Coup de Grace",
+      "Combat: Precision",
+      "Combat: Precision",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Deflection",
+      "Combat: Riposte",
+      "Combat: Composure",
+      "Combat: Composure",
+      "Combat: Precision",
+      "Combat: Endurance",
+      "Combat: Weapon Expertise",
+      "Combat: Weapon Expertise",
+      "Combat: Flawless Execution",
+      "Combat: Endurance",
+      "Combat: Aggression",
+      "Combat: Blade Flurry",
+      "Combat: Dual Wield Specialization",
+      "Combat: Dual Wield Specialization",
+      "Combat: Hack and Slash",
+      "Combat: Hack and Slash",
+      "Combat: Flash of Steel",
+      "Combat: Flash of Steel"
+     ]
+    }
+   ]
+  },
+  "PRIEST": {
+   "trees": {
+    "Discipline": [
+     [
+      "Power in Light",
+      1,
+      5,
+      null
+     ],
+     [
+      "Wand Specialization",
+      1,
+      2,
+      null
+     ],
+     [
+      "Twin Disciplines",
+      1,
+      5,
+      null
+     ],
+     [
+      "Silent Resolve",
+      2,
+      3,
+      null
+     ],
+     [
+      "Holy Precision",
+      2,
+      3,
+      null
+     ],
+     [
+      "Mental Strength",
+      2,
+      5,
+      null
+     ],
+     [
+      "Martyrdom",
+      2,
+      2,
+      null
+     ],
+     [
+      "Mental Agility",
+      3,
+      3,
+      null
+     ],
+     [
+      "Inner Focus",
+      3,
+      1,
+      null
+     ],
+     [
+      "Improved Power Word: Shield",
+      3,
+      3,
+      null
+     ],
+     [
+      "Meditation",
+      3,
+      3,
+      null
+     ],
+     [
+      "Improved Inner Fire",
+      4,
+      3,
+      null
+     ],
+     [
+      "Improved Mana Burn",
+      4,
+      2,
+      null
+     ],
+     [
+      "Soul Warding",
+      4,
+      1,
+      "Improved Power Word: Shield"
+     ],
+     [
+      "Penance",
+      5,
+      1,
+      null
+     ],
+     [
+      "Renewed Hope",
+      5,
+      5,
+      "Soul Warding"
+     ],
+     [
+      "Divine Aegis",
+      6,
+      3,
+      null
+     ],
+     [
+      "Power Infusion",
+      7,
+      1,
+      "Penance"
+     ]
+    ],
+    "Holy": [
+     [
+      "Twilight Focus",
+      1,
+      3,
+      null
+     ],
+     [
+      "Improved Renew",
+      1,
+      3,
+      null
+     ],
+     [
+      "Holy Specialization",
+      1,
+      5,
+      null
+     ],
+     [
+      "Spell Warding",
+      2,
+      5,
+      null
+     ],
+     [
+      "Divine Fury",
+      2,
+      5,
+      null
+     ],
+     [
+      "Holy Nova",
+      3,
+      1,
+      null
+     ],
+     [
+      "Blessed Recovery",
+      3,
+      3,
+      null
+     ],
+     [
+      "Inspiration",
+      3,
+      3,
+      null
+     ],
+     [
+      "Holy Reach",
+      4,
+      2,
+      null
+     ],
+     [
+      "Improved Healing",
+      4,
+      3,
+      null
+     ],
+     [
+      "Searing Light",
+      4,
+      2,
+      "Divine Fury"
+     ],
+     [
+      "Holy Binding",
+      4,
+      1,
+      null
+     ],
+     [
+      "Litany of Light",
+      5,
+      2,
+      null
+     ],
+     [
+      "Spirit of Redemption",
+      5,
+      1,
+      null
+     ],
+     [
+      "Spiritual Guidance",
+      5,
+      5,
+      null
+     ],
+     [
+      "Spiritual Healing",
+      6,
+      3,
+      null
+     ],
+     [
+      "Prayer of Mending",
+      7,
+      1,
+      "Spirit of Redemption"
+     ]
+    ],
+    "Shadow": [
+     [
+      "Shadow Focus",
+      1,
+      5,
+      null
+     ],
+     [
+      "Blackout",
+      1,
+      5,
+      null
+     ],
+     [
+      "Spirit Tap",
+      1,
+      5,
+      null
+     ],
+     [
+      "Improved Mind Blast",
+      2,
+      5,
+      null
+     ],
+     [
+      "Improved Shadow Word: Pain",
+      2,
+      2,
+      null
+     ],
+     [
+      "Shadow Reach",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Psychic Scream",
+      3,
+      2,
+      "Blackout"
+     ],
+     [
+      "Mind Flay",
+      3,
+      1,
+      null
+     ],
+     [
+      "Improved Mind Flay",
+      3,
+      2,
+      "Mind Flay"
+     ],
+     [
+      "Dark Inspiration",
+      4,
+      5,
+      null
+     ],
+     [
+      "Vampiric Embrace",
+      4,
+      1,
+      null
+     ],
+     [
+      "Shadow Weaving",
+      4,
+      3,
+      null
+     ],
+     [
+      "Silence",
+      5,
+      1,
+      null
+     ],
+     [
+      "Devouring Contagion",
+      5,
+      2,
+      null
+     ],
+     [
+      "Early Demise",
+      6,
+      2,
+      null
+     ],
+     [
+      "Darkness",
+      6,
+      5,
+      null
+     ],
+     [
+      "Shadowform",
+      7,
+      1,
+      "Vampiric Embrace"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "discipline",
+     "name": "Discipline",
+     "default": false,
+     "role": "healer",
+     "desc": "Mental Strength, Improved Power Word: Shield, Penance and Divine Fury.",
+     "source": "https://www.wowhead.com/forever/guide/classes/priest/discipline/healer-leveling-tips",
+     "picks": [
+      "Discipline: Wand Specialization",
+      "Discipline: Wand Specialization",
+      "Discipline: Power in Light",
+      "Discipline: Power in Light",
+      "Discipline: Power in Light",
+      "Discipline: Holy Precision",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Discipline: Inner Focus",
+      "Discipline: Improved Power Word: Shield",
+      "Discipline: Improved Inner Fire",
+      "Discipline: Improved Inner Fire",
+      "Discipline: Improved Inner Fire",
+      "Discipline: Improved Power Word: Shield",
+      "Discipline: Improved Power Word: Shield",
+      "Discipline: Penance",
+      "Discipline: Soul Warding",
+      "Holy: Twilight Focus",
+      "Holy: Twilight Focus",
+      "Holy: Twilight Focus",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Holy Nova",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Discipline: Mental Agility",
+      "Discipline: Mental Agility",
+      "Discipline: Mental Agility",
+      "Discipline: Power in Light",
+      "Discipline: Power in Light",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Blessed Recovery",
+      "Holy: Searing Light",
+      "Holy: Searing Light",
+      "Discipline: Mental Strength",
+      "Holy: Holy Reach"
+     ]
+    },
+    {
+     "id": "holy",
+     "name": "Holy",
+     "default": false,
+     "role": "healer",
+     "desc": "Holy Specialization, Divine Fury, Spiritual Guidance and Prayer of Mending.",
+     "source": "https://www.wowhead.com/forever/guide/classes/priest/holy/healer-leveling-tips",
+     "picks": [
+      "Discipline: Wand Specialization",
+      "Discipline: Wand Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Holy Specialization",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Divine Fury",
+      "Holy: Inspiration",
+      "Holy: Inspiration",
+      "Holy: Inspiration",
+      "Holy: Holy Nova",
+      "Holy: Twilight Focus",
+      "Holy: Improved Healing",
+      "Holy: Improved Healing",
+      "Holy: Improved Healing",
+      "Holy: Holy Reach",
+      "Holy: Holy Reach",
+      "Holy: Spirit of Redemption",
+      "Holy: Spiritual Guidance",
+      "Holy: Spiritual Guidance",
+      "Holy: Spiritual Guidance",
+      "Holy: Spiritual Guidance",
+      "Holy: Spiritual Guidance",
+      "Holy: Spiritual Healing",
+      "Holy: Spiritual Healing",
+      "Holy: Spiritual Healing",
+      "Holy: Litany of Light",
+      "Holy: Litany of Light",
+      "Holy: Prayer of Mending",
+      "Discipline: Twin Disciplines",
+      "Discipline: Twin Disciplines",
+      "Discipline: Twin Disciplines",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Inner Focus",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Discipline: Twin Disciplines",
+      "Discipline: Twin Disciplines",
+      "Discipline: Improved Power Word: Shield",
+      "Discipline: Improved Power Word: Shield",
+      "Discipline: Improved Power Word: Shield"
+     ]
+    },
+    {
+     "id": "shadow",
+     "name": "Shadow",
+     "default": true,
+     "role": "damage",
+     "desc": "Spirit Tap, Mind Flay, Shadow Weaving, Vampiric Embrace and Shadowform. The way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/priest/shadow/dps-leveling-tips",
+     "picks": [
+      "Discipline: Wand Specialization",
+      "Discipline: Wand Specialization",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Spirit Tap",
+      "Shadow: Improved Shadow Word: Pain",
+      "Shadow: Improved Shadow Word: Pain",
+      "Shadow: Shadow Reach",
+      "Shadow: Shadow Reach",
+      "Shadow: Shadow Focus",
+      "Shadow: Mind Flay",
+      "Shadow: Improved Mind Flay",
+      "Shadow: Improved Mind Flay",
+      "Shadow: Shadow Focus",
+      "Shadow: Shadow Focus",
+      "Shadow: Shadow Weaving",
+      "Shadow: Shadow Weaving",
+      "Shadow: Shadow Weaving",
+      "Shadow: Vampiric Embrace",
+      "Shadow: Improved Mind Blast",
+      "Shadow: Devouring Contagion",
+      "Shadow: Devouring Contagion",
+      "Shadow: Improved Mind Blast",
+      "Shadow: Improved Mind Blast",
+      "Shadow: Improved Mind Blast",
+      "Shadow: Darkness",
+      "Shadow: Darkness",
+      "Shadow: Darkness",
+      "Shadow: Darkness",
+      "Shadow: Darkness",
+      "Shadow: Shadowform",
+      "Discipline: Twin Disciplines",
+      "Discipline: Twin Disciplines",
+      "Discipline: Twin Disciplines",
+      "Discipline: Silent Resolve",
+      "Discipline: Silent Resolve",
+      "Discipline: Silent Resolve",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Discipline: Meditation",
+      "Holy: Twilight Focus",
+      "Holy: Twilight Focus",
+      "Holy: Twilight Focus",
+      "Shadow: Silence",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength",
+      "Discipline: Mental Strength"
+     ]
+    }
+   ]
+  },
+  "SHAMAN": {
+   "trees": {
+    "Elemental": [
+     [
+      "Convection",
+      1,
+      5,
+      null
+     ],
+     [
+      "Concussion",
+      1,
+      5,
+      null
+     ],
+     [
+      "Elemental Devastation",
+      2,
+      3,
+      null
+     ],
+     [
+      "Reverberation",
+      2,
+      5,
+      null
+     ],
+     [
+      "Elemental Alacrity",
+      2,
+      3,
+      null
+     ],
+     [
+      "Call of Flame",
+      2,
+      3,
+      null
+     ],
+     [
+      "Elemental Focus",
+      3,
+      1,
+      null
+     ],
+     [
+      "Elemental Warding",
+      3,
+      3,
+      null
+     ],
+     [
+      "Trial by Fire",
+      4,
+      2,
+      null
+     ],
+     [
+      "Eye of the Storm",
+      4,
+      3,
+      null
+     ],
+     [
+      "Earthbound",
+      4,
+      1,
+      null
+     ],
+     [
+      "Elemental Reach",
+      5,
+      2,
+      null
+     ],
+     [
+      "Call of Thunder",
+      5,
+      1,
+      null
+     ],
+     [
+      "Lightning Overload",
+      5,
+      3,
+      "Elemental Alacrity"
+     ],
+     [
+      "Elemental Fury",
+      6,
+      5,
+      "Lightning Overload"
+     ],
+     [
+      "Lightning Mastery",
+      7,
+      1,
+      "Call of Thunder"
+     ]
+    ],
+    "Enhancement": [
+     [
+      "Earth's Grasp",
+      1,
+      2,
+      null
+     ],
+     [
+      "Thundering Strikes",
+      1,
+      5,
+      null
+     ],
+     [
+      "Ancestral Knowledge",
+      1,
+      5,
+      null
+     ],
+     [
+      "Guardian Totems",
+      2,
+      2,
+      null
+     ],
+     [
+      "Mental Dexterity",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Lightning Shield",
+      2,
+      3,
+      null
+     ],
+     [
+      "Elemental Weapons",
+      3,
+      3,
+      null
+     ],
+     [
+      "Shamanistic Focus",
+      3,
+      1,
+      null
+     ],
+     [
+      "Anticipation",
+      3,
+      3,
+      null
+     ],
+     [
+      "Toughness",
+      4,
+      5,
+      null
+     ],
+     [
+      "Flurry",
+      4,
+      5,
+      "Mental Dexterity"
+     ],
+     [
+      "Stormstrike",
+      4,
+      1,
+      null
+     ],
+     [
+      "Improved Ghost Wolf",
+      4,
+      2,
+      null
+     ],
+     [
+      "Spirit Weapons",
+      5,
+      1,
+      null
+     ],
+     [
+      "Mental Quickness",
+      5,
+      2,
+      null
+     ],
+     [
+      "Improved Stormstrike",
+      5,
+      2,
+      "Stormstrike"
+     ],
+     [
+      "Maelstrom Weapon",
+      6,
+      5,
+      null
+     ],
+     [
+      "Rage of the Farseer",
+      7,
+      1,
+      "Mental Quickness"
+     ]
+    ],
+    "Restoration": [
+     [
+      "Improved Healing Wave",
+      1,
+      5,
+      null
+     ],
+     [
+      "Tidal Focus",
+      1,
+      5,
+      null
+     ],
+     [
+      "Mindfulness",
+      2,
+      3,
+      null
+     ],
+     [
+      "Natural Grace",
+      2,
+      3,
+      null
+     ],
+     [
+      "Totemic Focus",
+      2,
+      5,
+      null
+     ],
+     [
+      "Improved Reincarnation",
+      2,
+      2,
+      null
+     ],
+     [
+      "Ancestral Healing",
+      3,
+      3,
+      null
+     ],
+     [
+      "Healing Focus",
+      3,
+      3,
+      null
+     ],
+     [
+      "Water Shield",
+      3,
+      1,
+      null
+     ],
+     [
+      "Tidal Mastery",
+      4,
+      5,
+      null
+     ],
+     [
+      "Restorative Totems",
+      4,
+      5,
+      null
+     ],
+     [
+      "Mana Tide Totem",
+      4,
+      1,
+      null
+     ],
+     [
+      "Healing Way",
+      5,
+      3,
+      null
+     ],
+     [
+      "Nature's Swiftness",
+      5,
+      1,
+      null
+     ],
+     [
+      "Purification",
+      6,
+      5,
+      null
+     ],
+     [
+      "Riptide",
+      7,
+      1,
+      "Healing Way"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "elemental",
+     "name": "Elemental",
+     "default": false,
+     "role": "damage",
+     "desc": "Concussion, Call of Flame, Lightning Overload, Elemental Fury and Lightning Mastery.",
+     "source": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/dps-leveling-tips",
+     "picks": [
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Elemental Alacrity",
+      "Elemental: Elemental Alacrity",
+      "Elemental: Elemental Alacrity",
+      "Elemental: Call of Flame",
+      "Elemental: Call of Flame",
+      "Elemental: Call of Flame",
+      "Elemental: Elemental Focus",
+      "Elemental: Convection",
+      "Elemental: Convection",
+      "Elemental: Convection",
+      "Elemental: Earthbound",
+      "Elemental: Eye of the Storm",
+      "Elemental: Eye of the Storm",
+      "Elemental: Eye of the Storm",
+      "Elemental: Trial by Fire",
+      "Elemental: Call of Thunder",
+      "Elemental: Lightning Overload",
+      "Elemental: Lightning Overload",
+      "Elemental: Lightning Overload",
+      "Elemental: Trial by Fire",
+      "Elemental: Elemental Fury",
+      "Elemental: Elemental Fury",
+      "Elemental: Elemental Fury",
+      "Elemental: Elemental Fury",
+      "Elemental: Elemental Fury",
+      "Elemental: Lightning Mastery",
+      "Restoration: Totemic Focus",
+      "Restoration: Totemic Focus",
+      "Restoration: Water Shield",
+      "Restoration: Totemic Focus",
+      "Restoration: Totemic Focus",
+      "Restoration: Totemic Focus",
+      "Restoration: Natural Grace",
+      "Restoration: Mana Tide Totem",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes"
+     ]
+    },
+    {
+     "id": "enhancement",
+     "name": "Enhancement",
+     "default": true,
+     "role": "damage",
+     "desc": "Elemental Weapons, Stormstrike, Flurry and Maelstrom Weapon. The easy way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/dps-leveling-tips",
+     "picks": [
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Shamanistic Focus",
+      "Enhancement: Elemental Weapons",
+      "Enhancement: Elemental Weapons",
+      "Enhancement: Elemental Weapons",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Stormstrike",
+      "Enhancement: Improved Ghost Wolf",
+      "Enhancement: Improved Ghost Wolf",
+      "Enhancement: Flurry",
+      "Enhancement: Flurry",
+      "Enhancement: Improved Stormstrike",
+      "Enhancement: Improved Stormstrike",
+      "Enhancement: Mental Quickness",
+      "Enhancement: Mental Quickness",
+      "Enhancement: Spirit Weapons",
+      "Enhancement: Maelstrom Weapon",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Concussion",
+      "Elemental: Call of Flame",
+      "Elemental: Call of Flame",
+      "Elemental: Call of Flame",
+      "Elemental: Elemental Devastation",
+      "Elemental: Elemental Devastation",
+      "Elemental: Elemental Devastation",
+      "Elemental: Elemental Focus",
+      "Elemental: Reverberation",
+      "Elemental: Reverberation",
+      "Elemental: Reverberation",
+      "Elemental: Trial by Fire",
+      "Elemental: Trial by Fire"
+     ]
+    },
+    {
+     "id": "restoration",
+     "name": "Restoration",
+     "default": false,
+     "role": "healer",
+     "desc": "Tidal Mastery, Nature's Swiftness, Mana Tide Totem, Purification and Riptide.",
+     "source": "https://www.wowhead.com/forever/guide/classes/shaman/restoration/healer-leveling-tips",
+     "picks": [
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Tidal Focus",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Restoration: Mindfulness",
+      "Restoration: Improved Reincarnation",
+      "Restoration: Improved Reincarnation",
+      "Restoration: Water Shield",
+      "Restoration: Healing Focus",
+      "Restoration: Healing Focus",
+      "Restoration: Healing Focus",
+      "Restoration: Improved Healing Wave",
+      "Restoration: Mana Tide Totem",
+      "Restoration: Tidal Mastery",
+      "Restoration: Tidal Mastery",
+      "Restoration: Tidal Mastery",
+      "Restoration: Tidal Mastery",
+      "Restoration: Nature's Swiftness",
+      "Restoration: Healing Way",
+      "Restoration: Healing Way",
+      "Restoration: Healing Way",
+      "Restoration: Tidal Mastery",
+      "Restoration: Purification",
+      "Restoration: Purification",
+      "Restoration: Purification",
+      "Restoration: Purification",
+      "Restoration: Purification",
+      "Restoration: Riptide",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Thundering Strikes",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Mental Dexterity",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Shamanistic Focus",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Ancestral Knowledge",
+      "Enhancement: Elemental Weapons",
+      "Enhancement: Improved Ghost Wolf",
+      "Enhancement: Improved Ghost Wolf",
+      "Restoration: Ancestral Healing",
+      "Restoration: Ancestral Healing",
+      "Restoration: Ancestral Healing"
+     ]
+    }
+   ]
+  },
+  "MAGE": {
+   "trees": {
+    "Arcane": [
+     [
+      "Wand Specialization",
+      1,
+      2,
+      null
+     ],
+     [
+      "Improved Channeling",
+      1,
+      5,
+      null
+     ],
+     [
+      "Arcane Resilience",
+      1,
+      3,
+      null
+     ],
+     [
+      "Arcane Subtlety",
+      2,
+      2,
+      null
+     ],
+     [
+      "Magic Absorption",
+      2,
+      2,
+      null
+     ],
+     [
+      "Arcane Concentration",
+      2,
+      5,
+      null
+     ],
+     [
+      "Missile Barrage",
+      2,
+      2,
+      null
+     ],
+     [
+      "Arcane Geometry",
+      3,
+      2,
+      null
+     ],
+     [
+      "Arcane Impact",
+      3,
+      3,
+      null
+     ],
+     [
+      "Arcane Blast",
+      3,
+      1,
+      null
+     ],
+     [
+      "Arcane Shielding",
+      4,
+      2,
+      null
+     ],
+     [
+      "Improved Counterspell",
+      4,
+      2,
+      null
+     ],
+     [
+      "Arcane Meditation",
+      4,
+      3,
+      "Arcane Concentration"
+     ],
+     [
+      "Arcane Wrath",
+      4,
+      1,
+      "Arcane Blast"
+     ],
+     [
+      "Presence of Mind",
+      5,
+      1,
+      null
+     ],
+     [
+      "Arcane Mind",
+      5,
+      5,
+      null
+     ],
+     [
+      "Arcane Instability",
+      6,
+      3,
+      null
+     ],
+     [
+      "Arcane Power",
+      7,
+      1,
+      "Presence of Mind"
+     ]
+    ],
+    "Fire": [
+     [
+      "Incineration",
+      1,
+      5,
+      null
+     ],
+     [
+      "Accelerant",
+      1,
+      5,
+      null
+     ],
+     [
+      "Ignite",
+      2,
+      5,
+      null
+     ],
+     [
+      "Flame Throwing",
+      2,
+      2,
+      null
+     ],
+     [
+      "Impact",
+      2,
+      3,
+      null
+     ],
+     [
+      "Burning Soul",
+      3,
+      3,
+      null
+     ],
+     [
+      "Improved Flamestrike",
+      3,
+      3,
+      null
+     ],
+     [
+      "Pyroblast",
+      3,
+      1,
+      null
+     ],
+     [
+      "Improved Fire Blast",
+      3,
+      2,
+      null
+     ],
+     [
+      "Improved Scorch",
+      4,
+      3,
+      null
+     ],
+     [
+      "Improved Fire Ward",
+      4,
+      2,
+      null
+     ],
+     [
+      "Heating Up",
+      4,
+      1,
+      "Pyroblast"
+     ],
+     [
+      "Master of Elements",
+      4,
+      3,
+      null
+     ],
+     [
+      "Critical Mass",
+      5,
+      3,
+      null
+     ],
+     [
+      "Blast Wave",
+      5,
+      1,
+      null
+     ],
+     [
+      "Fire Power",
+      6,
+      3,
+      null
+     ],
+     [
+      "Combustion",
+      7,
+      1,
+      "Critical Mass"
+     ]
+    ],
+    "Frost": [
+     [
+      "Frost Warding",
+      1,
+      2,
+      null
+     ],
+     [
+      "Improved Frostbolt",
+      1,
+      5,
+      null
+     ],
+     [
+      "Precision",
+      1,
+      3,
+      null
+     ],
+     [
+      "Ice Shards",
+      2,
+      5,
+      null
+     ],
+     [
+      "Frostbite",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Frost Nova",
+      2,
+      2,
+      null
+     ],
+     [
+      "Permafrost",
+      2,
+      3,
+      null
+     ],
+     [
+      "Frost Channeling",
+      3,
+      3,
+      null
+     ],
+     [
+      "Improved Blizzard",
+      3,
+      3,
+      null
+     ],
+     [
+      "Ice Lance",
+      3,
+      1,
+      null
+     ],
+     [
+      "Arctic Reach",
+      4,
+      2,
+      null
+     ],
+     [
+      "Ice Block",
+      4,
+      1,
+      null
+     ],
+     [
+      "Shatter",
+      4,
+      3,
+      null
+     ],
+     [
+      "Improved Cone of Cold",
+      5,
+      3,
+      null
+     ],
+     [
+      "Cold Snap",
+      5,
+      1,
+      null
+     ],
+     [
+      "Fingers of Frost",
+      5,
+      2,
+      "Ice Lance"
+     ],
+     [
+      "Winter's Chill",
+      6,
+      5,
+      null
+     ],
+     [
+      "Ice Barrier",
+      7,
+      1,
+      "Cold Snap"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "arcane",
+     "name": "Arcane",
+     "default": false,
+     "role": "damage",
+     "desc": "Improved Channeling, Arcane Blast, Arcane Concentration, Presence of Mind and Arcane Power.",
+     "source": "https://www.wowhead.com/forever/guide/classes/mage/arcane/dps-leveling-tips",
+     "picks": [
+      "Arcane: Wand Specialization",
+      "Arcane: Wand Specialization",
+      "Frost: Precision",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Missile Barrage",
+      "Arcane: Missile Barrage",
+      "Arcane: Arcane Subtlety",
+      "Arcane: Arcane Subtlety",
+      "Arcane: Improved Channeling",
+      "Arcane: Arcane Blast",
+      "Arcane: Improved Channeling",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Wrath",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Meditation",
+      "Arcane: Arcane Meditation",
+      "Arcane: Arcane Meditation",
+      "Frost: Precision",
+      "Arcane: Arcane Mind",
+      "Arcane: Arcane Mind",
+      "Arcane: Arcane Mind",
+      "Arcane: Arcane Mind",
+      "Arcane: Arcane Mind",
+      "Arcane: Presence of Mind",
+      "Arcane: Arcane Impact",
+      "Arcane: Arcane Impact",
+      "Arcane: Arcane Impact",
+      "Arcane: Arcane Instability",
+      "Arcane: Arcane Instability",
+      "Arcane: Arcane Instability",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Arcane: Arcane Power",
+      "Frost: Precision",
+      "Arcane: Arcane Geometry",
+      "Arcane: Arcane Geometry",
+      "Fire: Improved Fire Blast",
+      "Fire: Improved Fire Blast"
+     ]
+    },
+    {
+     "id": "fire",
+     "name": "Fire",
+     "default": false,
+     "role": "damage",
+     "desc": "Incineration, Pyroblast, Ignite, Critical Mass and Combustion: big fire spells.",
+     "source": "https://www.wowhead.com/forever/guide/classes/mage/fire/dps-leveling-tips",
+     "picks": [
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Fire: Accelerant",
+      "Frost: Precision",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Incineration",
+      "Fire: Pyroblast",
+      "Fire: Improved Fire Blast",
+      "Fire: Improved Fire Blast",
+      "Fire: Ignite",
+      "Fire: Ignite",
+      "Fire: Heating Up",
+      "Fire: Ignite",
+      "Fire: Ignite",
+      "Fire: Ignite",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Improved Channeling",
+      "Arcane: Missile Barrage",
+      "Arcane: Missile Barrage",
+      "Arcane: Arcane Subtlety",
+      "Arcane: Arcane Subtlety",
+      "Fire: Flame Throwing",
+      "Fire: Flame Throwing",
+      "Fire: Critical Mass",
+      "Fire: Critical Mass",
+      "Fire: Critical Mass",
+      "Fire: Burning Soul",
+      "Fire: Fire Power",
+      "Fire: Fire Power",
+      "Fire: Fire Power",
+      "Fire: Burning Soul",
+      "Fire: Burning Soul",
+      "Fire: Combustion",
+      "Frost: Precision",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Concentration",
+      "Arcane: Arcane Blast",
+      "Arcane: Arcane Meditation",
+      "Arcane: Arcane Meditation",
+      "Arcane: Arcane Meditation"
+     ]
+    },
+    {
+     "id": "frost",
+     "name": "Frost",
+     "default": true,
+     "role": "damage",
+     "desc": "Improved Frostbolt, Shatter, Fingers of Frost and Ice Barrier. The safest way to level.",
+     "source": "https://www.wowhead.com/forever/guide/classes/mage/frost/dps-leveling-tips",
+     "picks": [
+      "Arcane: Wand Specialization",
+      "Arcane: Wand Specialization",
+      "Frost: Improved Frostbolt",
+      "Frost: Improved Frostbolt",
+      "Frost: Improved Frostbolt",
+      "Frost: Improved Frostbolt",
+      "Frost: Improved Frostbolt",
+      "Frost: Frostbite",
+      "Frost: Frostbite",
+      "Frost: Frostbite",
+      "Frost: Precision",
+      "Frost: Precision",
+      "Frost: Ice Lance",
+      "Frost: Improved Blizzard",
+      "Frost: Ice Shards",
+      "Frost: Ice Shards",
+      "Frost: Ice Shards",
+      "Frost: Shatter",
+      "Frost: Shatter",
+      "Frost: Shatter",
+      "Frost: Ice Shards",
+      "Frost: Ice Shards",
+      "Frost: Fingers of Frost",
+      "Frost: Fingers of Frost",
+      "Frost: Cold Snap",
+      "Frost: Improved Cone of Cold",
+      "Frost: Improved Cone of Cold",
+      "Frost: Winter's Chill",
+      "Frost: Winter's Chill",
+      "Frost: Winter's Chill",
+      "Frost: Winter's Chill",
+      "Frost: Winter's Chill",
+      "Frost: Ice Barrier",
+      "Frost: Ice Block",
+      "Frost: Improved Cone of Cold",
+      "Frost: Precision",
+      "Frost: Improved Blizzard",
+      "Frost: Improved Blizzard",
+      "Frost: Frost Channeling",
+      "Frost: Frost Channeling",
+      "Frost: Frost Channeling",
+      "Frost: Permafrost",
+      "Frost: Permafrost",
+      "Frost: Permafrost",
+      "Frost: Arctic Reach",
+      "Frost: Arctic Reach",
+      "Arcane: Arcane Resilience",
+      "Arcane: Arcane Resilience",
+      "Arcane: Arcane Resilience",
+      "Arcane: Arcane Subtlety",
+      "Arcane: Arcane Subtlety"
+     ]
+    }
+   ]
+  },
+  "WARLOCK": {
+   "trees": {
+    "Affliction": [
+     [
+      "Improved Life Tap",
+      1,
+      2,
+      null
+     ],
+     [
+      "Suppression",
+      1,
+      5,
+      null
+     ],
+     [
+      "Improved Corruption",
+      1,
+      5,
+      null
+     ],
+     [
+      "Grim Reach",
+      2,
+      2,
+      null
+     ],
+     [
+      "Soul Harvest",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Drains",
+      2,
+      3,
+      null
+     ],
+     [
+      "Improved Bane of Agony",
+      3,
+      2,
+      null
+     ],
+     [
+      "Fel Concentration",
+      3,
+      3,
+      null
+     ],
+     [
+      "Amplify Curse",
+      3,
+      1,
+      null
+     ],
+     [
+      "Pandemic",
+      3,
+      3,
+      null
+     ],
+     [
+      "Malevolence",
+      4,
+      5,
+      null
+     ],
+     [
+      "Nightfall",
+      4,
+      2,
+      null
+     ],
+     [
+      "Curse of Exhaustion",
+      4,
+      1,
+      "Amplify Curse"
+     ],
+     [
+      "Siphon Life",
+      5,
+      1,
+      null
+     ],
+     [
+      "Soul Siphon",
+      5,
+      3,
+      null
+     ],
+     [
+      "Shadow Mastery",
+      6,
+      5,
+      null
+     ],
+     [
+      "Wrack",
+      7,
+      1,
+      "Siphon Life"
+     ]
+    ],
+    "Demonology": [
+     [
+      "Improved Health Funnel",
+      1,
+      2,
+      null
+     ],
+     [
+      "Improved Imp",
+      1,
+      3,
+      null
+     ],
+     [
+      "Demonic Embrace",
+      1,
+      5,
+      null
+     ],
+     [
+      "Unholy Power",
+      1,
+      5,
+      null
+     ],
+     [
+      "Demonic Aegis",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Voidwalker",
+      2,
+      3,
+      null
+     ],
+     [
+      "Fel Vitality",
+      2,
+      3,
+      null
+     ],
+     [
+      "Demonic Energies",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Sayaad",
+      3,
+      3,
+      null
+     ],
+     [
+      "Demonic Sacrifice",
+      3,
+      1,
+      null
+     ],
+     [
+      "Master Summoner",
+      3,
+      2,
+      null
+     ],
+     [
+      "Decimation",
+      4,
+      2,
+      null
+     ],
+     [
+      "Fel Domination",
+      4,
+      1,
+      "Master Summoner"
+     ],
+     [
+      "Demonic Brand",
+      4,
+      3,
+      null
+     ],
+     [
+      "Improved Felhunter",
+      5,
+      3,
+      null
+     ],
+     [
+      "Soul Link",
+      5,
+      1,
+      "Demonic Sacrifice"
+     ],
+     [
+      "Demonic Knowledge",
+      5,
+      3,
+      null
+     ],
+     [
+      "Master Demonologist",
+      6,
+      5,
+      null
+     ],
+     [
+      "Demonic Pact",
+      7,
+      1,
+      "Soul Link"
+     ]
+    ],
+    "Destruction": [
+     [
+      "Destructive Reach",
+      1,
+      2,
+      null
+     ],
+     [
+      "Improved Shadow Bolt",
+      1,
+      5,
+      null
+     ],
+     [
+      "Bane",
+      1,
+      5,
+      null
+     ],
+     [
+      "Molten Skin",
+      2,
+      5,
+      null
+     ],
+     [
+      "Cataclysm",
+      2,
+      3,
+      null
+     ],
+     [
+      "Aftermath",
+      2,
+      5,
+      null
+     ],
+     [
+      "Ruin",
+      3,
+      5,
+      null
+     ],
+     [
+      "Shadowburn",
+      3,
+      1,
+      null
+     ],
+     [
+      "Intensity",
+      4,
+      3,
+      null
+     ],
+     [
+      "Agonizing Flames",
+      4,
+      3,
+      null
+     ],
+     [
+      "Conflagrate",
+      4,
+      1,
+      null
+     ],
+     [
+      "Pyroclasm",
+      5,
+      2,
+      "Intensity"
+     ],
+     [
+      "Bane of Havoc",
+      5,
+      1,
+      null
+     ],
+     [
+      "Fire and Brimstone",
+      5,
+      3,
+      "Conflagrate"
+     ],
+     [
+      "Shadow and Flame",
+      6,
+      5,
+      null
+     ],
+     [
+      "Incinerate",
+      7,
+      1,
+      "Bane of Havoc"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "affliction",
+     "name": "Affliction",
+     "default": true,
+     "role": "damage",
+     "desc": "Improved Corruption, Pandemic, Siphon Life, Shadow Mastery and Malevolence.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/dps-leveling-tips",
+     "picks": [
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Demonic Energies",
+      "Demonology: Demonic Energies",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Amplify Curse",
+      "Affliction: Improved Bane of Agony",
+      "Affliction: Improved Bane of Agony",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Improved Life Tap",
+      "Affliction: Siphon Life",
+      "Affliction: Soul Siphon",
+      "Affliction: Soul Siphon",
+      "Affliction: Soul Siphon",
+      "Affliction: Improved Life Tap",
+      "Affliction: Shadow Mastery",
+      "Affliction: Shadow Mastery",
+      "Affliction: Shadow Mastery",
+      "Affliction: Shadow Mastery",
+      "Affliction: Shadow Mastery",
+      "Affliction: Wrack",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Fel Concentration",
+      "Affliction: Fel Concentration",
+      "Affliction: Fel Concentration",
+      "Affliction: Nightfall",
+      "Affliction: Nightfall",
+      "Destruction: Improved Shadow Bolt",
+      "Destruction: Improved Shadow Bolt",
+      "Destruction: Improved Shadow Bolt"
+     ]
+    },
+    {
+     "id": "demonology",
+     "name": "Demonology",
+     "default": false,
+     "role": "damage",
+     "desc": "Stronger demons: Demonic Brand, Soul Link, Master Demonologist and Demonic Pact.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/dps-leveling-tips",
+     "picks": [
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Demonic Energies",
+      "Demonology: Demonic Energies",
+      "Demonology: Fel Vitality",
+      "Demonology: Fel Vitality",
+      "Demonology: Fel Vitality",
+      "Demonology: Master Summoner",
+      "Demonology: Master Summoner",
+      "Demonology: Improved Sayaad",
+      "Demonology: Improved Sayaad",
+      "Demonology: Improved Sayaad",
+      "Demonology: Demonic Brand",
+      "Demonology: Demonic Brand",
+      "Demonology: Demonic Brand",
+      "Demonology: Demonic Sacrifice",
+      "Demonology: Fel Domination",
+      "Demonology: Soul Link",
+      "Demonology: Demonic Knowledge",
+      "Demonology: Demonic Knowledge",
+      "Demonology: Demonic Knowledge",
+      "Demonology: Demonic Embrace",
+      "Demonology: Master Demonologist",
+      "Demonology: Master Demonologist",
+      "Demonology: Master Demonologist",
+      "Demonology: Master Demonologist",
+      "Demonology: Master Demonologist",
+      "Demonology: Demonic Pact",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Corruption",
+      "Affliction: Improved Life Tap",
+      "Affliction: Improved Life Tap",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Amplify Curse",
+      "Affliction: Malevolence"
+     ]
+    },
+    {
+     "id": "destruction",
+     "name": "Destruction",
+     "default": false,
+     "role": "damage",
+     "desc": "Bane, Aftermath, Cataclysm, Conflagrate and Fire and Brimstone.",
+     "source": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/dps-leveling-tips",
+     "picks": [
+      "Destruction: Bane",
+      "Destruction: Bane",
+      "Destruction: Bane",
+      "Destruction: Bane",
+      "Destruction: Bane",
+      "Destruction: Aftermath",
+      "Destruction: Aftermath",
+      "Destruction: Aftermath",
+      "Destruction: Aftermath",
+      "Destruction: Aftermath",
+      "Destruction: Shadowburn",
+      "Destruction: Cataclysm",
+      "Destruction: Cataclysm",
+      "Destruction: Cataclysm",
+      "Destruction: Molten Skin",
+      "Destruction: Conflagrate",
+      "Destruction: Agonizing Flames",
+      "Destruction: Agonizing Flames",
+      "Destruction: Agonizing Flames",
+      "Destruction: Molten Skin",
+      "Destruction: Fire and Brimstone",
+      "Destruction: Fire and Brimstone",
+      "Destruction: Fire and Brimstone",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Unholy Power",
+      "Demonology: Demonic Energies",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Improved Life Tap",
+      "Affliction: Improved Life Tap",
+      "Affliction: Suppression",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Improved Drains",
+      "Affliction: Suppression",
+      "Affliction: Suppression",
+      "Affliction: Amplify Curse",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Pandemic",
+      "Affliction: Improved Bane of Agony",
+      "Affliction: Improved Bane of Agony",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Malevolence",
+      "Affliction: Soul Siphon",
+      "Affliction: Soul Siphon"
+     ]
+    }
+   ]
+  },
+  "DRUID": {
+   "trees": {
+    "Balance": [
+     [
+      "Starlight Wrath",
+      1,
+      5,
+      null
+     ],
+     [
+      "Genesis",
+      1,
+      5,
+      null
+     ],
+     [
+      "Moonglow",
+      2,
+      3,
+      null
+     ],
+     [
+      "Moon and Stars",
+      2,
+      2,
+      null
+     ],
+     [
+      "Nature's Majesty",
+      2,
+      2,
+      null
+     ],
+     [
+      "Nature's Reach",
+      2,
+      2,
+      null
+     ],
+     [
+      "Improved Entangling Roots",
+      3,
+      3,
+      null
+     ],
+     [
+      "Nature's Splendor",
+      3,
+      1,
+      "Nature's Majesty"
+     ],
+     [
+      "Insect Swarm",
+      4,
+      1,
+      null
+     ],
+     [
+      "Vengeance",
+      4,
+      5,
+      "Moon and Stars"
+     ],
+     [
+      "Improved Starfire",
+      4,
+      2,
+      null
+     ],
+     [
+      "Overgrowth",
+      5,
+      2,
+      null
+     ],
+     [
+      "Nature's Grace",
+      5,
+      1,
+      null
+     ],
+     [
+      "Eclipse",
+      5,
+      3,
+      null
+     ],
+     [
+      "Dreamstate",
+      6,
+      5,
+      null
+     ],
+     [
+      "Moonkin Form",
+      7,
+      1,
+      null
+     ]
+    ],
+    "Feral Combat": [
+     [
+      "Ferocity",
+      1,
+      5,
+      null
+     ],
+     [
+      "Furor",
+      1,
+      5,
+      null
+     ],
+     [
+      "Feral Swiftness",
+      2,
+      2,
+      null
+     ],
+     [
+      "Feral Instinct",
+      2,
+      3,
+      null
+     ],
+     [
+      "Brutal Impact",
+      2,
+      2,
+      null
+     ],
+     [
+      "Thick Hide",
+      2,
+      3,
+      null
+     ],
+     [
+      "Shredding Attacks",
+      3,
+      3,
+      null
+     ],
+     [
+      "Savage Fury",
+      3,
+      2,
+      null
+     ],
+     [
+      "Feral Charge",
+      3,
+      1,
+      null
+     ],
+     [
+      "Sharpened Claws",
+      3,
+      2,
+      null
+     ],
+     [
+      "Predatory Strikes",
+      4,
+      3,
+      null
+     ],
+     [
+      "Lacerate",
+      4,
+      1,
+      "Savage Fury"
+     ],
+     [
+      "Predatory Discipline",
+      4,
+      1,
+      null
+     ],
+     [
+      "Blood Frenzy",
+      4,
+      2,
+      "Sharpened Claws"
+     ],
+     [
+      "Leader of the Pack",
+      5,
+      1,
+      null
+     ],
+     [
+      "Natural Instinct",
+      5,
+      2,
+      null
+     ],
+     [
+      "Rend and Tear",
+      6,
+      5,
+      "Predatory Strikes"
+     ],
+     [
+      "Natural Reaction",
+      6,
+      5,
+      null
+     ],
+     [
+      "Primal Bite",
+      7,
+      1,
+      "Leader of the Pack"
+     ],
+     [
+      "Shifting Power",
+      7,
+      1,
+      "Predatory Discipline"
+     ]
+    ],
+    "Restoration": [
+     [
+      "Nature's Focus",
+      1,
+      5,
+      null
+     ],
+     [
+      "Heart of the Wild",
+      1,
+      5,
+      null
+     ],
+     [
+      "Naturalist",
+      2,
+      5,
+      null
+     ],
+     [
+      "Reflection",
+      2,
+      3,
+      null
+     ],
+     [
+      "Natural Shapeshifter",
+      2,
+      3,
+      null
+     ],
+     [
+      "Subtlety",
+      3,
+      3,
+      null
+     ],
+     [
+      "Gift of Nature",
+      3,
+      5,
+      null
+     ],
+     [
+      "Bloom",
+      3,
+      1,
+      null
+     ],
+     [
+      "Tranquil Spirit",
+      4,
+      5,
+      null
+     ],
+     [
+      "Improved Rejuvenation",
+      4,
+      3,
+      null
+     ],
+     [
+      "Swiftmend",
+      4,
+      1,
+      null
+     ],
+     [
+      "Nature's Swiftness",
+      5,
+      1,
+      "Naturalist"
+     ],
+     [
+      "Living Spirit",
+      5,
+      3,
+      null
+     ],
+     [
+      "Improved Tranquility",
+      5,
+      2,
+      null
+     ],
+     [
+      "Improved Regrowth",
+      6,
+      5,
+      "Improved Rejuvenation"
+     ],
+     [
+      "Wild Growth",
+      7,
+      1,
+      "Living Spirit"
+     ]
+    ]
+   },
+   "builds": [
+    {
+     "id": "balance",
+     "name": "Balance",
+     "default": false,
+     "role": "damage",
+     "desc": "Starlight Wrath, Moonglow, Vengeance, Eclipse and Moonkin Form.",
+     "source": "https://www.wowhead.com/forever/guide/classes/druid/balance/dps-leveling-tips",
+     "picks": [
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Moonglow",
+      "Balance: Moonglow",
+      "Balance: Moonglow",
+      "Balance: Moon and Stars",
+      "Balance: Moon and Stars",
+      "Balance: Nature's Majesty",
+      "Balance: Nature's Majesty",
+      "Balance: Nature's Splendor",
+      "Balance: Nature's Reach",
+      "Balance: Nature's Reach",
+      "Balance: Insect Swarm",
+      "Balance: Vengeance",
+      "Balance: Vengeance",
+      "Balance: Vengeance",
+      "Balance: Vengeance",
+      "Balance: Vengeance",
+      "Balance: Eclipse",
+      "Balance: Eclipse",
+      "Balance: Eclipse",
+      "Balance: Nature's Grace",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Moonkin Form",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist"
+     ]
+    },
+    {
+     "id": "feral",
+     "name": "Feral",
+     "default": true,
+     "role": "tank/damage",
+     "desc": "Ferocity, Feral Charge, Leader of the Pack, Rend and Tear and Shifting Power: bear or cat.",
+     "source": "https://www.wowhead.com/forever/guide/classes/druid/feral/dps-leveling-tips",
+     "picks": [
+      "Feral Combat: Ferocity",
+      "Feral Combat: Ferocity",
+      "Feral Combat: Ferocity",
+      "Feral Combat: Ferocity",
+      "Feral Combat: Ferocity",
+      "Feral Combat: Feral Swiftness",
+      "Feral Combat: Feral Swiftness",
+      "Feral Combat: Feral Instinct",
+      "Feral Combat: Feral Instinct",
+      "Feral Combat: Feral Instinct",
+      "Feral Combat: Feral Charge",
+      "Feral Combat: Savage Fury",
+      "Feral Combat: Savage Fury",
+      "Feral Combat: Sharpened Claws",
+      "Feral Combat: Sharpened Claws",
+      "Feral Combat: Predatory Discipline",
+      "Feral Combat: Blood Frenzy",
+      "Feral Combat: Blood Frenzy",
+      "Feral Combat: Lacerate",
+      "Feral Combat: Predatory Strikes",
+      "Feral Combat: Leader of the Pack",
+      "Feral Combat: Natural Instinct",
+      "Feral Combat: Natural Instinct",
+      "Feral Combat: Predatory Strikes",
+      "Feral Combat: Predatory Strikes",
+      "Feral Combat: Rend and Tear",
+      "Feral Combat: Rend and Tear",
+      "Feral Combat: Rend and Tear",
+      "Feral Combat: Rend and Tear",
+      "Feral Combat: Rend and Tear",
+      "Feral Combat: Shifting Power",
+      "Feral Combat: Primal Bite",
+      "Restoration: Heart of the Wild",
+      "Restoration: Heart of the Wild",
+      "Restoration: Heart of the Wild",
+      "Restoration: Heart of the Wild",
+      "Restoration: Heart of the Wild",
+      "Restoration: Natural Shapeshifter",
+      "Restoration: Natural Shapeshifter",
+      "Restoration: Natural Shapeshifter",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Swiftmend",
+      "Feral Combat: Brutal Impact",
+      "Feral Combat: Brutal Impact"
+     ]
+    },
+    {
+     "id": "restoration",
+     "name": "Restoration",
+     "default": false,
+     "role": "healer",
+     "desc": "Nature's Focus, Reflection, Bloom, Gift of Nature and Swiftmend for groups.",
+     "source": "https://www.wowhead.com/forever/guide/classes/druid/restoration/healer-leveling-tips",
+     "picks": [
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Balance: Starlight Wrath",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Nature's Focus",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Reflection",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Bloom",
+      "Balance: Nature's Majesty",
+      "Balance: Nature's Majesty",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Genesis",
+      "Balance: Nature's Splendor",
+      "Balance: Improved Entangling Roots",
+      "Balance: Improved Entangling Roots",
+      "Balance: Improved Entangling Roots",
+      "Balance: Genesis",
+      "Balance: Insect Swarm",
+      "Balance: Genesis",
+      "Balance: Moonglow",
+      "Balance: Moonglow",
+      "Balance: Moonglow",
+      "Balance: Nature's Grace",
+      "Balance: Overgrowth",
+      "Balance: Overgrowth",
+      "Restoration: Gift of Nature",
+      "Restoration: Gift of Nature",
+      "Restoration: Gift of Nature",
+      "Restoration: Gift of Nature",
+      "Restoration: Swiftmend",
+      "Restoration: Gift of Nature",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Naturalist",
+      "Restoration: Nature's Swiftness",
+      "Restoration: Improved Rejuvenation",
+      "Restoration: Improved Rejuvenation",
+      "Restoration: Improved Rejuvenation",
+      "Restoration: Living Spirit",
+      "Restoration: Improved Regrowth",
+      "Restoration: Improved Regrowth",
+      "Restoration: Improved Regrowth"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -39,12 +39,12 @@
     {"kind": "play", "text": "Repentance at 40 takes an extra enemy out of the fight for a while."}
   ],
   "protection": [
-    {"kind": "play", "text": "Protection is slow against one enemy but good against several: Blessing of Sanctuary and Holy Shield hurt enemies whenever you block."},
-    {"kind": "play", "text": "Pull two or three enemies at a time once you have Blessing of Sanctuary, and keep Righteous Fury on in groups."},
+    {"kind": "play", "text": "Protection is slow against one enemy but good against several: Redoubt and Holy Shield make you hard to bring down."},
+    {"kind": "play", "text": "Pull two or three enemies at a time once you have Holy Shield (level 42 in this build), and keep Righteous Fury on in groups."},
     {"kind": "group", "text": "Tank dungeons: with Holy Shield you hold groups of enemies well."}
   ],
   "holy": [
-    {"kind": "play", "text": "Holy is the slowest way to level alone. Use Seal of Righteousness and judge it; Consecration helps with packs."},
+    {"kind": "play", "text": "Holy is the slowest way to level alone. Use Seal of Righteousness and judge it, and heal yourself between fights."},
     {"kind": "group", "text": "Heal dungeons and group quests: groups level you fast as a healer, and they're always looking for one."},
     {"kind": "play", "text": "Holy Shock at 40 heals or hurts from range, and Divine Favor makes your next heal a critical one."}
   ]
@@ -63,12 +63,12 @@
   ],
   "marksmanship": [
     {"kind": "play", "text": "Marksmanship needs a good bow or gun: upgrade your ranged weapon first."},
-    {"kind": "play", "text": "Open with Aimed Shot while the pet runs in, then Arcane Shot and Auto Shot."}
+    {"kind": "play", "text": "Send the pet in first, then Arcane Shot and Auto Shot from range."}
   ],
   "survival": [
     {"kind": "play", "text": "Survival is the hardest to level with: it pays off up close and in fights against players."},
     {"kind": "play", "text": "Lay a Freezing Trap before you pull a second enemy. Deterrence buys time when something reaches you."},
-    {"kind": "play", "text": "Monster Slaying and Humanoid Slaying add damage against the enemies you meet most while questing."}
+    {"kind": "play", "text": "Predator's Edge and Expose Prey add damage; Deterrence and Counterattack save you when enemies reach you."}
   ]
 },
 "ROGUE": {
@@ -82,7 +82,7 @@
   ],
   "combat": [
     {"kind": "play", "text": "Combat is the easiest way to level: Sinister Strike, then Slice and Dice and Eviscerate."},
-    {"kind": "play", "text": "Use a slow main-hand weapon for Sinister Strike; swords suit Sword Specialization."},
+    {"kind": "play", "text": "Use a slow main-hand weapon for Sinister Strike; Weapon Expertise and Flash of Steel make it hit harder."},
     {"kind": "play", "text": "Blade Flurry and Adrenaline Rush deal with a second enemy or a bad pull."}
   ],
   "assassination": [
@@ -104,7 +104,7 @@
   "shadow": [
     {"kind": "play", "text": "Shadow is the way to level: Shadow Word: Pain, Mind Blast, then Mind Flay or your wand."},
     {"kind": "play", "text": "Spirit Tap after a kill refills your mana fast: pull the next enemy while it lasts."},
-    {"kind": "play", "text": "Shadowform at 45 cuts the physical damage you take and makes your shadow spells hit harder."}
+    {"kind": "play", "text": "Shadowform (level 42 in this build) cuts the physical damage you take and makes your shadow spells hit harder."}
   ],
   "holy": [
     {"kind": "play", "text": "Holy levels slowly alone: Smite and Holy Fire, then the wand. Holy Nova helps against packs."},
@@ -112,7 +112,7 @@
   ],
   "discipline": [
     {"kind": "play", "text": "Discipline is safe but slow alone: a stronger shield and more mana. Spend the time on your wand and shield."},
-    {"kind": "group", "text": "Heal groups and dungeons: Power Infusion and Divine Spirit help the whole party."}
+    {"kind": "group", "text": "Heal groups and dungeons: Penance and a stronger Power Word: Shield keep the whole party up."}
   ]
 },
 "SHAMAN": {
@@ -129,7 +129,7 @@
   ],
   "elemental": [
     {"kind": "play", "text": "Elemental kills from range: open with Lightning Bolt, then shocks. Mana runs out fast, so drink often."},
-    {"kind": "play", "text": "Elemental Mastery makes your next spell a sure critical hit: use it on the opener."}
+    {"kind": "play", "text": "Lightning Overload and Elemental Fury make your critical hits count: open with your biggest spell."}
   ],
   "restoration": [
     {"kind": "play", "text": "Restoration levels slowly alone: fight in melee with a weapon buff and heal yourself."},
@@ -151,7 +151,7 @@
   ],
   "fire": [
     {"kind": "play", "text": "Fire hits hardest but has fewer slows: open with Pyroblast or Fireball and finish with Fire Blast."},
-    {"kind": "play", "text": "Blast Wave knocks back and slows the enemies around you when a pull goes wrong."}
+    {"kind": "play", "text": "When a pull goes wrong, Frost Nova and step back; Combustion (level 50 in this build) ends fights fast."}
   ],
   "arcane": [
     {"kind": "play", "text": "Arcane gives you more mana and fewer stops to drink; Presence of Mind makes your next spell instant."},
@@ -189,11 +189,11 @@
   "feral": [
     {"kind": "play", "text": "Feral is the easiest way to level a druid: Cat Form for damage, Bear Form when you pull more than one."},
     {"kind": "play", "text": "In cat form, open from Prowl, then Claw and Rip. Your weapon's damage doesn't count in form, but its stats do."},
-    {"kind": "group", "text": "Tank dungeons in bear form: Thick Hide gives you more armor."}
+    {"kind": "group", "text": "Tank dungeons in bear form: Leader of the Pack and Natural Instinct help you hold up."}
   ],
   "balance": [
     {"kind": "play", "text": "Balance fights from range with Wrath, Moonfire and Starfire, but mana runs out fast: drink often."},
-    {"kind": "play", "text": "Root an enemy with Entangling Roots and step back; Nature's Grasp roots whoever hits you."},
+    {"kind": "play", "text": "Root an enemy with Entangling Roots and step back, then Wrath or Starfire from range."},
     {"kind": "play", "text": "Moonkin Form at 40 adds armor and helps your group's spells."}
   ],
   "restoration": [
