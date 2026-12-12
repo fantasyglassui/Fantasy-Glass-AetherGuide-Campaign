@@ -39,6 +39,8 @@ Guides, one set per faction:
   Viper, Chain of the Scarlet Crusade, The Gladiator) from Wowhead's WoW:
   Forever database, every piece with the monster its page names; Belt of the
   Fang now has its source (Lady Anacondra, whom QuestieDB has with no zone).
+  8.2: every piece's step also carries look = { set, slot, armor, level,
+  itemSet } (the same facts as its note) for the engine's wardrobe planner.
 - Rare mount farm routes (1.2.0): one guide per rare mount drop (or group of
   mounts with the same droppers): the nearest friendly flight master, the
   entrance with the bosses on the way (our own words from the dungeon and raid
@@ -498,10 +500,15 @@ def looks_guide(db, att, att_root, faction, report):
             more = (f" Also sold for levels {C.name_list([str(v[0]) for v in versions[1:]])}." if len(versions) > 1 else "")
             slot = src[4] if len(src) > 4 else LOOK_SLOTS[att[iid]['inventoryType']]
             head = f"{name} ({slot}, level {lvl}), part of {look}"
+            # 1.4.0: the same facts as a table, for the engine's wardrobe planner.
+            tag = {"set": stem[4:] if stem.startswith("set:") else ("..." + stem if stem.startswith("of ") else stem),
+                   "slot": slot, "armor": ARMOR_NAMES[armor], "level": lvl}
+            if stem.startswith("set:"):
+                tag["itemSet"] = True
             if src[0] == "vendor":
                 z, x, y = C.spawn_list(db, "npc", src[1])[0]
                 steps.append({"action": "BUY", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x, "y": y,
-                              "optional": True, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
+                              "optional": True, "look": tag, "note": f"{head}: {db.name('npc', src[1])} sells it. The item tooltip "
                                                         f"says any reputation it needs.{more}"})
                 continue
             named = len(src) > 3 and src[3]
@@ -514,13 +521,13 @@ def looks_guide(db, att, att_root, faction, report):
                     continue
                 z, x, y = locs[0]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
-                              "y": y, "dungeon": name_d, "optional": True, "luck": luck,
+                              "y": y, "dungeon": name_d, "optional": True, "luck": luck, "look": tag,
                               "note": (f"{head}: drops from {mobs} in {name_d}, {named}." if named else
                                        f"{head}: drops from {mobs} in {name_d}.") + " Your attempts are counted (/ag luck)."})
             else:
                 z, x, y = src[1]
                 steps.append({"action": "ACQUIRE", "itemId": iid, "count": 1, "zoneMapId": db.area_to_map[z], "x": x,
-                              "y": y, "optional": True, "luck": luck,
+                              "y": y, "optional": True, "luck": luck, "look": tag,
                               "note": f"{head}: drops from {mobs} here in {C.zone_name(z)}. Your attempts are counted "
                                       f"(/ag luck)."})
         report.append(f"{faction} looks: {stem} ({ARMOR_NAMES[armor]}), {len(pieces)} pieces")
