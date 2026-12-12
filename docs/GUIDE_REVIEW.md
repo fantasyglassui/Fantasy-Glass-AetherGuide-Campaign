@@ -430,7 +430,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | pack_dc_class_priest_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 119 | nothing |
 | pack_dc_class_priest_horde | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 77 | nothing |
 | pack_dc_class_rogue_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 111 | nothing |
-| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 119 | nothing |
+| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 116 | nothing |
 | pack_dc_class_shaman_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua | 67 | nothing |
 | pack_dc_class_shaman_horde | packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua | 149 | nothing |
 | pack_dc_class_warlock_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Warlock.lua | 187 | nothing |

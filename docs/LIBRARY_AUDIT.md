@@ -5,7 +5,7 @@ stand-in AetherGuide (tools/library_audit.lua) and every guide that registered i
 as registered. "Audit" is what the step-by-step audit found (docs/GUIDE_REVIEW.md, tools/audit_guides.py).
 "Engine" is the engine's own guide rules (GuideFormat.lua): errors / warnings.
 
-133 files loaded, 0 with an error. 850 guides, 133634 steps. 11 packs.
+133 files loaded, 0 with an error. 850 guides, 133631 steps. 11 packs.
 
 | Add-on | Guides | Steps |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@ as registered. "Audit" is what the step-by-step audit found (docs/GUIDE_REVIEW.m
 | AetherGuide_Campaign_Runs | 33 | 735 |
 | AetherGuide_Campaign_Speed | 18 | 7509 |
 | AetherGuide_Battlegrounds | 30 | 2105 |
-| AetherGuide_DungeonsAndClasses | 118 | 4389 |
+| AetherGuide_DungeonsAndClasses | 118 | 4386 |
 | AetherGuide_Endgame | 45 | 2473 |
 | AetherGuide_Explorer | 116 | 11874 |
 | AetherGuide_ForeverExtras | 16 | 905 |
@@ -420,7 +420,7 @@ None: every guide that registers is audited, with the same steps.
 | pack_dc_class_hunter_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Hunter.lua | 89 | 0 / 0 | nothing |
 | pack_dc_class_hunter_horde | packs/AetherGuide_DungeonsAndClasses/Class_Hunter.lua | 77 | 0 / 0 | nothing |
 | pack_dc_class_rogue_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 111 | 0 / 0 | nothing |
-| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 119 | 0 / 0 | nothing |
+| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 116 | 0 / 0 | nothing |
 | pack_dc_class_priest_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 119 | 0 / 0 | nothing |
 | pack_dc_class_priest_horde | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 77 | 0 / 0 | nothing |
 | pack_dc_class_shaman_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua | 67 | 0 / 0 | nothing |

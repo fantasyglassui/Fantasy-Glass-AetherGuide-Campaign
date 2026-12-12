@@ -256,6 +256,18 @@ def leveling_quest(db, qid, skip):
     return True
 
 
+def other_side_giver(db, qid, faction):
+    """True when every NPC that offers the quest is friendly to the other side only (and
+    nothing else offers it), in QuestieDB: Horns of Nez'ra (Arantir, Alliance) has no race
+    limit, so faction_ok alone let it into the Horde rogue guide (9.0 line 04)."""
+    if db.quest(qid)["requiredRaces"]:
+        return False      # the races it allows already say who can take it
+    starts = db.starters(qid)
+    other = "H" if faction == "Alliance" else "A"
+    return bool(starts) and all(k == "npc" and ((db.npcs.get(e) or {}).get("friendlyToFaction") or "") == other
+                                for k, e in starts)
+
+
 def class_names(mask):
     return [n for b, n in qd.CLASS_BITS.items() if (mask or 0) & b]
 
@@ -283,6 +295,44 @@ def add_requirements(db, faction, steps):
 # --------------------------------------------------------------------------- dungeons
 # QuestieDB's zone constants that aren't the dungeon's name (its table has [531] = AHN_QIRAJ).
 INSTANCE_CONSTS = {"Temple of Ahn'Qiraj": "AHN_QIRAJ"}
+
+
+def order_after_prerequisites(db, entries):
+    """Walkthrough entries [(position, order, step)] with each pickup placed after the
+    hand-ins inside of the quests it needs (QuestieDB: every preQuestGroup quest; the
+    preQuestSingle quests only when all of them are handed in inside, since one done
+    before the dungeon is enough), and that quest's later steps no earlier than it.
+    Chains (3981 > 3982 > 4001) settle in a few rounds. Pure on the data."""
+    entries = list(entries)
+    for _ in range(len(entries)):
+        turnin = {e[2]["questId"]: (e[0], e[1]) for e in entries if e[2].get("action") == "TURNIN"}
+        moved = False
+        for k, (pos, order, step) in enumerate(entries):
+            if step.get("action") != "ACCEPT":
+                continue
+            q = db.quest(step["questId"]) or {}
+            need = [p for p in (q.get("preQuestGroup") or []) if p in turnin]
+            single = q.get("preQuestSingle") or []
+            if single and all(p in turnin for p in single):
+                need.append(min(single, key=lambda p: turnin[p]))
+            if not need:
+                continue
+            at = max(turnin[p] for p in need)
+            want = (at[0], at[1] + 0.1)
+            if (pos, order) >= want:
+                continue
+            moved = True
+            qid = step["questId"]
+            for j, (p2, o2, s2) in enumerate(entries):
+                if s2.get("questId") != qid or j == k:
+                    continue
+                if (p2, o2) < want:
+                    rank = {"COMPLETE": 0.2, "TURNIN": 0.3}.get(s2.get("action"), 0.15)
+                    entries[j] = (want[0], at[1] + rank, s2)
+            entries[k] = (want[0], want[1], step)
+        if not moved:
+            break
+    return entries
 
 
 def instance_ids(db, qdb_root):
@@ -534,6 +584,12 @@ class Dungeons:
             for j, ps in enumerate(path_steps):
                 entries.append((k, -1 + j / 100, ps))
             entries.append((k, 1.5, boss_step))
+        # A pickup inside waits for the quests it needs (QuestieDB's preQuestGroup, all of
+        # them; preQuestSingle, when every one of them is handed in inside) that are handed
+        # in inside: it moves to just after that hand-in, and its objectives and hand-in
+        # with it if they came earlier (9.0 line 04: Blackfathom Villainy was offered
+        # before In Search of Thaelrid was handed in to the same NPC).
+        entries = order_after_prerequisites(db, entries)
         # Steps of a quest stay in order: pickups before objectives before turn-ins.
         entries.sort(key=lambda e: (e[0], e[1]))
         steps = [e[2] for e in entries]
@@ -812,6 +868,9 @@ class ClassGuide:
             if not (q["requiredClasses"] or 0) & bit:
                 continue
             if not db.faction_ok(qid, self.faction) or not leveling_quest(db, qid, self.skip):
+                continue
+            if other_side_giver(db, qid, self.faction):
+                skipped.append(f"{qid} {q['name']}: only the other side's NPCs offer it")
                 continue
             c = self.place(qid)
             if isinstance(c, str):
