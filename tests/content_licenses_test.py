@@ -31,8 +31,8 @@ class Licenses(unittest.TestCase):
         for d in REAL["datasets"].values():
             self.assertTrue(d.get("license"), d["name"])
             self.assertIn("redistribution", d)
-        # Datasets shipped before the list without known terms are warned about, every build.
-        self.assertTrue(any(w.startswith("wowhead-forever-guides") for w in warnings), warnings)
+        # Every dataset's terms are recorded: no warnings on a real build.
+        self.assertEqual(warnings, [])
 
     def test_an_unlisted_module_is_blocked(self):
         lic = json.loads(json.dumps(REAL))
