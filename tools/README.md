@@ -235,6 +235,23 @@ python3 tools/class_walkthroughs.py --check    # tests/check.sh runs this
 The generators' class quest notes only say what to accept and hand in. `tools/data/class_walkthroughs.json` holds a walkthrough for each class quest with an objective: where to go, what to do there (use an item, beat an NPC until it gives up, Pick Pocket rather than kill, a timer, an emote) and what to watch out for, plus a line on what a chain leads to. Where a generator could only put an objective at the quest giver, the entry moves it to the real spot (`at`, an NPC or object resolved to map coordinates from QuestieDB). Steps of the dungeon quest guides keep their own notes. Editing the JSON and running the tool again replaces what it added before.
 
 
+## Owner edits on top of the generators (DEV14.132)
+
+```
+python3 tools/route_overlay.py              # put the edits and counts on every route file
+python3 tools/route_overlay.py --check      # tests/check.sh runs this: fails on a stale edit
+python3 tools/objective_counts.py --questiedb ../QuestieDB --refresh   # reread the counts after a QuestieDB update
+python3 tools/route_overlay.py derive OLD/AetherGuide_Content NEW/AetherGuide_Content --out edits.json
+```
+
+The owner's DEV14.132 build edited the generated content modules by hand. Those edits are data now, put back on top of every generator run by `layout.write_route` (`route_overlay.finish`), in this order: the class quest walkthroughs (above), objective counts, the level goal, the overlay.
+
+- **Objective counts** (`tools/objective_counts.py`, `tools/data/objective_counts.json`): a plain objective note says how many, "The People's Militia: Kill 15 × Defias Trapper.", with the number from QuestieDB's objective text. Only plain notes, not optional steps, more than one; the dungeon leveling routes and dungeon quest guides keep their notes.
+- **Level goal**: the last part of each 12-60 route gets `campaignLevelGoal = 60`.
+- **The overlay** (`tools/data/dev14_overlay.json`): his travel directions in notes, the 12-20 route choice prompt, position fixes, prerequisites and level gates for Forever's new-zone quests, the Riverglades, Shen'dralas and Mount Hyjal step order, and the step fields `arrivalMapId`, `bindNearStep` and `manualEntrance`. Each edit names its guide without the family prefix, the families it is for, the step by what it is (`TURNIN:q64#1`, `HEARTH:m1436:set/westfall#1`), and what the step held before: a step that has changed since is left alone and reported. `rejected` lists the edits that are not made and why.
+
+What was checked against QuestieDB, and what was left out: `docs/DEV14-CONTENT-REVIEW.md`. To take in later hand edits, build both versions and run `derive`, then review the result the same way before it goes into the overlay. The dungeon leveling routes copy the campaign's first part (`tools/packs/runs.py lead_in`), so a regeneration of them takes the campaign's directions and counts along.
+
 ### Guide audit
 
 ```
@@ -444,7 +461,7 @@ python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Sta
 python3 tools/route_data.py --questiedb $Q
 ```
 
-The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to what the generators wrote. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
+The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to the starter routes; the campaign route files get them, the objective counts and the owner's reviewed edits as they are written (`tools/route_overlay.py`, above). After the route generators, run `python3 tools/cluster_pass.py --questiedb $Q` too. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
 
 ### Checks against the data
 

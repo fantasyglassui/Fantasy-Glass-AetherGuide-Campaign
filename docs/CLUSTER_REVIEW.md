@@ -247,3 +247,6 @@ the time model) and the rule it would break.
 - left in herbalism_horde_endgame_48_55: COMPLETE 8410 and COMPLETE 8411: best alternative saves 0.00 min; a class, race or reputation step: it stays where it was fitted in
 - left in herbalism_horde_endgame_48_55: COMPLETE 8419 and COMPLETE 8420: best alternative saves 0.00 min; a class, race or reputation step: it stays where it was fitted in
 
+## DEV14.132 (after the owner's Riverglades order)
+
+The owner's DEV14.132 order for the Horde Riverglades part (tools/data/dev14_overlay.json) left the Krol'dok Stronghold objectives apart again. `tools/cluster_pass.py` applied 3 moves in campaign_horde_riverglades_37_42 and the same part of every Horde route built from it (speed, alt, group, duo, healer, pvp, quiet, nogrind, mining, herbalism; the hardcore routes leave Krol'dok out): COMPLETE and TURNIN 94975 (A Token of Vengeance) and COMPLETE and TURNIN 94968 (Eye of Mugg) next to the other Krol'dok objectives, saving 2.18 min per route. The moves are kept in the overlay (marked `"by": "tools/cluster_pass.py"`), so the overlay and this pass agree. The splits left are as above (5 per Horde route, 2 in no-grind Horde).

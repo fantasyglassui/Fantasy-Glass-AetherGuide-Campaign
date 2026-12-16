@@ -92,7 +92,12 @@ def files(families=None, root=ROOT):
 
 
 def write_route(name, text, root=ROOT):
-    """Write a generated route file into its family folder; returns the path."""
+    """Write a generated route file into its family folder; returns the path.
+    The passes that go on top of every generator run (objective counts, the
+    level goal and the owner's reviewed DEV14 edits, tools/route_overlay.py)
+    are applied here, so a regenerated route keeps them."""
+    import route_overlay
+    text = route_overlay.finish(name, text)
     path = route_path(name, root)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)

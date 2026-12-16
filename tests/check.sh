@@ -92,6 +92,17 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tools/class_walkthroughs.py --check; then
     echo "WALKTHROUGHS: run python3 tools/class_walkthroughs.py"; fail=1
   fi
+  # DEV14.132: objective counts and the owner's reviewed edits (tools/route_overlay.py,
+  # docs/DEV14-CONTENT-REVIEW.md) are on every route file, and none has gone stale.
+  if ! python3 tools/objective_counts.py --check > /dev/null; then
+    echo "COUNTS: run python3 tools/objective_counts.py"; fail=1
+  fi
+  if ! python3 tools/route_overlay.py --check; then
+    echo "OVERLAY: run python3 tools/route_overlay.py (stale edits: see docs/DEV14-CONTENT-REVIEW.md)"; fail=1
+  fi
+  if ! python3 tests/route_overlay_test.py > /dev/null 2>&1; then
+    echo "OVERLAY: python3 tests/route_overlay_test.py fails"; fail=1
+  fi
 fi
 
 # The checks against the data (set ENGINE to the engine repo and QUESTIEDB to a
