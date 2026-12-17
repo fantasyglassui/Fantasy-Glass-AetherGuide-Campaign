@@ -91,11 +91,28 @@ class Fixture(unittest.TestCase):
 
     def test_short_title(self):
         first, second = [field(g, "shortTitle") for g, _, _ in parsed(self.out)]
-        self.assertEqual(first, "Westfall campaign")     # most steps: Westfall, not Elwynn Forest
+        self.assertEqual(first, "Westfall campaign")     # the title's first place
         self.assertEqual(second, "Duskwood campaign")
         lines = self.out.split("\n")
         at = next(i for i, l in enumerate(lines) if l.startswith("    shortTitle = "))
         self.assertTrue(lines[at - 1].startswith("    description = "))
+
+    def test_short_title_from_the_title(self):
+        d = SN.loaded()
+        self.assertEqual(SN.title_places(d, "Westfall, Redridge & Darkshore (12-20)", []),
+                         ["Westfall", "Redridge", "Darkshore"])
+        self.assertEqual(SN.title_places(d, "Speed: Plaguelands, Dire Maul & Silithus (60)", [])[0], "Plaguelands")
+        self.assertEqual(SN.title_places(d, "Dungeons: Questing to 17", []), [])
+        # A title with no place: the zone with the most steps.
+        text = HEAD + guide("runs_alliance_q_12_17", [step("ACCEPT", 1429, 41.7, 65.5)] * 2
+                            + [step("ACCEPT", 1436, 56.3, 47.5)] * 5, title="Dungeons: Questing to 17") + "\n"
+        g, _, _ = parsed(SN.apply_text(text, "runs"))[0]
+        self.assertEqual(field(g, "shortTitle"), "Westfall dungeon leveling route")
+        # "The Barrens" and "Barrens" are one place: the one with a second place adds it.
+        out = SN.short_titles("campaign", [("a", "The Barrens (12-20)", ["The Barrens"], None),
+                                           ("b", "Barrens, Stonetalon & Ashenvale (20-30)",
+                                            ["Barrens", "Stonetalon", "Ashenvale"], None)])
+        self.assertEqual(out, {"a": "The Barrens campaign", "b": "Barrens & Stonetalon campaign"})
 
     def test_short_titles_in_one_file(self):
         guides = [("a", "Speed: Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",

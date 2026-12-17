@@ -53,14 +53,16 @@ ZONE_SHARE of its steps, in the order they first come up, and the places in
 the next chapter's title (nextGuideId) that aren't named already. Shortened
 (fewer zones) to fit 200 characters.
 
-Short titles: "<main zone> <route kind>" ("Westfall campaign", "The Barrens
-speed route", "Westfall hardcore-safe route"): the zone with the most
-default-path steps, the game's name; the campaign's chapters say "campaign".
-When two chapters of one route file (one family, one faction) have the same
-main zone, each such chapter adds its second zone ("Ashenvale & Wetlands
-campaign"). Over 40 characters: without "route", then with the chapter
-title's own shorter spelling ("Stranglethorn & Desolace hardcore-safe"). A
-dungeon chapter of the dungeon leveling route is named after its dungeon
+Short titles: "<place> <route kind>" ("Westfall campaign", "The Barrens
+speed route", "Westfall hardcore-safe route"): the first place in the
+chapter's own title ("Westfall, Redridge & Darkshore (12-20)": Westfall), as
+the title spells it; when the title names no place ("Dungeons: Questing to
+17"), the zone with the most default-path steps, the game's name. The
+campaign's chapters say "campaign". When two chapters of one route file (one
+family, one faction) start with the same place ("The Barrens", "Barrens"),
+each such chapter adds its second ("Barrens & Stonetalon campaign"). Over 40
+characters: without "route", then with the chapter title's own shorter
+spelling ("Stranglethorn & Desolace hardcore-safe"). A dungeon chapter of the dungeon leveling route is named after its dungeon
 ("Wailing Caverns runs").
 
     python3 tools/section_names.py --refresh-places   # reread the Explorer pack's areas
@@ -434,6 +436,21 @@ def main_zones(d, infos, defaults, title=None):
     return zones or [p for p in re.split(r", | and ", chapter_name(title)) if p][:1]
 
 
+def title_places(d, title, infos):
+    """The places the chapter's title names, in its order and spelling, when the
+    first one is a place (a zone, an area or a dungeon of its steps); else []."""
+    parts = [p for p in re.split(r", | and ", chapter_name(title)) if p]
+    known = set(d["zones"].values()) | {r[2] for rows in d["areas"].values() for r in rows}
+    known |= {s["dungeon"] for s in infos if isinstance(s.get("dungeon"), str)}
+    if parts and any(parts[0] == k or _same_place(parts[0], k) for k in known):
+        return parts
+    return []
+
+
+def place_key(name):
+    return re.sub(r"^the ", "", name.lower())
+
+
 def dungeon_chapter(title, infos):
     """The dungeon a chapter is named after ("Dungeons: Wailing Caverns (17-17)"), when its steps are at it."""
     name = chapter_name(title)
@@ -464,16 +481,17 @@ def short_title(family, gid, place, title=None, second=None):
 
 
 def short_titles(family, guides):
-    """{guide id: short title} for one route file's guides ([(id, title, zones, dungeon or None)]):
-    a dungeon chapter of the dungeon leveling route by its dungeon, the others by
-    their main zone, and by their two main zones where two chapters share the main one."""
-    first = collections.Counter(z[0] for _, _, z, dg in guides if z and not dg)
+    """{guide id: short title} for one route file's guides ([(id, title, places, dungeon or None)];
+    places: the title's, or the zones by steps): a dungeon chapter of the dungeon
+    leveling route by its dungeon, the others by their first place, and by their
+    first two where two chapters start with the same place."""
+    first = collections.Counter(place_key(z[0]) for _, _, z, dg in guides if z and not dg)
     out = {}
     for gid, title, zones, dg in guides:
         if dg:
             out[gid] = f"{dg} runs" if len(dg) + 5 <= MAX_NAME else dg[:MAX_NAME]
         elif zones:
-            second = zones[1] if first[zones[0]] > 1 and len(zones) > 1 else None
+            second = zones[1] if first[place_key(zones[0])] > 1 and len(zones) > 1 else None
             out[gid] = short_title(family, gid, zones[0], title, second)
     return out
 
@@ -521,7 +539,7 @@ def apply_text(text, family, d=None, titles=None, review=None):
         ti = next(i for i, l in enumerate(g.lines) if l.startswith("    title = "))
         g.lines.insert(ti + 1, f"    description = {_lua(desc)},")
         title = header(g.lines, "title")
-        zones_of[g.id] = (g, title, main_zones(d, infos, defaults, title),
+        zones_of[g.id] = (g, title, title_places(d, title, infos) or main_zones(d, infos, defaults, title),
                           dungeon_chapter(title, infos) if family == "runs" else None)
         if review is not None:
             review[g.id] = {"description": desc,
