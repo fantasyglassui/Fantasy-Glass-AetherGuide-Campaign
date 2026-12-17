@@ -62,6 +62,10 @@ jobs:
       # AetherGuide 3.1 and newer: everything a player buys is one folder,
       # AetherGuide_Content. The download service stitches each buyer's zip from
       # these parts (tools/build_content.py explains them). The full zip is for testing.
+      # build_content reads the route modules with lupa (tools/content_release.py).
+      - name: Install lupa
+        run: pip install lupa
+
       - name: Build the AetherGuide_Content parts
         run: python3 tools/build_content.py --version "$GITHUB_REF_NAME" --out .release-content --zip
 
