@@ -3895,6 +3895,7 @@
  },
  "review": {
   "campaign_alliance_westfall_12_20": {
+   "shortTitle": "Westfall campaign",
    "description": "Alliance leveling, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -3980,6 +3981,7 @@
    ]
   },
   "campaign_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale campaign",
    "description": "Alliance leveling, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -4017,6 +4019,7 @@
    ]
   },
   "campaign_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan campaign",
    "description": "Alliance leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -4107,6 +4110,7 @@
    ]
   },
   "campaign_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas campaign",
    "description": "Alliance leveling, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -4124,6 +4128,7 @@
    ]
   },
   "campaign_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades campaign",
    "description": "Alliance leveling, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -4157,6 +4162,7 @@
    ]
   },
   "campaign_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery campaign",
    "description": "Alliance leveling, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -4194,6 +4200,7 @@
    ]
   },
   "campaign_alliance_endgame_48_55": {
+   "shortTitle": "Feralas campaign",
    "description": "Alliance leveling, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -4314,6 +4321,7 @@
    ]
   },
   "campaign_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal campaign",
    "description": "Alliance leveling, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -4347,6 +4355,7 @@
    ]
   },
   "campaign_alliance_finish_60": {
+   "shortTitle": "Plaguelands campaign",
    "description": "Alliance leveling, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -4384,6 +4393,7 @@
    ]
   },
   "campaign_horde_barrens_12_20": {
+   "shortTitle": "The Barrens campaign",
    "description": "Horde leveling, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -4413,6 +4423,7 @@
    ]
   },
   "campaign_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest campaign",
    "description": "Horde leveling, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -4446,6 +4457,7 @@
    ]
   },
   "campaign_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon campaign",
    "description": "Horde leveling, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -4483,6 +4495,7 @@
    ]
   },
   "campaign_horde_stv_30_37": {
+   "shortTitle": "Needles campaign",
    "description": "Horde leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -4568,6 +4581,7 @@
    ]
   },
   "campaign_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas campaign",
    "description": "Horde leveling, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -4581,6 +4595,7 @@
    ]
   },
   "campaign_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades campaign",
    "description": "Horde leveling, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -4614,6 +4629,7 @@
    ]
   },
   "campaign_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery campaign",
    "description": "Horde leveling, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -4651,6 +4667,7 @@
    ]
   },
   "campaign_horde_endgame_48_55": {
+   "shortTitle": "Feralas campaign",
    "description": "Horde leveling, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -4776,6 +4793,7 @@
    ]
   },
   "campaign_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal campaign",
    "description": "Horde leveling, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -4809,6 +4827,7 @@
    ]
   },
   "campaign_horde_finish_60": {
+   "shortTitle": "Plaguelands campaign",
    "description": "Horde leveling, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -4846,6 +4865,7 @@
    ]
   },
   "speed_alliance_westfall_12_20": {
+   "shortTitle": "Westfall speed route",
    "description": "Alliance speed route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -4936,6 +4956,7 @@
    ]
   },
   "speed_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale speed route",
    "description": "Alliance speed route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -4973,6 +4994,7 @@
    ]
   },
   "speed_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan speed route",
    "description": "Alliance speed route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -5063,6 +5085,7 @@
    ]
   },
   "speed_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas speed route",
    "description": "Alliance speed route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -5080,6 +5103,7 @@
    ]
   },
   "speed_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades speed route",
    "description": "Alliance speed route, 36-42: The Riverglades, then on to Tirisfal Glades, Badlands, Dustwallow Marsh and Feralas (42-48).",
    "sections": [
     [
@@ -5113,6 +5137,7 @@
    ]
   },
   "speed_alliance_scarlet_42_48": {
+   "shortTitle": "Tirisfal Glades speed route",
    "description": "Alliance speed route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -5150,6 +5175,7 @@
    ]
   },
   "speed_alliance_endgame_48_55": {
+   "shortTitle": "Feralas speed route",
    "description": "Alliance speed route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -5270,6 +5296,7 @@
    ]
   },
   "speed_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal speed route",
    "description": "Alliance speed route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -5303,6 +5330,7 @@
    ]
   },
   "speed_alliance_finish_60": {
+   "shortTitle": "Plaguelands speed route",
    "description": "Alliance speed route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -5340,6 +5368,7 @@
    ]
   },
   "speed_horde_barrens_12_20": {
+   "shortTitle": "The Barrens speed route",
    "description": "Horde speed route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -5377,6 +5406,7 @@
    ]
   },
   "speed_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon speed route",
    "description": "Horde speed route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh (30-37).",
    "sections": [
     [
@@ -5414,6 +5444,7 @@
    ]
   },
   "speed_horde_stv_30_37": {
+   "shortTitle": "Stonetalon Mountains speed route",
    "description": "Horde speed route, 30-37: Stonetalon Mountains, Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -5499,6 +5530,7 @@
    ]
   },
   "speed_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas speed route",
    "description": "Horde speed route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -5512,6 +5544,7 @@
    ]
   },
   "speed_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades speed route",
    "description": "Horde speed route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -5545,6 +5578,7 @@
    ]
   },
   "speed_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery speed route",
    "description": "Horde speed route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -5582,6 +5616,7 @@
    ]
   },
   "speed_horde_endgame_48_55": {
+   "shortTitle": "Feralas speed route",
    "description": "Horde speed route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -5707,6 +5742,7 @@
    ]
   },
   "speed_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal speed route",
    "description": "Horde speed route, 54-60: Mount Hyjal, then on to Western Plaguelands, Eastern Plaguelands, Tanaris and Feralas (55-60).",
    "sections": [
     [
@@ -5740,6 +5776,7 @@
    ]
   },
   "speed_horde_finish_60": {
+   "shortTitle": "Western Plaguelands speed route",
    "description": "Horde speed route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -5777,6 +5814,7 @@
    ]
   },
   "alt_alliance_westfall_12_20": {
+   "shortTitle": "Westfall alt route",
    "description": "Alliance alt route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -5867,6 +5905,7 @@
    ]
   },
   "alt_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale alt route",
    "description": "Alliance alt route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -5904,6 +5943,7 @@
    ]
   },
   "alt_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan alt route",
    "description": "Alliance alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -5994,6 +6034,7 @@
    ]
   },
   "alt_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas alt route",
    "description": "Alliance alt route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -6011,6 +6052,7 @@
    ]
   },
   "alt_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades alt route",
    "description": "Alliance alt route, 36-42: The Riverglades, then on to Tirisfal Glades, Badlands, Dustwallow Marsh and Feralas (42-48).",
    "sections": [
     [
@@ -6044,6 +6086,7 @@
    ]
   },
   "alt_alliance_scarlet_42_48": {
+   "shortTitle": "Tirisfal Glades alt route",
    "description": "Alliance alt route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -6081,6 +6124,7 @@
    ]
   },
   "alt_alliance_endgame_48_55": {
+   "shortTitle": "Feralas alt route",
    "description": "Alliance alt route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -6201,6 +6245,7 @@
    ]
   },
   "alt_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal alt route",
    "description": "Alliance alt route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -6234,6 +6279,7 @@
    ]
   },
   "alt_alliance_finish_60": {
+   "shortTitle": "Plaguelands alt route",
    "description": "Alliance alt route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -6271,6 +6317,7 @@
    ]
   },
   "alt_horde_barrens_12_20": {
+   "shortTitle": "The Barrens alt route",
    "description": "Horde alt route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -6308,6 +6355,7 @@
    ]
   },
   "alt_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon alt route",
    "description": "Horde alt route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh (30-37).",
    "sections": [
     [
@@ -6345,6 +6393,7 @@
    ]
   },
   "alt_horde_stv_30_37": {
+   "shortTitle": "Stonetalon Mountains alt route",
    "description": "Horde alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -6435,6 +6484,7 @@
    ]
   },
   "alt_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas alt route",
    "description": "Horde alt route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -6448,6 +6498,7 @@
    ]
   },
   "alt_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades alt route",
    "description": "Horde alt route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -6481,6 +6532,7 @@
    ]
   },
   "alt_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery alt route",
    "description": "Horde alt route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -6518,6 +6570,7 @@
    ]
   },
   "alt_horde_endgame_48_55": {
+   "shortTitle": "Feralas alt route",
    "description": "Horde alt route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -6643,6 +6696,7 @@
    ]
   },
   "alt_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal alt route",
    "description": "Horde alt route, 54-60: Mount Hyjal, then on to Western Plaguelands, Eastern Plaguelands, Tanaris and Feralas (55-60).",
    "sections": [
     [
@@ -6676,6 +6730,7 @@
    ]
   },
   "alt_horde_finish_60": {
+   "shortTitle": "Western Plaguelands alt route",
    "description": "Horde alt route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -6713,6 +6768,7 @@
    ]
   },
   "hardcore_alliance_westfall_12_20": {
+   "shortTitle": "Westfall hardcore-safe route",
    "description": "Alliance hardcore-safe route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -6788,6 +6844,7 @@
    ]
   },
   "hardcore_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale hardcore-safe route",
    "description": "Alliance hardcore-safe route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -6825,6 +6882,7 @@
    ]
   },
   "hardcore_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan hardcore-safe route",
    "description": "Alliance hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -6895,6 +6953,7 @@
    ]
   },
   "hardcore_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas hardcore-safe route",
    "description": "Alliance hardcore-safe route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -6912,6 +6971,7 @@
    ]
   },
   "hardcore_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades hardcore-safe route",
    "description": "Alliance hardcore-safe route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -6949,6 +7009,7 @@
    ]
   },
   "hardcore_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery hardcore-safe route",
    "description": "Alliance hardcore-safe route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -6986,6 +7047,7 @@
    ]
   },
   "hardcore_alliance_endgame_48_55": {
+   "shortTitle": "Feralas hardcore-safe route",
    "description": "Alliance hardcore-safe route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -7086,6 +7148,7 @@
    ]
   },
   "hardcore_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal hardcore-safe route",
    "description": "Alliance hardcore-safe route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -7119,6 +7182,7 @@
    ]
   },
   "hardcore_alliance_finish_60": {
+   "shortTitle": "Plaguelands hardcore-safe route",
    "description": "Alliance hardcore-safe route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -7156,6 +7220,7 @@
    ]
   },
   "hardcore_horde_barrens_12_20": {
+   "shortTitle": "The Barrens hardcore-safe route",
    "description": "Horde hardcore-safe route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -7193,6 +7258,7 @@
    ]
   },
   "hardcore_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest hardcore-safe route",
    "description": "Horde hardcore-safe route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -7210,6 +7276,7 @@
    ]
   },
   "hardcore_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon hardcore-safe route",
    "description": "Horde hardcore-safe route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -7247,6 +7314,7 @@
    ]
   },
   "hardcore_horde_stv_30_37": {
+   "shortTitle": "Needles hardcore-safe route",
    "description": "Horde hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -7327,6 +7395,7 @@
    ]
   },
   "hardcore_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas hardcore-safe route",
    "description": "Horde hardcore-safe route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -7340,6 +7409,7 @@
    ]
   },
   "hardcore_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades hardcore-safe route",
    "description": "Horde hardcore-safe route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -7377,6 +7447,7 @@
    ]
   },
   "hardcore_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery hardcore-safe route",
    "description": "Horde hardcore-safe route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -7414,6 +7485,7 @@
    ]
   },
   "hardcore_horde_endgame_48_55": {
+   "shortTitle": "Feralas hardcore-safe route",
    "description": "Horde hardcore-safe route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -7514,6 +7586,7 @@
    ]
   },
   "hardcore_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal hardcore-safe route",
    "description": "Horde hardcore-safe route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -7547,6 +7620,7 @@
    ]
   },
   "hardcore_horde_finish_60": {
+   "shortTitle": "Plaguelands hardcore-safe route",
    "description": "Horde hardcore-safe route, 55-60: Western Plaguelands and Eastern Plaguelands.",
    "sections": [
     [
@@ -7584,6 +7658,7 @@
    ]
   },
   "group_alliance_westfall_12_20": {
+   "shortTitle": "Westfall group route",
    "description": "Alliance group route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -7674,6 +7749,7 @@
    ]
   },
   "group_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale group route",
    "description": "Alliance group route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -7711,6 +7787,7 @@
    ]
   },
   "group_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan group route",
    "description": "Alliance group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -7801,6 +7878,7 @@
    ]
   },
   "group_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas group route",
    "description": "Alliance group route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -7818,6 +7896,7 @@
    ]
   },
   "group_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades group route",
    "description": "Alliance group route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -7851,6 +7930,7 @@
    ]
   },
   "group_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery group route",
    "description": "Alliance group route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -7888,6 +7968,7 @@
    ]
   },
   "group_alliance_endgame_48_55": {
+   "shortTitle": "Feralas group route",
    "description": "Alliance group route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -8013,6 +8094,7 @@
    ]
   },
   "group_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal group route",
    "description": "Alliance group route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -8046,6 +8128,7 @@
    ]
   },
   "group_alliance_finish_60": {
+   "shortTitle": "Plaguelands group route",
    "description": "Alliance group route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -8083,6 +8166,7 @@
    ]
   },
   "group_horde_barrens_12_20": {
+   "shortTitle": "The Barrens group route",
    "description": "Horde group route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -8112,6 +8196,7 @@
    ]
   },
   "group_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest group route",
    "description": "Horde group route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -8145,6 +8230,7 @@
    ]
   },
   "group_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon group route",
    "description": "Horde group route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -8182,6 +8268,7 @@
    ]
   },
   "group_horde_stv_30_37": {
+   "shortTitle": "Needles group route",
    "description": "Horde group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -8267,6 +8354,7 @@
    ]
   },
   "group_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas group route",
    "description": "Horde group route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -8280,6 +8368,7 @@
    ]
   },
   "group_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades group route",
    "description": "Horde group route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -8313,6 +8402,7 @@
    ]
   },
   "group_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery group route",
    "description": "Horde group route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -8350,6 +8440,7 @@
    ]
   },
   "group_horde_endgame_48_55": {
+   "shortTitle": "Feralas group route",
    "description": "Horde group route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -8475,6 +8566,7 @@
    ]
   },
   "group_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal group route",
    "description": "Horde group route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -8508,6 +8600,7 @@
    ]
   },
   "group_horde_finish_60": {
+   "shortTitle": "Plaguelands group route",
    "description": "Horde group route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -8545,6 +8638,7 @@
    ]
   },
   "duo_alliance_westfall_12_20": {
+   "shortTitle": "Westfall duo route",
    "description": "Alliance duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -8630,6 +8724,7 @@
    ]
   },
   "duo_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale duo route",
    "description": "Alliance duo route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -8667,6 +8762,7 @@
    ]
   },
   "duo_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan duo route",
    "description": "Alliance duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -8757,6 +8853,7 @@
    ]
   },
   "duo_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas duo route",
    "description": "Alliance duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -8774,6 +8871,7 @@
    ]
   },
   "duo_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades duo route",
    "description": "Alliance duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -8807,6 +8905,7 @@
    ]
   },
   "duo_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery duo route",
    "description": "Alliance duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -8844,6 +8943,7 @@
    ]
   },
   "duo_alliance_endgame_48_55": {
+   "shortTitle": "Feralas duo route",
    "description": "Alliance duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -8969,6 +9069,7 @@
    ]
   },
   "duo_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal duo route",
    "description": "Alliance duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -9002,6 +9103,7 @@
    ]
   },
   "duo_alliance_finish_60": {
+   "shortTitle": "Plaguelands duo route",
    "description": "Alliance duo route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -9039,6 +9141,7 @@
    ]
   },
   "duo_horde_barrens_12_20": {
+   "shortTitle": "The Barrens duo route",
    "description": "Horde duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -9068,6 +9171,7 @@
    ]
   },
   "duo_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest duo route",
    "description": "Horde duo route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -9101,6 +9205,7 @@
    ]
   },
   "duo_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon duo route",
    "description": "Horde duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -9138,6 +9243,7 @@
    ]
   },
   "duo_horde_stv_30_37": {
+   "shortTitle": "Needles duo route",
    "description": "Horde duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -9223,6 +9329,7 @@
    ]
   },
   "duo_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas duo route",
    "description": "Horde duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -9236,6 +9343,7 @@
    ]
   },
   "duo_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades duo route",
    "description": "Horde duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -9269,6 +9377,7 @@
    ]
   },
   "duo_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery duo route",
    "description": "Horde duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -9306,6 +9415,7 @@
    ]
   },
   "duo_horde_endgame_48_55": {
+   "shortTitle": "Feralas duo route",
    "description": "Horde duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -9431,6 +9541,7 @@
    ]
   },
   "duo_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal duo route",
    "description": "Horde duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -9464,6 +9575,7 @@
    ]
   },
   "duo_horde_finish_60": {
+   "shortTitle": "Plaguelands duo route",
    "description": "Horde duo route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -9501,6 +9613,7 @@
    ]
   },
   "hardcoreduo_alliance_westfall_12_20": {
+   "shortTitle": "Westfall hardcore duo route",
    "description": "Alliance hardcore duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -9571,6 +9684,7 @@
    ]
   },
   "hardcoreduo_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale hardcore duo route",
    "description": "Alliance hardcore duo route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -9608,6 +9722,7 @@
    ]
   },
   "hardcoreduo_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan hardcore duo route",
    "description": "Alliance hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -9678,6 +9793,7 @@
    ]
   },
   "hardcoreduo_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas hardcore duo route",
    "description": "Alliance hardcore duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -9695,6 +9811,7 @@
    ]
   },
   "hardcoreduo_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades hardcore duo route",
    "description": "Alliance hardcore duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -9732,6 +9849,7 @@
    ]
   },
   "hardcoreduo_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery hardcore duo route",
    "description": "Alliance hardcore duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -9769,6 +9887,7 @@
    ]
   },
   "hardcoreduo_alliance_endgame_48_55": {
+   "shortTitle": "Feralas hardcore duo route",
    "description": "Alliance hardcore duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -9864,6 +9983,7 @@
    ]
   },
   "hardcoreduo_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal hardcore duo route",
    "description": "Alliance hardcore duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -9897,6 +10017,7 @@
    ]
   },
   "hardcoreduo_alliance_finish_60": {
+   "shortTitle": "Plaguelands hardcore duo route",
    "description": "Alliance hardcore duo route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -9934,6 +10055,7 @@
    ]
   },
   "hardcoreduo_horde_barrens_12_20": {
+   "shortTitle": "The Barrens hardcore duo route",
    "description": "Horde hardcore duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -9971,6 +10093,7 @@
    ]
   },
   "hardcoreduo_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest hardcore duo route",
    "description": "Horde hardcore duo route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -9988,6 +10111,7 @@
    ]
   },
   "hardcoreduo_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon hardcore duo route",
    "description": "Horde hardcore duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -10025,6 +10149,7 @@
    ]
   },
   "hardcoreduo_horde_stv_30_37": {
+   "shortTitle": "Needles hardcore duo route",
    "description": "Horde hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -10105,6 +10230,7 @@
    ]
   },
   "hardcoreduo_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas hardcore duo route",
    "description": "Horde hardcore duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -10118,6 +10244,7 @@
    ]
   },
   "hardcoreduo_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades hardcore duo route",
    "description": "Horde hardcore duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -10155,6 +10282,7 @@
    ]
   },
   "hardcoreduo_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery hardcore duo route",
    "description": "Horde hardcore duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -10192,6 +10320,7 @@
    ]
   },
   "hardcoreduo_horde_endgame_48_55": {
+   "shortTitle": "Feralas hardcore duo route",
    "description": "Horde hardcore duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -10302,6 +10431,7 @@
    ]
   },
   "hardcoreduo_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal hardcore duo route",
    "description": "Horde hardcore duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -10335,6 +10465,7 @@
    ]
   },
   "hardcoreduo_horde_finish_60": {
+   "shortTitle": "Plaguelands hardcore duo route",
    "description": "Horde hardcore duo route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -10372,6 +10503,7 @@
    ]
   },
   "healer_alliance_westfall_12_20": {
+   "shortTitle": "Westfall healer route",
    "description": "Alliance healer route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -10462,6 +10594,7 @@
    ]
   },
   "healer_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale healer route",
    "description": "Alliance healer route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -10499,6 +10632,7 @@
    ]
   },
   "healer_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan healer route",
    "description": "Alliance healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -10589,6 +10723,7 @@
    ]
   },
   "healer_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas healer route",
    "description": "Alliance healer route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -10606,6 +10741,7 @@
    ]
   },
   "healer_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades healer route",
    "description": "Alliance healer route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -10639,6 +10775,7 @@
    ]
   },
   "healer_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery healer route",
    "description": "Alliance healer route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -10676,6 +10813,7 @@
    ]
   },
   "healer_alliance_endgame_48_55": {
+   "shortTitle": "Feralas healer route",
    "description": "Alliance healer route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -10796,6 +10934,7 @@
    ]
   },
   "healer_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal healer route",
    "description": "Alliance healer route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -10829,6 +10968,7 @@
    ]
   },
   "healer_alliance_finish_60": {
+   "shortTitle": "Plaguelands healer route",
    "description": "Alliance healer route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -10866,6 +11006,7 @@
    ]
   },
   "healer_horde_barrens_12_20": {
+   "shortTitle": "The Barrens healer route",
    "description": "Horde healer route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -10895,6 +11036,7 @@
    ]
   },
   "healer_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest healer route",
    "description": "Horde healer route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -10928,6 +11070,7 @@
    ]
   },
   "healer_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon healer route",
    "description": "Horde healer route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -10965,6 +11108,7 @@
    ]
   },
   "healer_horde_stv_30_37": {
+   "shortTitle": "Needles healer route",
    "description": "Horde healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -11050,6 +11194,7 @@
    ]
   },
   "healer_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas healer route",
    "description": "Horde healer route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -11063,6 +11208,7 @@
    ]
   },
   "healer_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades healer route",
    "description": "Horde healer route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -11096,6 +11242,7 @@
    ]
   },
   "healer_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery healer route",
    "description": "Horde healer route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -11133,6 +11280,7 @@
    ]
   },
   "healer_horde_endgame_48_55": {
+   "shortTitle": "Feralas healer route",
    "description": "Horde healer route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -11258,6 +11406,7 @@
    ]
   },
   "healer_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal healer route",
    "description": "Horde healer route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -11291,6 +11440,7 @@
    ]
   },
   "healer_horde_finish_60": {
+   "shortTitle": "Plaguelands healer route",
    "description": "Horde healer route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -11328,6 +11478,7 @@
    ]
   },
   "pvp_alliance_westfall_12_20": {
+   "shortTitle": "Westfall PvP realm route",
    "description": "Alliance PvP realm route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -11413,6 +11564,7 @@
    ]
   },
   "pvp_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale PvP realm route",
    "description": "Alliance PvP realm route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -11450,6 +11602,7 @@
    ]
   },
   "pvp_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan PvP realm route",
    "description": "Alliance PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -11540,6 +11693,7 @@
    ]
   },
   "pvp_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas PvP realm route",
    "description": "Alliance PvP realm route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -11557,6 +11711,7 @@
    ]
   },
   "pvp_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades PvP realm route",
    "description": "Alliance PvP realm route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -11590,6 +11745,7 @@
    ]
   },
   "pvp_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery PvP realm route",
    "description": "Alliance PvP realm route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -11627,6 +11783,7 @@
    ]
   },
   "pvp_alliance_endgame_48_55": {
+   "shortTitle": "Feralas PvP realm route",
    "description": "Alliance PvP realm route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -11757,6 +11914,7 @@
    ]
   },
   "pvp_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal PvP realm route",
    "description": "Alliance PvP realm route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -11790,6 +11948,7 @@
    ]
   },
   "pvp_alliance_finish_60": {
+   "shortTitle": "Plaguelands PvP realm route",
    "description": "Alliance PvP realm route, 55-60: Western Plaguelands, Burning Steppes, Eastern Plaguelands, Felwood and Winterspring.",
    "sections": [
     [
@@ -11827,6 +11986,7 @@
    ]
   },
   "pvp_horde_barrens_12_20": {
+   "shortTitle": "The Barrens PvP realm route",
    "description": "Horde PvP realm route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -11856,6 +12016,7 @@
    ]
   },
   "pvp_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest PvP realm route",
    "description": "Horde PvP realm route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -11889,6 +12050,7 @@
    ]
   },
   "pvp_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon PvP realm route",
    "description": "Horde PvP realm route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -11926,6 +12088,7 @@
    ]
   },
   "pvp_horde_stv_30_37": {
+   "shortTitle": "Needles PvP realm route",
    "description": "Horde PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -12011,6 +12174,7 @@
    ]
   },
   "pvp_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas PvP realm route",
    "description": "Horde PvP realm route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -12024,6 +12188,7 @@
    ]
   },
   "pvp_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades PvP realm route",
    "description": "Horde PvP realm route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -12057,6 +12222,7 @@
    ]
   },
   "pvp_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery PvP realm route",
    "description": "Horde PvP realm route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -12094,6 +12260,7 @@
    ]
   },
   "pvp_horde_endgame_48_55": {
+   "shortTitle": "Feralas PvP realm route",
    "description": "Horde PvP realm route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -12219,6 +12386,7 @@
    ]
   },
   "pvp_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal PvP realm route",
    "description": "Horde PvP realm route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -12252,6 +12420,7 @@
    ]
   },
   "pvp_horde_finish_60": {
+   "shortTitle": "Plaguelands PvP realm route",
    "description": "Horde PvP realm route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -12289,6 +12458,7 @@
    ]
   },
   "quiet_alliance_westfall_12_20": {
+   "shortTitle": "Westfall quiet route",
    "description": "Alliance quiet route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -12374,6 +12544,7 @@
    ]
   },
   "quiet_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale quiet route",
    "description": "Alliance quiet route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -12411,6 +12582,7 @@
    ]
   },
   "quiet_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan quiet route",
    "description": "Alliance quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -12501,6 +12673,7 @@
    ]
   },
   "quiet_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas quiet route",
    "description": "Alliance quiet route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -12518,6 +12691,7 @@
    ]
   },
   "quiet_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades quiet route",
    "description": "Alliance quiet route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -12551,6 +12725,7 @@
    ]
   },
   "quiet_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery quiet route",
    "description": "Alliance quiet route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -12588,6 +12763,7 @@
    ]
   },
   "quiet_alliance_endgame_48_55": {
+   "shortTitle": "Feralas quiet route",
    "description": "Alliance quiet route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -12718,6 +12894,7 @@
    ]
   },
   "quiet_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal quiet route",
    "description": "Alliance quiet route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -12751,6 +12928,7 @@
    ]
   },
   "quiet_alliance_finish_60": {
+   "shortTitle": "Plaguelands quiet route",
    "description": "Alliance quiet route, 55-60: Western Plaguelands, Burning Steppes, Eastern Plaguelands, Felwood and Winterspring.",
    "sections": [
     [
@@ -12788,6 +12966,7 @@
    ]
   },
   "quiet_horde_barrens_12_20": {
+   "shortTitle": "The Barrens quiet route",
    "description": "Horde quiet route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -12817,6 +12996,7 @@
    ]
   },
   "quiet_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest quiet route",
    "description": "Horde quiet route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -12850,6 +13030,7 @@
    ]
   },
   "quiet_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon quiet route",
    "description": "Horde quiet route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -12887,6 +13068,7 @@
    ]
   },
   "quiet_horde_stv_30_37": {
+   "shortTitle": "Needles quiet route",
    "description": "Horde quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -12972,6 +13154,7 @@
    ]
   },
   "quiet_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas quiet route",
    "description": "Horde quiet route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -12985,6 +13168,7 @@
    ]
   },
   "quiet_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades quiet route",
    "description": "Horde quiet route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -13018,6 +13202,7 @@
    ]
   },
   "quiet_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery quiet route",
    "description": "Horde quiet route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -13055,6 +13240,7 @@
    ]
   },
   "quiet_horde_endgame_48_55": {
+   "shortTitle": "Feralas quiet route",
    "description": "Horde quiet route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -13180,6 +13366,7 @@
    ]
   },
   "quiet_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal quiet route",
    "description": "Horde quiet route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -13213,6 +13400,7 @@
    ]
   },
   "quiet_horde_finish_60": {
+   "shortTitle": "Plaguelands quiet route",
    "description": "Horde quiet route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -13250,6 +13438,7 @@
    ]
   },
   "runs_alliance_start": {
+   "shortTitle": "Westfall dungeon leveling route",
    "description": "Alliance dungeon leveling route, 12-17: Westfall and Redridge Mountains, then on to Wailing Caverns (17).",
    "sections": [
     [
@@ -13279,6 +13468,7 @@
    ]
   },
   "runs_alliance_wailing_caverns": {
+   "shortTitle": "Wailing Caverns runs",
    "description": "Alliance dungeon leveling route, 17: The Barrens, then on to The Deadmines (17-22).",
    "sections": [
     [
@@ -13288,6 +13478,7 @@
    ]
   },
   "runs_alliance_the_deadmines": {
+   "shortTitle": "The Deadmines runs",
    "description": "Alliance dungeon leveling route, 17-22: Stormwind City and Westfall, then on to Shadowfang Keep (22-24).",
    "sections": [
     [
@@ -13297,6 +13488,7 @@
    ]
   },
   "runs_alliance_shadowfang_keep": {
+   "shortTitle": "Shadowfang Keep runs",
    "description": "Alliance dungeon leveling route, 22-24: Silverpine Forest, then on to Blackfathom Deeps (24).",
    "sections": [
     [
@@ -13306,6 +13498,7 @@
    ]
   },
   "runs_alliance_blackfathom_deeps": {
+   "shortTitle": "Blackfathom Deeps runs",
    "description": "Alliance dungeon leveling route, 24: Ironforge, Darnassus, Darkshore and Ashenvale, then on to The Stockade (24-29).",
    "sections": [
     [
@@ -13323,6 +13516,7 @@
    ]
   },
   "runs_alliance_the_stockade": {
+   "shortTitle": "The Stockade runs",
    "description": "Alliance dungeon leveling route, 24-29: Duskwood, Redridge Mountains and Stormwind City, then on to Gnomeregan (29-30).",
    "sections": [
     [
@@ -13336,6 +13530,7 @@
    ]
   },
   "runs_alliance_gnomeregan": {
+   "shortTitle": "Gnomeregan runs",
    "description": "Alliance dungeon leveling route, 29-30: Ironforge and Dun Morogh, then on to Razorfen Kraul (30).",
    "sections": [
     [
@@ -13361,6 +13556,7 @@
    ]
   },
   "runs_alliance_razorfen_kraul": {
+   "shortTitle": "Razorfen Kraul runs",
    "description": "Alliance dungeon leveling route, 30: The Barrens and Darnassus, then on to Scarlet Monastery (30-37).",
    "sections": [
     [
@@ -13370,6 +13566,7 @@
    ]
   },
   "runs_alliance_scarlet_monastery": {
+   "shortTitle": "Scarlet Monastery runs",
    "description": "Alliance dungeon leveling route, 30-37: Ironforge and Tirisfal Glades, then on to Razorfen Downs (37-41).",
    "sections": [
     [
@@ -13379,6 +13576,7 @@
    ]
   },
   "runs_alliance_razorfen_downs": {
+   "shortTitle": "Razorfen Downs runs",
    "description": "Alliance dungeon leveling route, 37-41: The Barrens, then on to Uldaman (41-44).",
    "sections": [
     [
@@ -13388,6 +13586,7 @@
    ]
   },
   "runs_alliance_uldaman": {
+   "shortTitle": "Uldaman runs",
    "description": "Alliance dungeon leveling route, 41-44: Badlands, Ironforge and Loch Modan, then on to Zul'Farrak (44-46).",
    "sections": [
     [
@@ -13405,6 +13604,7 @@
    ]
   },
   "runs_alliance_zul_farrak": {
+   "shortTitle": "Zul'Farrak runs",
    "description": "Alliance dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then on to Maraudon (46-50).",
    "sections": [
     [
@@ -13422,6 +13622,7 @@
    ]
   },
   "runs_alliance_maraudon": {
+   "shortTitle": "Maraudon runs",
    "description": "Alliance dungeon leveling route, 46-50: Desolace and Dustwallow Marsh, then on to The Temple of Atal'Hakkar (50-52).",
    "sections": [
     [
@@ -13431,6 +13632,7 @@
    ]
   },
   "runs_alliance_the_temple_of_atal_hakkar": {
+   "shortTitle": "The Temple of Atal'Hakkar runs",
    "description": "Alliance dungeon leveling route, 50-52: The Hinterlands and Swamp of Sorrows, then on to Blackrock Depths (52-54).",
    "sections": [
     [
@@ -13440,6 +13642,7 @@
    ]
   },
   "runs_alliance_blackrock_depths": {
+   "shortTitle": "Blackrock Depths runs",
    "description": "Alliance dungeon leveling route, 52-54: Burning Steppes, Dun Morogh and Searing Gorge, then on to Dire Maul (54-55).",
    "sections": [
     [
@@ -13457,6 +13660,7 @@
    ]
   },
   "runs_alliance_dire_maul": {
+   "shortTitle": "Dire Maul runs",
    "description": "Alliance dungeon leveling route, 54-55: Feralas, then on to Blackrock Spire (55-60).",
    "sections": [
     [
@@ -13470,6 +13674,7 @@
    ]
   },
   "runs_alliance_blackrock_spire": {
+   "shortTitle": "Blackrock Spire runs",
    "description": "Alliance dungeon leveling route, 55-60: Burning Steppes and Searing Gorge.",
    "sections": [
     [
@@ -13483,6 +13688,7 @@
    ]
   },
   "runs_horde_start": {
+   "shortTitle": "The Barrens dungeon leveling route",
    "description": "Horde dungeon leveling route, 12-13: The Barrens, then on to Ragefire Chasm (13-17).",
    "sections": [
     [
@@ -13496,6 +13702,7 @@
    ]
   },
   "runs_horde_ragefire_chasm": {
+   "shortTitle": "Ragefire Chasm runs",
    "description": "Horde dungeon leveling route, 13-17: Thunder Bluff, Orgrimmar and Undercity, then on to Wailing Caverns (17-22).",
    "sections": [
     [
@@ -13509,6 +13716,7 @@
    ]
   },
   "runs_horde_wailing_caverns": {
+   "shortTitle": "Wailing Caverns runs",
    "description": "Horde dungeon leveling route, 17-22: The Barrens and Thunder Bluff, then on to Shadowfang Keep (22-24).",
    "sections": [
     [
@@ -13518,6 +13726,7 @@
    ]
   },
   "runs_horde_shadowfang_keep": {
+   "shortTitle": "Shadowfang Keep runs",
    "description": "Horde dungeon leveling route, 22-24: Undercity and Silverpine Forest, then on to Blackfathom Deeps (24-29).",
    "sections": [
     [
@@ -13531,6 +13740,7 @@
    ]
   },
   "runs_horde_blackfathom_deeps": {
+   "shortTitle": "Blackfathom Deeps runs",
    "description": "Horde dungeon leveling route, 24-29: Ashenvale, then on to Gnomeregan (29).",
    "sections": [
     [
@@ -13544,6 +13754,7 @@
    ]
   },
   "runs_horde_gnomeregan": {
+   "shortTitle": "Gnomeregan runs",
    "description": "Horde dungeon leveling route, 29: Orgrimmar, Stranglethorn Vale and Dun Morogh, then on to Razorfen Kraul (29-30).",
    "sections": [
     [
@@ -13561,6 +13772,7 @@
    ]
   },
   "runs_horde_razorfen_kraul": {
+   "shortTitle": "Razorfen Kraul runs",
    "description": "Horde dungeon leveling route, 29-30: Thunder Bluff and The Barrens, then on to Scarlet Monastery (30-37).",
    "sections": [
     [
@@ -13574,6 +13786,7 @@
    ]
   },
   "runs_horde_scarlet_monastery": {
+   "shortTitle": "Scarlet Monastery runs",
    "description": "Horde dungeon leveling route, 30-37: Tirisfal Glades, Alterac Mountains and Hillsbrad Foothills, then on to Razorfen Downs (37-41).",
    "sections": [
     [
@@ -13583,6 +13796,7 @@
    ]
   },
   "runs_horde_razorfen_downs": {
+   "shortTitle": "Razorfen Downs runs",
    "description": "Horde dungeon leveling route, 37-41: Undercity and The Barrens, then on to Uldaman (41-44).",
    "sections": [
     [
@@ -13596,6 +13810,7 @@
    ]
   },
   "runs_horde_uldaman": {
+   "shortTitle": "Uldaman runs",
    "description": "Horde dungeon leveling route, 41-44: Badlands, Orgrimmar and Loch Modan, then on to Zul'Farrak (44-46).",
    "sections": [
     [
@@ -13609,6 +13824,7 @@
    ]
   },
   "runs_horde_zul_farrak": {
+   "shortTitle": "Zul'Farrak runs",
    "description": "Horde dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then on to Maraudon (46-50).",
    "sections": [
     [
@@ -13626,6 +13842,7 @@
    ]
   },
   "runs_horde_maraudon": {
+   "shortTitle": "Maraudon runs",
    "description": "Horde dungeon leveling route, 46-50: Desolace and Orgrimmar, then on to The Temple of Atal'Hakkar (50-52).",
    "sections": [
     [
@@ -13635,6 +13852,7 @@
    ]
   },
   "runs_horde_the_temple_of_atal_hakkar": {
+   "shortTitle": "The Temple of Atal'Hakkar runs",
    "description": "Horde dungeon leveling route, 50-52: The Hinterlands, Feralas, Tanaris and Swamp of Sorrows, then on to Blackrock Depths (52-54).",
    "sections": [
     [
@@ -13644,6 +13862,7 @@
    ]
   },
   "runs_horde_blackrock_depths": {
+   "shortTitle": "Blackrock Depths runs",
    "description": "Horde dungeon leveling route, 52-54: Badlands, Burning Steppes and Searing Gorge, then on to Dire Maul (54-55).",
    "sections": [
     [
@@ -13661,6 +13880,7 @@
    ]
   },
   "runs_horde_dire_maul": {
+   "shortTitle": "Dire Maul runs",
    "description": "Horde dungeon leveling route, 54-55: Feralas, then on to Blackrock Spire (55-60).",
    "sections": [
     [
@@ -13670,6 +13890,7 @@
    ]
   },
   "runs_horde_blackrock_spire": {
+   "shortTitle": "Blackrock Spire runs",
    "description": "Horde dungeon leveling route, 55-60: Badlands, Burning Steppes and Searing Gorge.",
    "sections": [
     [
@@ -13687,6 +13908,7 @@
    ]
   },
   "nogrind_alliance_westfall_12_20": {
+   "shortTitle": "Westfall no-grind route",
    "description": "Alliance no-grind route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -13724,6 +13946,7 @@
    ]
   },
   "nogrind_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale no-grind route",
    "description": "Alliance no-grind route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -13761,6 +13984,7 @@
    ]
   },
   "nogrind_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan no-grind route",
    "description": "Alliance no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Badlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -13798,6 +14022,7 @@
    ]
   },
   "nogrind_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas no-grind route",
    "description": "Alliance no-grind route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -13815,6 +14040,7 @@
    ]
   },
   "nogrind_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades no-grind route",
    "description": "Alliance no-grind route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -13848,6 +14074,7 @@
    ]
   },
   "nogrind_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery no-grind route",
    "description": "Alliance no-grind route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -13885,6 +14112,7 @@
    ]
   },
   "nogrind_alliance_endgame_48_55": {
+   "shortTitle": "Feralas no-grind route",
    "description": "Alliance no-grind route, 48-55: Un'Goro Crater, Searing Gorge, Eastern Plaguelands and Burning Steppes, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -13922,6 +14150,7 @@
    ]
   },
   "nogrind_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal no-grind route",
    "description": "Alliance no-grind route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -13951,6 +14180,7 @@
    ]
   },
   "nogrind_alliance_finish_60": {
+   "shortTitle": "Plaguelands no-grind route",
    "description": "Alliance no-grind route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -13988,6 +14218,7 @@
    ]
   },
   "nogrind_horde_barrens_12_20": {
+   "shortTitle": "The Barrens no-grind route",
    "description": "Horde no-grind route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -14025,6 +14256,7 @@
    ]
   },
   "nogrind_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest no-grind route",
    "description": "Horde no-grind route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -14058,6 +14290,7 @@
    ]
   },
   "nogrind_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon no-grind route",
    "description": "Horde no-grind route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -14095,6 +14328,7 @@
    ]
   },
   "nogrind_horde_stv_30_37": {
+   "shortTitle": "Needles no-grind route",
    "description": "Horde no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Dustwallow Marsh, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -14132,6 +14366,7 @@
    ]
   },
   "nogrind_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas no-grind route",
    "description": "Horde no-grind route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -14145,6 +14380,7 @@
    ]
   },
   "nogrind_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades no-grind route",
    "description": "Horde no-grind route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -14174,6 +14410,7 @@
    ]
   },
   "nogrind_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery no-grind route",
    "description": "Horde no-grind route, 42-48: Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -14211,6 +14448,7 @@
    ]
   },
   "nogrind_horde_endgame_48_55": {
+   "shortTitle": "Feralas no-grind route",
    "description": "Horde no-grind route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara.",
    "sections": [
     [
@@ -14248,6 +14486,7 @@
    ]
   },
   "nogrind_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal no-grind route",
    "description": "Horde no-grind route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -14285,6 +14524,7 @@
    ]
   },
   "nogrind_horde_finish_60": {
+   "shortTitle": "Plaguelands no-grind route",
    "description": "Horde no-grind route, 55-60: Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -14322,6 +14562,7 @@
    ]
   },
   "mining_alliance_westfall_12_20": {
+   "shortTitle": "Westfall mining route",
    "description": "Alliance mining route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -14407,6 +14648,7 @@
    ]
   },
   "mining_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale mining route",
    "description": "Alliance mining route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -14444,6 +14686,7 @@
    ]
   },
   "mining_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan mining route",
    "description": "Alliance mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -14534,6 +14777,7 @@
    ]
   },
   "mining_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas mining route",
    "description": "Alliance mining route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -14551,6 +14795,7 @@
    ]
   },
   "mining_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades mining route",
    "description": "Alliance mining route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -14584,6 +14829,7 @@
    ]
   },
   "mining_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery mining route",
    "description": "Alliance mining route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -14621,6 +14867,7 @@
    ]
   },
   "mining_alliance_endgame_48_55": {
+   "shortTitle": "Feralas mining route",
    "description": "Alliance mining route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -14741,6 +14988,7 @@
    ]
   },
   "mining_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal mining route",
    "description": "Alliance mining route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -14774,6 +15022,7 @@
    ]
   },
   "mining_alliance_finish_60": {
+   "shortTitle": "Plaguelands mining route",
    "description": "Alliance mining route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -14811,6 +15060,7 @@
    ]
   },
   "mining_horde_barrens_12_20": {
+   "shortTitle": "The Barrens mining route",
    "description": "Horde mining route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -14844,6 +15094,7 @@
    ]
   },
   "mining_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest mining route",
    "description": "Horde mining route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -14877,6 +15128,7 @@
    ]
   },
   "mining_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon mining route",
    "description": "Horde mining route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -14914,6 +15166,7 @@
    ]
   },
   "mining_horde_stv_30_37": {
+   "shortTitle": "Needles mining route",
    "description": "Horde mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -14999,6 +15252,7 @@
    ]
   },
   "mining_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas mining route",
    "description": "Horde mining route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -15012,6 +15266,7 @@
    ]
   },
   "mining_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades mining route",
    "description": "Horde mining route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -15045,6 +15300,7 @@
    ]
   },
   "mining_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery mining route",
    "description": "Horde mining route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -15082,6 +15338,7 @@
    ]
   },
   "mining_horde_endgame_48_55": {
+   "shortTitle": "Feralas mining route",
    "description": "Horde mining route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -15207,6 +15464,7 @@
    ]
   },
   "mining_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal mining route",
    "description": "Horde mining route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -15240,6 +15498,7 @@
    ]
   },
   "mining_horde_finish_60": {
+   "shortTitle": "Plaguelands mining route",
    "description": "Horde mining route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -15277,6 +15536,7 @@
    ]
   },
   "herbalism_alliance_westfall_12_20": {
+   "shortTitle": "Westfall herbalism route",
    "description": "Alliance herbalism route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
@@ -15362,6 +15622,7 @@
    ]
   },
   "herbalism_alliance_duskwood_20_30": {
+   "shortTitle": "Ashenvale herbalism route",
    "description": "Alliance herbalism route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
@@ -15399,6 +15660,7 @@
    ]
   },
   "herbalism_alliance_stv_30_37": {
+   "shortTitle": "Gnomeregan herbalism route",
    "description": "Alliance herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -15489,6 +15751,7 @@
    ]
   },
   "herbalism_alliance_shendralas_48": {
+   "shortTitle": "Shen'dralas herbalism route",
    "description": "Alliance herbalism route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -15506,6 +15769,7 @@
    ]
   },
   "herbalism_alliance_riverglades_37_42": {
+   "shortTitle": "The Riverglades herbalism route",
    "description": "Alliance herbalism route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
@@ -15539,6 +15803,7 @@
    ]
   },
   "herbalism_alliance_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery herbalism route",
    "description": "Alliance herbalism route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -15576,6 +15841,7 @@
    ]
   },
   "herbalism_alliance_endgame_48_55": {
+   "shortTitle": "Feralas herbalism route",
    "description": "Alliance herbalism route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -15696,6 +15962,7 @@
    ]
   },
   "herbalism_alliance_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal herbalism route",
    "description": "Alliance herbalism route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -15729,6 +15996,7 @@
    ]
   },
   "herbalism_alliance_finish_60": {
+   "shortTitle": "Plaguelands herbalism route",
    "description": "Alliance herbalism route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [
@@ -15766,6 +16034,7 @@
    ]
   },
   "herbalism_horde_barrens_12_20": {
+   "shortTitle": "The Barrens herbalism route",
    "description": "Horde herbalism route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -15799,6 +16068,7 @@
    ]
   },
   "herbalism_horde_silverpine_12_20": {
+   "shortTitle": "Silverpine Forest herbalism route",
    "description": "Horde herbalism route, 12-20: Undercity and Silverpine Forest, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
@@ -15836,6 +16106,7 @@
    ]
   },
   "herbalism_horde_stonetalon_20_30": {
+   "shortTitle": "Barrens & Stonetalon herbalism route",
    "description": "Horde herbalism route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
@@ -15873,6 +16144,7 @@
    ]
   },
   "herbalism_horde_stv_30_37": {
+   "shortTitle": "Needles herbalism route",
    "description": "Horde herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
@@ -15958,6 +16230,7 @@
    ]
   },
   "herbalism_horde_shendralas_48": {
+   "shortTitle": "Shen'dralas herbalism route",
    "description": "Horde herbalism route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
@@ -15971,6 +16244,7 @@
    ]
   },
   "herbalism_horde_riverglades_37_42": {
+   "shortTitle": "The Riverglades herbalism route",
    "description": "Horde herbalism route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
@@ -16004,6 +16278,7 @@
    ]
   },
   "herbalism_horde_scarlet_42_48": {
+   "shortTitle": "Scarlet Monastery herbalism route",
    "description": "Horde herbalism route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
@@ -16041,6 +16316,7 @@
    ]
   },
   "herbalism_horde_endgame_48_55": {
+   "shortTitle": "Feralas herbalism route",
    "description": "Horde herbalism route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
@@ -16166,6 +16442,7 @@
    ]
   },
   "herbalism_horde_hyjal_55_60": {
+   "shortTitle": "Mount Hyjal herbalism route",
    "description": "Horde herbalism route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
@@ -16199,6 +16476,7 @@
    ]
   },
   "herbalism_horde_finish_60": {
+   "shortTitle": "Plaguelands herbalism route",
    "description": "Horde herbalism route, 55-60: Western Plaguelands, Eastern Plaguelands and Winterspring.",
    "sections": [
     [

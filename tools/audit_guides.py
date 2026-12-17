@@ -55,6 +55,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "packs"))
 import questdata as qd  # noqa: E402
 import layout  # noqa: E402
+import starter_dir  # noqa: E402
 import verify_packs  # noqa: E402
 import note_clarity  # noqa: E402
 
@@ -474,7 +475,7 @@ def qdb_commit(root):
 def campaign_turnins():
     out = set()
     for path in layout.files(["Campaign"]) if hasattr(layout, "files") else []:
-        out |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', path.read_text())}
+        out |= starter_dir.quest_ids(path.read_text())
     return out
 
 
@@ -491,11 +492,11 @@ def main():
     starter_done = set()
     if engine:
         for p in (engine / "AetherGuide_Starter").glob("*.lua"):
-            starter_done |= {int(m) for m in re.findall(r'action = "(?:TURNIN|ACCEPT)", questId = (\d+)', p.read_text())}
+            starter_done |= starter_dir.quest_ids(p.read_text(), ("TURNIN", "ACCEPT"))
     a = Audit(db, engine)
     a.campaign_done = set()
     for p in (ROOT / "AetherGuide_Campaign_Campaign").glob("*.lua"):
-        a.campaign_done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', p.read_text())}
+        a.campaign_done |= starter_dir.quest_ids(p.read_text())
     a.run(starter_done)
     out = pathlib.Path(args.report)
     out.parent.mkdir(parents=True, exist_ok=True)

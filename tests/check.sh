@@ -110,6 +110,10 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/section_names_test.py > /dev/null 2>&1; then
     echo "SECTIONS: python3 tests/section_names_test.py fails"; fail=1
   fi
+  # The starter routes' turn-ins, whatever order a step's fields are in.
+  if ! python3 tests/starter_dir_test.py > /dev/null 2>&1; then
+    echo "STARTER: python3 tests/starter_dir_test.py fails"; fail=1
+  fi
 fi
 
 # The checks against the data (set ENGINE to the engine repo and QUESTIEDB to a
