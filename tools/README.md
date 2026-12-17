@@ -252,6 +252,21 @@ The owner's DEV14.132 build edited the generated content modules by hand. Those 
 
 What was checked against QuestieDB, and what was left out: `docs/DEV14-CONTENT-REVIEW.md`. To take in later hand edits, build both versions and run `derive`, then review the result the same way before it goes into the overlay. The dungeon leveling routes copy the campaign's first part (`tools/packs/runs.py lead_in`), so a regeneration of them takes the campaign's directions and counts along.
 
+## Guide sections and chapter descriptions
+
+```
+python3 tools/section_names.py --refresh-places   # reread the Explorer pack's areas into tools/data/section_names.json
+python3 tools/section_names.py                    # put sections and descriptions on every route file
+python3 tools/section_names.py --check            # tests/check.sh runs this
+```
+
+The engine's Today page lists a guide's sections by place and the Guides page shows a sentence under each chapter. In every 12-60 leveling family (not the dungeon quest guides), `layout.write_route` adds, after the overlay:
+
+- `section = "<place>"` on the first step of each section (a section runs until the next step with one). Places are the zone (the game's name, `zones` in the JSON) or an area in it: the Explorer pack's exploration areas (`packs/AetherGuide_Explorer/Places.lua`: AllTheThings' exploration positions and the game's area names, `areas` in the JSON), the nearest area point within 7 map units of the step (areas sharing a point with another are left out), or the dungeon of a dungeon objective step. QuestieDB has a zone for each spawn but no subzone, so it names nothing here. A new zone or route choice starts a section, except an errand (under 3 steps in another zone and back); inside a zone visit, parts of at least 5 steps are named after the area at least half their steps are in, otherwise after the zone; splits get dearer until the default path has 8 sections or only the zone and choice boundaries are left. Steps for one class, race or profession move no boundary and never carry the field.
+- `description`: "Alliance leveling, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood." from the guide's faction, family, levels, the zones with 8% or more of its default path's steps, and the next chapter's title; 200 characters at most.
+
+`review` in the JSON lists every guide's sections (step number, place, route choice) and description, for checking by hand.
+
 ### Guide audit
 
 ```

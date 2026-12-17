@@ -1,0 +1,184 @@
+"""Guide sections and chapter descriptions (tools/section_names.py).
+
+The leveling routes' steps carry `section = "<place>"` on the first step of
+each section and each chapter a one-sentence `description`. Without the pass
+the route files have neither, and a generator run (layout.write_route) would
+lose them.
+
+Run from the repo root: python3 tests/section_names_test.py
+"""
+import json
+import pathlib
+import re
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools" / "packs"))
+
+import layout  # noqa: E402
+import route_overlay as RO  # noqa: E402
+import section_names as SN  # noqa: E402
+
+HEAD = ("-- AetherGuide_Campaign_Campaign/Alliance_Campaign_12_60.lua\n"
+        "if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end\n\n")
+
+
+def step(action, m, x, y, extra=""):
+    return f'{{ action = "{action}", questId = 1, zoneMapId = {m}, x = {x}, y = {y}{extra}, note = "N." }}'
+
+
+def guide(gid, steps, title="Westfall (12-20)", nxt=None):
+    lines = ["AetherGuide:RegisterGuide({", f'    id = "{gid}",', f'    title = "{title}",',
+             '    category = "Complete Campaign (12-60)",', '    faction = "Alliance",', "    minLevel = 12,",
+             "    maxLevel = 20,"]
+    if nxt:
+        lines.append(f'    nextGuideId = "{nxt}",')
+    lines += ["    steps = {"] + ["        " + s + "," for s in steps] + ["    },", "})"]
+    return "\n".join(lines)
+
+
+def parsed(text):
+    """[(guide, [(Step, section or None)], description)] from route file text."""
+    out = []
+    for g in RO.split_guides(text):
+        if isinstance(g, RO.Guide) and g.id:
+            steps = [RO.Step(g.lines[i]) for i in g.step_rows()]
+            desc = next((RO.lua_parse(l.split(" = ", 1)[1][:-1]) for l in g.lines
+                         if l.startswith("    description = ")), None)
+            out.append((g, [(s, s.get("section")) for s in steps], desc))
+    return out
+
+
+def main_path(steps):
+    return [(i, s, sec) for i, (s, sec) in enumerate(steps) if not any(s.has(k) for k in SN.RESTRICTED)]
+
+
+class Fixture(unittest.TestCase):
+    """A small made-up guide in Westfall and Elwynn, with the real area data."""
+
+    def setUp(self):
+        sentinel = [step("ACCEPT", 1436, 56.3, 47.5)] * 6
+        moonbrook = [step("COMPLETE", 1436, 43.4, 69.0)] * 6
+        goldshire = [step("TURNIN", 1429, 41.7, 65.5)] * 3
+        cls = [step("TRAIN", 1453, 77.4, 65.3, ', class = "WARRIOR"')]
+        self.text = HEAD + guide("campaign_alliance_t_12_20", sentinel + cls + moonbrook + goldshire,
+                                 nxt="campaign_alliance_u_20_30") + "\n" + \
+            guide("campaign_alliance_u_20_30", [step("ACCEPT", 1431, 73.6, 46.8)] * 3,
+                  title="Duskwood (20-30)") + "\n"
+        self.out = SN.apply_text(self.text, "campaign")
+
+    def test_names_from_the_data(self):
+        g, steps, desc = parsed(self.out)[0]
+        marks = [(i, sec) for i, (s, sec) in enumerate(steps) if sec]
+        self.assertEqual(marks, [(0, "Sentinel Hill"), (7, "Moonbrook"), (13, "Goldshire")])
+        areas = {r[2] for rows in SN.data()["areas"].values() for r in rows}
+        for _, sec in marks:
+            self.assertIn(sec, areas)
+
+    def test_class_steps_move_no_boundary(self):
+        _, steps, _ = parsed(self.out)[0]
+        self.assertIsNone(steps[6][1])     # the warrior's trip to Stormwind stays in its section
+
+    def test_description(self):
+        _, _, desc = parsed(self.out)[0]
+        self.assertEqual(desc, "Alliance leveling, 12-20: Westfall and Elwynn Forest, then Duskwood.")
+        _, _, last = parsed(self.out)[1]
+        self.assertEqual(last, "Alliance leveling, 12-20: Duskwood.")
+
+    def test_idempotent(self):
+        self.assertEqual(SN.apply_text(self.out, "campaign"), self.out)
+        self.assertEqual(SN.strip(self.out), self.text)
+
+    def test_other_families_left_alone(self):
+        self.assertEqual(SN.apply_text(self.text, "dungeon"), self.text)
+
+    def test_write_route_applies_it(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = layout.write_route("Alliance_Campaign_12_60.lua", self.text, root=d)
+            self.assertIn('section = "Sentinel Hill"', path.read_text())
+
+
+class Shipped(unittest.TestCase):
+    """Every leveling route file as shipped."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.files = [(p, layout.FAMILY_OF[p.name], p.read_text(encoding="utf-8")) for p in layout.files()]
+
+    def test_up_to_date(self):
+        self.assertEqual(SN.run(check=True), [], "run python3 tools/section_names.py")
+
+    def test_idempotent(self):
+        for p, fam, text in self.files:
+            self.assertEqual(SN.apply_text(text, fam), text, p.name)
+
+    def test_every_leveling_guide(self):
+        names = {v for v in SN.data()["zones"].values()}
+        names |= {r[2] for rows in SN.data()["areas"].values() for r in rows}
+        n = 0
+        for p, fam, text in self.files:
+            for g, steps, desc in parsed(text):
+                if fam not in SN.FAMILIES:
+                    self.assertIsNone(desc, g.id)
+                    self.assertFalse(any(sec for _, sec in steps), g.id)
+                    continue
+                n += 1
+                main = main_path(steps)
+                self.assertTrue(main[0][2], f"{g.id}: the first step everyone sees starts a section")
+                for i, s, sec in main:
+                    if sec is not None:
+                        self.assertIsInstance(sec, str)
+                        self.assertTrue(1 <= len(sec) <= 40, (g.id, sec))
+                        dungeon = s.get("dungeon") if s.get("action") == "COMPLETE" else None
+                        self.assertTrue(sec in names or sec == dungeon or sec in self.dungeons(), (g.id, sec))
+                for _, s, sec in [(i, s, sec) for i, (s, sec) in enumerate(steps)]:
+                    if any(s.has(k) for k in SN.RESTRICTED):
+                        self.assertIsNone(sec, g.id)
+                # A new zone or a new route choice starts a section, except an
+                # errand (fewer than MIN_VISIT steps in another zone and back on
+                # the same choice), which stays in the section it is made from.
+                runs = []
+                for i, s, sec in main:
+                    key = (s.get("zoneMapId"), s.get("choice"))
+                    if not runs or runs[-1][0] != key:
+                        runs.append([key, []])
+                    runs[-1][1].append((s, sec))
+                visit = None
+                for k, (key, members) in enumerate(runs):
+                    errand = (len(members) < SN.MIN_VISIT and visit is not None and visit[1] == key[1]
+                              and (k + 1 == len(runs) or runs[k + 1][0][1] == key[1]))
+                    if errand:
+                        continue
+                    if key != visit:
+                        self.assertTrue(members[0][1], f"{g.id}: no section at the start of {key}")
+                    visit = key
+                # Description: one plain sentence.
+                self.assertTrue(desc and len(desc) <= 200, g.id)
+                self.assertTrue(desc.endswith(".") and desc[0].isupper(), desc)
+                self.assertEqual(desc.count(". "), 0, desc)
+                for w in SN.BANNED:
+                    self.assertNotRegex(desc.lower(), r"(^|\W)" + re.escape(w) + r"(\W|$)", desc)
+                self.assertIn(re.search(r'faction = "(\w+)"', "\n".join(g.lines)).group(1), desc)
+        self.assertGreater(n, 250)
+
+    _dungeons = None
+
+    def dungeons(self):
+        if Shipped._dungeons is None:
+            found = set()
+            for _, _, text in self.files:
+                found |= set(re.findall(r'dungeon = "([^"]+)"', text))
+            Shipped._dungeons = found
+        return Shipped._dungeons
+
+    def test_review_lists_every_guide(self):
+        review = json.loads(SN.DATA.read_text(encoding="utf-8"))["review"]
+        ids = {g.id for p, fam, text in self.files if fam in SN.FAMILIES for g, _, _ in parsed(text)}
+        self.assertEqual(set(review), ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

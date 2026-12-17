@@ -103,6 +103,13 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tests/route_overlay_test.py > /dev/null 2>&1; then
     echo "OVERLAY: python3 tests/route_overlay_test.py fails"; fail=1
   fi
+  # Guide sections (place names) and chapter descriptions (tools/section_names.py).
+  if ! python3 tools/section_names.py --check > /dev/null; then
+    echo "SECTIONS: run python3 tools/section_names.py"; fail=1
+  fi
+  if ! python3 tests/section_names_test.py > /dev/null 2>&1; then
+    echo "SECTIONS: python3 tests/section_names_test.py fails"; fail=1
+  fi
 fi
 
 # The checks against the data (set ENGINE to the engine repo and QUESTIEDB to a
