@@ -9,6 +9,9 @@ that doesn't know them ignores them):
                                            section runs until the next step that
                                            has one (1-40 characters)
   guide field description = "<sentence>"   at most 200 characters
+  guide field shortTitle = "<name>"        the chapter's short name for the
+                                           Guides page list, no levels (the
+                                           engine shows them): at most 40
 
 Both come from data, never from memory:
 
@@ -49,6 +52,16 @@ the default path (no choice, or each choice's first option) with at least
 ZONE_SHARE of its steps, in the order they first come up, and the places in
 the next chapter's title (nextGuideId) that aren't named already. Shortened
 (fewer zones) to fit 200 characters.
+
+Short titles: "<main zone> <route kind>" ("Westfall campaign", "The Barrens
+speed route", "Westfall hardcore-safe route"): the zone with the most
+default-path steps, the game's name; the campaign's chapters say "campaign".
+When two chapters of one route file (one family, one faction) have the same
+main zone, each such chapter adds its second zone ("Ashenvale & Wetlands
+campaign"). Over 40 characters: without "route", then with the chapter
+title's own shorter spelling ("Stranglethorn & Desolace hardcore-safe"). A
+dungeon chapter of the dungeon leveling route is named after its dungeon
+("Wailing Caverns runs").
 
     python3 tools/section_names.py --refresh-places   # reread the Explorer pack's areas
     python3 tools/section_names.py                    # put sections and descriptions on every route file
@@ -97,6 +110,8 @@ GATHER_KIND = {"mining": "mining route", "herbalism": "herbalism route"}
 
 SECTION_FIELD = re.compile(r', section = "(?:[^"\\]|\\.)*"')
 DESCRIPTION_LINE = re.compile(r'^    description = ".*",$')
+SHORT_TITLE_LINE = re.compile(r'^    shortTitle = ".*",$')
+SHORT_KIND = {"campaign": "campaign"}   # the campaign's chapters; the others use KIND
 
 
 # -- data ------------------------------------------------------------------------
@@ -376,13 +391,7 @@ def description(d, family, gid, lines, infos, defaults, titles):
     faction = header(lines, "faction")
     lo, hi = header(lines, "minLevel"), header(lines, "maxLevel")
     path = [s for s in infos if not s["restricted"] and (s["choice"] is None or s["choice"] in defaults)]
-    count, order = collections.Counter(), []
-    for s in path:
-        z = zone_name(d, s["map"])
-        if z:
-            count[z] += 1
-            if z not in order:
-                order.append(z)
+    count, order = zone_steps(d, infos, defaults)
     zones = [z for z in order if count[z] >= ZONE_SHARE * len(path)] or order[:1]
     nxt = header(lines, "nextGuideId")
     then = next_chapter(titles.get(nxt), order) if nxt and titles.get(nxt) else None
@@ -404,12 +413,77 @@ def description(d, family, gid, lines, infos, defaults, titles):
     return text[0].upper() + text[1:]
 
 
+def zone_steps(d, infos, defaults):
+    """(Counter of default-path steps per zone name, zone names in the order they first come up)."""
+    count, order = collections.Counter(), []
+    for s in infos:
+        if s["restricted"] or not (s["choice"] is None or s["choice"] in defaults):
+            continue
+        z = zone_name(d, s["map"])
+        if z:
+            count[z] += 1
+            if z not in order:
+                order.append(z)
+    return count, order
+
+
+def main_zones(d, infos, defaults, title=None):
+    """The guide's zones, most default-path steps first (ties: the one that comes up first)."""
+    count, order = zone_steps(d, infos, defaults)
+    zones = sorted(order, key=lambda z: (-count[z], order.index(z)))
+    return zones or [p for p in re.split(r", | and ", chapter_name(title)) if p][:1]
+
+
+def dungeon_chapter(title, infos):
+    """The dungeon a chapter is named after ("Dungeons: Wailing Caverns (17-17)"), when its steps are at it."""
+    name = chapter_name(title)
+    return name if any(s.get("dungeon") == name for s in infos) else None
+
+
+def title_spelling(zone, title):
+    """The chapter title's own shorter spelling of a zone ("Stranglethorn" for
+    "Stranglethorn Vale" in "Gnomeregan, Desolace, Stranglethorn & Arathi"), or the zone."""
+    parts = [p for p in re.split(r", | and ", chapter_name(title)) if p and len(p) < len(zone)]
+    found = [p for p in parts if _same_place(p, zone) and not re.match(r"(?i)the ", p)]
+    return min(found, key=len) if found else zone
+
+
+def short_title(family, gid, place, title=None, second=None):
+    """"Westfall campaign", "The Barrens speed route", "Wailing Caverns runs": at most MAX_NAME characters."""
+    kind = SHORT_KIND.get(family) or kind_of(family, gid)
+    kinds = [kind, re.sub(r" route$", "", kind)]
+    if second:
+        for k in kinds:
+            for a, b in ((place, second), (title_spelling(place, title), title_spelling(second, title))):
+                if len(f"{a} & {b} {k}") <= MAX_NAME:
+                    return f"{a} & {b} {k}"
+    for k in kinds:
+        if len(f"{place} {k}") <= MAX_NAME:
+            return f"{place} {k}"
+    return f"{title_spelling(place, title)} {kinds[-1]}"[:MAX_NAME].rstrip()
+
+
+def short_titles(family, guides):
+    """{guide id: short title} for one route file's guides ([(id, title, zones, dungeon or None)]):
+    a dungeon chapter of the dungeon leveling route by its dungeon, the others by
+    their main zone, and by their two main zones where two chapters share the main one."""
+    first = collections.Counter(z[0] for _, _, z, dg in guides if z and not dg)
+    out = {}
+    for gid, title, zones, dg in guides:
+        if dg:
+            out[gid] = f"{dg} runs" if len(dg) + 5 <= MAX_NAME else dg[:MAX_NAME]
+        elif zones:
+            second = zones[1] if first[zones[0]] > 1 and len(zones) > 1 else None
+            out[gid] = short_title(family, gid, zones[0], title, second)
+    return out
+
+
 # -- the pass ----------------------------------------------------------------------
 def strip(text):
     """The text without the fields this pass writes."""
     out = []
     for l in text.split("\n"):
-        if DESCRIPTION_LINE.match(l):
+        if DESCRIPTION_LINE.match(l) or SHORT_TITLE_LINE.match(l):
             continue
         out.append(SECTION_FIELD.sub("", l) if l.startswith("        { action = ") else l)
     return "\n".join(out)
@@ -429,6 +503,7 @@ def apply_text(text, family, d=None, titles=None, review=None):
     parts = RO.split_guides(text)
     if titles is None:
         titles = {g.id: header(g.lines, "title") for g in parts if isinstance(g, RO.Guide) and g.id}
+    zones_of = {}
     for g in parts:
         if not isinstance(g, RO.Guide) or not g.id:
             continue
@@ -445,10 +520,20 @@ def apply_text(text, family, d=None, titles=None, review=None):
         desc = description(d, family, g.id, g.lines, infos, defaults, titles)
         ti = next(i for i, l in enumerate(g.lines) if l.startswith("    title = "))
         g.lines.insert(ti + 1, f"    description = {_lua(desc)},")
+        title = header(g.lines, "title")
+        zones_of[g.id] = (g, title, main_zones(d, infos, defaults, title),
+                          dungeon_chapter(title, infos) if family == "runs" else None)
         if review is not None:
             review[g.id] = {"description": desc,
                             "sections": [[k + 1, marks[k]] + ([infos[k]["choice"]] if infos[k]["choice"] else [])
                                          for k in sorted(marks)]}
+    shorts = short_titles(family, [(gid,) + v[1:] for gid, v in zones_of.items()])
+    for gid, (g, *_) in zones_of.items():
+        if gid in shorts:
+            di = next(i for i, l in enumerate(g.lines) if l.startswith("    description = "))
+            g.lines.insert(di + 1, f"    shortTitle = {_lua(shorts[gid])},")
+            if review is not None:
+                review[gid] = {"shortTitle": shorts[gid], **review[gid]}
     return RO.join_guides(parts)
 
 

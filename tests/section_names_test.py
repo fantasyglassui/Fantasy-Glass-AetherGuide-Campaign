@@ -1,9 +1,9 @@
 """Guide sections and chapter descriptions (tools/section_names.py).
 
 The leveling routes' steps carry `section = "<place>"` on the first step of
-each section and each chapter a one-sentence `description`. Without the pass
-the route files have neither, and a generator run (layout.write_route) would
-lose them.
+each section, each chapter a one-sentence `description` and a `shortTitle`
+for the Guides page list. Without the pass the route files have none of them,
+and a generator run (layout.write_route) would lose them.
 
 Run from the repo root: python3 tests/section_names_test.py
 """
@@ -39,15 +39,17 @@ def guide(gid, steps, title="Westfall (12-20)", nxt=None):
     return "\n".join(lines)
 
 
+def field(g, key):
+    return next((RO.lua_parse(l.split(" = ", 1)[1][:-1]) for l in g.lines if l.startswith(f"    {key} = ")), None)
+
+
 def parsed(text):
     """[(guide, [(Step, section or None)], description)] from route file text."""
     out = []
     for g in RO.split_guides(text):
         if isinstance(g, RO.Guide) and g.id:
             steps = [RO.Step(g.lines[i]) for i in g.step_rows()]
-            desc = next((RO.lua_parse(l.split(" = ", 1)[1][:-1]) for l in g.lines
-                         if l.startswith("    description = ")), None)
-            out.append((g, [(s, s.get("section")) for s in steps], desc))
+            out.append((g, [(s, s.get("section")) for s in steps], field(g, "description")))
     return out
 
 
@@ -86,6 +88,31 @@ class Fixture(unittest.TestCase):
         self.assertEqual(desc, "Alliance leveling, 12-20: Westfall and Elwynn Forest, then on to Duskwood (20-30).")
         _, _, last = parsed(self.out)[1]
         self.assertEqual(last, "Alliance leveling, 12-20: Duskwood.")
+
+    def test_short_title(self):
+        first, second = [field(g, "shortTitle") for g, _, _ in parsed(self.out)]
+        self.assertEqual(first, "Westfall campaign")     # most steps: Westfall, not Elwynn Forest
+        self.assertEqual(second, "Duskwood campaign")
+        lines = self.out.split("\n")
+        at = next(i for i, l in enumerate(lines) if l.startswith("    shortTitle = "))
+        self.assertTrue(lines[at - 1].startswith("    description = "))
+
+    def test_short_titles_in_one_file(self):
+        guides = [("a", "Speed: Gnomeregan, Desolace, Stranglethorn & Arathi (30-37)",
+                   ["Stranglethorn Vale", "Desolace"], None),
+                  ("b", "Speed: Badlands, Stranglethorn & Tanaris (42-48)", ["Stranglethorn Vale", "Tanaris"], None),
+                  ("c", "Speed: The Barrens (12-20)", ["The Barrens"], None)]
+        self.assertEqual(SN.short_titles("speed", guides), {
+            "a": "Stranglethorn & Desolace speed route", "b": "Stranglethorn Vale & Tanaris speed route",
+            "c": "The Barrens speed route"})
+        # Too long with both full names: the title's own spelling, then without "route".
+        hc = SN.short_titles("hardcore", guides)
+        self.assertEqual(hc["a"], "Stranglethorn & Desolace hardcore-safe")
+        self.assertEqual(SN.short_titles("campaign", guides)["c"], "The Barrens campaign")
+        # A dungeon chapter of the dungeon leveling route goes by its dungeon.
+        runs = SN.short_titles("runs", [("w", "Dungeons: Wailing Caverns (17-22)", ["The Barrens"], "Wailing Caverns"),
+                                        ("q", "Dungeons: Questing to 13", ["The Barrens"], None)])
+        self.assertEqual(runs, {"w": "Wailing Caverns runs", "q": "The Barrens dungeon leveling route"})
 
     def test_next_chapter_names_only_new_places(self):
         self.assertEqual(SN.next_chapter("Speed: Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)", ["The Barrens"]),
@@ -180,6 +207,27 @@ class Shipped(unittest.TestCase):
                 self.assertIn(re.search(r'faction = "(\w+)"', "\n".join(g.lines)).group(1), desc)
         self.assertGreater(n, 250)
 
+    def test_short_titles(self):
+        """On every leveling chapter, at most 40 characters, no levels, unique in its route file."""
+        n = 0
+        for p, fam, text in self.files:
+            seen = []
+            for g, _, _ in parsed(text):
+                short = field(g, "shortTitle")
+                if fam not in SN.FAMILIES:
+                    self.assertIsNone(short, g.id)
+                    continue
+                n += 1
+                self.assertIsInstance(short, str, g.id)
+                self.assertTrue(1 <= len(short) <= SN.MAX_NAME, (g.id, short))
+                self.assertNotRegex(short, r"\d", (g.id, short))
+                self.assertEqual(short, short.strip(), g.id)
+                for w in SN.BANNED:
+                    self.assertNotRegex(short.lower(), r"(^|\W)" + re.escape(w) + r"(\W|$)", short)
+                seen.append(short)
+            self.assertEqual(len(seen), len(set(seen)), (p.name, seen))
+        self.assertGreater(n, 250)
+
     _dungeons = None
 
     def dungeons(self):
@@ -194,6 +242,7 @@ class Shipped(unittest.TestCase):
         review = json.loads(SN.DATA.read_text(encoding="utf-8"))["review"]
         ids = {g.id for p, fam, text in self.files if fam in SN.FAMILIES for g, _, _ in parsed(text)}
         self.assertEqual(set(review), ids)
+        self.assertTrue(all(r.get("shortTitle") for r in review.values()))
 
 
 if __name__ == "__main__":
