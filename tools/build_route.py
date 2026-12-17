@@ -621,7 +621,10 @@ class Planner:
                 src = " and ".join(label[2]) if label[2] else ""
                 parts.append(f"collect {label[1]}" + (f" from {src}" if src else ""))
             elif label[0] == "do":
-                parts.append(label[1][0].lower() + label[1][1:])
+                # 9.0 (9022): progress text ("Kodos Tamed") becomes an instruction.
+                import note_clarity
+                said = note_clarity.clear_text(label[1], self.db.quest(qid))
+                parts.append(said[0].lower() + said[1:])
             elif label[0] == "task":
                 # The quest's own objective text says what the task is (an escort,
                 # an event); "the task in your quest log" left you to look it up.

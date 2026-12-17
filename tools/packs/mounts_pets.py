@@ -226,7 +226,7 @@ def pet_guide(db, att, faction, att_world, report):
                     by_area.setdefault(area, []).append((x, y, area))
                 area = max(by_area, key=lambda a: len(by_area[a]))
                 (rep, group), = C.clusters(by_area[area], 8.0, 1, 1) or [((by_area[area][0]), [])]
-                mobs = C.name_list(sorted({db.name("npc", n) for n in droppers})[:3])
+                mobs = dropper_words({db.name("npc", n) for n in droppers})
                 steps.append({"action": "TRAVEL", "zoneMapId": db.area_to_map[area], "x": rep[0], "y": rep[1],
                               "radius": 40, "optional": True,
                               "luck": {"itemId": iid, "name": name, "mobIds": sorted(droppers)[:12],
@@ -318,6 +318,17 @@ def other_mounts_guide(db, att, faction, att_world, report):
     pl.check_coords(steps)
     return ({"id": f"mounts_{slug(faction)}_other_races", "title": "Other races' mounts", "category": CATEGORY,
              "pack": PACK["id"], "faction": faction, "minLevel": 12, "maxLevel": 60, "protected": True}, steps)
+
+
+def dropper_words(names, shown=3):
+    """The monsters a drop comes from, in words: the first `shown` by name, then how
+    many more (9.0, 9024: the Temple of Ahn'Qiraj crystals named 3 of their 10
+    droppers, as if those were all)."""
+    names = sorted(set(names))
+    if len(names) <= shown:
+        return C.name_list(names)
+    rest = len(names) - shown
+    return ", ".join(names[:shown]) + f" and {rest} other{'s' if rest > 1 else ''}"
 
 
 def rare_mounts_guide(db, att, faction, report, att_root=None):
@@ -620,7 +631,7 @@ def rare_mount_routes(db, att, att_root, faction, report):
         entrance = {"zoneMapId": db.area_to_map[z], "x": x, "y": y}
         names = [pl.item_name(db, att, i) for i in items]
         bosses = sorted({db.name("npc", n) for n in droppers})
-        mobs = C.name_list(bosses[:3])
+        mobs = dropper_words(bosses)
         raid = d in __import__("endgame_raids").RAIDS
         where, before, tips = boss_path(d, set(bosses))
         steps = []

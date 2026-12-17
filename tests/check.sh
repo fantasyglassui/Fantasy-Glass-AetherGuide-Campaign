@@ -92,6 +92,28 @@ if command -v python3 >/dev/null 2>&1; then
   if ! python3 tools/class_walkthroughs.py --check; then
     echo "WALKTHROUGHS: run python3 tools/class_walkthroughs.py"; fail=1
   fi
+  # DEV14.132: objective counts and the owner's reviewed edits (tools/route_overlay.py,
+  # docs/DEV14-CONTENT-REVIEW.md) are on every route file, and none has gone stale.
+  if ! python3 tools/objective_counts.py --check > /dev/null; then
+    echo "COUNTS: run python3 tools/objective_counts.py"; fail=1
+  fi
+  if ! python3 tools/route_overlay.py --check; then
+    echo "OVERLAY: run python3 tools/route_overlay.py (stale edits: see docs/DEV14-CONTENT-REVIEW.md)"; fail=1
+  fi
+  if ! python3 tests/route_overlay_test.py > /dev/null 2>&1; then
+    echo "OVERLAY: python3 tests/route_overlay_test.py fails"; fail=1
+  fi
+  # Guide sections (place names) and chapter descriptions (tools/section_names.py).
+  if ! python3 tools/section_names.py --check > /dev/null; then
+    echo "SECTIONS: run python3 tools/section_names.py"; fail=1
+  fi
+  if ! python3 tests/section_names_test.py > /dev/null 2>&1; then
+    echo "SECTIONS: python3 tests/section_names_test.py fails"; fail=1
+  fi
+  # The starter routes' turn-ins, whatever order a step's fields are in.
+  if ! python3 tests/starter_dir_test.py > /dev/null 2>&1; then
+    echo "STARTER: python3 tests/starter_dir_test.py fails"; fail=1
+  fi
 fi
 
 # The checks against the data (set ENGINE to the engine repo and QUESTIEDB to a
@@ -126,6 +148,26 @@ if [[ -n "${ENGINE:-}" && -n "${QUESTIEDB:-}" ]]; then
   # Every guide, step by step (tools/audit_guides.py; tools/audit/REPORT.md).
   if ! python3 tools/audit_guides.py --questiedb "$QUESTIEDB" --engine "$ENGINE" \
       --fail-on name,objective,class,race,stray,orphan,level,zone,dupe,text,after,excl,reqlevel,vague; then fail=1; fi
+  # 9.0 (9022, 9023): notes say what to do; no legal walk saving left between nearby objectives.
+  if ! python3 tools/note_clarity.py --questiedb "$QUESTIEDB" --check > /dev/null; then
+    echo "NOTES: run python3 tools/note_clarity.py --questiedb ..."; fail=1
+  fi
+  if ! python3 tools/cluster_pass.py --questiedb "$QUESTIEDB" --check > /dev/null; then
+    echo "CLUSTERS: run python3 tools/cluster_pass.py --questiedb ..."; fail=1
+  fi
+fi
+
+# 9.0 (9021, 9024): the whole library run as the game runs it, every registered
+# guide audited; every removed mount route reviewed.
+if command -v python3 >/dev/null 2>&1 && command -v lua5.1 >/dev/null 2>&1; then
+  if ! python3 tools/library_audit.py --check > /dev/null; then
+    echo "LIBRARY: python3 tools/library_audit.py --check fails"; fail=1
+  fi
+  for t in library_audit removed_mounts note_clarity cluster_pass; do
+    if ! QUESTIEDB="${QUESTIEDB:-}" python3 "tests/${t}_test.py" >/dev/null 2>&1; then
+      echo "9.0: python3 tests/${t}_test.py fails"; fail=1
+    fi
+  done
 fi
 
 # AetherGuide_Content (tools/build_content.py): the parts the download service
@@ -157,6 +199,16 @@ if command -v python3 >/dev/null 2>&1; then
     echo "CONTENT TOOLS: python3 tests/content_tools_test.py fails"; fail=1
   fi
   if ! python3 tools/refdb.py check; then fail=1; fi
+fi
+
+# 9.0 content release engineering (tools/content_release.py, build_content.py's
+# lock and licences, refdb.py's approvals).
+if command -v python3 >/dev/null 2>&1; then
+  for t in guide_manifest release_changes minimal_guide content_licenses approval_log pinned_build; do
+    if ! python3 "tests/${t}_test.py" >/dev/null 2>&1; then
+      echo "RELEASE: python3 tests/${t}_test.py fails"; fail=1
+    fi
+  done
 fi
 
 # The 4.1 route variants' rules (duo, hardcore duo, healer, PvP realm, quiet; the speed route's gear names).

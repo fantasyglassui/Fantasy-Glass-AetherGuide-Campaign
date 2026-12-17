@@ -20,12 +20,12 @@ local function readLines(path)
 end
 
 -- A stand-in engine that records guides and packs.
-local registered, packs, printed
+local registered, packs, printed, guides
 local function NewEngine(fields)
-    registered, packs, printed = {}, {}, {}
+    registered, packs, printed, guides = {}, {}, {}, {}
     AetherGuide = { API_VERSION = 1, ENGINE_VERSION = 11602, stepConditions = { choice = function() end } }
     for k, v in pairs(fields or {}) do AetherGuide[k] = v end
-    function AetherGuide:RegisterGuide(g) registered[#registered + 1] = g.id end
+    function AetherGuide:RegisterGuide(g) registered[#registered + 1] = g.id; guides[g.id] = g end
     function AetherGuide:RegisterPack(meta) packs[#packs + 1] = meta end
     print = function(msg) printed[#printed + 1] = msg end
     C_Timer = nil
@@ -72,6 +72,25 @@ for _, family in ipairs(catalog.order) do
     check(#registered > 0, addon .. " registers guides")
     total = total + #registered
 end
+-- Each catalog entry carries the guide's own menu fields, so a chapter whose
+-- family isn't loaded shows the same name (shortTitle), detail text
+-- (description), category, faction and levels as a loaded one.
+local FIELDS = { "title", "shortTitle", "description", "category", "faction", "minLevel", "maxLevel" }
+local withShort, withDescription = 0, 0
+for id, g in pairs(guides) do
+    local entry = catalog.guides[id]
+    check(type(entry) == "table", id .. ": no catalog.guides entry")
+    if type(entry) == "table" then
+        for _, k in ipairs(FIELDS) do
+            check(entry[k] == g[k], id .. ": catalog " .. k .. " is " .. tostring(entry[k]) .. ", the guide's is " .. tostring(g[k]))
+        end
+        if entry.shortTitle then withShort = withShort + 1 end
+        if entry.description then withDescription = withDescription + 1 end
+    end
+end
+check(withShort > 0 and withDescription > 0, "the catalog carries short titles and descriptions")
+for id in pairs(catalog.guides) do check(guides[id] ~= nil, "catalog.guides has " .. id .. ", which no family registers") end
+
 check(#packs[1].guides == total, "the pack lists every guide (" .. #packs[1].guides .. " of " .. total .. ")")
 
 -- An engine without API_VERSION 1 gets nothing.

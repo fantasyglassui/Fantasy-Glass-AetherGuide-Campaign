@@ -30,6 +30,7 @@ import audit_guides  # noqa: E402
 import layout  # noqa: E402
 import questdata as qd  # noqa: E402
 import routes  # noqa: E402
+import starter_dir  # noqa: E402
 import verify  # noqa: E402
 import verify_packs  # noqa: E402
 
@@ -102,10 +103,10 @@ def audited(questiedb, engine):
     starter_done = set()
     if engine:
         for p in (engine / "AetherGuide_Starter").glob("*.lua"):
-            starter_done |= {int(m) for m in re.findall(r'action = "(?:TURNIN|ACCEPT)", questId = (\d+)', p.read_text())}
+            starter_done |= starter_dir.quest_ids(p.read_text(), ("TURNIN", "ACCEPT"))
     a.campaign_done = set()
     for p in (ROOT / "AetherGuide_Campaign_Campaign").glob("*.lua"):
-        a.campaign_done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', p.read_text())}
+        a.campaign_done |= starter_dir.quest_ids(p.read_text())
     a.run(starter_done)
     flagged = set()
     for items in a.findings.values():

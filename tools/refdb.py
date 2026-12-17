@@ -20,6 +20,17 @@ Usage:
   python3 tools/refdb.py unset quest ID FIELD --source "why it goes" [--by NAME]
   python3 tools/refdb.py log [quest ID]
   python3 tools/refdb.py check          (tests/check.sh runs this)
+  python3 tools/refdb.py pending        corrections in force that nobody has approved yet
+  python3 tools/refdb.py approve KEY --reviewer NAME --evidence "what was checked, where"
+
+Approval log (9.0, 9118): every accepted correction (a giver position or
+level requirement in corrections.json, an override here) needs an approval in
+tools/data/approvals.json: who reviewed it, the evidence they checked and
+when. Nothing approves itself: approve needs a named reviewer and evidence
+every time, the reviewer can't be the person who made the override, and an
+override whose value changes needs a new approval. check fails on any
+correction without one (those accepted before the log existed are listed in
+approvals.json as such).
 
 VALUE is JSON when it reads as JSON (12, true, null, [1, 2]); otherwise text.
 """
@@ -35,6 +46,14 @@ sys.path.insert(0, str(HERE))
 DATA = HERE / "data"
 OVERRIDES = DATA / "reference_overrides.json"
 LOG = DATA / "reference_log.json"
+APPROVALS = DATA / "approvals.json"
+CORRECTIONS = DATA / "corrections.json"
+ABOUT_APPROVALS = ("Who approved each accepted correction (corrections.json giver positions and level requirements, "
+                   "reference_overrides.json fields), on what evidence and when. Written by tools/refdb.py approve; "
+                   "tools/refdb.py check fails on a correction in force without an approval. accepted_before_log: "
+                   "corrections that were already in force when this log began (9.0), reviewed as tools/README.md "
+                   "and corrections.json describe (positions against QuestieDB, levels against the forever-xp export).")
+NOT_REVIEWERS = {"auto", "automatic", "bot", "ci", "github-actions", "system", "tool"}
 
 ABOUT_OVERRIDES = ("Field-by-field fixes to the quest records in att_world.json and new_zones.json, each with where it "
                    "comes from, who made it and when. tools/corrections.py applies them whenever a tool loads the "
@@ -293,6 +312,89 @@ def check(overrides_path=None, log_path=None, known=None):
     return problems
 
 
+# ---------------------------------------------------------------------------
+# approvals (9118)
+# ---------------------------------------------------------------------------
+def accepted_changes(corrections_path=None, overrides_path=None):
+    """{ key: { what, by } }: every correction in force. A key names the value,
+    so a changed value is a new change to approve."""
+    out = {}
+    cp = pathlib.Path(corrections_path or CORRECTIONS)
+    if cp.exists():
+        c = json.loads(cp.read_text(encoding="utf-8"))
+        for g in c.get("giver_positions", []):
+            out[f"giver:{g['quest']}:{g['npc']}:{g['map']}:{g['x']},{g['y']}"] = {
+                "what": f"quest {g['quest']} ({g.get('questName', '?')}): giver {g.get('npcName', g['npc'])} at "
+                        f"{g['x']}, {g['y']} on map {g['map']}", "by": None}
+        for q, lvl in sorted(c.get("min_levels", {}).get("quests", {}).items(), key=lambda kv: int(kv[0])):
+            out[f"level:{q}:{lvl}"] = {"what": f"quest {q}: needs level {lvl}", "by": None}
+    for qid, rec in load_overrides(overrides_path).get("quests", {}).items():
+        for field, o in rec.items():
+            if isinstance(o, dict) and "value" in o:
+                out[f"override:quest:{qid}:{field}:{json.dumps(o['value'], sort_keys=True)}"] = {
+                    "what": f"quest {qid} {field} = {json.dumps(o['value'], ensure_ascii=False)} ({o.get('source', '')})",
+                    "by": o.get("by")}
+    return out
+
+
+def load_approvals(path=None):
+    p = pathlib.Path(path or APPROVALS)
+    if not p.exists():
+        return {"about": ABOUT_APPROVALS, "approvals": [], "accepted_before_log": []}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def approve(key, *, reviewer, evidence, when=None, approvals_path=None, corrections_path=None, overrides_path=None):
+    """Record one reviewer's approval of one correction in force. Returns the entry."""
+    changes = accepted_changes(corrections_path, overrides_path)
+    if key not in changes:
+        raise RefError(f"{key} isn't a correction in force (tools/refdb.py pending lists them)")
+    reviewer = (reviewer or "").strip()
+    if not reviewer or reviewer.lower() in NOT_REVIEWERS:
+        raise RefError("an approval needs the name of the person who reviewed it (--reviewer)")
+    if changes[key]["by"] and changes[key]["by"].strip().lower() == reviewer.lower():
+        raise RefError(f"{reviewer} made this change; someone else reviews it")
+    if not isinstance(evidence, str) or len(evidence.strip()) < 12:
+        raise RefError("say what was checked and where (--evidence), in a few words at least")
+    data = load_approvals(approvals_path)
+    data.setdefault("about", ABOUT_APPROVALS)
+    if any(a.get("key") == key for a in data.get("approvals", [])):
+        raise RefError(f"{key} is already approved")
+    entry = {"key": key, "what": changes[key]["what"], "reviewer": reviewer, "evidence": evidence.strip(),
+             "at": when or today(), "decision": "approved"}
+    data.setdefault("approvals", []).append(entry)
+    _write(approvals_path or APPROVALS, data)
+    return entry
+
+
+def pending(approvals_path=None, corrections_path=None, overrides_path=None):
+    """[(key, what)] corrections in force with no approval."""
+    data = load_approvals(approvals_path)
+    done = {a.get("key") for a in data.get("approvals", []) if a.get("decision") == "approved"}
+    done |= set(data.get("accepted_before_log", []))
+    return [(k, v["what"]) for k, v in accepted_changes(corrections_path, overrides_path).items() if k not in done]
+
+
+def check_approvals(approvals_path=None, corrections_path=None, overrides_path=None):
+    problems = []
+    data = load_approvals(approvals_path)
+    changes = accepted_changes(corrections_path, overrides_path)
+    for i, a in enumerate(data.get("approvals", []), 1):
+        for k in ("key", "reviewer", "evidence", "at"):
+            if not isinstance(a.get(k), str) or not a[k].strip():
+                problems.append(f"approvals.json entry {i}: no {k}")
+        if a.get("decision") != "approved":
+            problems.append(f"approvals.json entry {i}: decision must be 'approved'")
+        if str(a.get("reviewer", "")).strip().lower() in NOT_REVIEWERS:
+            problems.append(f"approvals.json entry {i}: approved by {a.get('reviewer')}, not a person")
+        ch = changes.get(a.get("key"))
+        if ch and ch["by"] and str(ch["by"]).strip().lower() == str(a.get("reviewer", "")).strip().lower():
+            problems.append(f"approvals.json entry {i}: {a.get('reviewer')} approved their own change")
+    for key, what in pending(approvals_path, corrections_path, overrides_path):
+        problems.append(f"not approved: {what} (tools/refdb.py approve {key} --reviewer NAME --evidence ...)")
+    return problems
+
+
 def print_log(kind=None, qid=None):
     n = 0
     for e in load_log().get("log", []):
@@ -325,6 +427,11 @@ def main(argv=None):
     p.add_argument("kind", nargs="?")
     p.add_argument("id", nargs="?", type=int)
     sub.add_parser("check")
+    sub.add_parser("pending")
+    p = sub.add_parser("approve")
+    p.add_argument("key")
+    p.add_argument("--reviewer", required=True)
+    p.add_argument("--evidence", required=True)
     a = ap.parse_args(argv)
     try:
         if a.cmd == "show":
@@ -337,8 +444,16 @@ def main(argv=None):
                   "Regenerate the routes and packs that use it (tools/README.md, 'Regenerate everything').")
         elif a.cmd == "log":
             print_log(a.kind, a.id)
+        elif a.cmd == "pending":
+            left = pending()
+            for k, what in left:
+                print(f"{k}  {what}")
+            print(f"{len(left)} corrections waiting for approval.")
+        elif a.cmd == "approve":
+            e = approve(a.key, reviewer=a.reviewer, evidence=a.evidence)
+            print(f"Approved by {e['reviewer']}: {e['what']}; recorded in tools/data/approvals.json.")
         elif a.cmd == "check":
-            problems = check()
+            problems = check() + check_approvals()
             for p in problems:
                 print(f"REFERENCE: {p}")
             if problems:

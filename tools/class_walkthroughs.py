@@ -138,8 +138,24 @@ def _lua(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
 
 
+_owned = None
+
+
+def overlay_notes():
+    """Notes the owner wrote by hand (tools/route_overlay.py): they are final, so
+    the walkthrough leaves those steps alone."""
+    global _owned
+    if _owned is None:
+        import route_overlay
+        _owned = route_overlay.owned_notes()
+    return _owned
+
+
 def apply_line(line):
     if "questId = " not in line or "class = " not in line or "note = " not in line:
+        return line
+    n = re.search(r'note = ' + STR, line)
+    if n and _unlua(n.group(1)) in overlay_notes():
         return line
     m = re.search(r'action = "(\w+)"', line)
     q = re.search(r'questId = (\d+)', line)
@@ -165,10 +181,14 @@ def apply_line(line):
     return line
 
 
+def apply_text(text):
+    return "".join(apply_line(l) for l in text.splitlines(keepends=True))
+
+
 def apply_file(path, check=False):
     path = pathlib.Path(path)
     text = path.read_text(encoding="utf-8")
-    new = "".join(apply_line(l) for l in text.splitlines(keepends=True))
+    new = apply_text(text)
     if new != text and not check:
         path.write_text(new, encoding="utf-8")
     return new != text

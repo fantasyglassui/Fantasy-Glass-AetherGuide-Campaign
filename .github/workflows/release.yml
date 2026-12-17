@@ -72,4 +72,6 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           gh release upload "$GITHUB_REF_NAME" \
             ".release-content/content-parts-$v.bin" ".release-content/content-parts-$v.json" \
-            ".release-content/AetherGuide_Content-$v-full.zip" --clobber --repo "$GITHUB_REPOSITORY"
+            ".release-content/AetherGuide_Content-$v-full.zip" \
+            ".release-content/content-lock-$v.json" ".release-content/guide-manifest-$v.json" \
+            ".release-content/content-licenses-$v.json" --clobber --repo "$GITHUB_REPOSITORY"

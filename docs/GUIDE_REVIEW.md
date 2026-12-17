@@ -1,6 +1,6 @@
 # Guide review
 
-Every guide, checked step by step by tools/audit_guides.py against QuestieDB e0908f7 (and Forever's own data in tools/data). 832 guides. 832 with nothing to fix.
+Every guide, checked step by step by tools/audit_guides.py against QuestieDB e0908f7 (and Forever's own data in tools/data). 860 guides. 860 with nothing to fix.
 
 Found: what the checks found in the guide (see tools/audit/REPORT.md for each step). "split" is a hint about the walk, not a mistake.
 
@@ -30,7 +30,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | speed_alliance_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 484 | nothing |
 | speed_alliance_shendralas_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 86 | nothing |
 | speed_alliance_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 300 | nothing |
-| speed_alliance_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 400 | split 1 |
+| speed_alliance_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 400 | nothing |
 | speed_alliance_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 741 | split 1 |
 | speed_alliance_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 348 | nothing |
 | speed_alliance_finish_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 299 | nothing |
@@ -212,7 +212,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | runs_alliance_dire_maul | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 13 | nothing |
 | runs_alliance_blackrock_spire | AetherGuide_Campaign_Runs/Runs_Alliance.lua | 25 | nothing |
 | runs_horde_start | AetherGuide_Campaign_Runs/Runs_Horde.lua | 24 | nothing |
-| runs_horde_ragefire_chasm | AetherGuide_Campaign_Runs/Runs_Horde.lua | 15 | split 2 |
+| runs_horde_ragefire_chasm | AetherGuide_Campaign_Runs/Runs_Horde.lua | 15 | nothing |
 | runs_horde_wailing_caverns | AetherGuide_Campaign_Runs/Runs_Horde.lua | 14 | nothing |
 | runs_horde_shadowfang_keep | AetherGuide_Campaign_Runs/Runs_Horde.lua | 10 | nothing |
 | runs_horde_blackfathom_deeps | AetherGuide_Campaign_Runs/Runs_Horde.lua | 13 | nothing |
@@ -232,7 +232,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | nogrind_alliance_stv_30_37 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 343 | nothing |
 | nogrind_alliance_shendralas_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 86 | nothing |
 | nogrind_alliance_riverglades_37_42 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 298 | nothing |
-| nogrind_alliance_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 399 | split 1 |
+| nogrind_alliance_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 399 | nothing |
 | nogrind_alliance_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 639 | nothing |
 | nogrind_alliance_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 351 | nothing |
 | nogrind_alliance_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua | 298 | split 3 |
@@ -284,6 +284,40 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | herbalism_horde_endgame_48_55 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 937 | split 5 |
 | herbalism_horde_hyjal_55_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 336 | nothing |
 | herbalism_horde_finish_60 | AetherGuide_Campaign_Gather/Herbalism_Horde.lua | 345 | nothing |
+| campaign_alliance_dungeon_wailing_caverns | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 15 | nothing |
+| campaign_alliance_dungeon_the_deadmines | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 16 | nothing |
+| campaign_alliance_dungeon_blackfathom_deeps | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 17 | nothing |
+| campaign_alliance_dungeon_the_stockade | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 23 | nothing |
+| campaign_alliance_dungeon_gnomeregan | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 51 | nothing |
+| campaign_alliance_dungeon_razorfen_kraul | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 14 | nothing |
+| campaign_alliance_dungeon_scarlet_monastery | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 9 | nothing |
+| campaign_alliance_dungeon_razorfen_downs | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 12 | nothing |
+| campaign_alliance_dungeon_uldaman | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 50 | nothing |
+| campaign_alliance_dungeon_zul_farrak | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 28 | nothing |
+| campaign_alliance_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 23 | nothing |
+| campaign_alliance_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 25 | nothing |
+| campaign_alliance_dungeon_blackrock_depths | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 69 | nothing |
+| campaign_alliance_dungeon_blackrock_spire | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 149 | nothing |
+| campaign_alliance_dungeon_dire_maul | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 71 | nothing |
+| campaign_alliance_dungeon_stratholme | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 98 | nothing |
+| campaign_alliance_dungeon_scholomance | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 83 | nothing |
+| campaign_horde_dungeon_ragefire_chasm | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 17 | nothing |
+| campaign_horde_dungeon_wailing_caverns | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 25 | nothing |
+| campaign_horde_dungeon_shadowfang_keep | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 9 | nothing |
+| campaign_horde_dungeon_blackfathom_deeps | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 17 | nothing |
+| campaign_horde_dungeon_gnomeregan | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 30 | nothing |
+| campaign_horde_dungeon_razorfen_kraul | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 12 | nothing |
+| campaign_horde_dungeon_scarlet_monastery | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 18 | nothing |
+| campaign_horde_dungeon_razorfen_downs | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 17 | nothing |
+| campaign_horde_dungeon_uldaman | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 33 | nothing |
+| campaign_horde_dungeon_zul_farrak | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 28 | nothing |
+| campaign_horde_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 23 | nothing |
+| campaign_horde_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 29 | nothing |
+| campaign_horde_dungeon_blackrock_depths | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 79 | nothing |
+| campaign_horde_dungeon_blackrock_spire | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 146 | nothing |
+| campaign_horde_dungeon_dire_maul | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 71 | nothing |
+| campaign_horde_dungeon_stratholme | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 102 | nothing |
+| campaign_horde_dungeon_scholomance | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 83 | nothing |
 | bg_alliance_quests_10_19 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 4 | nothing |
 | bg_alliance_quests_20_29 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 9 | nothing |
 | bg_alliance_quests_30_39 | packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua | 16 | nothing |
@@ -396,7 +430,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | pack_dc_class_priest_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 119 | nothing |
 | pack_dc_class_priest_horde | packs/AetherGuide_DungeonsAndClasses/Class_Priest.lua | 77 | nothing |
 | pack_dc_class_rogue_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 111 | nothing |
-| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 119 | nothing |
+| pack_dc_class_rogue_horde | packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua | 116 | nothing |
 | pack_dc_class_shaman_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua | 67 | nothing |
 | pack_dc_class_shaman_horde | packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua | 149 | nothing |
 | pack_dc_class_warlock_alliance | packs/AetherGuide_DungeonsAndClasses/Class_Warlock.lua | 187 | nothing |
@@ -632,22 +666,16 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | mounts_alliance_40 | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 22 | nothing |
 | mounts_alliance_60 | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 13 | nothing |
 | mounts_alliance_warlock_felsteed | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 5 | nothing |
-| mounts_alliance_rare_drops | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 8 | nothing |
+| mounts_alliance_rare_drops | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 2 | nothing |
 | mounts_alliance_farm_deathcharger_s_reins | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 3 | nothing |
-| mounts_alliance_farm_swift_razzashi_raptor | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 3 | nothing |
-| mounts_alliance_farm_swift_zulian_tiger | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 3 | nothing |
-| mounts_alliance_farm_anubisath_defender | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 6 | nothing |
 | looks_alliance | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 23 | nothing |
 | mounts_alliance_other_races | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 60 | nothing |
 | pets_alliance | packs/AetherGuide_MountsPets/MountsPets_Alliance.lua | 43 | nothing |
 | mounts_horde_40 | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 19 | nothing |
 | mounts_horde_60 | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 13 | nothing |
 | mounts_horde_warlock_felsteed | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 5 | nothing |
-| mounts_horde_rare_drops | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 8 | nothing |
+| mounts_horde_rare_drops | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 2 | nothing |
 | mounts_horde_farm_deathcharger_s_reins | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 3 | nothing |
-| mounts_horde_farm_swift_razzashi_raptor | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 3 | nothing |
-| mounts_horde_farm_swift_zulian_tiger | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 3 | nothing |
-| mounts_horde_farm_anubisath_defender | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 6 | nothing |
 | looks_horde | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 23 | nothing |
 | mounts_horde_other_races | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 60 | nothing |
 | pets_horde | packs/AetherGuide_MountsPets/MountsPets_Horde.lua | 38 | nothing |

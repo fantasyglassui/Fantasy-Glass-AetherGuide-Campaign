@@ -235,6 +235,39 @@ python3 tools/class_walkthroughs.py --check    # tests/check.sh runs this
 The generators' class quest notes only say what to accept and hand in. `tools/data/class_walkthroughs.json` holds a walkthrough for each class quest with an objective: where to go, what to do there (use an item, beat an NPC until it gives up, Pick Pocket rather than kill, a timer, an emote) and what to watch out for, plus a line on what a chain leads to. Where a generator could only put an objective at the quest giver, the entry moves it to the real spot (`at`, an NPC or object resolved to map coordinates from QuestieDB). Steps of the dungeon quest guides keep their own notes. Editing the JSON and running the tool again replaces what it added before.
 
 
+## Owner edits on top of the generators (DEV14.132)
+
+```
+python3 tools/route_overlay.py              # put the edits and counts on every route file
+python3 tools/route_overlay.py --check      # tests/check.sh runs this: fails on a stale edit
+python3 tools/objective_counts.py --questiedb ../QuestieDB --refresh   # reread the counts after a QuestieDB update
+python3 tools/route_overlay.py derive OLD/AetherGuide_Content NEW/AetherGuide_Content --out edits.json
+```
+
+The owner's DEV14.132 build edited the generated content modules by hand. Those edits are data now, put back on top of every generator run by `layout.write_route` (`route_overlay.finish`), in this order: the class quest walkthroughs (above), objective counts, the level goal, the overlay.
+
+- **Objective counts** (`tools/objective_counts.py`, `tools/data/objective_counts.json`): a plain objective note says how many, "The People's Militia: Kill 15 × Defias Trapper.", with the number from QuestieDB's objective text. Only plain notes, not optional steps, more than one; the dungeon leveling routes and dungeon quest guides keep their notes.
+- **Level goal**: the last part of each 12-60 route gets `campaignLevelGoal = 60`.
+- **The overlay** (`tools/data/dev14_overlay.json`): his travel directions in notes, the 12-20 route choice prompt, position fixes, prerequisites and level gates for Forever's new-zone quests, the Riverglades, Shen'dralas and Mount Hyjal step order, and the step fields `arrivalMapId`, `bindNearStep` and `manualEntrance`. Each edit names its guide without the family prefix, the families it is for, the step by what it is (`TURNIN:q64#1`, `HEARTH:m1436:set/westfall#1`), and what the step held before: a step that has changed since is left alone and reported. `rejected` lists the edits that are not made and why (none now).
+- **Owner-confirmed values** (`tools/data/owner_confirmed.json`, `tools/owner_confirmed.py`): where the owner checked a value in game and QuestieDB or AllTheThings says otherwise, his value is used. Each entry names the quest, the value, what the reference data says and "confirmed in game by the owner, Dec 2026". `objective_counts.py` writes the listed counts in place of QuestieDB's; `verify.py --questiedb` accepts the listed step positions for exactly those steps at exactly those positions (no wider tolerance). Add an entry only for a value checked in game.
+
+What was checked against QuestieDB, and what was left out: `docs/DEV14-CONTENT-REVIEW.md`. To take in later hand edits, build both versions and run `derive`, then review the result the same way before it goes into the overlay. The dungeon leveling routes copy the campaign's first part (`tools/packs/runs.py lead_in`), so a regeneration of them takes the campaign's directions and counts along.
+
+## Guide sections and chapter descriptions
+
+```
+python3 tools/section_names.py --refresh-places   # reread the Explorer pack's areas into tools/data/section_names.json
+python3 tools/section_names.py                    # put sections and descriptions on every route file
+python3 tools/section_names.py --check            # tests/check.sh runs this
+```
+
+The engine's Today page lists a guide's sections by place and the Guides page shows a sentence under each chapter. In every 12-60 leveling family (not the dungeon quest guides), `layout.write_route` adds, after the overlay:
+
+- `section = "<place>"` on the first step of each section (a section runs until the next step with one). Places are the zone (the game's name, `zones` in the JSON) or an area in it: the Explorer pack's exploration areas (`packs/AetherGuide_Explorer/Places.lua`: AllTheThings' exploration positions and the game's area names, `areas` in the JSON), the nearest area point within 7 map units of the step (areas sharing a point with another are left out), or the dungeon of a dungeon objective step. QuestieDB has a zone for each spawn but no subzone, so it names nothing here. A new zone or route choice starts a section, except an errand (under 3 steps in another zone and back, or up to 6 in a town or capital between two stays in the same zone); inside a zone visit, parts of at least 5 steps are named after the area at least half their steps are in, otherwise after the zone; splits get dearer until the default path has 8 sections, and if that isn't enough the smallest section joins its smaller neighbour under the bigger one's name (zone changes too), so every default path has at most 8. Two neighbouring sections never share a name. Steps for one class, race or profession move no boundary and never carry the field.
+- `description`: "Alliance leveling, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30)." from the guide's faction, family, levels, the zones with 8% or more of its default path's steps, and the places in the next chapter's title not named already, with its levels; 200 characters at most.
+
+`review` in the JSON lists every guide's sections (step number, place, route choice) and description, for checking by hand.
+
 ### Guide audit
 
 ```
@@ -444,7 +477,7 @@ python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Sta
 python3 tools/route_data.py --questiedb $Q
 ```
 
-The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to what the generators wrote. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
+The two `class_walkthroughs.py` lines add the class quest walkthroughs (below) to the starter routes; the campaign route files get them, the objective counts and the owner's reviewed edits as they are written (`tools/route_overlay.py`, above). After the route generators, run `python3 tools/cluster_pass.py --questiedb $Q` too. The starter routes (the first three lines) are in the engine repo: commit them there, with `tools/quest_names.py` (below).
 
 ### Checks against the data
 
@@ -482,6 +515,23 @@ Each product ships as its own add-on zip, attached to the same GitHub release by
 - `<AddonFolder>-v<Version>.zip` for each `packs/<AddonFolder>/`, made by `tools/package_packs.sh` with the version from that pack's own TOC. The download service (`worker/src/products.js` in the public repo) finds each pack by that name on the latest release.
 
 Bump a pack's `## Version` in its TOC (and in its `RegisterPack` call) when it changes; the campaign's version is `AetherGuide_Campaign.toc`'s (the family TOCs and `Manifest.lua` copy it when regenerated: run `python3 tools/layout.py` after changing it), and the tag should match it.
+
+### Content releases (9.0)
+
+`tools/build_content.py` also writes, beside the parts, `content-lock-<version>.json` (every input and output with its SHA-256; `--verify OLD_LOCK` rebuilds and fails when the same inputs give different bytes, and names inputs that changed), `guide-manifest-<version>.json` (every packaged guide: stable step ids, hashes, dependencies) and `content-licenses-<version>.json` (each module's datasets and terms, from `tools/data/content_licenses.json`; a module not listed there, or using a dataset with an unknown licence, isn't packaged). The release workflow attaches all three.
+
+```
+python3 tools/content_release.py compare OLD_MANIFEST NEW_MANIFEST
+python3 tools/content_release.py migrate check OLD_MANIFEST NEW_MANIFEST     # steps that went away need a mapping
+python3 tools/content_release.py migrate set GUIDE OLD_STEP NEW_STEP         # or: migrate retire GUIDE OLD_STEP
+python3 tools/content_release.py digest OLD_MANIFEST NEW_MANIFEST --names ../engine/AetherGuide_QuestNames/QuestNames.lua
+python3 tools/content_release.py scenarios --characters chars.json [--covered covered.json]
+python3 tools/content_release.py minimize FILE.lua GUIDE_ID --out small.lua
+python3 tools/refdb.py pending                                               # corrections nobody has approved
+python3 tools/refdb.py approve KEY --reviewer NAME --evidence "what was checked, where"
+```
+
+Every accepted correction (`corrections.json`, the overrides) needs an approval in `tools/data/approvals.json` with a named reviewer and evidence; `tools/refdb.py check` fails without one. Datasets marked `pendingReview` in `content_licenses.json` (forever-xp, the Wowhead guides, the talent calculators, warcraft.wiki.gg) shipped before the list: the build warns about them until their terms are recorded.
 
 ## Guide drafts (8.0)
 

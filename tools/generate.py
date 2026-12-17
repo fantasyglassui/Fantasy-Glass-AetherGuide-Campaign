@@ -24,6 +24,7 @@ import corrections  # noqa: E402
 import drop_notes as dn  # noqa: E402
 import layout  # noqa: E402
 import questdata as qd  # noqa: E402
+import starter_dir as SD  # noqa: E402
 import vendors as vd  # noqa: E402
 
 CITIES = {"Alliance": [1519, 1537, 1657], "Horde": [1637, 1638, 1497]}
@@ -166,10 +167,10 @@ def starter_turnins(starter_dir, faction):
     pattern = "Alliance_*.lua" if faction == "Alliance" else "Horde_*.lua"
     done = set()
     for f in pathlib.Path(starter_dir).glob(pattern):
-        done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', f.read_text())}
+        done |= SD.quest_ids(f.read_text())
     # Skyborne routes are shared by both factions' files.
     for f in pathlib.Path(starter_dir).glob("Skyborne_*.lua"):
-        done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', f.read_text())}
+        done |= SD.quest_ids(f.read_text())
     return done
 
 

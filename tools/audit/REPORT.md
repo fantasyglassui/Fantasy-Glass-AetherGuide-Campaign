@@ -1,6 +1,6 @@
 # Guide audit
 
-832 guides, 134031 steps in 108 files.
+860 guides, 135484 steps in 110 files.
 
 | Kind | Found |
 | --- | --- |
@@ -18,7 +18,7 @@
 | excl | 0 |
 | reqlevel | 0 |
 | vague | 0 |
-| split | 130 |
+| split | 126 |
 
 Known, looked at by hand (tools/audit/known.json):
 - objective 1654 (1 steps): The Test of Righteousness: Jordan's materials come from several zones; the step's note lists where each one is.
@@ -45,11 +45,10 @@ Known, looked at by hand (tools/audit/known.json):
   - campaign_horde_endgame_48_55 #708: COMPLETE 8419 and COMPLETE 8420 (#711) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Speed/Speed_Alliance.lua
-9 guides, 3916 steps, 4 findings.
-- **split** (4)
+9 guides, 3916 steps, 3 findings.
+- **split** (3)
   - speed_alliance_westfall_12_20 #336: COMPLETE 958 and COMPLETE 953 (#350) are side by side, with a walk away between
   - speed_alliance_westfall_12_20 #337: COMPLETE 963 and COMPLETE 953 (#350) are side by side, with a walk away between
-  - speed_alliance_scarlet_42_48 #208: COMPLETE 206 and COMPLETE 613 (#212) are side by side, with a walk away between
   - speed_alliance_endgame_48_55 #579: COMPLETE 8419 and COMPLETE 8420 (#582) are side by side, with a walk away between
 
 ## AetherGuide_Campaign_Speed/Speed_Horde.lua
@@ -211,15 +210,11 @@ Known, looked at by hand (tools/audit/known.json):
 17 guides, 450 steps, 0 findings.
 
 ## AetherGuide_Campaign_Runs/Runs_Horde.lua
-16 guides, 285 steps, 2 findings.
-- **split** (2)
-  - runs_horde_ragefire_chasm #8: COMPLETE 5723 and COMPLETE 5725 (#14) are side by side, with a walk away between
-  - runs_horde_ragefire_chasm #10: COMPLETE 5761 and COMPLETE 5725 (#14) are side by side, with a walk away between
+16 guides, 285 steps, 0 findings.
 
 ## AetherGuide_Campaign_Nogrind/NoGrind_Alliance.lua
-9 guides, 3343 steps, 4 findings.
-- **split** (4)
-  - nogrind_alliance_scarlet_42_48 #222: COMPLETE 206 and COMPLETE 613 (#226) are side by side, with a walk away between
+9 guides, 3343 steps, 3 findings.
+- **split** (3)
   - nogrind_alliance_finish_60 #144: COMPLETE 5212 and COMPLETE 5243 (#168) are side by side, with a walk away between
   - nogrind_alliance_finish_60 #145: COMPLETE 5251 and COMPLETE 5243 (#168) are side by side, with a walk away between
   - nogrind_alliance_finish_60 #146: COMPLETE 5848 and COMPLETE 5243 (#168) are side by side, with a walk away between
@@ -266,6 +261,12 @@ Known, looked at by hand (tools/audit/known.json):
   - herbalism_horde_endgame_48_55 #729: COMPLETE 8410 and COMPLETE 8411 (#732) are side by side, with a walk away between
   - herbalism_horde_endgame_48_55 #740: COMPLETE 8419 and COMPLETE 8420 (#743) are side by side, with a walk away between
 
+## AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua
+17 guides, 753 steps, 0 findings.
+
+## AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua
+17 guides, 739 steps, 0 findings.
+
 ## packs/AetherGuide_Battlegrounds/Battlegrounds_Alliance.lua
 15 guides, 1194 steps, 0 findings.
 
@@ -309,7 +310,7 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 196 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Class_Rogue.lua
-2 guides, 230 steps, 0 findings.
+2 guides, 227 steps, 0 findings.
 
 ## packs/AetherGuide_DungeonsAndClasses/Class_Shaman.lua
 2 guides, 216 steps, 0 findings.
@@ -411,10 +412,10 @@ Known, looked at by hand (tools/audit/known.json):
 2 guides, 107 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Alliance.lua
-11 guides, 189 steps, 0 findings.
+8 guides, 171 steps, 0 findings.
 
 ## packs/AetherGuide_MountsPets/MountsPets_Horde.lua
-11 guides, 181 steps, 0 findings.
+8 guides, 163 steps, 0 findings.
 
 ## packs/AetherGuide_Professions/CraftingStarter.lua
 7 guides, 196 steps, 0 findings.

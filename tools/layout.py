@@ -92,7 +92,15 @@ def files(families=None, root=ROOT):
 
 
 def write_route(name, text, root=ROOT):
-    """Write a generated route file into its family folder; returns the path."""
+    """Write a generated route file into its family folder; returns the path.
+    The passes that go on top of every generator run (objective counts, the
+    level goal and the owner's reviewed DEV14 edits, tools/route_overlay.py;
+    then the guide sections and chapter descriptions, tools/section_names.py)
+    are applied here, so a regenerated route keeps them."""
+    import route_overlay
+    import section_names
+    text = route_overlay.finish(name, text)
+    text = section_names.apply_text(text, FAMILY_OF.get(name))
     path = route_path(name, root)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -113,12 +121,15 @@ def guide_ids(path):
     return GUIDE_ID.findall(pathlib.Path(path).read_text())
 
 
-HEAD_FIELD = re.compile(r'^    (title|category|faction)\s*=\s*"((?:[^"\\]|\\.)*)"|^    (minLevel|maxLevel)\s*=\s*(\d+)', re.M)
+HEAD_FIELD = re.compile(r'^    (title|shortTitle|description|category|faction)\s*=\s*"((?:[^"\\]|\\.)*)"|^    (minLevel|maxLevel)\s*=\s*(\d+)', re.M)
 
 
 def guide_info(path):
-    """{id: {title, category, faction, minLevel, maxLevel}} from each guide's
-    header (the lines before its steps), for the menu before a family loads."""
+    """{id: {title, shortTitle, description, category, faction, minLevel, maxLevel}}
+    from each guide's header (the lines before its steps), for the menu before a
+    family loads. shortTitle and description are the ones tools/section_names.py
+    wrote on the guide (the Guides list's name and the detail card's text), copied
+    as they are, so an unloaded chapter shows the same as a loaded one."""
     out = {}
     for block in pathlib.Path(path).read_text().split("RegisterGuide({")[1:]:
         m = re.match(r'\s*id\s*=\s*"([^"]+)"', block)
@@ -137,7 +148,7 @@ def guide_info(path):
 
 def lua_guide(gid, info):
     parts = []
-    for k in ("title", "category", "faction"):
+    for k in ("title", "shortTitle", "description", "category", "faction"):
         if k in info:
             parts.append(f'{k}="{info[k]}"')
     for k in ("minLevel", "maxLevel"):
@@ -187,8 +198,8 @@ def manifest(ids_by_family, ver, info=None):
         "local E=AetherGuide\n"
         "if not E or E.API_VERSION~=1 then return end\n"
         "local families={\n" + "\n".join(fam_lines) + "\n}\n"
-        "-- Each guide's title, category, faction and levels: the guide menu lists a\n"
-        "-- guide whose family isn't loaded yet, and loads the family when it's picked.\n"
+        "-- Each guide's title, short title, description, category, faction and levels: the\n"
+        "-- guide menu lists a guide whose family isn't loaded yet, and loads the family when it's picked.\n"
         "local guides={\n" + "\n".join(guide_lines) + "\n}\n"
         "local ids, byId, addons={}, {}, {}\n"
         "for family,list in pairs(families) do\n"

@@ -33,7 +33,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 5281, zoneMapId = 1423, x = 11.4, y = 26.6, note = "Turn in The Restless Souls to Egan. One of the quests with the most experience in the data (6600 XP): at 60 the game pays it as money instead." },
         { action = "COMPLETE", questId = 9124, zoneMapId = 1423, x = 11.4, y = 26.6, note = "Cryptstalker Armor Doesn't Make Itself...: Collect Crypt Fiend Parts from Crypt Fiend and Crypt Walker." },
         { action = "ACCEPT", questId = 5282, zoneMapId = 1423, x = 11.4, y = 26.6, minLevel = 55, pre = { 5281 }, preNeed = 1, note = "Accept The Restless Souls from Egan." },
-        { action = "COMPLETE", questId = 5282, zoneMapId = 1423, x = 11.4, y = 26.6, gameWaypoint = true, note = "The Restless Souls: Souls Freed." },
+        { action = "COMPLETE", questId = 5282, zoneMapId = 1423, x = 11.4, y = 26.6, gameWaypoint = true, note = "The Restless Souls: Free Souls." },
         { action = "TURNIN", questId = 5282, zoneMapId = 1423, x = 11.4, y = 26.6, note = "Turn in The Restless Souls to Egan. One of the quests with the most experience in the data (8300 XP): at 60 the game pays it as money instead." },
         { action = "COMPLETE", questId = 9126, zoneMapId = 1423, x = 17.3, y = 25.3, note = "Bonescythe Digs: Collect Bone Fragments from Skeletal Flayer and Skeletal Sorcerer." },
         { action = "COMPLETE", questId = 9665, objective = "Capture Plaguewood Tower", objectiveType = "monster", objectiveSlot = 4, zoneMapId = 1423, x = 17.3, y = 25.3, note = "Bolstering Our Defenses: Capture Plaguewood Tower." },
