@@ -35,6 +35,7 @@ import build_route as br  # noqa: E402
 import corrections  # noqa: E402
 import layout  # noqa: E402
 import questdata as qd  # noqa: E402
+import starter_dir  # noqa: E402
 import verify as campaign_verify  # noqa: E402
 from dungeons_classes_classes import CLASSES  # noqa: E402
 from dungeons_classes_dungeons import DUNGEONS  # noqa: E402
@@ -814,7 +815,7 @@ def known_turnins(faction, starter):
         for f in list(pathlib.Path(starter).glob(f"{faction}_*.lua")) + list(pathlib.Path(starter).glob("Skyborne_*.lua")):
             texts.append(f.read_text())
     for t in texts:
-        done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', t)}
+        done |= starter_dir.quest_ids(t)
     return done
 
 

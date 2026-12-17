@@ -38,6 +38,7 @@ from lupa import LuaRuntime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import corrections  # noqa: E402
 import layout  # noqa: E402
+import starter_dir  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
@@ -445,7 +446,7 @@ def main():
             if args.starter:
                 for f in list(pathlib.Path(args.starter).glob(f"{faction}_*.lua")) + \
                         list(pathlib.Path(args.starter).glob("Skyborne_*.lua")):
-                    starter_done |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', f.read_text())}
+                    starter_done |= starter_dir.quest_ids(f.read_text())
             # Side branches (Horde Silverpine) start fresh from the starter routes.
             pointed = {g["nextGuideId"] for g in guides}
             branch = {g["id"] for g in guides[1:] if g["id"] not in pointed}

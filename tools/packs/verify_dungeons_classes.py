@@ -199,6 +199,7 @@ def check_structure(guides, packs, problems):
 def check_facts(guides, args, problems):
     sys.path.insert(0, str(HERE.parent))
     import questdata as qd
+    import starter_dir
     db = qd.DB(args.questiedb)
     att = {}
     if args.att_world and pathlib.Path(args.att_world).exists():
@@ -219,7 +220,7 @@ def check_facts(guides, args, problems):
                         list(pathlib.Path(args.starter).glob("Skyborne_*.lua")):
                     texts.append(f.read_text())
             for t in texts:
-                known |= {int(m) for m in re.findall(r'action = "TURNIN", questId = (\d+)', t)}
+                known |= starter_dir.quest_ids(t)
         done = set()
         for i, s in enumerate(g["steps"], 1):
             q, a = s.get("questId"), s.get("action")

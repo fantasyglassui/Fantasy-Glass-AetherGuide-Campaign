@@ -7,9 +7,16 @@ starter routes handed nothing in: the generators planned the starter quests
 again and verify.py reported their follow-ups (Westfall, the Barrens) as taken
 before their prerequisites. So --starter takes the AetherGuide_Starter folder or
 the engine repo that holds it, and stops when neither has starter routes.
+
+quest_ids() reads which quests a route file hands in (or takes) whatever order
+a step's fields are in: the engine's starter routes put `section` right after
+`action` (engine 65878f1), and a reader that wanted `action = "TURNIN",
+questId = N` side by side missed those turn-ins (verify.py then reported the
+Barrens' Ak'Zeloth, 809, as taken before Neeru Fireblade, 829).
 """
 import argparse
 import pathlib
+import re
 
 FOLDER = "AetherGuide_Starter"
 
@@ -22,3 +29,9 @@ def resolve(path):
             return cand
     raise argparse.ArgumentTypeError(
         f"{path}: no starter routes there (AetherGuide_Starter.toc, Alliance_*.lua and Horde_*.lua); pass the engine repo's {FOLDER} folder")
+
+
+def quest_ids(text, actions=("TURNIN",)):
+    """The questIds of the steps with one of `actions`, one step a line, any field order."""
+    want = "|".join(re.escape(a) for a in actions)
+    return {int(m) for m in re.findall(r'\{ action = "(?:' + want + r')",[^\n]*?\bquestId = (\d+)', text)}
