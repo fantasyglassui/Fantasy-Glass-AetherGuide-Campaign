@@ -1,0 +1,49 @@
+name: Release dry run
+
+# The release job's steps (release.yml) on every push to a dev/ branch and every
+# pull request to main, without uploading anything (10.0, 10-801): the campaign
+# zip from the packager in dry-run mode (-d) and its check, every pack zip, and
+# the AetherGuide_Content parts, all into temporary folders. A release that
+# would fail (9.0.0's job stopped because lupa wasn't installed) fails here
+# first. tools/workflow_tools.py (run by tests/check.sh) checks that this job
+# sets up the same tools as the release job: change both together.
+on:
+  push:
+    branches:
+      - "dev/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The tag this version would be released as: v + the campaign TOC's Version.
+      - name: The release tag for this version
+        run: echo "RELEASE_TAG=v$(sed -n 's/^## Version:[[:space:]]*\([^[:space:]]*\).*/\1/p' AetherGuide_Campaign.toc | tr -d '\r')" >> "$GITHUB_ENV"
+
+      - name: Build the campaign zip (no upload)
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      - name: Check the campaign zip's add-on folders
+        run: bash tools/check_campaign_zip.sh .release/AetherGuide_Campaign-*.zip
+
+      - name: Package each guide pack (no upload)
+        run: bash tools/package_packs.sh "$RUNNER_TEMP/release-packs"
+
+      - name: Install lupa
+        run: pip install lupa
+
+      - name: Build the AetherGuide_Content parts (no upload)
+        run: python3 tools/build_content.py --version "$RELEASE_TAG" --out "$RUNNER_TEMP/release-content" --zip

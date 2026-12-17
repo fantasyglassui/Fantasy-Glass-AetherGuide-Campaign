@@ -92,7 +92,7 @@ def lua_val(v, indent="    "):
 
 STEP_ORDER = ["action", "questId", "objective", "objectiveType", "objectiveSlot", "zoneMapId", "x", "y", "level",
               "radius", "class", "race", "faction", "optional", "gameWaypoint", "item", "dungeon", "minLevel", "pre",
-              "preNeed", "excl", "routeGuide", "bossIndex", "stepId", "wing", "warn", "note"]
+              "preNeed", "excl", "x_routeGuide", "bossIndex", "stepId", "wing", "warn", "note"]
 GUIDE_ORDER = ["id", "title", "category", "faction", "minLevel", "maxLevel", "pack", "kind", "class", "dungeon",
                "instanceId", "encounterRoster", "mapIds", "entrance", "protected", "advice"]
 
@@ -1097,7 +1097,7 @@ class ClassGuide:
                        note=f"{head}use {item.get('name') or 'the quest item'} from your bags to start "
                             f"{q['name']}.{fits}")
         if anchor:
-            acc["routeGuide"] = anchor[1]
+            acc["x_routeGuide"] = anchor[1]
         out = [acc]
         for n_i, (label, pt, _) in enumerate(c["targets"]):
             note = br.TASK_NOTES.get(q["name"]) if label[0] == "task" else None

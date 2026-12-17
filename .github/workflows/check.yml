@@ -34,3 +34,16 @@ jobs:
           args: -d
       - name: The campaign zip holds its seven add-on folders
         run: bash tools/check_campaign_zip.sh .release/AetherGuide_Campaign-*.zip
+      # 10.0 (10-805): the engine's own guide-format check on every guide this
+      # repo ships, with the engine as it is on the matching branch
+      # (tools/engine_branch.py: dev/10.0-packs -> dev/10.0, main -> main).
+      - name: Check out the engine's matching branch
+        run: |
+          ref="$(python3 tools/engine_branch.py)"
+          echo "Engine branch: $ref"
+          git clone -q --depth 1 --branch "$ref" https://github.com/fantasyglassui/fantasy-glass-aetherguide "$RUNNER_TEMP/engine"
+          echo "ENGINE=$RUNNER_TEMP/engine" >> "$GITHUB_ENV"
+      - name: Guide format (the engine's GuideFormat.lua)
+        run: lua5.1 tools/guide_format.lua
+      - name: Guide format check and starter route tests
+        run: python3 tests/guide_format_test.py && python3 tests/starter_keep_test.py
