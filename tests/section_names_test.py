@@ -83,9 +83,32 @@ class Fixture(unittest.TestCase):
 
     def test_description(self):
         _, _, desc = parsed(self.out)[0]
-        self.assertEqual(desc, "Alliance leveling, 12-20: Westfall and Elwynn Forest, then Duskwood.")
+        self.assertEqual(desc, "Alliance leveling, 12-20: Westfall and Elwynn Forest, then on to Duskwood (20-30).")
         _, _, last = parsed(self.out)[1]
         self.assertEqual(last, "Alliance leveling, 12-20: Duskwood.")
+
+    def test_next_chapter_names_only_new_places(self):
+        self.assertEqual(SN.next_chapter("Speed: Barrens, Stonetalon, Hillsbrad & Ashenvale (20-30)", ["The Barrens"]),
+                         "Stonetalon, Hillsbrad and Ashenvale (20-30)")
+        self.assertEqual(SN.next_chapter("Wailing Caverns (17-17)", []), "Wailing Caverns (17)")
+        self.assertIsNone(SN.next_chapter("The Barrens (12-20)", ["The Barrens"]))
+
+    def test_town_errand_and_limit(self):
+        def where(m, x, y, n):
+            return [step("COMPLETE", m, x, y)] * n
+        # Westfall, 5 steps in Stormwind, Westfall again: one section.
+        text = HEAD + guide("campaign_alliance_e_12_20", where(1436, 56.3, 47.5, 8) + where(1453, 60, 60, 5)
+                            + where(1436, 56.3, 47.5, 8)) + "\n"
+        _, steps, _ = parsed(SN.apply_text(text, "campaign"))[0]
+        self.assertEqual([sec for _, sec in steps if sec], ["Sentinel Hill"])
+        # Twelve zone stays: down to MAX_SECTIONS, no neighbours with one name.
+        maps = [1436, 1429, 1433, 1431, 1436, 1429, 1433, 1431, 1436, 1429, 1433, 1431]
+        many = sum((where(m, 50, 50, 4 + k) for k, m in enumerate(maps)), [])
+        _, steps, _ = parsed(SN.apply_text(HEAD + guide("campaign_alliance_m_12_20", many) + "\n", "campaign"))[0]
+        seq = [sec for _, sec in steps if sec]
+        self.assertLessEqual(len(seq), SN.MAX_SECTIONS)
+        self.assertTrue(all(x != y for x, y in zip(seq, seq[1:])), seq)
+        self.assertEqual(seq[-1], "Duskwood")      # the biggest stay keeps its name
 
     def test_idempotent(self):
         self.assertEqual(SN.apply_text(self.out, "campaign"), self.out)
@@ -137,24 +160,17 @@ class Shipped(unittest.TestCase):
                 for _, s, sec in [(i, s, sec) for i, (s, sec) in enumerate(steps)]:
                     if any(s.has(k) for k in SN.RESTRICTED):
                         self.assertIsNone(sec, g.id)
-                # A new zone or a new route choice starts a section, except an
-                # errand (fewer than MIN_VISIT steps in another zone and back on
-                # the same choice), which stays in the section it is made from.
-                runs = []
-                for i, s, sec in main:
-                    key = (s.get("zoneMapId"), s.get("choice"))
-                    if not runs or runs[-1][0] != key:
-                        runs.append([key, []])
-                    runs[-1][1].append((s, sec))
-                visit = None
-                for k, (key, members) in enumerate(runs):
-                    errand = (len(members) < SN.MIN_VISIT and visit is not None and visit[1] == key[1]
-                              and (k + 1 == len(runs) or runs[k + 1][0][1] == key[1]))
-                    if errand:
-                        continue
-                    if key != visit:
-                        self.assertTrue(members[0][1], f"{g.id}: no section at the start of {key}")
-                    visit = key
+                # At most MAX_SECTIONS on the default path; never two neighbours
+                # with the same name on any path.
+                defaults = SN.first_options(g.lines)
+                infos = [SN._step_info(g.lines[i]) for i in g.step_rows()]
+                options = sorted({x["choice"] for x in infos if x["choice"] and x["choice"] not in defaults})
+                for option in [None] + options:
+                    seq = [steps[i][1] for i in SN.path_of(infos, defaults, option) if steps[i][1]]
+                    if option is None:
+                        self.assertLessEqual(len(seq), SN.MAX_SECTIONS, g.id)
+                    for x, y in zip(seq, seq[1:]):
+                        self.assertNotEqual(x, y, (g.id, option, seq))
                 # Description: one plain sentence.
                 self.assertTrue(desc and len(desc) <= 200, g.id)
                 self.assertTrue(desc.endswith(".") and desc[0].isupper(), desc)

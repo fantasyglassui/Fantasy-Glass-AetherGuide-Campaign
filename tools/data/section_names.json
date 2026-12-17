@@ -3895,7 +3895,7 @@
  },
  "review": {
   "campaign_alliance_westfall_12_20": {
-   "description": "Alliance leveling, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance leveling, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -3973,21 +3973,6 @@
      "lochmodan"
     ],
     [
-     678,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     684,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     734,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      739,
      "Ironforge",
      "lochmodan"
@@ -3995,7 +3980,7 @@
    ]
   },
   "campaign_alliance_duskwood_20_30": {
-   "description": "Alliance leveling, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance leveling, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -4003,23 +3988,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -4030,19 +4003,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -4050,29 +4011,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "campaign_alliance_stv_30_37": {
-   "description": "Alliance leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -4100,18 +4045,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     292,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -4122,11 +4057,6 @@
     [
      305,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -4165,11 +4095,6 @@
      "hillsbrad"
     ],
     [
-     477,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      481,
      "Southshore",
      "hillsbrad"
@@ -4178,21 +4103,11 @@
      489,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     497,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     500,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "campaign_alliance_shendralas_48": {
-   "description": "Alliance leveling, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance leveling, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -4209,7 +4124,7 @@
    ]
   },
   "campaign_alliance_riverglades_37_42": {
-   "description": "Alliance leveling, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance leveling, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -4242,7 +4157,7 @@
    ]
   },
   "campaign_alliance_scarlet_42_48": {
-   "description": "Alliance leveling, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance leveling, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -4274,45 +4189,15 @@
     ],
     [
      388,
-     "Loch Modan"
-    ],
-    [
-     395,
-     "Agmond's End"
-    ],
-    [
-     399,
      "Ironforge"
-    ],
-    [
-     415,
-     "Circle of Inner Binding"
-    ],
-    [
-     418,
-     "Ironforge"
-    ],
-    [
-     426,
-     "The Shimmering Flats"
     ]
    ]
   },
   "campaign_alliance_endgame_48_55": {
-   "description": "Alliance leveling, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance leveling, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -4327,22 +4212,12 @@
      "kalimdor"
     ],
     [
-     110,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      121,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      295,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     300,
      "Felwood",
      "kalimdor"
     ],
@@ -4357,33 +4232,8 @@
      "kalimdor"
     ],
     [
-     384,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     393,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
      398,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     408,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     413,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     420,
-     "Starfall Village",
      "kalimdor"
     ],
     [
@@ -4464,7 +4314,7 @@
    ]
   },
   "campaign_alliance_hyjal_55_60": {
-   "description": "Alliance leveling, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance leveling, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -4505,15 +4355,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -4521,18 +4363,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -4540,29 +4374,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "campaign_horde_barrens_12_20": {
-   "description": "Horde leveling, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde leveling, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -4570,6 +4392,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -4579,27 +4409,11 @@
     [
      263,
      "Thunder Bluff"
-    ],
-    [
-     270,
-     "Wailing Caverns"
-    ],
-    [
-     275,
-     "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "campaign_horde_silverpine_12_20": {
-   "description": "Horde leveling, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde leveling, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -4611,14 +4425,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -4640,19 +4446,11 @@
    ]
   },
   "campaign_horde_stonetalon_20_30": {
-   "description": "Horde leveling, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde leveling, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -4664,10 +4462,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -4684,20 +4478,12 @@
     ],
     [
      478,
-     "Hillsbrad Foothills"
-    ],
-    [
-     481,
      "Thunder Bluff"
-    ],
-    [
-     485,
-     "Thousand Needles"
     ]
    ]
   },
   "campaign_horde_stv_30_37": {
-   "description": "Horde leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde leveling, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -4705,23 +4491,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -4746,36 +4517,11 @@
     ],
     [
      299,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     302,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     307,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      319,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     328,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     333,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     336,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -4822,7 +4568,7 @@
    ]
   },
   "campaign_horde_shendralas_48": {
-   "description": "Horde leveling, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde leveling, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -4835,7 +4581,7 @@
    ]
   },
   "campaign_horde_riverglades_37_42": {
-   "description": "Horde leveling, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde leveling, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -4868,23 +4614,11 @@
    ]
   },
   "campaign_horde_scarlet_42_48": {
-   "description": "Horde leveling, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde leveling, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -4900,10 +4634,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -4915,25 +4645,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "campaign_horde_endgame_48_55": {
-   "description": "Horde leveling, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde leveling, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -4941,28 +4659,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -4987,62 +4685,12 @@
     ],
     [
      427,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     506,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     519,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     524,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -5096,11 +4744,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -5133,7 +4776,7 @@
    ]
   },
   "campaign_horde_hyjal_55_60": {
-   "description": "Horde leveling, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde leveling, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -5177,31 +4820,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -5209,37 +4836,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "speed_alliance_westfall_12_20": {
-   "description": "Alliance speed route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance speed route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -5322,16 +4929,6 @@
      "lochmodan"
     ],
     [
-     640,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     643,
-     "Stonewrought Dam",
-     "lochmodan"
-    ],
-    [
      683,
      "Dun Modr",
      "lochmodan"
@@ -5339,7 +4936,7 @@
    ]
   },
   "speed_alliance_duskwood_20_30": {
-   "description": "Alliance speed route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance speed route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -5347,23 +4944,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      289,
@@ -5374,19 +4959,7 @@
      "Duskwood"
     ],
     [
-     498,
-     "Westfall"
-    ],
-    [
-     504,
-     "Duskwood"
-    ],
-    [
      515,
-     "Stormwind City"
-    ],
-    [
-     519,
      "Wetlands"
     ],
     [
@@ -5396,23 +4969,11 @@
     [
      552,
      "Stormwind City"
-    ],
-    [
-     556,
-     "Eastvale Logging Camp"
-    ],
-    [
-     561,
-     "The Stockade"
-    ],
-    [
-     569,
-     "Duskwood"
     ]
    ]
   },
   "speed_alliance_stv_30_37": {
-   "description": "Alliance speed route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance speed route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -5440,8 +5001,8 @@
      "stranglethorn"
     ],
     [
-     215,
-     "City of Dalaran",
+     222,
+     "Lordamere Internment Camp",
      "stranglethorn"
     ],
     [
@@ -5450,18 +5011,8 @@
      "stranglethorn"
     ],
     [
-     269,
-     "Dun Modr",
-     "stranglethorn"
-    ],
-    [
      278,
      "Wild Shore",
-     "stranglethorn"
-    ],
-    [
-     286,
-     "Gnomeregan",
      "stranglethorn"
     ],
     [
@@ -5500,11 +5051,6 @@
      "hillsbrad"
     ],
     [
-     449,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      453,
      "Southshore",
      "hillsbrad"
@@ -5517,7 +5063,7 @@
    ]
   },
   "speed_alliance_shendralas_48": {
-   "description": "Alliance speed route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance speed route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -5534,7 +5080,7 @@
    ]
   },
   "speed_alliance_riverglades_37_42": {
-   "description": "Alliance speed route, 36-42: The Riverglades, then Tirisfal Glades, Badlands, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas.",
+   "description": "Alliance speed route, 36-42: The Riverglades, then on to Tirisfal Glades, Badlands, Dustwallow Marsh and Feralas (42-48).",
    "sections": [
     [
      1,
@@ -5567,7 +5113,7 @@
    ]
   },
   "speed_alliance_scarlet_42_48": {
-   "description": "Alliance speed route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance speed route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -5595,32 +5141,16 @@
     ],
     [
      359,
-     "The Shimmering Flats"
-    ],
-    [
-     365,
      "Loch Modan"
     ],
     [
-     369,
-     "Agmond's End"
-    ],
-    [
      373,
-     "Ironforge"
-    ],
-    [
-     389,
-     "Circle of Inner Binding"
-    ],
-    [
-     392,
      "Ironforge"
     ]
    ]
   },
   "speed_alliance_endgame_48_55": {
-   "description": "Alliance speed route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance speed route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -5629,11 +5159,6 @@
     ],
     [
      24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -5648,22 +5173,12 @@
      "kalimdor"
     ],
     [
-     109,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      120,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      294,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     299,
      "Felwood",
      "kalimdor"
     ],
@@ -5673,43 +5188,8 @@
      "kalimdor"
     ],
     [
-     353,
-     "Darnassus",
-     "kalimdor"
-    ],
-    [
      369,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     388,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     393,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
-     398,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     402,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     406,
-     "Everlook",
-     "kalimdor"
-    ],
-    [
-     410,
-     "Gadgetzan",
      "kalimdor"
     ],
     [
@@ -5790,7 +5270,7 @@
    ]
   },
   "speed_alliance_hyjal_55_60": {
-   "description": "Alliance speed route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance speed route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -5831,15 +5311,7 @@
     ],
     [
      95,
-     "Morgan's Vigil"
-    ],
-    [
-     101,
      "Stormwind City"
-    ],
-    [
-     108,
-     "Felstone Field"
     ],
     [
      121,
@@ -5847,18 +5319,10 @@
     ],
     [
      214,
-     "Irontree Woods"
-    ],
-    [
-     217,
      "Winterspring"
     ],
     [
      246,
-     "Gadgetzan"
-    ],
-    [
-     254,
      "Feralas"
     ],
     [
@@ -5866,29 +5330,17 @@
      "Un'Goro Crater"
     ],
     [
-     271,
-     "Azshara"
-    ],
-    [
      274,
      "Western Plaguelands"
     ],
     [
-     280,
-     "Morgan's Vigil"
-    ],
-    [
      284,
      "Pestilent Scar"
-    ],
-    [
-     293,
-     "Tanaris"
     ]
    ]
   },
   "speed_horde_barrens_12_20": {
-   "description": "Horde speed route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde speed route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -5896,6 +5348,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -5913,27 +5373,15 @@
     [
      275,
      "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "speed_horde_stonetalon_20_30": {
-   "description": "Horde speed route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills and Thousand Needles, then Stonetalon Mountains, Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh.",
+   "description": "Horde speed route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh (30-37).",
    "sections": [
     [
      1,
      "The Barrens"
-    ],
-    [
-     175,
-     "The Sepulcher"
     ],
     [
      192,
@@ -5957,62 +5405,25 @@
     ],
     [
      443,
-     "Honor's Stand"
-    ],
-    [
-     447,
      "Shadowfang Keep"
     ],
     [
      453,
-     "Hillsbrad Foothills"
-    ],
-    [
-     456,
      "Thunder Bluff"
-    ],
-    [
-     460,
-     "Freewind Post"
     ]
    ]
   },
   "speed_horde_stv_30_37": {
-   "description": "Horde speed route, 30-37: Stonetalon Mountains, Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde speed route, 30-37: Stonetalon Mountains, Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "Ashenvale",
-     "stranglethorn"
-    ],
-    [
-     2,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     46,
-     "Ratchet",
-     "stranglethorn"
-    ],
-    [
-     57,
-     "Webwinder Path",
      "stranglethorn"
     ],
     [
      64,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     82,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     85,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -6032,11 +5443,6 @@
     ],
     [
      250,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     255,
      "Alterac Mountains",
      "stranglethorn"
     ],
@@ -6048,31 +5454,6 @@
     [
      276,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     282,
-     "Thousand Needles",
-     "stranglethorn"
-    ],
-    [
-     285,
-     "Razorfen Kraul",
-     "stranglethorn"
-    ],
-    [
-     288,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     291,
-     "Thunder Bluff",
-     "stranglethorn"
-    ],
-    [
-     296,
-     "Razorfen Kraul",
      "stranglethorn"
     ],
     [
@@ -6118,7 +5499,7 @@
    ]
   },
   "speed_horde_shendralas_48": {
-   "description": "Horde speed route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde speed route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -6131,7 +5512,7 @@
    ]
   },
   "speed_horde_riverglades_37_42": {
-   "description": "Horde speed route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde speed route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -6164,19 +5545,11 @@
    ]
   },
   "speed_horde_scarlet_42_48": {
-   "description": "Horde speed route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde speed route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     53,
-     "Scarlet Monastery"
-    ],
-    [
-     56,
-     "Undercity"
     ],
     [
      91,
@@ -6203,25 +5576,13 @@
      "Camp Mojache"
     ],
     [
-     426,
-     "Orgrimmar"
-    ],
-    [
-     430,
-     "Camp Mojache"
-    ],
-    [
      447,
-     "Dandred's Fold"
-    ],
-    [
-     452,
      "Arathi Highlands"
     ]
    ]
   },
   "speed_horde_endgame_48_55": {
-   "description": "Horde speed route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde speed route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -6229,23 +5590,8 @@
      "kalimdor"
     ],
     [
-     36,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     44,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      66,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     97,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -6270,62 +5616,12 @@
     ],
     [
      425,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     430,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     433,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     438,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     446,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     462,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     465,
      "Stonard",
      "kalimdor"
     ],
     [
      470,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     492,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     501,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     508,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     513,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -6379,11 +5675,6 @@
      "eastern"
     ],
     [
-     792,
-     "Kargath",
-     "eastern"
-    ],
-    [
      801,
      "Burning Steppes",
      "eastern"
@@ -6416,7 +5707,7 @@
    ]
   },
   "speed_horde_hyjal_55_60": {
-   "description": "Horde speed route, 54-60: Mount Hyjal, then Western Plaguelands, Eastern Plaguelands, Winterspring, Tanaris and Feralas.",
+   "description": "Horde speed route, 54-60: Mount Hyjal, then on to Western Plaguelands, Eastern Plaguelands, Tanaris and Feralas (55-60).",
    "sections": [
     [
      1,
@@ -6460,27 +5751,15 @@
      "Undercity"
     ],
     [
-     95,
-     "Felstone Field"
-    ],
-    [
      108,
      "Eastern Plaguelands"
     ],
     [
      225,
-     "Western Plaguelands"
-    ],
-    [
-     228,
      "Everlook"
     ],
     [
      258,
-     "Gadgetzan"
-    ],
-    [
-     266,
      "Camp Mojache"
     ],
     [
@@ -6488,37 +5767,17 @@
      "Swamp of Sorrows"
     ],
     [
-     283,
-     "Blasted Lands"
-    ],
-    [
-     288,
-     "Azshara"
-    ],
-    [
-     292,
-     "Burning Steppes"
-    ],
-    [
      295,
      "Pestilent Scar"
     ],
     [
      304,
-     "Camp Mojache"
-    ],
-    [
-     307,
      "Tanaris"
-    ],
-    [
-     313,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "alt_alliance_westfall_12_20": {
-   "description": "Alliance alt route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance alt route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -6601,21 +5860,6 @@
      "lochmodan"
     ],
     [
-     671,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     677,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     727,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      732,
      "Ironforge",
      "lochmodan"
@@ -6623,7 +5867,7 @@
    ]
   },
   "alt_alliance_duskwood_20_30": {
-   "description": "Alliance alt route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance alt route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -6631,23 +5875,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -6658,19 +5890,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -6678,29 +5898,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "alt_alliance_stv_30_37": {
-   "description": "Alliance alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -6728,8 +5932,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
+     245,
+     "Lordamere Internment Camp",
      "stranglethorn"
     ],
     [
@@ -6738,18 +5942,8 @@
      "stranglethorn"
     ],
     [
-     292,
-     "Dun Modr",
-     "stranglethorn"
-    ],
-    [
      301,
      "Wild Shore",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Gnomeregan",
      "stranglethorn"
     ],
     [
@@ -6788,11 +5982,6 @@
      "hillsbrad"
     ],
     [
-     473,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      477,
      "Southshore",
      "hillsbrad"
@@ -6805,7 +5994,7 @@
    ]
   },
   "alt_alliance_shendralas_48": {
-   "description": "Alliance alt route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance alt route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -6822,7 +6011,7 @@
    ]
   },
   "alt_alliance_riverglades_37_42": {
-   "description": "Alliance alt route, 36-42: The Riverglades, then Tirisfal Glades, Badlands, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas.",
+   "description": "Alliance alt route, 36-42: The Riverglades, then on to Tirisfal Glades, Badlands, Dustwallow Marsh and Feralas (42-48).",
    "sections": [
     [
      1,
@@ -6855,7 +6044,7 @@
    ]
   },
   "alt_alliance_scarlet_42_48": {
-   "description": "Alliance alt route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance alt route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -6883,45 +6072,19 @@
     ],
     [
      376,
-     "The Shimmering Flats"
-    ],
-    [
-     382,
      "Loch Modan"
     ],
     [
-     386,
-     "Agmond's End"
-    ],
-    [
      390,
-     "Ironforge"
-    ],
-    [
-     406,
-     "Circle of Inner Binding"
-    ],
-    [
-     409,
      "Ironforge"
     ]
    ]
   },
   "alt_alliance_endgame_48_55": {
-   "description": "Alliance alt route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance alt route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -6936,22 +6099,12 @@
      "kalimdor"
     ],
     [
-     109,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      120,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      294,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     299,
      "Felwood",
      "kalimdor"
     ],
@@ -6961,38 +6114,13 @@
      "kalimdor"
     ],
     [
-     356,
-     "Darnassus",
-     "kalimdor"
-    ],
-    [
      363,
      "Winterspring",
      "kalimdor"
     ],
     [
      386,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     395,
      "The Hinterlands",
-     "kalimdor"
-    ],
-    [
-     400,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     404,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     409,
-     "Tanaris",
      "kalimdor"
     ],
     [
@@ -7073,7 +6201,7 @@
    ]
   },
   "alt_alliance_hyjal_55_60": {
-   "description": "Alliance alt route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance alt route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -7114,15 +6242,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -7130,18 +6250,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -7149,29 +6261,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "alt_horde_barrens_12_20": {
-   "description": "Horde alt route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde alt route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -7179,6 +6279,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -7196,27 +6304,15 @@
     [
      279,
      "Thunder Bluff"
-    ],
-    [
-     290,
-     "Ragefire Chasm"
-    ],
-    [
-     294,
-     "Thunder Bluff"
     ]
    ]
   },
   "alt_horde_stonetalon_20_30": {
-   "description": "Horde alt route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills and Thousand Needles, then Stonetalon Mountains, Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh.",
+   "description": "Horde alt route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn Vale, Arathi Highlands and Dun Morogh (30-37).",
    "sections": [
     [
      1,
      "The Barrens"
-    ],
-    [
-     176,
-     "The Sepulcher"
     ],
     [
      191,
@@ -7228,10 +6324,6 @@
     ],
     [
      331,
-     "Undercity"
-    ],
-    [
-     344,
      "Ashenvale"
     ],
     [
@@ -7248,54 +6340,21 @@
     ],
     [
      471,
-     "Hillsbrad Foothills"
-    ],
-    [
-     474,
      "Thunder Bluff"
-    ],
-    [
-     478,
-     "Freewind Post"
     ]
    ]
   },
   "alt_horde_stv_30_37": {
-   "description": "Horde alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde alt route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "Ashenvale",
-     "stranglethorn"
-    ],
-    [
-     2,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     46,
-     "Ratchet",
-     "stranglethorn"
-    ],
-    [
-     57,
-     "Webwinder Path",
      "stranglethorn"
     ],
     [
      64,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     82,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     85,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -7315,11 +6374,6 @@
     ],
     [
      291,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     296,
      "Alterac Mountains",
      "stranglethorn"
     ],
@@ -7331,31 +6385,6 @@
     [
      317,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     323,
-     "Thousand Needles",
-     "stranglethorn"
-    ],
-    [
-     326,
-     "Razorfen Kraul",
-     "stranglethorn"
-    ],
-    [
-     329,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     332,
-     "Thunder Bluff",
-     "stranglethorn"
-    ],
-    [
-     337,
-     "Razorfen Kraul",
      "stranglethorn"
     ],
     [
@@ -7406,7 +6435,7 @@
    ]
   },
   "alt_horde_shendralas_48": {
-   "description": "Horde alt route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde alt route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -7419,7 +6448,7 @@
    ]
   },
   "alt_horde_riverglades_37_42": {
-   "description": "Horde alt route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde alt route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -7452,19 +6481,11 @@
    ]
   },
   "alt_horde_scarlet_42_48": {
-   "description": "Horde alt route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde alt route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     54,
-     "Scarlet Monastery"
-    ],
-    [
-     57,
-     "Undercity"
     ],
     [
      92,
@@ -7491,25 +6512,13 @@
      "Camp Mojache"
     ],
     [
-     439,
-     "Orgrimmar"
-    ],
-    [
-     443,
-     "Camp Mojache"
-    ],
-    [
      460,
-     "Dandred's Fold"
-    ],
-    [
-     465,
      "Arathi Highlands"
     ]
    ]
   },
   "alt_horde_endgame_48_55": {
-   "description": "Horde alt route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde alt route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -7517,23 +6526,8 @@
      "kalimdor"
     ],
     [
-     36,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     44,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      66,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     97,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -7558,57 +6552,12 @@
     ],
     [
      428,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     433,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     513,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     518,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -7662,11 +6611,6 @@
      "eastern"
     ],
     [
-     799,
-     "Kargath",
-     "eastern"
-    ],
-    [
      808,
      "Burning Steppes",
      "eastern"
@@ -7699,7 +6643,7 @@
    ]
   },
   "alt_horde_hyjal_55_60": {
-   "description": "Horde alt route, 54-60: Mount Hyjal, then Western Plaguelands, Eastern Plaguelands, Winterspring, Tanaris and Feralas.",
+   "description": "Horde alt route, 54-60: Mount Hyjal, then on to Western Plaguelands, Eastern Plaguelands, Tanaris and Feralas (55-60).",
    "sections": [
     [
      1,
@@ -7743,27 +6687,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
      "Everlook"
     ],
     [
      275,
-     "Gadgetzan"
-    ],
-    [
-     283,
      "Camp Mojache"
     ],
     [
@@ -7771,37 +6703,17 @@
      "Swamp of Sorrows"
     ],
     [
-     300,
-     "Blasted Lands"
-    ],
-    [
-     305,
-     "Azshara"
-    ],
-    [
-     309,
-     "Burning Steppes"
-    ],
-    [
      312,
      "Pestilent Scar"
     ],
     [
      323,
-     "Camp Mojache"
-    ],
-    [
-     326,
      "Tanaris"
-    ],
-    [
-     332,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "hardcore_alliance_westfall_12_20": {
-   "description": "Alliance hardcore-safe route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance hardcore-safe route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -7819,12 +6731,17 @@
      "westfall"
     ],
     [
-     182,
-     "Stormwind City",
+     189,
+     "Auberdine",
      "westfall"
     ],
     [
-     189,
+     218,
+     "Darkshore",
+     "westfall"
+    ],
+    [
+     249,
      "Auberdine",
      "westfall"
     ],
@@ -7864,29 +6781,14 @@
      "lochmodan"
     ],
     [
-     615,
-     "Thelsamar",
-     "lochmodan"
-    ],
-    [
-     621,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
      624,
      "Stonewrought Dam",
-     "lochmodan"
-    ],
-    [
-     656,
-     "Dun Modr",
      "lochmodan"
     ]
    ]
   },
   "hardcore_alliance_duskwood_20_30": {
-   "description": "Alliance hardcore-safe route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance hardcore-safe route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -7894,19 +6796,11 @@
     ],
     [
      200,
-     "Lakeshire"
-    ],
-    [
-     204,
      "Lake Falathim"
     ],
     [
      216,
      "Tower of Althalaxx"
-    ],
-    [
-     228,
-     "Satyrnaar"
     ],
     [
      262,
@@ -7918,10 +6812,6 @@
     ],
     [
      464,
-     "Stormwind City"
-    ],
-    [
-     470,
      "Wetlands"
     ],
     [
@@ -7931,31 +6821,14 @@
     [
      512,
      "Stormwind City"
-    ],
-    [
-     521,
-     "Eastvale Logging Camp"
-    ],
-    [
-     528,
-     "Lakeshire"
-    ],
-    [
-     532,
-     "Darnassus"
     ]
    ]
   },
   "hardcore_alliance_stv_30_37": {
-   "description": "Alliance hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "Dun Modr",
-     "stranglethorn"
-    ],
-    [
-     5,
      "Silverpine Forest",
      "stranglethorn"
     ],
@@ -7981,11 +6854,6 @@
     ],
     [
      235,
-     "Wild Shore",
-     "stranglethorn"
-    ],
-    [
-     239,
      "City of Dalaran",
      "stranglethorn"
     ],
@@ -7997,11 +6865,6 @@
     [
      256,
      "Southshore",
-     "stranglethorn"
-    ],
-    [
-     259,
-     "Faldir's Cove",
      "stranglethorn"
     ],
     [
@@ -8028,21 +6891,11 @@
      404,
      "Arathi Highlands",
      "hillsbrad"
-    ],
-    [
-     426,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     432,
-     "Arathi Highlands",
-     "hillsbrad"
     ]
    ]
   },
   "hardcore_alliance_shendralas_48": {
-   "description": "Alliance hardcore-safe route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance hardcore-safe route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -8059,7 +6912,7 @@
    ]
   },
   "hardcore_alliance_riverglades_37_42": {
-   "description": "Alliance hardcore-safe route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance hardcore-safe route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -8096,7 +6949,7 @@
    ]
   },
   "hardcore_alliance_scarlet_42_48": {
-   "description": "Alliance hardcore-safe route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance hardcore-safe route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -8133,7 +6986,7 @@
    ]
   },
   "hardcore_alliance_endgame_48_55": {
-   "description": "Alliance hardcore-safe route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then Mount Hyjal.",
+   "description": "Alliance hardcore-safe route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -8142,11 +6995,6 @@
     ],
     [
      23,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     33,
      "Desolace",
      "kalimdor"
     ],
@@ -8167,11 +7015,6 @@
     ],
     [
      237,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     242,
      "Felwood",
      "kalimdor"
     ],
@@ -8181,33 +7024,8 @@
      "kalimdor"
     ],
     [
-     318,
-     "Darnassus",
-     "kalimdor"
-    ],
-    [
      325,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     337,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     340,
      "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     344,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     348,
-     "Winterspring",
      "kalimdor"
     ],
     [
@@ -8268,7 +7086,7 @@
    ]
   },
   "hardcore_alliance_hyjal_55_60": {
-   "description": "Alliance hardcore-safe route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance hardcore-safe route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -8309,15 +7127,7 @@
     ],
     [
      93,
-     "Morgan's Vigil"
-    ],
-    [
-     98,
      "Stormwind City"
-    ],
-    [
-     104,
-     "Felstone Field"
     ],
     [
      117,
@@ -8325,10 +7135,6 @@
     ],
     [
      201,
-     "Irontree Woods"
-    ],
-    [
-     204,
      "Winterspring"
     ],
     [
@@ -8336,24 +7142,8 @@
      "Gadgetzan"
     ],
     [
-     237,
-     "Feralas"
-    ],
-    [
      244,
-     "The Shaper's Terrace"
-    ],
-    [
-     248,
-     "Azshara"
-    ],
-    [
-     251,
      "Western Plaguelands"
-    ],
-    [
-     257,
-     "Burning Steppes"
     ],
     [
      260,
@@ -8366,7 +7156,7 @@
    ]
   },
   "hardcore_horde_barrens_12_20": {
-   "description": "Horde hardcore-safe route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde hardcore-safe route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -8377,7 +7167,19 @@
      "The Forgotten Pools"
     ],
     [
-     42,
+     44,
+     "The Crossroads"
+    ],
+    [
+     51,
+     "Ratchet"
+    ],
+    [
+     80,
+     "The Crossroads"
+    ],
+    [
+     99,
      "The Barrens"
     ],
     [
@@ -8387,42 +7189,14 @@
     [
      245,
      "Thunder Bluff"
-    ],
-    [
-     252,
-     "Wailing Caverns"
-    ],
-    [
-     265,
-     "Ragefire Chasm"
-    ],
-    [
-     268,
-     "Thunder Bluff"
     ]
    ]
   },
   "hardcore_horde_silverpine_12_20": {
-   "description": "Horde hardcore-safe route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde hardcore-safe route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
-     "The Sepulcher"
-    ],
-    [
-     81,
-     "Undercity"
-    ],
-    [
-     91,
-     "Silverpine Forest"
-    ],
-    [
-     114,
-     "Undercity"
-    ],
-    [
-     120,
      "The Sepulcher"
     ],
     [
@@ -8436,7 +7210,7 @@
    ]
   },
   "hardcore_horde_stonetalon_20_30": {
-   "description": "Horde hardcore-safe route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde hardcore-safe route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
@@ -8456,10 +7230,6 @@
     ],
     [
      314,
-     "Undercity"
-    ],
-    [
-     326,
      "Ashenvale"
     ],
     [
@@ -8468,15 +7238,7 @@
     ],
     [
      411,
-     "Honor's Stand"
-    ],
-    [
-     415,
      "Shadowfang Keep"
-    ],
-    [
-     420,
-     "Hillsbrad Foothills"
     ],
     [
      424,
@@ -8485,7 +7247,7 @@
    ]
   },
   "hardcore_horde_stv_30_37": {
-   "description": "Horde hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde hardcore-safe route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -8493,18 +7255,8 @@
      "stranglethorn"
     ],
     [
-     37,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      53,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     72,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -8529,22 +7281,12 @@
     ],
     [
      281,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     288,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      302,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     310,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -8560,11 +7302,6 @@
     [
      396,
      "Alterac Mountains",
-     "hillsbrad"
-    ],
-    [
-     413,
-     "Tarren Mill",
      "hillsbrad"
     ],
     [
@@ -8590,7 +7327,7 @@
    ]
   },
   "hardcore_horde_shendralas_48": {
-   "description": "Horde hardcore-safe route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde hardcore-safe route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -8603,7 +7340,7 @@
    ]
   },
   "hardcore_horde_riverglades_37_42": {
-   "description": "Horde hardcore-safe route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde hardcore-safe route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -8640,19 +7377,11 @@
    ]
   },
   "hardcore_horde_scarlet_42_48": {
-   "description": "Horde hardcore-safe route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde hardcore-safe route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
-     "Hillsbrad Foothills"
-    ],
-    [
-     19,
      "Ratchet"
-    ],
-    [
-     36,
-     "Undercity"
     ],
     [
      55,
@@ -8668,10 +7397,6 @@
     ],
     [
      221,
-     "The Shimmering Flats"
-    ],
-    [
-     225,
      "Dustwallow Marsh"
     ],
     [
@@ -8683,21 +7408,13 @@
      "Camp Mojache"
     ],
     [
-     376,
-     "Orgrimmar"
-    ],
-    [
-     380,
-     "Camp Mojache"
-    ],
-    [
      394,
      "Dandred's Fold"
     ]
    ]
   },
   "hardcore_horde_endgame_48_55": {
-   "description": "Horde hardcore-safe route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde hardcore-safe route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -8706,22 +7423,12 @@
     ],
     [
      31,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     38,
      "Desolace",
      "kalimdor"
     ],
     [
      56,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     85,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -8745,43 +7452,8 @@
      "kalimdor"
     ],
     [
-     357,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     362,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     366,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     380,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     385,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
      389,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     409,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     423,
-     "Tanaris",
      "kalimdor"
     ],
     [
@@ -8842,7 +7514,7 @@
    ]
   },
   "hardcore_horde_hyjal_55_60": {
-   "description": "Horde hardcore-safe route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde hardcore-safe route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -8891,23 +7563,11 @@
     ],
     [
      205,
-     "Irontree Woods"
-    ],
-    [
-     209,
      "Everlook"
     ],
     [
      223,
-     "Gadgetzan"
-    ],
-    [
-     230,
      "Camp Mojache"
-    ],
-    [
-     239,
-     "Azshara"
     ],
     [
      242,
@@ -8919,20 +7579,12 @@
     ],
     [
      262,
-     "Tanaris"
-    ],
-    [
-     267,
      "The Shaper's Terrace"
-    ],
-    [
-     272,
-     "Undercity"
     ]
    ]
   },
   "group_alliance_westfall_12_20": {
-   "description": "Alliance group route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance group route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -8956,11 +7608,6 @@
     ],
     [
      195,
-     "Sentinel Hill",
-     "westfall"
-    ],
-    [
-     198,
      "Stormwind City",
      "westfall"
     ],
@@ -8977,11 +7624,6 @@
     [
      214,
      "Auberdine",
-     "westfall"
-    ],
-    [
-     352,
-     "Darnassus",
      "westfall"
     ],
     [
@@ -9025,21 +7667,6 @@
      "lochmodan"
     ],
     [
-     718,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     723,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     739,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      744,
      "Ironforge",
      "lochmodan"
@@ -9047,7 +7674,7 @@
    ]
   },
   "group_alliance_duskwood_20_30": {
-   "description": "Alliance group route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance group route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -9055,23 +7682,11 @@
     ],
     [
      237,
-     "Sentinel Hill"
-    ],
-    [
-     241,
-     "Lakeshire"
-    ],
-    [
-     245,
      "Lake Falathim"
     ],
     [
      267,
      "Tower of Althalaxx"
-    ],
-    [
-     279,
-     "Darnassus"
     ],
     [
      291,
@@ -9082,49 +7697,21 @@
      "Duskwood"
     ],
     [
-     503,
-     "Westfall"
-    ],
-    [
-     509,
-     "Duskwood"
-    ],
-    [
      520,
-     "Stormwind City"
-    ],
-    [
-     528,
      "Menethil Harbor"
     ],
     [
      542,
-     "Ashenvale"
-    ],
-    [
-     553,
-     "Duskwood"
-    ],
-    [
-     557,
      "Stormwind City"
     ],
     [
      567,
      "Eastvale Logging Camp"
-    ],
-    [
-     572,
-     "Duskwood"
-    ],
-    [
-     576,
-     "Lakeshire"
     ]
    ]
   },
   "group_alliance_stv_30_37": {
-   "description": "Alliance group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -9152,18 +7739,8 @@
      "stranglethorn"
     ],
     [
-     253,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     267,
+     260,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     294,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -9174,11 +7751,6 @@
     [
      307,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     311,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -9217,11 +7789,6 @@
      "hillsbrad"
     ],
     [
-     480,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      484,
      "Southshore",
      "hillsbrad"
@@ -9234,7 +7801,7 @@
    ]
   },
   "group_alliance_shendralas_48": {
-   "description": "Alliance group route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance group route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -9251,7 +7818,7 @@
    ]
   },
   "group_alliance_riverglades_37_42": {
-   "description": "Alliance group route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance group route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -9284,7 +7851,7 @@
    ]
   },
   "group_alliance_scarlet_42_48": {
-   "description": "Alliance group route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance group route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -9293,10 +7860,6 @@
     [
      82,
      "Badlands"
-    ],
-    [
-     117,
-     "Swamp of Sorrows"
     ],
     [
      128,
@@ -9316,32 +7879,16 @@
     ],
     [
      385,
-     "The Shimmering Flats"
-    ],
-    [
-     390,
      "Loch Modan"
     ],
     [
-     397,
-     "Agmond's End"
-    ],
-    [
      401,
-     "Ironforge"
-    ],
-    [
-     417,
-     "Circle of Inner Binding"
-    ],
-    [
-     420,
      "Ironforge"
     ]
    ]
   },
   "group_alliance_endgame_48_55": {
-   "description": "Alliance group route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance group route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -9350,11 +7897,6 @@
     ],
     [
      24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -9369,22 +7911,12 @@
      "kalimdor"
     ],
     [
-     109,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      120,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      294,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     299,
      "Felwood",
      "kalimdor"
     ],
@@ -9394,38 +7926,8 @@
      "kalimdor"
     ],
     [
-     356,
-     "Darnassus",
-     "kalimdor"
-    ],
-    [
-     372,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
      394,
      "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     399,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
-     404,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     414,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     419,
-     "Gadgetzan",
      "kalimdor"
     ],
     [
@@ -9511,7 +8013,7 @@
    ]
   },
   "group_alliance_hyjal_55_60": {
-   "description": "Alliance group route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance group route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -9552,15 +8054,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -9568,18 +8062,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -9587,29 +8073,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "group_horde_barrens_12_20": {
-   "description": "Horde group route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde group route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -9638,7 +8112,7 @@
    ]
   },
   "group_horde_silverpine_12_20": {
-   "description": "Horde group route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde group route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -9650,14 +8124,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -9679,22 +8145,14 @@
    ]
   },
   "group_horde_stonetalon_20_30": {
-   "description": "Horde group route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde group route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Orgrimmar"
-    ],
-    [
-     2,
      "The Barrens"
     ],
     [
      187,
-     "The Sepulcher"
-    ],
-    [
-     190,
      "Thunder Bluff"
     ],
     [
@@ -9707,10 +8165,6 @@
     ],
     [
      357,
-     "Undercity"
-    ],
-    [
-     375,
      "Ashenvale"
     ],
     [
@@ -9719,24 +8173,16 @@
     ],
     [
      489,
-     "Honor's Stand"
-    ],
-    [
-     494,
      "Shadowfang Keep"
     ],
     [
      501,
-     "Hillsbrad Foothills"
-    ],
-    [
-     504,
      "Thunder Bluff"
     ]
    ]
   },
   "group_horde_stv_30_37": {
-   "description": "Horde group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde group route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -9744,23 +8190,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -9785,42 +8216,12 @@
     ],
     [
      299,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     302,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     307,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      321,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     330,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     335,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     338,
-     "Thunder Bluff",
-     "stranglethorn"
-    ],
-    [
-     343,
-     "Razorfen Kraul",
      "stranglethorn"
     ],
     [
@@ -9866,7 +8267,7 @@
    ]
   },
   "group_horde_shendralas_48": {
-   "description": "Horde group route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde group route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -9879,7 +8280,7 @@
    ]
   },
   "group_horde_riverglades_37_42": {
-   "description": "Horde group route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde group route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -9912,23 +8313,11 @@
    ]
   },
   "group_horde_scarlet_42_48": {
-   "description": "Horde group route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde group route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -9944,10 +8333,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -9959,25 +8344,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "group_horde_endgame_48_55": {
-   "description": "Horde group route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde group route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -9986,27 +8359,12 @@
     ],
     [
      34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
      "Desolace",
      "kalimdor"
     ],
     [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -10025,68 +8383,13 @@
      "kalimdor"
     ],
     [
-     393,
-     "Azshara",
-     "kalimdor"
-    ],
-    [
      425,
      "Undercity",
      "kalimdor"
     ],
     [
-     430,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     434,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     439,
-     "Azshara",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     508,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     521,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     526,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -10140,11 +8443,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -10177,7 +8475,7 @@
    ]
   },
   "group_horde_hyjal_55_60": {
-   "description": "Horde group route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde group route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -10221,31 +8519,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -10253,37 +8535,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "duo_alliance_westfall_12_20": {
-   "description": "Alliance duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -10361,21 +8623,6 @@
      "lochmodan"
     ],
     [
-     678,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     684,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     734,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      739,
      "Ironforge",
      "lochmodan"
@@ -10383,7 +8630,7 @@
    ]
   },
   "duo_alliance_duskwood_20_30": {
-   "description": "Alliance duo route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance duo route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -10391,23 +8638,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -10418,19 +8653,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -10438,29 +8661,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "duo_alliance_stv_30_37": {
-   "description": "Alliance duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -10488,18 +8695,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     292,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -10510,11 +8707,6 @@
     [
      305,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -10553,11 +8745,6 @@
      "hillsbrad"
     ],
     [
-     477,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      481,
      "Southshore",
      "hillsbrad"
@@ -10566,21 +8753,11 @@
      489,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     497,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     500,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "duo_alliance_shendralas_48": {
-   "description": "Alliance duo route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -10597,7 +8774,7 @@
    ]
   },
   "duo_alliance_riverglades_37_42": {
-   "description": "Alliance duo route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -10630,7 +8807,7 @@
    ]
   },
   "duo_alliance_scarlet_42_48": {
-   "description": "Alliance duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -10662,45 +8839,15 @@
     ],
     [
      388,
-     "Loch Modan"
-    ],
-    [
-     395,
-     "Agmond's End"
-    ],
-    [
-     399,
      "Ironforge"
-    ],
-    [
-     415,
-     "Circle of Inner Binding"
-    ],
-    [
-     418,
-     "Ironforge"
-    ],
-    [
-     426,
-     "The Shimmering Flats"
     ]
    ]
   },
   "duo_alliance_endgame_48_55": {
-   "description": "Alliance duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -10715,22 +8862,12 @@
      "kalimdor"
     ],
     [
-     110,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      121,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      295,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     300,
      "Felwood",
      "kalimdor"
     ],
@@ -10745,33 +8882,8 @@
      "kalimdor"
     ],
     [
-     384,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     393,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
      398,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     408,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     413,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     420,
-     "Starfall Village",
      "kalimdor"
     ],
     [
@@ -10857,7 +8969,7 @@
    ]
   },
   "duo_alliance_hyjal_55_60": {
-   "description": "Alliance duo route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -10898,15 +9010,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -10914,18 +9018,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -10933,29 +9029,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "duo_horde_barrens_12_20": {
-   "description": "Horde duo route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -10963,6 +9047,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -10972,27 +9064,11 @@
     [
      263,
      "Thunder Bluff"
-    ],
-    [
-     270,
-     "Wailing Caverns"
-    ],
-    [
-     275,
-     "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "duo_horde_silverpine_12_20": {
-   "description": "Horde duo route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde duo route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -11004,14 +9080,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -11033,19 +9101,11 @@
    ]
   },
   "duo_horde_stonetalon_20_30": {
-   "description": "Horde duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -11057,10 +9117,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -11077,20 +9133,12 @@
     ],
     [
      481,
-     "Hillsbrad Foothills"
-    ],
-    [
-     484,
      "Thunder Bluff"
-    ],
-    [
-     488,
-     "Thousand Needles"
     ]
    ]
   },
   "duo_horde_stv_30_37": {
-   "description": "Horde duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -11098,23 +9146,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -11139,36 +9172,11 @@
     ],
     [
      299,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     302,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     307,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      319,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     328,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     333,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     336,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -11215,7 +9223,7 @@
    ]
   },
   "duo_horde_shendralas_48": {
-   "description": "Horde duo route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -11228,7 +9236,7 @@
    ]
   },
   "duo_horde_riverglades_37_42": {
-   "description": "Horde duo route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -11261,23 +9269,11 @@
    ]
   },
   "duo_horde_scarlet_42_48": {
-   "description": "Horde duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -11293,10 +9289,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -11308,25 +9300,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "duo_horde_endgame_48_55": {
-   "description": "Horde duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -11334,28 +9314,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -11380,62 +9340,12 @@
     ],
     [
      427,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     506,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     519,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     526,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -11489,11 +9399,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -11526,7 +9431,7 @@
    ]
   },
   "duo_horde_hyjal_55_60": {
-   "description": "Horde duo route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -11570,31 +9475,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -11602,37 +9491,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "hardcoreduo_alliance_westfall_12_20": {
-   "description": "Alliance hardcore duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance hardcore duo route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -11647,11 +9516,6 @@
     [
      91,
      "Redridge Mountains",
-     "westfall"
-    ],
-    [
-     182,
-     "Stormwind City",
      "westfall"
     ],
     [
@@ -11700,39 +9564,14 @@
      "lochmodan"
     ],
     [
-     601,
-     "The Farstrider Lodge",
-     "lochmodan"
-    ],
-    [
-     621,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     627,
-     "Thelsamar",
-     "lochmodan"
-    ],
-    [
-     633,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
      636,
      "Stonewrought Dam",
-     "lochmodan"
-    ],
-    [
-     668,
-     "Dun Modr",
      "lochmodan"
     ]
    ]
   },
   "hardcoreduo_alliance_duskwood_20_30": {
-   "description": "Alliance hardcore duo route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance hardcore duo route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -11740,18 +9579,10 @@
     ],
     [
      200,
-     "Lakeshire"
-    ],
-    [
-     204,
      "Lake Falathim"
     ],
     [
      216,
-     "Tower of Althalaxx"
-    ],
-    [
-     225,
      "Satyrnaar"
     ],
     [
@@ -11764,10 +9595,6 @@
     ],
     [
      465,
-     "Stormwind City"
-    ],
-    [
-     471,
      "Wetlands"
     ],
     [
@@ -11777,27 +9604,11 @@
     [
      506,
      "Stormwind City"
-    ],
-    [
-     515,
-     "Eastvale Logging Camp"
-    ],
-    [
-     522,
-     "Lakeshire"
-    ],
-    [
-     525,
-     "Tower of Althalaxx"
-    ],
-    [
-     529,
-     "Darnassus"
     ]
    ]
   },
   "hardcoreduo_alliance_stv_30_37": {
-   "description": "Alliance hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -11815,11 +9626,6 @@
      "stranglethorn"
     ],
     [
-     52,
-     "Gnomeregan",
-     "stranglethorn"
-    ],
-    [
      57,
      "Desolace",
      "stranglethorn"
@@ -11831,32 +9637,17 @@
     ],
     [
      215,
-     "Lordamere Internment Camp",
-     "stranglethorn"
-    ],
-    [
-     218,
      "Arathi Highlands",
      "stranglethorn"
     ],
     [
      240,
-     "Wild Shore",
-     "stranglethorn"
-    ],
-    [
-     244,
      "City of Dalaran",
      "stranglethorn"
     ],
     [
      256,
      "Nijel's Point",
-     "stranglethorn"
-    ],
-    [
-     262,
-     "Faldir's Cove",
      "stranglethorn"
     ],
     [
@@ -11883,21 +9674,11 @@
      407,
      "Arathi Highlands",
      "hillsbrad"
-    ],
-    [
-     429,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     435,
-     "Arathi Highlands",
-     "hillsbrad"
     ]
    ]
   },
   "hardcoreduo_alliance_shendralas_48": {
-   "description": "Alliance hardcore duo route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance hardcore duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -11914,7 +9695,7 @@
    ]
   },
   "hardcoreduo_alliance_riverglades_37_42": {
-   "description": "Alliance hardcore duo route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance hardcore duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -11951,7 +9732,7 @@
    ]
   },
   "hardcoreduo_alliance_scarlet_42_48": {
-   "description": "Alliance hardcore duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance hardcore duo route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -11960,10 +9741,6 @@
     [
      49,
      "Badlands"
-    ],
-    [
-     84,
-     "Swamp of Sorrows"
     ],
     [
      92,
@@ -11986,29 +9763,13 @@
      "Loch Modan"
     ],
     [
-     328,
-     "Agmond's End"
-    ],
-    [
      332,
      "Ironforge"
-    ],
-    [
-     348,
-     "Circle of Inner Binding"
-    ],
-    [
-     351,
-     "Ironforge"
-    ],
-    [
-     359,
-     "Faldir's Cove"
     ]
    ]
   },
   "hardcoreduo_alliance_endgame_48_55": {
-   "description": "Alliance hardcore duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then Mount Hyjal.",
+   "description": "Alliance hardcore duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -12017,11 +9778,6 @@
     ],
     [
      22,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -12036,22 +9792,12 @@
      "kalimdor"
     ],
     [
-     102,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      109,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      239,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     244,
      "Felwood",
      "kalimdor"
     ],
@@ -12061,38 +9807,8 @@
      "kalimdor"
     ],
     [
-     320,
-     "Darnassus",
-     "kalimdor"
-    ],
-    [
      327,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     339,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     342,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     346,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     360,
-     "Tanaris",
-     "kalimdor"
-    ],
-    [
-     365,
-     "Starfall Village",
      "kalimdor"
     ],
     [
@@ -12148,7 +9864,7 @@
    ]
   },
   "hardcoreduo_alliance_hyjal_55_60": {
-   "description": "Alliance hardcore duo route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance hardcore duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -12189,15 +9905,7 @@
     ],
     [
      96,
-     "Morgan's Vigil"
-    ],
-    [
-     101,
      "Stormwind City"
-    ],
-    [
-     107,
-     "Felstone Field"
     ],
     [
      120,
@@ -12205,10 +9913,6 @@
     ],
     [
      207,
-     "Irontree Woods"
-    ],
-    [
-     210,
      "Winterspring"
     ],
     [
@@ -12216,24 +9920,8 @@
      "Gadgetzan"
     ],
     [
-     243,
-     "Feralas"
-    ],
-    [
      250,
-     "The Shaper's Terrace"
-    ],
-    [
-     254,
-     "Azshara"
-    ],
-    [
-     257,
      "Western Plaguelands"
-    ],
-    [
-     263,
-     "Burning Steppes"
     ],
     [
      266,
@@ -12246,7 +9934,7 @@
    ]
   },
   "hardcoreduo_horde_barrens_12_20": {
-   "description": "Horde hardcore duo route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde hardcore duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -12283,26 +9971,10 @@
    ]
   },
   "hardcoreduo_horde_silverpine_12_20": {
-   "description": "Horde hardcore duo route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde hardcore duo route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
-     "The Sepulcher"
-    ],
-    [
-     84,
-     "Undercity"
-    ],
-    [
-     87,
-     "Silverpine Forest"
-    ],
-    [
-     95,
-     "Undercity"
-    ],
-    [
-     115,
      "The Sepulcher"
     ],
     [
@@ -12316,7 +9988,7 @@
    ]
   },
   "hardcoreduo_horde_stonetalon_20_30": {
-   "description": "Horde hardcore duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde hardcore duo route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
@@ -12336,10 +10008,6 @@
     ],
     [
      319,
-     "Undercity"
-    ],
-    [
-     331,
      "Ashenvale"
     ],
     [
@@ -12351,25 +10019,13 @@
      "Honor's Stand"
     ],
     [
-     428,
-     "Shadowfang Keep"
-    ],
-    [
      432,
-     "The Shimmering Flats"
-    ],
-    [
-     443,
-     "Hillsbrad Foothills"
-    ],
-    [
-     447,
      "The Shimmering Flats"
     ]
    ]
   },
   "hardcoreduo_horde_stv_30_37": {
-   "description": "Horde hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde hardcore duo route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -12377,23 +10033,8 @@
      "stranglethorn"
     ],
     [
-     37,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      53,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     70,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     73,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -12418,22 +10059,12 @@
     ],
     [
      285,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     292,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      306,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     315,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -12449,11 +10080,6 @@
     [
      401,
      "Alterac Mountains",
-     "hillsbrad"
-    ],
-    [
-     418,
-     "Tarren Mill",
      "hillsbrad"
     ],
     [
@@ -12479,7 +10105,7 @@
    ]
   },
   "hardcoreduo_horde_shendralas_48": {
-   "description": "Horde hardcore duo route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde hardcore duo route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -12492,7 +10118,7 @@
    ]
   },
   "hardcoreduo_horde_riverglades_37_42": {
-   "description": "Horde hardcore duo route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde hardcore duo route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -12529,19 +10155,11 @@
    ]
   },
   "hardcoreduo_horde_scarlet_42_48": {
-   "description": "Horde hardcore duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde hardcore duo route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
-     "Arathi Highlands"
-    ],
-    [
-     21,
      "Ratchet"
-    ],
-    [
-     38,
-     "Undercity"
     ],
     [
      57,
@@ -12557,10 +10175,6 @@
     ],
     [
      233,
-     "The Shimmering Flats"
-    ],
-    [
-     256,
      "Dustwallow Marsh"
     ],
     [
@@ -12572,25 +10186,13 @@
      "Camp Mojache"
     ],
     [
-     385,
-     "Orgrimmar"
-    ],
-    [
-     389,
-     "Camp Mojache"
-    ],
-    [
      403,
-     "Dandred's Fold"
-    ],
-    [
-     407,
      "Arathi Highlands"
     ]
    ]
   },
   "hardcoreduo_horde_endgame_48_55": {
-   "description": "Horde hardcore duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde hardcore duo route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -12599,22 +10201,12 @@
     ],
     [
      35,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     42,
      "Desolace",
      "kalimdor"
     ],
     [
      60,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     88,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -12638,43 +10230,8 @@
      "kalimdor"
     ],
     [
-     378,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     382,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     386,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     400,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     405,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
      409,
      "Winterspring",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     446,
-     "Tanaris",
      "kalimdor"
     ],
     [
@@ -12745,7 +10302,7 @@
    ]
   },
   "hardcoreduo_horde_hyjal_55_60": {
-   "description": "Horde hardcore duo route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde hardcore duo route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -12794,23 +10351,11 @@
     ],
     [
      216,
-     "Irontree Woods"
-    ],
-    [
-     220,
      "Everlook"
     ],
     [
      242,
-     "Gadgetzan"
-    ],
-    [
-     249,
      "Camp Mojache"
-    ],
-    [
-     258,
-     "Azshara"
     ],
     [
      261,
@@ -12822,16 +10367,12 @@
     ],
     [
      283,
-     "Tanaris"
-    ],
-    [
-     288,
      "The Shaper's Terrace"
     ]
    ]
   },
   "healer_alliance_westfall_12_20": {
-   "description": "Alliance healer route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance healer route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -12914,21 +10455,6 @@
      "lochmodan"
     ],
     [
-     678,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     684,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     734,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      739,
      "Ironforge",
      "lochmodan"
@@ -12936,7 +10462,7 @@
    ]
   },
   "healer_alliance_duskwood_20_30": {
-   "description": "Alliance healer route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance healer route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -12944,23 +10470,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -12971,19 +10485,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -12991,29 +10493,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "healer_alliance_stv_30_37": {
-   "description": "Alliance healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -13041,8 +10527,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
+     245,
+     "Lordamere Internment Camp",
      "stranglethorn"
     ],
     [
@@ -13051,18 +10537,8 @@
      "stranglethorn"
     ],
     [
-     292,
-     "Dun Modr",
-     "stranglethorn"
-    ],
-    [
      301,
      "Wild Shore",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Gnomeregan",
      "stranglethorn"
     ],
     [
@@ -13101,11 +10577,6 @@
      "hillsbrad"
     ],
     [
-     476,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      480,
      "Southshore",
      "hillsbrad"
@@ -13118,7 +10589,7 @@
    ]
   },
   "healer_alliance_shendralas_48": {
-   "description": "Alliance healer route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance healer route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -13135,7 +10606,7 @@
    ]
   },
   "healer_alliance_riverglades_37_42": {
-   "description": "Alliance healer route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance healer route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -13168,7 +10639,7 @@
    ]
   },
   "healer_alliance_scarlet_42_48": {
-   "description": "Alliance healer route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance healer route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -13177,10 +10648,6 @@
     [
      82,
      "Badlands"
-    ],
-    [
-     117,
-     "Swamp of Sorrows"
     ],
     [
      128,
@@ -13200,45 +10667,19 @@
     ],
     [
      385,
-     "The Shimmering Flats"
-    ],
-    [
-     390,
      "Loch Modan"
     ],
     [
-     397,
-     "Agmond's End"
-    ],
-    [
      401,
-     "Ironforge"
-    ],
-    [
-     417,
-     "Circle of Inner Binding"
-    ],
-    [
-     420,
      "Ironforge"
     ]
    ]
   },
   "healer_alliance_endgame_48_55": {
-   "description": "Alliance healer route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance healer route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -13253,22 +10694,12 @@
      "kalimdor"
     ],
     [
-     110,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      121,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      295,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     300,
      "Felwood",
      "kalimdor"
     ],
@@ -13285,26 +10716,6 @@
     [
      386,
      "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     395,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
-     400,
-     "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     410,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     415,
-     "Tanaris",
      "kalimdor"
     ],
     [
@@ -13385,7 +10796,7 @@
    ]
   },
   "healer_alliance_hyjal_55_60": {
-   "description": "Alliance healer route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance healer route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -13426,15 +10837,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -13442,18 +10845,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -13461,29 +10856,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "healer_horde_barrens_12_20": {
-   "description": "Horde healer route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde healer route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -13491,6 +10874,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -13500,27 +10891,11 @@
     [
      263,
      "Thunder Bluff"
-    ],
-    [
-     270,
-     "Wailing Caverns"
-    ],
-    [
-     275,
-     "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "healer_horde_silverpine_12_20": {
-   "description": "Horde healer route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde healer route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -13532,14 +10907,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -13561,19 +10928,11 @@
    ]
   },
   "healer_horde_stonetalon_20_30": {
-   "description": "Horde healer route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde healer route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Orgrimmar"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -13585,10 +10944,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -13605,49 +10960,21 @@
     ],
     [
      481,
-     "Hillsbrad Foothills"
-    ],
-    [
-     484,
      "Thunder Bluff"
-    ],
-    [
-     488,
-     "Freewind Post"
     ]
    ]
   },
   "healer_horde_stv_30_37": {
-   "description": "Horde healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde healer route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "Ashenvale",
-     "stranglethorn"
-    ],
-    [
-     2,
      "The Shimmering Flats",
-     "stranglethorn"
-    ],
-    [
-     42,
-     "Camp Taurajo",
      "stranglethorn"
     ],
     [
      60,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     78,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     81,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -13672,42 +10999,12 @@
     ],
     [
      301,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     304,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     309,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      321,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     330,
      "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     335,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     338,
-     "Thunder Bluff",
-     "stranglethorn"
-    ],
-    [
-     345,
-     "Razorfen Kraul",
      "stranglethorn"
     ],
     [
@@ -13753,7 +11050,7 @@
    ]
   },
   "healer_horde_shendralas_48": {
-   "description": "Horde healer route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde healer route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -13766,7 +11063,7 @@
    ]
   },
   "healer_horde_riverglades_37_42": {
-   "description": "Horde healer route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde healer route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -13799,23 +11096,11 @@
    ]
   },
   "healer_horde_scarlet_42_48": {
-   "description": "Horde healer route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde healer route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -13831,10 +11116,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -13846,25 +11127,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "healer_horde_endgame_48_55": {
-   "description": "Horde healer route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde healer route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -13872,28 +11141,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -13918,62 +11167,12 @@
     ],
     [
      427,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     506,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     519,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     524,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -14027,11 +11226,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -14064,7 +11258,7 @@
    ]
   },
   "healer_horde_hyjal_55_60": {
-   "description": "Horde healer route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde healer route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -14108,31 +11302,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -14140,37 +11318,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "pvp_alliance_westfall_12_20": {
-   "description": "Alliance PvP realm route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance PvP realm route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -14248,21 +11406,6 @@
      "lochmodan"
     ],
     [
-     678,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     684,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     734,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      739,
      "Ironforge",
      "lochmodan"
@@ -14270,7 +11413,7 @@
    ]
   },
   "pvp_alliance_duskwood_20_30": {
-   "description": "Alliance PvP realm route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance PvP realm route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -14278,23 +11421,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -14305,19 +11436,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -14325,29 +11444,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "pvp_alliance_stv_30_37": {
-   "description": "Alliance PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -14375,18 +11478,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     292,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -14397,11 +11490,6 @@
     [
      305,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -14440,11 +11528,6 @@
      "hillsbrad"
     ],
     [
-     477,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      481,
      "Southshore",
      "hillsbrad"
@@ -14453,21 +11536,11 @@
      489,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     497,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     500,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "pvp_alliance_shendralas_48": {
-   "description": "Alliance PvP realm route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance PvP realm route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -14484,7 +11557,7 @@
    ]
   },
   "pvp_alliance_riverglades_37_42": {
-   "description": "Alliance PvP realm route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance PvP realm route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -14517,7 +11590,7 @@
    ]
   },
   "pvp_alliance_scarlet_42_48": {
-   "description": "Alliance PvP realm route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance PvP realm route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -14549,32 +11622,12 @@
     ],
     [
      388,
-     "Loch Modan"
-    ],
-    [
-     395,
-     "Agmond's End"
-    ],
-    [
-     399,
      "Ironforge"
-    ],
-    [
-     415,
-     "Circle of Inner Binding"
-    ],
-    [
-     418,
-     "Ironforge"
-    ],
-    [
-     426,
-     "The Shimmering Flats"
     ]
    ]
   },
   "pvp_alliance_endgame_48_55": {
-   "description": "Alliance PvP realm route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then Mount Hyjal.",
+   "description": "Alliance PvP realm route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -14584,16 +11637,6 @@
     [
      20,
      "Shadowsong Shrine",
-     "eastern"
-    ],
-    [
-     25,
-     "Feralas",
-     "eastern"
-    ],
-    [
-     30,
-     "Gadgetzan",
      "eastern"
     ],
     [
@@ -14618,37 +11661,12 @@
     ],
     [
      299,
-     "Burning Steppes",
-     "eastern"
-    ],
-    [
-     302,
-     "Badlands",
-     "eastern"
-    ],
-    [
-     308,
-     "Blackmaw Hold",
-     "eastern"
-    ],
-    [
-     313,
      "The Hinterlands",
      "eastern"
     ],
     [
      321,
      "Gadgetzan",
-     "eastern"
-    ],
-    [
-     328,
-     "Darnassus",
-     "eastern"
-    ],
-    [
-     332,
-     "Tanaris",
      "eastern"
     ],
     [
@@ -14739,7 +11757,7 @@
    ]
   },
   "pvp_alliance_hyjal_55_60": {
-   "description": "Alliance PvP realm route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance PvP realm route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -14780,19 +11798,7 @@
     ],
     [
      96,
-     "Azshara"
-    ],
-    [
-     99,
-     "Morgan's Vigil"
-    ],
-    [
-     110,
      "Stormwind City"
-    ],
-    [
-     117,
-     "Felstone Field"
     ],
     [
      130,
@@ -14808,52 +11814,20 @@
     ],
     [
      318,
-     "Tanaris"
-    ],
-    [
-     324,
      "Burning Steppes"
     ],
     [
      334,
-     "Pestilent Scar"
-    ],
-    [
-     340,
-     "Gadgetzan"
-    ],
-    [
-     347,
      "Sardor Isle"
-    ],
-    [
-     361,
-     "Western Plaguelands"
-    ],
-    [
-     367,
-     "Blackrock Depths"
     ],
     [
      375,
      "Burning Steppes"
-    ],
-    [
-     387,
-     "Pestilent Scar"
-    ],
-    [
-     395,
-     "Tanaris"
-    ],
-    [
-     401,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "pvp_horde_barrens_12_20": {
-   "description": "Horde PvP realm route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde PvP realm route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -14861,6 +11835,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -14870,27 +11852,11 @@
     [
      263,
      "Thunder Bluff"
-    ],
-    [
-     270,
-     "Wailing Caverns"
-    ],
-    [
-     275,
-     "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "pvp_horde_silverpine_12_20": {
-   "description": "Horde PvP realm route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde PvP realm route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -14902,14 +11868,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -14931,19 +11889,11 @@
    ]
   },
   "pvp_horde_stonetalon_20_30": {
-   "description": "Horde PvP realm route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde PvP realm route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -14955,10 +11905,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -14975,20 +11921,12 @@
     ],
     [
      478,
-     "Hillsbrad Foothills"
-    ],
-    [
-     481,
      "Thunder Bluff"
-    ],
-    [
-     485,
-     "Thousand Needles"
     ]
    ]
   },
   "pvp_horde_stv_30_37": {
-   "description": "Horde PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde PvP realm route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -14996,23 +11934,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -15037,36 +11960,11 @@
     ],
     [
      299,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     302,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     307,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      319,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     328,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     333,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     336,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -15113,7 +12011,7 @@
    ]
   },
   "pvp_horde_shendralas_48": {
-   "description": "Horde PvP realm route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde PvP realm route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -15126,7 +12024,7 @@
    ]
   },
   "pvp_horde_riverglades_37_42": {
-   "description": "Horde PvP realm route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde PvP realm route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -15159,23 +12057,11 @@
    ]
   },
   "pvp_horde_scarlet_42_48": {
-   "description": "Horde PvP realm route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde PvP realm route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -15191,10 +12077,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -15206,25 +12088,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "pvp_horde_endgame_48_55": {
-   "description": "Horde PvP realm route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde PvP realm route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -15232,28 +12102,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -15278,62 +12128,12 @@
     ],
     [
      427,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     506,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     519,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     524,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -15387,11 +12187,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -15424,7 +12219,7 @@
    ]
   },
   "pvp_horde_hyjal_55_60": {
-   "description": "Horde PvP realm route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde PvP realm route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -15468,31 +12263,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -15500,37 +12279,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "quiet_alliance_westfall_12_20": {
-   "description": "Alliance quiet route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance quiet route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -15608,21 +12367,6 @@
      "lochmodan"
     ],
     [
-     678,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     684,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     734,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      739,
      "Ironforge",
      "lochmodan"
@@ -15630,7 +12374,7 @@
    ]
   },
   "quiet_alliance_duskwood_20_30": {
-   "description": "Alliance quiet route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance quiet route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -15638,23 +12382,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -15665,19 +12397,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -15685,29 +12405,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "quiet_alliance_stv_30_37": {
-   "description": "Alliance quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -15735,18 +12439,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     292,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -15757,11 +12451,6 @@
     [
      305,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     308,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -15800,11 +12489,6 @@
      "hillsbrad"
     ],
     [
-     477,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      481,
      "Southshore",
      "hillsbrad"
@@ -15813,21 +12497,11 @@
      489,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     497,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     500,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "quiet_alliance_shendralas_48": {
-   "description": "Alliance quiet route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance quiet route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -15844,7 +12518,7 @@
    ]
   },
   "quiet_alliance_riverglades_37_42": {
-   "description": "Alliance quiet route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance quiet route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -15877,7 +12551,7 @@
    ]
   },
   "quiet_alliance_scarlet_42_48": {
-   "description": "Alliance quiet route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance quiet route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -15909,32 +12583,12 @@
     ],
     [
      388,
-     "Loch Modan"
-    ],
-    [
-     395,
-     "Agmond's End"
-    ],
-    [
-     399,
      "Ironforge"
-    ],
-    [
-     415,
-     "Circle of Inner Binding"
-    ],
-    [
-     418,
-     "Ironforge"
-    ],
-    [
-     426,
-     "The Shimmering Flats"
     ]
    ]
   },
   "quiet_alliance_endgame_48_55": {
-   "description": "Alliance quiet route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then Mount Hyjal.",
+   "description": "Alliance quiet route, 48-55: The Hinterlands, Searing Gorge, Burning Steppes and Blasted Lands, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -15944,16 +12598,6 @@
     [
      20,
      "Shadowsong Shrine",
-     "eastern"
-    ],
-    [
-     25,
-     "Feralas",
-     "eastern"
-    ],
-    [
-     30,
-     "Gadgetzan",
      "eastern"
     ],
     [
@@ -15978,37 +12622,12 @@
     ],
     [
      299,
-     "Burning Steppes",
-     "eastern"
-    ],
-    [
-     302,
-     "Badlands",
-     "eastern"
-    ],
-    [
-     308,
-     "Blackmaw Hold",
-     "eastern"
-    ],
-    [
-     313,
      "The Hinterlands",
      "eastern"
     ],
     [
      321,
      "Gadgetzan",
-     "eastern"
-    ],
-    [
-     328,
-     "Darnassus",
-     "eastern"
-    ],
-    [
-     332,
-     "Tanaris",
      "eastern"
     ],
     [
@@ -16099,7 +12718,7 @@
    ]
   },
   "quiet_alliance_hyjal_55_60": {
-   "description": "Alliance quiet route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance quiet route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -16140,19 +12759,7 @@
     ],
     [
      96,
-     "Azshara"
-    ],
-    [
-     99,
-     "Morgan's Vigil"
-    ],
-    [
-     110,
      "Stormwind City"
-    ],
-    [
-     117,
-     "Felstone Field"
     ],
     [
      130,
@@ -16168,52 +12775,20 @@
     ],
     [
      318,
-     "Tanaris"
-    ],
-    [
-     324,
      "Burning Steppes"
     ],
     [
      334,
-     "Pestilent Scar"
-    ],
-    [
-     340,
-     "Gadgetzan"
-    ],
-    [
-     347,
      "Sardor Isle"
-    ],
-    [
-     361,
-     "Western Plaguelands"
-    ],
-    [
-     367,
-     "Blackrock Depths"
     ],
     [
      375,
      "Burning Steppes"
-    ],
-    [
-     387,
-     "Pestilent Scar"
-    ],
-    [
-     395,
-     "Tanaris"
-    ],
-    [
-     401,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "quiet_horde_barrens_12_20": {
-   "description": "Horde quiet route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde quiet route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -16221,6 +12796,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -16230,27 +12813,11 @@
     [
      263,
      "Thunder Bluff"
-    ],
-    [
-     270,
-     "Wailing Caverns"
-    ],
-    [
-     275,
-     "Thunder Bluff"
-    ],
-    [
-     286,
-     "Ragefire Chasm"
-    ],
-    [
-     290,
-     "Thunder Bluff"
     ]
    ]
   },
   "quiet_horde_silverpine_12_20": {
-   "description": "Horde quiet route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde quiet route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -16262,14 +12829,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -16291,19 +12850,11 @@
    ]
   },
   "quiet_horde_stonetalon_20_30": {
-   "description": "Horde quiet route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde quiet route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -16315,10 +12866,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -16335,20 +12882,12 @@
     ],
     [
      478,
-     "Hillsbrad Foothills"
-    ],
-    [
-     481,
      "Thunder Bluff"
-    ],
-    [
-     485,
-     "Thousand Needles"
     ]
    ]
   },
   "quiet_horde_stv_30_37": {
-   "description": "Horde quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde quiet route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -16356,23 +12895,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -16397,36 +12921,11 @@
     ],
     [
      299,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     302,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     307,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      319,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     328,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     333,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     336,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -16473,7 +12972,7 @@
    ]
   },
   "quiet_horde_shendralas_48": {
-   "description": "Horde quiet route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde quiet route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -16486,7 +12985,7 @@
    ]
   },
   "quiet_horde_riverglades_37_42": {
-   "description": "Horde quiet route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde quiet route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -16519,23 +13018,11 @@
    ]
   },
   "quiet_horde_scarlet_42_48": {
-   "description": "Horde quiet route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde quiet route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     34,
-     "Ratchet"
-    ],
-    [
-     59,
-     "Scarlet Monastery"
-    ],
-    [
-     82,
-     "Undercity"
     ],
     [
      97,
@@ -16551,10 +13038,6 @@
     ],
     [
      304,
-     "The Shimmering Flats"
-    ],
-    [
-     308,
      "Dustwallow Marsh"
     ],
     [
@@ -16566,25 +13049,13 @@
      "Camp Mojache"
     ],
     [
-     450,
-     "Orgrimmar"
-    ],
-    [
-     454,
-     "Camp Mojache"
-    ],
-    [
      472,
-     "Dandred's Fold"
-    ],
-    [
-     477,
      "Arathi Highlands"
     ]
    ]
   },
   "quiet_horde_endgame_48_55": {
-   "description": "Horde quiet route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde quiet route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -16592,28 +13063,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -16638,62 +13089,12 @@
     ],
     [
      427,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     436,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     441,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     468,
      "Stonard",
      "kalimdor"
     ],
     [
      473,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     497,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     506,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     519,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     524,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -16747,11 +13148,6 @@
      "eastern"
     ],
     [
-     811,
-     "Kargath",
-     "eastern"
-    ],
-    [
      820,
      "Burning Steppes",
      "eastern"
@@ -16784,7 +13180,7 @@
    ]
   },
   "quiet_horde_hyjal_55_60": {
-   "description": "Horde quiet route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde quiet route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -16828,31 +13224,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -16860,37 +13240,17 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "runs_alliance_start": {
-   "description": "Alliance dungeon leveling route, 12-17: Westfall and Redridge Mountains, then Wailing Caverns.",
+   "description": "Alliance dungeon leveling route, 12-17: Westfall and Redridge Mountains, then on to Wailing Caverns (17).",
    "sections": [
     [
      1,
@@ -16919,7 +13279,7 @@
    ]
   },
   "runs_alliance_wailing_caverns": {
-   "description": "Alliance dungeon leveling route, 17: The Barrens, then The Deadmines.",
+   "description": "Alliance dungeon leveling route, 17: The Barrens, then on to The Deadmines (17-22).",
    "sections": [
     [
      1,
@@ -16928,24 +13288,16 @@
    ]
   },
   "runs_alliance_the_deadmines": {
-   "description": "Alliance dungeon leveling route, 17-22: Stormwind City and Westfall, then Shadowfang Keep.",
+   "description": "Alliance dungeon leveling route, 17-22: Stormwind City and Westfall, then on to Shadowfang Keep (22-24).",
    "sections": [
     [
      1,
-     "Stormwind City"
-    ],
-    [
-     4,
-     "Westfall"
-    ],
-    [
-     9,
      "Stormwind City"
     ]
    ]
   },
   "runs_alliance_shadowfang_keep": {
-   "description": "Alliance dungeon leveling route, 22-24: Silverpine Forest, then Blackfathom Deeps.",
+   "description": "Alliance dungeon leveling route, 22-24: Silverpine Forest, then on to Blackfathom Deeps (24).",
    "sections": [
     [
      1,
@@ -16954,7 +13306,7 @@
    ]
   },
   "runs_alliance_blackfathom_deeps": {
-   "description": "Alliance dungeon leveling route, 24: Ironforge, Darnassus, Darkshore and Ashenvale, then The Stockade.",
+   "description": "Alliance dungeon leveling route, 24: Ironforge, Darnassus, Darkshore and Ashenvale, then on to The Stockade (24-29).",
    "sections": [
     [
      1,
@@ -16971,7 +13323,7 @@
    ]
   },
   "runs_alliance_the_stockade": {
-   "description": "Alliance dungeon leveling route, 24-29: Duskwood, Redridge Mountains and Stormwind City, then Gnomeregan.",
+   "description": "Alliance dungeon leveling route, 24-29: Duskwood, Redridge Mountains and Stormwind City, then on to Gnomeregan (29-30).",
    "sections": [
     [
      1,
@@ -16984,7 +13336,7 @@
    ]
   },
   "runs_alliance_gnomeregan": {
-   "description": "Alliance dungeon leveling route, 29-30: Ironforge and Dun Morogh, then Razorfen Kraul.",
+   "description": "Alliance dungeon leveling route, 29-30: Ironforge and Dun Morogh, then on to Razorfen Kraul (30).",
    "sections": [
     [
      1,
@@ -17009,7 +13361,7 @@
    ]
   },
   "runs_alliance_razorfen_kraul": {
-   "description": "Alliance dungeon leveling route, 30: The Barrens and Darnassus, then Scarlet Monastery.",
+   "description": "Alliance dungeon leveling route, 30: The Barrens and Darnassus, then on to Scarlet Monastery (30-37).",
    "sections": [
     [
      1,
@@ -17018,20 +13370,16 @@
    ]
   },
   "runs_alliance_scarlet_monastery": {
-   "description": "Alliance dungeon leveling route, 30-37: Ironforge and Tirisfal Glades, then Razorfen Downs.",
+   "description": "Alliance dungeon leveling route, 30-37: Ironforge and Tirisfal Glades, then on to Razorfen Downs (37-41).",
    "sections": [
     [
      1,
      "Ironforge"
-    ],
-    [
-     2,
-     "Scarlet Watch Post"
     ]
    ]
   },
   "runs_alliance_razorfen_downs": {
-   "description": "Alliance dungeon leveling route, 37-41: The Barrens, then Uldaman.",
+   "description": "Alliance dungeon leveling route, 37-41: The Barrens, then on to Uldaman (41-44).",
    "sections": [
     [
      1,
@@ -17040,7 +13388,7 @@
    ]
   },
   "runs_alliance_uldaman": {
-   "description": "Alliance dungeon leveling route, 41-44: Badlands, Ironforge and Loch Modan, then Zul'Farrak.",
+   "description": "Alliance dungeon leveling route, 41-44: Badlands, Ironforge and Loch Modan, then on to Zul'Farrak (44-46).",
    "sections": [
     [
      1,
@@ -17057,7 +13405,7 @@
    ]
   },
   "runs_alliance_zul_farrak": {
-   "description": "Alliance dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then Maraudon.",
+   "description": "Alliance dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then on to Maraudon (46-50).",
    "sections": [
     [
      1,
@@ -17074,7 +13422,7 @@
    ]
   },
   "runs_alliance_maraudon": {
-   "description": "Alliance dungeon leveling route, 46-50: Desolace and Dustwallow Marsh, then The Temple of Atal'Hakkar.",
+   "description": "Alliance dungeon leveling route, 46-50: Desolace and Dustwallow Marsh, then on to The Temple of Atal'Hakkar (50-52).",
    "sections": [
     [
      1,
@@ -17083,28 +13431,20 @@
    ]
   },
   "runs_alliance_the_temple_of_atal_hakkar": {
-   "description": "Alliance dungeon leveling route, 50-52: The Hinterlands and Swamp of Sorrows, then Blackrock Depths.",
+   "description": "Alliance dungeon leveling route, 50-52: The Hinterlands and Swamp of Sorrows, then on to Blackrock Depths (52-54).",
    "sections": [
     [
      1,
      "Shadra'Alor"
-    ],
-    [
-     2,
-     "Pool of Tears"
     ]
    ]
   },
   "runs_alliance_blackrock_depths": {
-   "description": "Alliance dungeon leveling route, 52-54: Burning Steppes, Dun Morogh and Searing Gorge, then Dire Maul.",
+   "description": "Alliance dungeon leveling route, 52-54: Burning Steppes, Dun Morogh and Searing Gorge, then on to Dire Maul (54-55).",
    "sections": [
     [
      1,
      "Morgan's Vigil"
-    ],
-    [
-     5,
-     "Steelgrill's Depot"
     ],
     [
      11,
@@ -17117,7 +13457,7 @@
    ]
   },
   "runs_alliance_dire_maul": {
-   "description": "Alliance dungeon leveling route, 54-55: Feralas, then Blackrock Spire.",
+   "description": "Alliance dungeon leveling route, 54-55: Feralas, then on to Blackrock Spire (55-60).",
    "sections": [
     [
      1,
@@ -17139,15 +13479,11 @@
     [
      9,
      "Searing Gorge"
-    ],
-    [
-     20,
-     "Morgan's Vigil"
     ]
    ]
   },
   "runs_horde_start": {
-   "description": "Horde dungeon leveling route, 12-13: The Barrens, then Ragefire Chasm.",
+   "description": "Horde dungeon leveling route, 12-13: The Barrens, then on to Ragefire Chasm (13-17).",
    "sections": [
     [
      1,
@@ -17160,7 +13496,7 @@
    ]
   },
   "runs_horde_ragefire_chasm": {
-   "description": "Horde dungeon leveling route, 13-17: Thunder Bluff, Orgrimmar and Undercity, then Wailing Caverns.",
+   "description": "Horde dungeon leveling route, 13-17: Thunder Bluff, Orgrimmar and Undercity, then on to Wailing Caverns (17-22).",
    "sections": [
     [
      1,
@@ -17173,7 +13509,7 @@
    ]
   },
   "runs_horde_wailing_caverns": {
-   "description": "Horde dungeon leveling route, 17-22: The Barrens and Thunder Bluff, then Shadowfang Keep.",
+   "description": "Horde dungeon leveling route, 17-22: The Barrens and Thunder Bluff, then on to Shadowfang Keep (22-24).",
    "sections": [
     [
      1,
@@ -17182,7 +13518,7 @@
    ]
   },
   "runs_horde_shadowfang_keep": {
-   "description": "Horde dungeon leveling route, 22-24: Undercity and Silverpine Forest, then Blackfathom Deeps.",
+   "description": "Horde dungeon leveling route, 22-24: Undercity and Silverpine Forest, then on to Blackfathom Deeps (24-29).",
    "sections": [
     [
      1,
@@ -17195,7 +13531,7 @@
    ]
   },
   "runs_horde_blackfathom_deeps": {
-   "description": "Horde dungeon leveling route, 24-29: Ashenvale, then Gnomeregan.",
+   "description": "Horde dungeon leveling route, 24-29: Ashenvale, then on to Gnomeregan (29).",
    "sections": [
     [
      1,
@@ -17208,7 +13544,7 @@
    ]
   },
   "runs_horde_gnomeregan": {
-   "description": "Horde dungeon leveling route, 29: Orgrimmar, Stranglethorn Vale and Dun Morogh, then Razorfen Kraul.",
+   "description": "Horde dungeon leveling route, 29: Orgrimmar, Stranglethorn Vale and Dun Morogh, then on to Razorfen Kraul (29-30).",
    "sections": [
     [
      1,
@@ -17225,7 +13561,7 @@
    ]
   },
   "runs_horde_razorfen_kraul": {
-   "description": "Horde dungeon leveling route, 29-30: Thunder Bluff and The Barrens, then Scarlet Monastery.",
+   "description": "Horde dungeon leveling route, 29-30: Thunder Bluff and The Barrens, then on to Scarlet Monastery (30-37).",
    "sections": [
     [
      1,
@@ -17238,7 +13574,7 @@
    ]
   },
   "runs_horde_scarlet_monastery": {
-   "description": "Horde dungeon leveling route, 30-37: Tirisfal Glades, Alterac Mountains and Hillsbrad Foothills, then Razorfen Downs.",
+   "description": "Horde dungeon leveling route, 30-37: Tirisfal Glades, Alterac Mountains and Hillsbrad Foothills, then on to Razorfen Downs (37-41).",
    "sections": [
     [
      2,
@@ -17247,7 +13583,7 @@
    ]
   },
   "runs_horde_razorfen_downs": {
-   "description": "Horde dungeon leveling route, 37-41: Undercity and The Barrens, then Uldaman.",
+   "description": "Horde dungeon leveling route, 37-41: Undercity and The Barrens, then on to Uldaman (41-44).",
    "sections": [
     [
      1,
@@ -17260,24 +13596,20 @@
    ]
   },
   "runs_horde_uldaman": {
-   "description": "Horde dungeon leveling route, 41-44: Badlands, Orgrimmar and Loch Modan, then Zul'Farrak.",
+   "description": "Horde dungeon leveling route, 41-44: Badlands, Orgrimmar and Loch Modan, then on to Zul'Farrak (44-46).",
    "sections": [
     [
      1,
      "Badlands"
     ],
     [
-     10,
-     "Loch Modan"
-    ],
-    [
-     20,
+     22,
      "Kargath"
     ]
    ]
   },
   "runs_horde_zul_farrak": {
-   "description": "Horde dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then Maraudon.",
+   "description": "Horde dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then on to Maraudon (46-50).",
    "sections": [
     [
      1,
@@ -17294,7 +13626,7 @@
    ]
   },
   "runs_horde_maraudon": {
-   "description": "Horde dungeon leveling route, 46-50: Desolace and Orgrimmar, then The Temple of Atal'Hakkar.",
+   "description": "Horde dungeon leveling route, 46-50: Desolace and Orgrimmar, then on to The Temple of Atal'Hakkar (50-52).",
    "sections": [
     [
      1,
@@ -17303,31 +13635,19 @@
    ]
   },
   "runs_horde_the_temple_of_atal_hakkar": {
-   "description": "Horde dungeon leveling route, 50-52: The Hinterlands, Feralas, Tanaris and Swamp of Sorrows, then Blackrock Depths.",
+   "description": "Horde dungeon leveling route, 50-52: The Hinterlands, Feralas, Tanaris and Swamp of Sorrows, then on to Blackrock Depths (52-54).",
    "sections": [
     [
      1,
      "Shadra'Alor"
-    ],
-    [
-     4,
-     "Pool of Tears"
     ]
    ]
   },
   "runs_horde_blackrock_depths": {
-   "description": "Horde dungeon leveling route, 52-54: Badlands, Burning Steppes and Searing Gorge, then Dire Maul.",
+   "description": "Horde dungeon leveling route, 52-54: Badlands, Burning Steppes and Searing Gorge, then on to Dire Maul (54-55).",
    "sections": [
     [
      1,
-     "Kargath"
-    ],
-    [
-     7,
-     "Blackrock Stronghold"
-    ],
-    [
-     12,
      "Kargath"
     ],
     [
@@ -17341,7 +13661,7 @@
    ]
   },
   "runs_horde_dire_maul": {
-   "description": "Horde dungeon leveling route, 54-55: Feralas, then Blackrock Spire.",
+   "description": "Horde dungeon leveling route, 54-55: Feralas, then on to Blackrock Spire (55-60).",
    "sections": [
     [
      1,
@@ -17367,7 +13687,7 @@
    ]
   },
   "nogrind_alliance_westfall_12_20": {
-   "description": "Alliance no-grind route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance no-grind route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
@@ -17404,7 +13724,7 @@
    ]
   },
   "nogrind_alliance_duskwood_20_30": {
-   "description": "Alliance no-grind route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance no-grind route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -17412,27 +13732,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     218,
      "Lake Falathim"
     ],
     [
      235,
-     "Tower of Althalaxx"
-    ],
-    [
-     242,
      "Satyrnaar"
-    ],
-    [
-     269,
-     "Lakeshire"
-    ],
-    [
-     281,
-     "Darnassus"
     ],
     [
      289,
@@ -17443,19 +13747,7 @@
      "Duskwood"
     ],
     [
-     498,
-     "Westfall"
-    ],
-    [
-     504,
-     "Duskwood"
-    ],
-    [
      515,
-     "Stormwind City"
-    ],
-    [
-     519,
      "Menethil Harbor"
     ],
     [
@@ -17463,41 +13755,17 @@
      "The Shrine of Aessina"
     ],
     [
-     552,
-     "Duskwood"
-    ],
-    [
-     556,
-     "Stormwind City"
-    ],
-    [
      566,
-     "Eastvale Logging Camp"
-    ],
-    [
-     571,
      "Duskwood"
-    ],
-    [
-     578,
-     "Darnassus"
     ]
    ]
   },
   "nogrind_alliance_stv_30_37": {
-   "description": "Alliance no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Badlands, then Shen'dralas.",
+   "description": "Alliance no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Badlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "Dun Modr"
-    ],
-    [
-     27,
      "Silverpine Forest"
-    ],
-    [
-     78,
-     "Gnomeregan"
     ],
     [
      81,
@@ -17508,16 +13776,8 @@
      "Stranglethorn Vale"
     ],
     [
-     236,
-     "City of Dalaran"
-    ],
-    [
-     253,
+     243,
      "Arathi Highlands"
-    ],
-    [
-     290,
-     "Dun Modr"
     ],
     [
      296,
@@ -17538,7 +13798,7 @@
    ]
   },
   "nogrind_alliance_shendralas_48": {
-   "description": "Alliance no-grind route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance no-grind route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -17555,7 +13815,7 @@
    ]
   },
   "nogrind_alliance_riverglades_37_42": {
-   "description": "Alliance no-grind route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance no-grind route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -17588,7 +13848,7 @@
    ]
   },
   "nogrind_alliance_scarlet_42_48": {
-   "description": "Alliance no-grind route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance no-grind route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -17597,10 +13857,6 @@
     [
      82,
      "Badlands"
-    ],
-    [
-     103,
-     "Ironforge"
     ],
     [
      107,
@@ -17625,35 +13881,15 @@
     [
      381,
      "Ironforge"
-    ],
-    [
-     388,
-     "Circle of Inner Binding"
-    ],
-    [
-     391,
-     "Ironforge"
     ]
    ]
   },
   "nogrind_alliance_endgame_48_55": {
-   "description": "Alliance no-grind route, 48-55: Un'Goro Crater, Searing Gorge, Eastern Plaguelands and Burning Steppes, then Mount Hyjal.",
+   "description": "Alliance no-grind route, 48-55: Un'Goro Crater, Searing Gorge, Eastern Plaguelands and Burning Steppes, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas"
-    ],
-    [
-     20,
-     "Desolace"
-    ],
-    [
-     42,
      "Gadgetzan"
-    ],
-    [
-     73,
-     "The Hinterlands"
     ],
     [
      97,
@@ -17661,27 +13897,11 @@
     ],
     [
      144,
-     "Tanaris"
-    ],
-    [
-     149,
      "Felwood"
     ],
     [
      185,
      "Azshara"
-    ],
-    [
-     211,
-     "Winterspring"
-    ],
-    [
-     218,
-     "The Shimmering Flats"
-    ],
-    [
-     223,
-     "Dustwallow Marsh"
     ],
     [
      344,
@@ -17692,57 +13912,17 @@
      "Blasted Lands"
     ],
     [
-     466,
-     "Western Plaguelands"
-    ],
-    [
-     495,
-     "Stormwind City"
-    ],
-    [
-     499,
-     "Darnassus"
-    ],
-    [
      510,
      "Eastern Plaguelands"
     ],
     [
      552,
-     "Felstone Field"
-    ],
-    [
-     560,
-     "Wild Shore"
-    ],
-    [
-     564,
-     "Burning Steppes"
-    ],
-    [
-     602,
-     "Everlook"
-    ],
-    [
-     612,
-     "The Hinterlands"
-    ],
-    [
-     622,
-     "Blackrock Depths"
-    ],
-    [
-     631,
-     "Gadgetzan"
-    ],
-    [
-     635,
      "Burning Steppes"
     ]
    ]
   },
   "nogrind_alliance_hyjal_55_60": {
-   "description": "Alliance no-grind route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance no-grind route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -17767,10 +13947,6 @@
     [
      318,
      "Mount Hyjal"
-    ],
-    [
-     348,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -17779,15 +13955,7 @@
    "sections": [
     [
      1,
-     "Redridge Mountains"
-    ],
-    [
-     2,
      "Western Plaguelands"
-    ],
-    [
-     86,
-     "Burning Steppes"
     ],
     [
      101,
@@ -17795,14 +13963,6 @@
     ],
     [
      173,
-     "Western Plaguelands"
-    ],
-    [
-     176,
-     "Irontree Woods"
-    ],
-    [
-     180,
      "Winterspring"
     ],
     [
@@ -17810,24 +13970,12 @@
      "Burning Steppes"
     ],
     [
-     235,
-     "Gadgetzan"
-    ],
-    [
      243,
      "Sardor Isle"
     ],
     [
      258,
-     "Un'Goro Crater"
-    ],
-    [
-     263,
      "Azshara"
-    ],
-    [
-     266,
-     "Western Plaguelands"
     ],
     [
      269,
@@ -17836,15 +13984,11 @@
     [
      285,
      "Blackrock Spire"
-    ],
-    [
-     293,
-     "Tanaris"
     ]
    ]
   },
   "nogrind_horde_barrens_12_20": {
-   "description": "Horde no-grind route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde no-grind route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -17852,6 +13996,14 @@
     ],
     [
      26,
+     "The Forgotten Pools"
+    ],
+    [
+     38,
+     "The Crossroads"
+    ],
+    [
+     47,
      "The Barrens"
     ],
     [
@@ -17869,19 +14021,11 @@
     [
      279,
      "Thunder Bluff"
-    ],
-    [
-     290,
-     "Ragefire Chasm"
-    ],
-    [
-     294,
-     "Thunder Bluff"
     ]
    ]
   },
   "nogrind_horde_silverpine_12_20": {
-   "description": "Horde no-grind route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde no-grind route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -17893,14 +14037,6 @@
     ],
     [
      111,
-     "The Sepulcher"
-    ],
-    [
-     127,
-     "Undercity"
-    ],
-    [
-     142,
      "The Sepulcher"
     ],
     [
@@ -17922,19 +14058,11 @@
    ]
   },
   "nogrind_horde_stonetalon_20_30": {
-   "description": "Horde no-grind route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde no-grind route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -17946,10 +14074,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     345,
      "Ashenvale"
     ],
     [
@@ -17971,27 +14095,11 @@
    ]
   },
   "nogrind_horde_stv_30_37": {
-   "description": "Horde no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Dustwallow Marsh, then Shen'dralas.",
+   "description": "Horde no-grind route, 30-37: Desolace, Stranglethorn Vale, Arathi Highlands and Dustwallow Marsh, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
-     "The Shimmering Flats"
-    ],
-    [
-     11,
      "Tarren Mill"
-    ],
-    [
-     21,
-     "Orgrimmar"
-    ],
-    [
-     24,
-     "Stonetalon Mountains"
-    ],
-    [
-     35,
-     "Desolace"
     ],
     [
      42,
@@ -18002,28 +14110,12 @@
      "Arathi Highlands"
     ],
     [
-     231,
-     "Wetlands"
-    ],
-    [
      239,
      "Dustwallow Marsh"
     ],
     [
      285,
-     "Thunder Bluff"
-    ],
-    [
-     292,
      "The Barrens"
-    ],
-    [
-     313,
-     "Valley of Fangs"
-    ],
-    [
-     320,
-     "Swamp of Sorrows"
     ],
     [
      330,
@@ -18034,37 +14126,13 @@
      "Kargath"
     ],
     [
-     412,
-     "Desolace"
-    ],
-    [
-     417,
-     "Orgrimmar"
-    ],
-    [
-     423,
-     "Alterac Mountains"
-    ],
-    [
      435,
      "Tarren Mill"
-    ],
-    [
-     444,
-     "Stonetalon Mountains"
-    ],
-    [
-     451,
-     "Thousand Needles"
-    ],
-    [
-     457,
-     "Undercity"
     ]
    ]
   },
   "nogrind_horde_shendralas_48": {
-   "description": "Horde no-grind route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde no-grind route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -18077,7 +14145,7 @@
    ]
   },
   "nogrind_horde_riverglades_37_42": {
-   "description": "Horde no-grind route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde no-grind route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -18106,23 +14174,11 @@
    ]
   },
   "nogrind_horde_scarlet_42_48": {
-   "description": "Horde no-grind route, 42-48: Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde no-grind route, 42-48: Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     33,
-     "Ratchet"
-    ],
-    [
-     58,
-     "Scarlet Monastery"
-    ],
-    [
-     61,
-     "Undercity"
     ],
     [
      96,
@@ -18138,19 +14194,7 @@
     ],
     [
      279,
-     "The Shimmering Flats"
-    ],
-    [
-     284,
      "Dustwallow Marsh"
-    ],
-    [
-     315,
-     "The Shimmering Flats"
-    ],
-    [
-     319,
-     "Orgrimmar"
     ],
     [
      322,
@@ -18161,41 +14205,17 @@
      "Camp Mojache"
     ],
     [
-     439,
-     "Orgrimmar"
-    ],
-    [
-     445,
-     "Camp Mojache"
-    ],
-    [
      464,
-     "Dandred's Fold"
-    ],
-    [
-     469,
      "Arathi Highlands"
     ]
    ]
   },
   "nogrind_horde_endgame_48_55": {
-   "description": "Horde no-grind route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde no-grind route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara.",
    "sections": [
     [
      1,
      "Camp Mojache"
-    ],
-    [
-     34,
-     "Desolace"
-    ],
-    [
-     56,
-     "Gadgetzan"
-    ],
-    [
-     87,
-     "Burning Steppes"
     ],
     [
      90,
@@ -18214,85 +14234,21 @@
      "Azshara"
     ],
     [
-     403,
-     "Undercity"
-    ],
-    [
-     409,
-     "Blackmaw Hold"
-    ],
-    [
-     413,
-     "Orgrimmar"
-    ],
-    [
-     419,
-     "Thunder Bluff"
-    ],
-    [
-     424,
-     "Valormok"
-    ],
-    [
      437,
-     "Stonard"
-    ],
-    [
-     453,
-     "Shadra'Alor"
-    ],
-    [
-     456,
      "Winterspring"
     ],
     [
      477,
-     "Ratchet"
-    ],
-    [
-     486,
-     "The Shimmering Flats"
-    ],
-    [
-     491,
      "Alcaz Island"
     ],
     [
-     508,
-     "Western Plaguelands"
-    ],
-    [
      539,
-     "Undercity"
-    ],
-    [
-     550,
-     "Felstone Field"
-    ],
-    [
-     556,
-     "Stonard"
-    ],
-    [
-     561,
-     "Blackrock Depths"
-    ],
-    [
-     572,
-     "Felwood"
-    ],
-    [
-     575,
      "Tanaris"
-    ],
-    [
-     584,
-     "Un'Goro Crater"
     ]
    ]
   },
   "nogrind_horde_hyjal_55_60": {
-   "description": "Horde no-grind route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde no-grind route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -18308,14 +14264,18 @@
     ],
     [
      150,
+     "Shrine of Aviana"
+    ],
+    [
+     156,
      "Mount Hyjal"
     ],
     [
-     297,
-     "Everlook"
+     189,
+     "Dae'gun"
     ],
     [
-     303,
+     201,
      "Mount Hyjal"
     ],
     [
@@ -18337,14 +14297,6 @@
     ],
     [
      189,
-     "Western Plaguelands"
-    ],
-    [
-     192,
-     "Undercity"
-    ],
-    [
-     196,
      "Felwood"
     ],
     [
@@ -18353,10 +14305,6 @@
     ],
     [
      245,
-     "Gadgetzan"
-    ],
-    [
-     253,
      "Camp Mojache"
     ],
     [
@@ -18364,45 +14312,20 @@
      "Swamp of Sorrows"
     ],
     [
-     269,
-     "Blasted Lands"
-    ],
-    [
-     274,
-     "Azshara"
-    ],
-    [
-     278,
-     "Burning Steppes"
-    ],
-    [
      281,
      "Pestilent Scar"
     ],
     [
      293,
-     "Camp Mojache"
-    ],
-    [
-     296,
      "Tanaris"
-    ],
-    [
-     302,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "mining_alliance_westfall_12_20": {
-   "description": "Alliance mining route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance mining route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
-     "Stormwind City",
-     "westfall"
-    ],
-    [
-     3,
      "Westfall",
      "westfall"
     ],
@@ -18477,21 +14400,6 @@
      "lochmodan"
     ],
     [
-     698,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     704,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     754,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      759,
      "Ironforge",
      "lochmodan"
@@ -18499,7 +14407,7 @@
    ]
   },
   "mining_alliance_duskwood_20_30": {
-   "description": "Alliance mining route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance mining route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -18507,23 +14415,11 @@
     ],
     [
      210,
-     "Sentinel Hill"
-    ],
-    [
-     217,
      "Lake Falathim"
     ],
     [
      234,
-     "Tower of Althalaxx"
-    ],
-    [
-     241,
      "Satyrnaar"
-    ],
-    [
-     268,
-     "Lakeshire"
     ],
     [
      287,
@@ -18534,19 +14430,7 @@
      "Duskwood"
     ],
     [
-     496,
-     "Westfall"
-    ],
-    [
-     502,
-     "Duskwood"
-    ],
-    [
      513,
-     "Stormwind City"
-    ],
-    [
-     517,
      "Menethil Harbor"
     ],
     [
@@ -18554,29 +14438,13 @@
      "The Shrine of Aessina"
     ],
     [
-     550,
-     "Duskwood"
-    ],
-    [
-     554,
-     "Stormwind City"
-    ],
-    [
      564,
-     "Eastvale Logging Camp"
-    ],
-    [
-     569,
      "Duskwood"
-    ],
-    [
-     576,
-     "Darnassus"
     ]
    ]
   },
   "mining_alliance_stv_30_37": {
-   "description": "Alliance mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -18604,18 +14472,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     300,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -18626,11 +14484,6 @@
     [
      322,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     325,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -18669,11 +14522,6 @@
      "hillsbrad"
     ],
     [
-     494,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      498,
      "Southshore",
      "hillsbrad"
@@ -18682,21 +14530,11 @@
      506,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     514,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     517,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "mining_alliance_shendralas_48": {
-   "description": "Alliance mining route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance mining route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -18713,7 +14551,7 @@
    ]
   },
   "mining_alliance_riverglades_37_42": {
-   "description": "Alliance mining route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance mining route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -18746,7 +14584,7 @@
    ]
   },
   "mining_alliance_scarlet_42_48": {
-   "description": "Alliance mining route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance mining route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -18778,45 +14616,15 @@
     ],
     [
      396,
-     "Loch Modan"
-    ],
-    [
-     403,
-     "Agmond's End"
-    ],
-    [
-     407,
      "Ironforge"
-    ],
-    [
-     423,
-     "Circle of Inner Binding"
-    ],
-    [
-     426,
-     "Ironforge"
-    ],
-    [
-     434,
-     "The Shimmering Flats"
     ]
    ]
   },
   "mining_alliance_endgame_48_55": {
-   "description": "Alliance mining route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance mining route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -18831,22 +14639,12 @@
      "kalimdor"
     ],
     [
-     110,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      121,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      295,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     308,
      "Felwood",
      "kalimdor"
     ],
@@ -18861,33 +14659,8 @@
      "kalimdor"
     ],
     [
-     392,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     401,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
      406,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     416,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     421,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     428,
-     "Starfall Village",
      "kalimdor"
     ],
     [
@@ -18968,7 +14741,7 @@
    ]
   },
   "mining_alliance_hyjal_55_60": {
-   "description": "Alliance mining route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance mining route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -19009,15 +14782,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -19025,18 +14790,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -19044,29 +14801,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "mining_horde_barrens_12_20": {
-   "description": "Horde mining route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde mining route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -19074,6 +14819,18 @@
     ],
     [
      3,
+     "The Crossroads"
+    ],
+    [
+     28,
+     "The Forgotten Pools"
+    ],
+    [
+     40,
+     "The Crossroads"
+    ],
+    [
+     49,
      "The Barrens"
     ],
     [
@@ -19083,27 +14840,11 @@
     [
      271,
      "Thunder Bluff"
-    ],
-    [
-     278,
-     "Wailing Caverns"
-    ],
-    [
-     283,
-     "Thunder Bluff"
-    ],
-    [
-     294,
-     "Ragefire Chasm"
-    ],
-    [
-     298,
-     "Thunder Bluff"
     ]
    ]
   },
   "mining_horde_silverpine_12_20": {
-   "description": "Horde mining route, 12-20: Silverpine Forest and Undercity, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde mining route, 12-20: Silverpine Forest and Undercity, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -19115,14 +14856,6 @@
     ],
     [
      122,
-     "The Sepulcher"
-    ],
-    [
-     146,
-     "Undercity"
-    ],
-    [
-     161,
      "The Sepulcher"
     ],
     [
@@ -19144,19 +14877,11 @@
    ]
   },
   "mining_horde_stonetalon_20_30": {
-   "description": "Horde mining route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde mining route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     177,
-     "The Sepulcher"
     ],
     [
      192,
@@ -19168,10 +14893,6 @@
     ],
     [
      333,
-     "Undercity"
-    ],
-    [
-     346,
      "Ashenvale"
     ],
     [
@@ -19188,20 +14909,12 @@
     ],
     [
      478,
-     "Hillsbrad Foothills"
-    ],
-    [
-     481,
      "Thunder Bluff"
-    ],
-    [
-     485,
-     "Thousand Needles"
     ]
    ]
   },
   "mining_horde_stv_30_37": {
-   "description": "Horde mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde mining route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -19209,23 +14922,8 @@
      "stranglethorn"
     ],
     [
-     48,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      66,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     85,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     88,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -19250,36 +14948,11 @@
     ],
     [
      316,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     319,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     324,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      336,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     345,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     350,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     353,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -19326,7 +14999,7 @@
    ]
   },
   "mining_horde_shendralas_48": {
-   "description": "Horde mining route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde mining route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -19339,7 +15012,7 @@
    ]
   },
   "mining_horde_riverglades_37_42": {
-   "description": "Horde mining route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde mining route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -19372,23 +15045,11 @@
    ]
   },
   "mining_horde_scarlet_42_48": {
-   "description": "Horde mining route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde mining route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     42,
-     "Ratchet"
-    ],
-    [
-     68,
-     "Scarlet Monastery"
-    ],
-    [
-     91,
-     "Undercity"
     ],
     [
      106,
@@ -19404,10 +15065,6 @@
     ],
     [
      313,
-     "The Shimmering Flats"
-    ],
-    [
-     317,
      "Dustwallow Marsh"
     ],
     [
@@ -19419,25 +15076,13 @@
      "Camp Mojache"
     ],
     [
-     459,
-     "Orgrimmar"
-    ],
-    [
-     463,
-     "Camp Mojache"
-    ],
-    [
      481,
-     "Dandred's Fold"
-    ],
-    [
-     486,
      "Arathi Highlands"
     ]
    ]
   },
   "mining_horde_endgame_48_55": {
-   "description": "Horde mining route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde mining route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -19445,28 +15090,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -19491,62 +15116,12 @@
     ],
     [
      435,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     440,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     444,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     457,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     473,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     476,
      "Stonard",
      "kalimdor"
     ],
     [
      481,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     505,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     514,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     527,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     532,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -19600,11 +15175,6 @@
      "eastern"
     ],
     [
-     819,
-     "Kargath",
-     "eastern"
-    ],
-    [
      828,
      "Burning Steppes",
      "eastern"
@@ -19637,7 +15207,7 @@
    ]
   },
   "mining_horde_hyjal_55_60": {
-   "description": "Horde mining route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde mining route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -19681,31 +15251,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -19713,45 +15267,20 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   },
   "herbalism_alliance_westfall_12_20": {
-   "description": "Alliance herbalism route, 12-20: Westfall, Redridge Mountains and Darkshore, then Ashenvale, Wetlands and Duskwood.",
+   "description": "Alliance herbalism route, 12-20: Westfall, Redridge Mountains and Darkshore, then on to Ashenvale, Wetlands and Duskwood (20-30).",
    "sections": [
     [
      1,
-     "Stormwind City",
-     "westfall"
-    ],
-    [
-     2,
      "Westfall",
      "westfall"
     ],
@@ -19826,21 +15355,6 @@
      "lochmodan"
     ],
     [
-     696,
-     "Ironforge",
-     "lochmodan"
-    ],
-    [
-     702,
-     "Loch Modan",
-     "lochmodan"
-    ],
-    [
-     752,
-     "Dun Modr",
-     "lochmodan"
-    ],
-    [
      757,
      "Ironforge",
      "lochmodan"
@@ -19848,7 +15362,7 @@
    ]
   },
   "herbalism_alliance_duskwood_20_30": {
-   "description": "Alliance herbalism route, 20-30: Ashenvale, Wetlands and Duskwood, then Gnomeregan, Desolace, Stranglethorn and Arathi.",
+   "description": "Alliance herbalism route, 20-30: Ashenvale, Wetlands and Duskwood, then on to Gnomeregan, Desolace, Stranglethorn and Arathi (30-37).",
    "sections": [
     [
      1,
@@ -19856,23 +15370,11 @@
     ],
     [
      218,
-     "Sentinel Hill"
-    ],
-    [
-     225,
      "Lake Falathim"
     ],
     [
      242,
-     "Tower of Althalaxx"
-    ],
-    [
-     249,
      "Satyrnaar"
-    ],
-    [
-     276,
-     "Lakeshire"
     ],
     [
      295,
@@ -19883,19 +15385,7 @@
      "Duskwood"
     ],
     [
-     512,
-     "Westfall"
-    ],
-    [
-     518,
-     "Duskwood"
-    ],
-    [
      530,
-     "Stormwind City"
-    ],
-    [
-     534,
      "Menethil Harbor"
     ],
     [
@@ -19903,29 +15393,13 @@
      "The Shrine of Aessina"
     ],
     [
-     567,
-     "Duskwood"
-    ],
-    [
-     571,
-     "Stormwind City"
-    ],
-    [
      581,
-     "Eastvale Logging Camp"
-    ],
-    [
-     586,
      "Duskwood"
-    ],
-    [
-     593,
-     "Darnassus"
     ]
    ]
   },
   "herbalism_alliance_stv_30_37": {
-   "description": "Alliance herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Alliance herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -19953,18 +15427,8 @@
      "stranglethorn"
     ],
     [
-     238,
-     "City of Dalaran",
-     "stranglethorn"
-    ],
-    [
-     255,
+     245,
      "Arathi Highlands",
-     "stranglethorn"
-    ],
-    [
-     300,
-     "Dun Modr",
      "stranglethorn"
     ],
     [
@@ -19975,11 +15439,6 @@
     [
      322,
      "Stormwind City",
-     "stranglethorn"
-    ],
-    [
-     325,
-     "Southshore",
      "stranglethorn"
     ],
     [
@@ -20018,11 +15477,6 @@
      "hillsbrad"
     ],
     [
-     494,
-     "Dun Modr",
-     "hillsbrad"
-    ],
-    [
      498,
      "Southshore",
      "hillsbrad"
@@ -20031,21 +15485,11 @@
      506,
      "Go'Shek Farm",
      "hillsbrad"
-    ],
-    [
-     514,
-     "Southshore",
-     "hillsbrad"
-    ],
-    [
-     517,
-     "Faldir's Cove",
-     "hillsbrad"
     ]
    ]
   },
   "herbalism_alliance_shendralas_48": {
-   "description": "Alliance herbalism route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Alliance herbalism route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -20062,7 +15506,7 @@
    ]
   },
   "herbalism_alliance_riverglades_37_42": {
-   "description": "Alliance herbalism route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Stranglethorn and Dustwallow.",
+   "description": "Alliance herbalism route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -20095,7 +15539,7 @@
    ]
   },
   "herbalism_alliance_scarlet_42_48": {
-   "description": "Alliance herbalism route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Alliance herbalism route, 42-48: Badlands, Stranglethorn Vale, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
@@ -20127,45 +15571,15 @@
     ],
     [
      388,
-     "Loch Modan"
-    ],
-    [
-     395,
-     "Agmond's End"
-    ],
-    [
-     399,
      "Ironforge"
-    ],
-    [
-     415,
-     "Circle of Inner Binding"
-    ],
-    [
-     418,
-     "Ironforge"
-    ],
-    [
-     426,
-     "The Shimmering Flats"
     ]
    ]
   },
   "herbalism_alliance_endgame_48_55": {
-   "description": "Alliance herbalism route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then Mount Hyjal.",
+   "description": "Alliance herbalism route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater and Felwood, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
-     "Feralas",
-     "kalimdor"
-    ],
-    [
-     24,
-     "Dustwallow Marsh",
-     "kalimdor"
-    ],
-    [
-     32,
      "Desolace",
      "kalimdor"
     ],
@@ -20180,22 +15594,12 @@
      "kalimdor"
     ],
     [
-     110,
-     "Nethergarde Keep",
-     "kalimdor"
-    ],
-    [
      121,
      "Un'Goro Crater",
      "kalimdor"
     ],
     [
      295,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     300,
      "Felwood",
      "kalimdor"
     ],
@@ -20210,33 +15614,8 @@
      "kalimdor"
     ],
     [
-     400,
-     "Alcaz Prison",
-     "kalimdor"
-    ],
-    [
-     417,
-     "The Hinterlands",
-     "kalimdor"
-    ],
-    [
      422,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     432,
-     "Burning Steppes",
-     "kalimdor"
-    ],
-    [
-     437,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     444,
-     "Starfall Village",
      "kalimdor"
     ],
     [
@@ -20317,7 +15696,7 @@
    ]
   },
   "herbalism_alliance_hyjal_55_60": {
-   "description": "Alliance herbalism route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Alliance herbalism route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -20358,15 +15737,7 @@
     ],
     [
      97,
-     "Morgan's Vigil"
-    ],
-    [
-     103,
      "Stormwind City"
-    ],
-    [
-     110,
-     "Felstone Field"
     ],
     [
      123,
@@ -20374,18 +15745,10 @@
     ],
     [
      225,
-     "Irontree Woods"
-    ],
-    [
-     229,
      "Winterspring"
     ],
     [
      262,
-     "Gadgetzan"
-    ],
-    [
-     270,
      "Feralas"
     ],
     [
@@ -20393,29 +15756,17 @@
      "Un'Goro Crater"
     ],
     [
-     287,
-     "Azshara"
-    ],
-    [
      290,
      "Western Plaguelands"
     ],
     [
-     296,
-     "Morgan's Vigil"
-    ],
-    [
      300,
      "Pestilent Scar"
-    ],
-    [
-     309,
-     "Tanaris"
     ]
    ]
   },
   "herbalism_horde_barrens_12_20": {
-   "description": "Horde herbalism route, 12-20: The Barrens, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde herbalism route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -20423,6 +15774,18 @@
     ],
     [
      2,
+     "The Crossroads"
+    ],
+    [
+     27,
+     "The Forgotten Pools"
+    ],
+    [
+     39,
+     "The Crossroads"
+    ],
+    [
+     48,
      "The Barrens"
     ],
     [
@@ -20432,27 +15795,11 @@
     [
      273,
      "Thunder Bluff"
-    ],
-    [
-     280,
-     "Wailing Caverns"
-    ],
-    [
-     293,
-     "Thunder Bluff"
-    ],
-    [
-     304,
-     "Ragefire Chasm"
-    ],
-    [
-     308,
-     "Thunder Bluff"
     ]
    ]
   },
   "herbalism_horde_silverpine_12_20": {
-   "description": "Horde herbalism route, 12-20: Undercity and Silverpine Forest, then Barrens, Stonetalon, Hillsbrad and Ashenvale.",
+   "description": "Horde herbalism route, 12-20: Undercity and Silverpine Forest, then on to Barrens, Stonetalon, Hillsbrad and Ashenvale (20-30).",
    "sections": [
     [
      1,
@@ -20468,14 +15815,6 @@
     ],
     [
      121,
-     "The Sepulcher"
-    ],
-    [
-     145,
-     "Undercity"
-    ],
-    [
-     160,
      "The Sepulcher"
     ],
     [
@@ -20497,19 +15836,11 @@
    ]
   },
   "herbalism_horde_stonetalon_20_30": {
-   "description": "Horde herbalism route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then Needles, Stonetalon, Desolace, Stranglethorn, Arathi and Gnomeregan.",
+   "description": "Horde herbalism route, 20-30: The Barrens, Stonetalon Mountains, Hillsbrad Foothills, Ashenvale and Thousand Needles, then on to Desolace, Stranglethorn, Arathi and Gnomeregan (30-37).",
    "sections": [
     [
      1,
-     "Thunder Bluff"
-    ],
-    [
-     2,
      "The Barrens"
-    ],
-    [
-     185,
-     "The Sepulcher"
     ],
     [
      201,
@@ -20521,10 +15852,6 @@
     ],
     [
      342,
-     "Undercity"
-    ],
-    [
-     355,
      "Ashenvale"
     ],
     [
@@ -20541,20 +15868,12 @@
     ],
     [
      487,
-     "Hillsbrad Foothills"
-    ],
-    [
-     490,
      "Thunder Bluff"
-    ],
-    [
-     494,
-     "Thousand Needles"
     ]
    ]
   },
   "herbalism_horde_stv_30_37": {
-   "description": "Horde herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then Shen'dralas.",
+   "description": "Horde herbalism route, 30-37: Desolace, Stranglethorn Vale and Arathi Highlands, then on to Shen'dralas (37).",
    "sections": [
     [
      1,
@@ -20562,23 +15881,8 @@
      "stranglethorn"
     ],
     [
-     40,
-     "Camp Taurajo",
-     "stranglethorn"
-    ],
-    [
      58,
      "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     76,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     79,
-     "Thunder Bluff",
      "stranglethorn"
     ],
     [
@@ -20603,36 +15907,11 @@
     ],
     [
      307,
-     "Excavation Site: Wetlands",
-     "stranglethorn"
-    ],
-    [
-     310,
-     "Orgrimmar",
-     "stranglethorn"
-    ],
-    [
-     315,
      "Alterac Mountains",
      "stranglethorn"
     ],
     [
      327,
-     "Tarren Mill",
-     "stranglethorn"
-    ],
-    [
-     336,
-     "Stonetalon Mountains",
-     "stranglethorn"
-    ],
-    [
-     341,
-     "Undercity",
-     "stranglethorn"
-    ],
-    [
-     344,
      "Thunder Bluff",
      "stranglethorn"
     ],
@@ -20679,7 +15958,7 @@
    ]
   },
   "herbalism_horde_shendralas_48": {
-   "description": "Horde herbalism route, 36-38: Shen'dralas, then The Riverglades.",
+   "description": "Horde herbalism route, 36-38: Shen'dralas, then on to The Riverglades (36-42).",
    "sections": [
     [
      1,
@@ -20692,7 +15971,7 @@
    ]
   },
   "herbalism_horde_riverglades_37_42": {
-   "description": "Horde herbalism route, 36-42: The Riverglades, then Scarlet Monastery, Badlands, Swamp, Stranglethorn and Dustwallow.",
+   "description": "Horde herbalism route, 36-42: The Riverglades, then on to Scarlet Monastery, Badlands, Swamp and Dustwallow (42-48).",
    "sections": [
     [
      1,
@@ -20725,23 +16004,11 @@
    ]
   },
   "herbalism_horde_scarlet_42_48": {
-   "description": "Horde herbalism route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then Feralas, Maraudon, Tanaris, Sunken Temple and Winterspring.",
+   "description": "Horde herbalism route, 42-48: Badlands, Swamp of Sorrows, Stranglethorn Vale, Dustwallow Marsh, Tanaris and Feralas, then on to Maraudon, Sunken Temple and Winterspring (48-55).",
    "sections": [
     [
      1,
      "Arathi Highlands"
-    ],
-    [
-     35,
-     "Ratchet"
-    ],
-    [
-     60,
-     "Scarlet Monastery"
-    ],
-    [
-     83,
-     "Undercity"
     ],
     [
      98,
@@ -20757,10 +16024,6 @@
     ],
     [
      305,
-     "The Shimmering Flats"
-    ],
-    [
-     309,
      "Dustwallow Marsh"
     ],
     [
@@ -20772,25 +16035,13 @@
      "Camp Mojache"
     ],
     [
-     451,
-     "Orgrimmar"
-    ],
-    [
-     455,
-     "Camp Mojache"
-    ],
-    [
      473,
-     "Dandred's Fold"
-    ],
-    [
-     478,
      "Arathi Highlands"
     ]
    ]
   },
   "herbalism_horde_endgame_48_55": {
-   "description": "Horde herbalism route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then Mount Hyjal.",
+   "description": "Horde herbalism route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -20798,28 +16049,8 @@
      "kalimdor"
     ],
     [
-     34,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     37,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     45,
-     "Desolace",
-     "kalimdor"
-    ],
-    [
      67,
      "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     98,
-     "Burning Steppes",
      "kalimdor"
     ],
     [
@@ -20844,62 +16075,12 @@
     ],
     [
      435,
-     "Undercity",
-     "kalimdor"
-    ],
-    [
-     440,
-     "Orgrimmar",
-     "kalimdor"
-    ],
-    [
-     444,
-     "Thunder Bluff",
-     "kalimdor"
-    ],
-    [
-     449,
-     "Valormok",
-     "kalimdor"
-    ],
-    [
-     465,
-     "Stonard",
-     "kalimdor"
-    ],
-    [
-     481,
-     "Shadra'Alor",
-     "kalimdor"
-    ],
-    [
-     484,
      "Stonard",
      "kalimdor"
     ],
     [
      489,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     521,
-     "Alcaz Island",
-     "kalimdor"
-    ],
-    [
-     530,
      "Blackrock Depths",
-     "kalimdor"
-    ],
-    [
-     543,
-     "Gadgetzan",
-     "kalimdor"
-    ],
-    [
-     548,
-     "Un'Goro Crater",
      "kalimdor"
     ],
     [
@@ -20953,11 +16134,6 @@
      "eastern"
     ],
     [
-     843,
-     "Kargath",
-     "eastern"
-    ],
-    [
      852,
      "Burning Steppes",
      "eastern"
@@ -20990,7 +16166,7 @@
    ]
   },
   "herbalism_horde_hyjal_55_60": {
-   "description": "Horde herbalism route, 54-60: Mount Hyjal, then Plaguelands, Dire Maul and Silithus.",
+   "description": "Horde herbalism route, 54-60: Mount Hyjal, then on to Plaguelands, Dire Maul and Silithus (60).",
    "sections": [
     [
      1,
@@ -21034,31 +16210,15 @@
      "Undercity"
     ],
     [
-     97,
-     "Felstone Field"
-    ],
-    [
      110,
      "Eastern Plaguelands"
     ],
     [
      237,
-     "Western Plaguelands"
-    ],
-    [
-     242,
-     "Felwood"
-    ],
-    [
-     247,
      "Everlook"
     ],
     [
      282,
-     "Gadgetzan"
-    ],
-    [
-     290,
      "Camp Mojache"
     ],
     [
@@ -21066,32 +16226,12 @@
      "Swamp of Sorrows"
     ],
     [
-     306,
-     "Blasted Lands"
-    ],
-    [
-     311,
-     "Azshara"
-    ],
-    [
-     315,
-     "Burning Steppes"
-    ],
-    [
      318,
      "Pestilent Scar"
     ],
     [
      330,
-     "Camp Mojache"
-    ],
-    [
-     333,
      "Tanaris"
-    ],
-    [
-     339,
-     "The Shaper's Terrace"
     ]
    ]
   }

@@ -5,7 +5,7 @@ if not AetherGuide or AetherGuide.API_VERSION ~= 1 then return end
 AetherGuide:RegisterGuide({
     id = "runs_alliance_start",
     title = "Dungeons: Questing to 17",
-    description = "Alliance dungeon leveling route, 12-17: Westfall and Redridge Mountains, then Wailing Caverns.",
+    description = "Alliance dungeon leveling route, 12-17: Westfall and Redridge Mountains, then on to Wailing Caverns (17).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 12,
@@ -208,7 +208,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_wailing_caverns",
     title = "Dungeons: Wailing Caverns (17-17)",
-    description = "Alliance dungeon leveling route, 17: The Barrens, then The Deadmines.",
+    description = "Alliance dungeon leveling route, 17: The Barrens, then on to The Deadmines (17-22).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 17,
@@ -232,7 +232,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_the_deadmines",
     title = "Dungeons: The Deadmines (17-22)",
-    description = "Alliance dungeon leveling route, 17-22: Stormwind City and Westfall, then Shadowfang Keep.",
+    description = "Alliance dungeon leveling route, 17-22: Stormwind City and Westfall, then on to Shadowfang Keep (22-24).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 17,
@@ -243,12 +243,12 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 167, zoneMapId = 1453, x = 70.3, y = 40.8, minLevel = 15, groupSize = 5, section = "Stormwind City", note = "Group quest: Accept Oh Brother. . . from Wilder Thistlenettle." },
         { action = "ACCEPT", questId = 168, zoneMapId = 1453, x = 70.3, y = 40.8, minLevel = 14, groupSize = 5, note = "Group quest: Accept Collecting Memories from Wilder Thistlenettle." },
         { action = "ACCEPT", questId = 2040, zoneMapId = 1453, x = 62.6, y = 34.1, minLevel = 15, dungeon = "The Deadmines", note = "Dungeon (The Deadmines): Accept Underground Assault from Shoni the Shilent." },
-        { action = "COMPLETE", questId = 167, zoneMapId = 1436, x = 42.2, y = 82.6, groupSize = 5, section = "Westfall", note = "Group quest: Oh Brother. . .: Collect Thistlenettle's Badge from Foreman Thistlenettle." },
+        { action = "COMPLETE", questId = 167, zoneMapId = 1436, x = 42.2, y = 82.6, groupSize = 5, note = "Group quest: Oh Brother. . .: Collect Thistlenettle's Badge from Foreman Thistlenettle." },
         { action = "COMPLETE", questId = 168, zoneMapId = 1436, x = 42.2, y = 82.6, groupSize = 5, note = "Group quest: Collecting Memories: Collect Miners' Union Card from Skeletal Miner and Undead Excavator." },
         { action = "TRAVEL", zoneMapId = 1436, x = 42.5, y = 71.7, radius = 40, dungeon = "The Deadmines", note = "That's every quest for The Deadmines you can take now. Head in." },
         { action = "GRIND", zoneMapId = 1436, x = 42.5, y = 71.7, level = 22, dungeon = "The Deadmines", note = "Run The Deadmines with a group until you reach level 22, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
         { action = "COMPLETE", questId = 2040, zoneMapId = 1436, x = 42.5, y = 71.7, dungeon = "The Deadmines", note = "Dungeon (The Deadmines): Underground Assault: Collect Gnoam Sprecklesprocket from Sneed's Shredder." },
-        { action = "TURNIN", questId = 167, zoneMapId = 1453, x = 70.3, y = 40.8, groupSize = 5, section = "Stormwind City", note = "Group quest: Turn in Oh Brother. . . to Wilder Thistlenettle." },
+        { action = "TURNIN", questId = 167, zoneMapId = 1453, x = 70.3, y = 40.8, groupSize = 5, note = "Group quest: Turn in Oh Brother. . . to Wilder Thistlenettle." },
         { action = "TURNIN", questId = 168, zoneMapId = 1453, x = 70.3, y = 40.8, groupSize = 5, note = "Group quest: Turn in Collecting Memories to Wilder Thistlenettle." },
         { action = "TURNIN", questId = 2040, zoneMapId = 1453, x = 62.6, y = 34.1, dungeon = "The Deadmines", note = "Dungeon (The Deadmines): Turn in Underground Assault to Shoni the Shilent." },
     },
@@ -257,7 +257,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_shadowfang_keep",
     title = "Dungeons: Shadowfang Keep (22-24)",
-    description = "Alliance dungeon leveling route, 22-24: Silverpine Forest, then Blackfathom Deeps.",
+    description = "Alliance dungeon leveling route, 22-24: Silverpine Forest, then on to Blackfathom Deeps (24).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 22,
@@ -273,7 +273,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_blackfathom_deeps",
     title = "Dungeons: Blackfathom Deeps (24-24)",
-    description = "Alliance dungeon leveling route, 24: Ironforge, Darnassus, Darkshore and Ashenvale, then The Stockade.",
+    description = "Alliance dungeon leveling route, 24: Ironforge, Darnassus, Darkshore and Ashenvale, then on to The Stockade (24-29).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 24,
@@ -304,7 +304,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_the_stockade",
     title = "Dungeons: The Stockade (24-29)",
-    description = "Alliance dungeon leveling route, 24-29: Duskwood, Redridge Mountains and Stormwind City, then Gnomeregan.",
+    description = "Alliance dungeon leveling route, 24-29: Duskwood, Redridge Mountains and Stormwind City, then on to Gnomeregan (29-30).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 24,
@@ -332,7 +332,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_gnomeregan",
     title = "Dungeons: Gnomeregan (29-30)",
-    description = "Alliance dungeon leveling route, 29-30: Ironforge and Dun Morogh, then Razorfen Kraul.",
+    description = "Alliance dungeon leveling route, 29-30: Ironforge and Dun Morogh, then on to Razorfen Kraul (30).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 29,
@@ -393,7 +393,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_razorfen_kraul",
     title = "Dungeons: Razorfen Kraul (30-30)",
-    description = "Alliance dungeon leveling route, 30: The Barrens and Darnassus, then Scarlet Monastery.",
+    description = "Alliance dungeon leveling route, 30: The Barrens and Darnassus, then on to Scarlet Monastery (30-37).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 30,
@@ -416,7 +416,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_scarlet_monastery",
     title = "Dungeons: Scarlet Monastery (30-37)",
-    description = "Alliance dungeon leveling route, 30-37: Ironforge and Tirisfal Glades, then Razorfen Downs.",
+    description = "Alliance dungeon leveling route, 30-37: Ironforge and Tirisfal Glades, then on to Razorfen Downs (37-41).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 30,
@@ -425,7 +425,7 @@ AetherGuide:RegisterGuide({
     protected = true,
     steps = {
         { action = "ACCEPT", questId = 1050, zoneMapId = 1455, x = 75.0, y = 12.5, minLevel = 28, dungeon = "Scarlet Monastery", section = "Ironforge", note = "Dungeon (Scarlet Monastery): Accept Mythology of the Titans from Librarian Mae Paledust." },
-        { action = "TRAVEL", zoneMapId = 1420, x = 82.6, y = 33.8, radius = 40, dungeon = "Scarlet Monastery", section = "Scarlet Watch Post", note = "That's every quest for Scarlet Monastery you can take now. Head in." },
+        { action = "TRAVEL", zoneMapId = 1420, x = 82.6, y = 33.8, radius = 40, dungeon = "Scarlet Monastery", note = "That's every quest for Scarlet Monastery you can take now. Head in." },
         { action = "GRIND", zoneMapId = 1420, x = 82.6, y = 33.8, level = 37, dungeon = "Scarlet Monastery", note = "Run Scarlet Monastery with a group until you reach level 37, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
         { action = "COMPLETE", questId = 1050, zoneMapId = 1420, x = 82.6, y = 33.8, dungeon = "Scarlet Monastery", note = "Dungeon (Scarlet Monastery): Mythology of the Titans: Collect Mythology of the Titans from Mythology of the Titans." },
         { action = "TURNIN", questId = 1050, zoneMapId = 1455, x = 75.0, y = 12.5, dungeon = "Scarlet Monastery", note = "Dungeon (Scarlet Monastery): Turn in Mythology of the Titans to Librarian Mae Paledust." },
@@ -435,7 +435,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_razorfen_downs",
     title = "Dungeons: Razorfen Downs (37-41)",
-    description = "Alliance dungeon leveling route, 37-41: The Barrens, then Uldaman.",
+    description = "Alliance dungeon leveling route, 37-41: The Barrens, then on to Uldaman (41-44).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 37,
@@ -459,7 +459,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_uldaman",
     title = "Dungeons: Uldaman (41-44)",
-    description = "Alliance dungeon leveling route, 41-44: Badlands, Ironforge and Loch Modan, then Zul'Farrak.",
+    description = "Alliance dungeon leveling route, 41-44: Badlands, Ironforge and Loch Modan, then on to Zul'Farrak (44-46).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 41,
@@ -500,7 +500,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_zul_farrak",
     title = "Dungeons: Zul'Farrak (44-46)",
-    description = "Alliance dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then Maraudon.",
+    description = "Alliance dungeon leveling route, 44-46: Tanaris, Thousand Needles and Dustwallow Marsh, then on to Maraudon (46-50).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 44,
@@ -535,7 +535,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_maraudon",
     title = "Dungeons: Maraudon (46-50)",
-    description = "Alliance dungeon leveling route, 46-50: Desolace and Dustwallow Marsh, then The Temple of Atal'Hakkar.",
+    description = "Alliance dungeon leveling route, 46-50: Desolace and Dustwallow Marsh, then on to The Temple of Atal'Hakkar (50-52).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 46,
@@ -566,7 +566,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_the_temple_of_atal_hakkar",
     title = "Dungeons: The Temple of Atal'Hakkar (50-52)",
-    description = "Alliance dungeon leveling route, 50-52: The Hinterlands and Swamp of Sorrows, then Blackrock Depths.",
+    description = "Alliance dungeon leveling route, 50-52: The Hinterlands and Swamp of Sorrows, then on to Blackrock Depths (52-54).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 50,
@@ -575,7 +575,7 @@ AetherGuide:RegisterGuide({
     protected = true,
     steps = {
         { action = "ACCEPT", questId = 1446, zoneMapId = 1425, x = 33.8, y = 75.2, minLevel = 38, dungeon = "The Temple of Atal'Hakkar", section = "Shadra'Alor", note = "Dungeon (The Temple of Atal'Hakkar): Accept Jammal'an the Prophet from Atal'ai Exile." },
-        { action = "TRAVEL", zoneMapId = 1435, x = 69.9, y = 53.5, radius = 40, dungeon = "The Temple of Atal'Hakkar", section = "Pool of Tears", note = "That's every quest for The Temple of Atal'Hakkar you can take now. Head in." },
+        { action = "TRAVEL", zoneMapId = 1435, x = 69.9, y = 53.5, radius = 40, dungeon = "The Temple of Atal'Hakkar", note = "That's every quest for The Temple of Atal'Hakkar you can take now. Head in." },
         { action = "GRIND", zoneMapId = 1435, x = 69.9, y = 53.5, level = 52, dungeon = "The Temple of Atal'Hakkar", note = "Run The Temple of Atal'Hakkar with a group until you reach level 52, doing the quests below on the way. Solo? Kill monsters at your level near here instead." },
         { action = "COMPLETE", questId = 1446, zoneMapId = 1435, x = 69.9, y = 53.5, dungeon = "The Temple of Atal'Hakkar", note = "Dungeon (The Temple of Atal'Hakkar): Jammal'an the Prophet: Collect Head of Jammal'an from Jammal'an the Prophet." },
         { action = "TURNIN", questId = 1446, zoneMapId = 1425, x = 33.8, y = 75.2, dungeon = "The Temple of Atal'Hakkar", note = "Dungeon (The Temple of Atal'Hakkar): Turn in Jammal'an the Prophet to Atal'ai Exile." },
@@ -585,7 +585,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_blackrock_depths",
     title = "Dungeons: Blackrock Depths (52-54)",
-    description = "Alliance dungeon leveling route, 52-54: Burning Steppes, Dun Morogh and Searing Gorge, then Dire Maul.",
+    description = "Alliance dungeon leveling route, 52-54: Burning Steppes, Dun Morogh and Searing Gorge, then on to Dire Maul (54-55).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 52,
@@ -597,7 +597,7 @@ AetherGuide:RegisterGuide({
         { action = "ACCEPT", questId = 4286, zoneMapId = 1428, x = 84.6, y = 68.7, minLevel = 50, dungeon = "Blackrock Depths", note = "Dungeon (Blackrock Depths): Accept The Good Stuff from Oralius." },
         { action = "ACCEPT", questId = 4128, zoneMapId = 1419, x = 63.6, y = 20.6, minLevel = 50, note = "Accept Ragnar Thunderbrew from Enohar Thunderbrew." },
         { action = "ACCEPT", questId = 4324, zoneMapId = 1446, x = 67.0, y = 23.9, minLevel = 48, note = "Accept Yuka Screwspigot from Yorba Screwspigot." },
-        { action = "TURNIN", questId = 4128, zoneMapId = 1426, x = 46.8, y = 52.4, section = "Steelgrill's Depot", note = "Turn in Ragnar Thunderbrew to Ragnar Thunderbrew." },
+        { action = "TURNIN", questId = 4128, zoneMapId = 1426, x = 46.8, y = 52.4, note = "Turn in Ragnar Thunderbrew to Ragnar Thunderbrew." },
         { action = "ACCEPT", questId = 4126, zoneMapId = 1426, x = 46.8, y = 52.4, minLevel = 50, pre = { 4128 }, preNeed = 1, note = "Accept Hurley Blackbreath from Ragnar Thunderbrew." },
         { action = "COMPLETE", questId = 4126, zoneMapId = 1426, x = 46.8, y = 52.4, gameWaypoint = true, note = "Hurley Blackbreath: Collect Lost Thunderbrew Recipe from Hurley Blackbreath and Blackbreath Crony." },
         { action = "TURNIN", questId = 4126, zoneMapId = 1426, x = 46.8, y = 52.4, note = "Turn in Hurley Blackbreath to Ragnar Thunderbrew." },
@@ -627,7 +627,7 @@ AetherGuide:RegisterGuide({
 AetherGuide:RegisterGuide({
     id = "runs_alliance_dire_maul",
     title = "Dungeons: Dire Maul (54-55)",
-    description = "Alliance dungeon leveling route, 54-55: Feralas, then Blackrock Spire.",
+    description = "Alliance dungeon leveling route, 54-55: Feralas, then on to Blackrock Spire (55-60).",
     category = "Dungeon leveling route (12-60)",
     faction = "Alliance",
     minLevel = 54,
@@ -680,7 +680,7 @@ AetherGuide:RegisterGuide({
         { action = "TURNIN", questId = 4867, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Turn in Urok Doomhowl to Warosh inside Blackrock Spire." },
         { action = "TURNIN", questId = 5001, zoneMapId = 1427, x = 34.8, y = 85.3, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Turn in Bijou's Belongings to Bijou inside Blackrock Spire." },
         { action = "ACCEPT", questId = 5002, zoneMapId = 1427, x = 34.8, y = 85.3, minLevel = 55, pre = { 5001 }, preNeed = 1, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Accept Message to Maxwell from Bijou inside Blackrock Spire." },
-        { action = "TURNIN", questId = 4701, zoneMapId = 1428, x = 85.8, y = 69.0, dungeon = "Blackrock Spire", section = "Morgan's Vigil", note = "Dungeon (Blackrock Spire): Turn in Put Her Down to Helendis Riverhorn." },
+        { action = "TURNIN", questId = 4701, zoneMapId = 1428, x = 85.8, y = 69.0, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Turn in Put Her Down to Helendis Riverhorn." },
         { action = "TURNIN", questId = 5002, zoneMapId = 1428, x = 84.7, y = 69.0, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Turn in Message to Maxwell to Marshal Maxwell." },
         { action = "ACCEPT", questId = 5081, zoneMapId = 1428, x = 84.7, y = 69.0, minLevel = 55, pre = { 5002 }, preNeed = 1, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Accept Maxwell's Mission from Marshal Maxwell." },
         { action = "TURNIN", questId = 4862, zoneMapId = 1428, x = 65.9, y = 21.9, dungeon = "Blackrock Spire", note = "Dungeon (Blackrock Spire): Turn in En-Ay-Es-Tee-Why to Kibler." },

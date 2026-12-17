@@ -35,15 +35,20 @@ they fall in):
    them are, otherwise after the zone; a part has at least MIN_PART steps, and
    each extra part must be worth it (SPLIT_COST); neighbours with the same name
    are one section;
-3. while the default path has more than MAX_SECTIONS sections, the cost of a
-   split goes up (zone and choice boundaries stay).
+3. a stop of up to ERRAND_MAX steps in a town or capital between two stays in
+   the same zone is an errand too;
+4. while the default path has more than MAX_SECTIONS sections, the cost of a
+   split goes up; if that isn't enough, the smallest section joins its smaller
+   neighbour under the bigger one's name (zone changes too; a choice's
+   boundaries last), so the default path has at most MAX_SECTIONS;
+5. two neighbouring sections never have the same name.
 
-Descriptions: "<Faction> <route kind>, <levels>: <zones>, then <next chapter>."
-from the guide's own header and steps: the zones of the default path (no
-choice, or each choice's first option) with at least ZONE_SHARE of its steps,
-in the order they first come up, and the next chapter's title (nextGuideId)
-without its route prefix and levels. Shortened (fewer zones) to fit 200
-characters.
+Descriptions: "<Faction> <route kind>, <levels>: <zones>, then on to <next
+chapter> (<its levels>)." from the guide's own header and steps: the zones of
+the default path (no choice, or each choice's first option) with at least
+ZONE_SHARE of its steps, in the order they first come up, and the places in
+the next chapter's title (nextGuideId) that aren't named already. Shortened
+(fewer zones) to fit 200 characters.
 
     python3 tools/section_names.py --refresh-places   # reread the Explorer pack's areas
     python3 tools/section_names.py                    # put sections and descriptions on every route file
@@ -72,6 +77,7 @@ FAMILIES = ("campaign", "speed", "alt", "hardcore", "group", "duo", "hardcoreduo
             "runs", "nogrind", "gather")
 RADIUS = 7.0          # map units (0-100) from an area's point
 MIN_VISIT = 3         # steps in a zone for a visit of its own (fewer: an errand)
+ERRAND_MAX = 6        # steps in a town or capital between two stays in one zone: an errand
 MIN_PART = 5          # steps in a part of a zone visit named after an area
 SPLIT_COST = 2.0      # how many better-named steps a split inside a zone visit must give
 MAX_SECTIONS = 8      # on the default path
@@ -244,6 +250,9 @@ def guide_sections(d, infos, defaults):
     for n, (key, idx) in enumerate(raw):
         errand = (len(idx) < MIN_VISIT and visits and visits[-1][0][1] == key[1]
                   and (n + 1 == len(raw) or raw[n + 1][0][1] == key[1]))
+        # A short stop in a town or capital between two stays in the same zone.
+        errand = errand or (len(idx) <= ERRAND_MAX and visits and n + 1 < len(raw)
+                            and visits[-1][0] == raw[n + 1][0])
         if errand:
             continue
         if visits and visits[-1][0] == key:
@@ -264,8 +273,65 @@ def guide_sections(d, infos, defaults):
         on_default = [i for i in marks if infos[i]["choice"] is None or infos[i]["choice"] in defaults]
         fixed = sum(1 for (m, c), idx in visits if c is None or c in defaults)
         if len(on_default) <= MAX_SECTIONS or len(on_default) <= fixed or cost > 400:
-            return marks
+            return limit(marks, infos, defaults)
         cost *= 1.25
+
+
+def path_of(infos, defaults, option=None):
+    """Step indexes of one path through the guide (the default path, or the
+    default with `option` in place of its group's first option)."""
+    return [i for i, s in enumerate(infos) if not s["restricted"] and
+            (s["choice"] is None or (s["choice"] == option if option else s["choice"] in defaults))]
+
+
+def limit(marks, infos, defaults):
+    """At most MAX_SECTIONS on the default path: the smallest section joins its
+    smaller neighbour under the bigger one's name (a choice's first section and
+    the first after a choice stay while anything else can go); never two
+    neighbours with the same name on any path."""
+    path = path_of(infos, defaults)
+    pos = {i: n for n, i in enumerate(path)}
+
+    def choice_mark(k):
+        n = pos[k]
+        return n > 0 and infos[path[n - 1]]["choice"] != infos[k]["choice"]
+
+    def dedupe():
+        for option in [None] + sorted({s["choice"] for s in infos if s["choice"] and s["choice"] not in defaults}):
+            seq = [i for i in path_of(infos, defaults, option) if i in marks]
+            for a, b in zip(seq, seq[1:]):
+                # Only drop a mark every path shares the same way, or one inside the option.
+                if marks.get(a) == marks.get(b) and (option is None or infos[b]["choice"] == option):
+                    del marks[b]
+
+    dedupe()
+    while True:
+        seq = [i for i in path if i in marks]
+        if len(seq) <= MAX_SECTIONS:
+            break
+        ends = seq[1:] + [None]
+        size = [(pos[e] if e is not None else len(path)) - pos[b] for b, e in zip(seq, ends)]
+        best = None
+        for strict in (True, False):
+            for n in sorted(range(len(seq)), key=lambda n: (size[n], n)):
+                nb = [m for m in (n - 1, n + 1) if 0 <= m < len(seq)]
+                nb.sort(key=lambda m: (size[m], m))
+                for m in nb:
+                    later = seq[max(n, m)]
+                    if strict and choice_mark(later):
+                        continue
+                    best = (min(n, m), max(n, m))
+                    break
+                if best:
+                    break
+            if best:
+                break
+        a, b = best
+        name = marks[seq[a]] if size[a] >= size[b] else marks[seq[b]]
+        del marks[seq[b]]
+        marks[seq[a]] = name
+        dedupe()
+    return marks
 
 
 # -- descriptions ------------------------------------------------------------------
@@ -287,6 +353,25 @@ def chapter_name(title):
     return re.sub(r"\s*\(\d+(?:-\d+)?\)\s*$", "", t).replace(" & ", " and ").strip()
 
 
+def _same_place(part, zone):
+    a, b = part.lower(), zone.lower()
+    a, b = re.sub(r"^the ", "", a), re.sub(r"^the ", "", b)
+    inside = lambda x, y: re.search(r"(^|\s)" + re.escape(x) + r"(\s|$)", y) is not None  # noqa: E731
+    return inside(a, b) or inside(b, a)
+
+
+def next_chapter(title, named):
+    """"Stonetalon, Hillsbrad and Ashenvale (20-30)": the next chapter's title
+    without the places this description already names, with its levels."""
+    lv = re.search(r"\((\d+(?:-\d+)?)\)\s*$", title or "")
+    parts = re.split(r", | and ", chapter_name(title))
+    keep = [p for p in parts if p and not any(_same_place(p, z) for z in named)]
+    if not keep:
+        return None
+    levels = re.sub(r"^(\d+)-\1$", r"\1", lv.group(1)) if lv else None
+    return join_names(keep) + (f" ({levels})" if levels else "")
+
+
 def description(d, family, gid, lines, infos, defaults, titles):
     faction = header(lines, "faction")
     lo, hi = header(lines, "minLevel"), header(lines, "maxLevel")
@@ -300,14 +385,14 @@ def description(d, family, gid, lines, infos, defaults, titles):
                 order.append(z)
     zones = [z for z in order if count[z] >= ZONE_SHARE * len(path)] or order[:1]
     nxt = header(lines, "nextGuideId")
-    then = chapter_name(titles.get(nxt)) if nxt and titles.get(nxt) else None
+    then = next_chapter(titles.get(nxt), order) if nxt and titles.get(nxt) else None
     levels = f"{lo}-{hi}" if lo != hi else f"{lo}"
     while True:
         text = f"{faction} {kind_of(family, gid)}, {levels}"
         if zones:
             text += ": " + join_names(zones)
         if then:
-            text += ", then " + then
+            text += ", then on to " + then
         text += "."
         if len(text) <= MAX_DESCRIPTION or (not zones and not then):
             break
