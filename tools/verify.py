@@ -17,6 +17,9 @@ With --questiedb it also checks each quest against the database:
   - new-zone quests that need a reputation carry a matching rep field
   - ACCEPT and TURNIN coordinates are where the quest giver actually stands
   - every correction in tools/data/corrections.json still matches QuestieDB
+  - the steps in tools/data/owner_confirmed.json (positions the owner confirmed
+    in game, Dec 2026, where QuestieDB or AllTheThings says otherwise) are
+    accepted at exactly the listed position; nothing else gets a wider tolerance
   - quests of Forever's new dungeons (tools/data/new_dungeons.json, from
     AllTheThings) are checked the same way once att_dungeons.py adds them;
     their guessed turn-ins must carry gameWaypoint, and a pickup from an item
@@ -38,6 +41,7 @@ from lupa import LuaRuntime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import corrections  # noqa: E402
 import layout  # noqa: E402
+import owner_confirmed  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VALID = {"ACCEPT", "COMPLETE", "TURNIN", "TRAVEL", "FLY", "HEARTH", "TRAIN", "GRIND", "BUY"}
@@ -237,7 +241,8 @@ def check_new_zone(where, s, q, faction, done, problems):
             problems.append(f"{where}: needs {q['pre']} turned in first")
         near = min((math.hypot(p[1] - s["x"], p[2] - s["y"]) for p in q["points"] if p[0] == s["zoneMapId"]),
                    default=None)
-        if near is None or near > 1.0:
+        if (near is None or near > 1.0) and not owner_confirmed.position_ok(s["questId"], a, s["zoneMapId"],
+                                                                            s["x"], s["y"]):
             problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
     elif a == "TURNIN":
         if not s.get("gameWaypoint"):
@@ -333,7 +338,8 @@ def check_path_against_db(g, option, steps, db, faction, done, problems):
         # NPCs only met inside a dungeon have no map position; the step points
         # at the entrance and its note says so.
         inside = " inside " in (s.get("note") or "") and any(not db.spawns(k, e) for k, e in givers)
-        if (near is None or near > 1.0) and not inside:
+        if (near is None or near > 1.0) and not inside and not owner_confirmed.position_ok(q, a, s["zoneMapId"],
+                                                                                            s["x"], s["y"]):
             problems.append(f"{where}: no quest giver at {s['x']}, {s['y']} (nearest {near})")
 
 
@@ -425,6 +431,7 @@ def main():
         import forever_class_quests
         forever_class_quests.inject(db)
     problems += layout.check()
+    problems += owner_confirmed.problems()
     if db:
         problems += corrections.check(db)
     seen_ids = {}

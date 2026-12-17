@@ -16,6 +16,11 @@ Oracles" for Murloc Oracle, but only if no other objective of the quest could
 be meant), written in figures or words ("five helpings of Crisp Spider Meat").
 Anything else gets no count.
 
+Where the owner counted in game and QuestieDB's text says otherwise, his count
+is used (tools/data/owner_confirmed.json, tools/owner_confirmed.py: Army of the
+Black Dragon's Firemane Scouts and Stalking the Stalkers' Silvermane Howlers,
+15 each).
+
 Only plain notes get one: "<Quest>: Kill <objective>." or "<Quest>: Collect
 <objective> from <monsters>." (with no other colon: "JOB OPPORTUNITY: ..."
 quests keep theirs as they are), on a step that isn't optional, and only where
@@ -163,9 +168,15 @@ _data = None
 
 
 def data():
+    """QuestieDB's counts, with the owner's confirmed counts over them."""
     global _data
     if _data is None:
-        _data = json.loads(DATA.read_text(encoding="utf-8"))["quests"] if DATA.exists() else {}
+        import owner_confirmed
+        d = json.loads(DATA.read_text(encoding="utf-8"))["quests"] if DATA.exists() else {}
+        for qid, objs in owner_confirmed.counts().items():
+            if qid in d:
+                d[qid] = dict(d[qid], counts=dict(d[qid]["counts"], **objs))
+        _data = d
     return _data
 
 

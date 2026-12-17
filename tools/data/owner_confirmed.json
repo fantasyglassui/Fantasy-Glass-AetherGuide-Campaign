@@ -1,0 +1,103 @@
+{
+ "about": "Values the owner confirmed in game (Dec 2026) where QuestieDB or AllTheThings says otherwise. They came in with his DEV14.132 hand edits (tools/data/dev14_overlay.json), were first held back because the reference data disagreed, and are now applied as his. tools/objective_counts.py writes these counts in place of QuestieDB's; tools/verify.py accepts these positions for these steps only (the same 0.05 map units as written, no wider tolerance). The engine's quest facts need the same counts (docs/DEV14-CONTENT-REVIEW.md, \"Owner-confirmed values\"). Add an entry only for a value the owner checked in game, with what the reference data says.",
+ "counts": [
+  {
+   "questId": 1168,
+   "quest": "Army of the Black Dragon",
+   "objective": "Firemane Scout",
+   "count": 15,
+   "reference": "QuestieDB objective text: kill 10 Firemane Scouts, 10 Firemane Ash Tails, and 5 Firemane Scalebanes",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 7828,
+   "quest": "Stalking the Stalkers",
+   "objective": "Silvermane Howler",
+   "count": 15,
+   "reference": "QuestieDB objective text: kill 10 Silvermane Stalkers and 10 Silvermane Howlers",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  }
+ ],
+ "positions": [
+  {
+   "questId": 5644,
+   "action": "TURNIN",
+   "zoneMapId": 1458,
+   "x": 49.1,
+   "y": 18.3,
+   "npc": "Aelthalyste (4606)",
+   "reference": "QuestieDB: 49.26, 17.12 (1.19 away)",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 5646,
+   "action": "TURNIN",
+   "zoneMapId": 1458,
+   "x": 49.1,
+   "y": 18.3,
+   "npc": "Aelthalyste (4606)",
+   "reference": "QuestieDB: 49.26, 17.12 (1.19 away)",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 5679,
+   "action": "TURNIN",
+   "zoneMapId": 1458,
+   "x": 49.1,
+   "y": 18.3,
+   "npc": "Aelthalyste (4606)",
+   "reference": "QuestieDB: 49.26, 17.12 (1.19 away)",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 91698,
+   "action": "ACCEPT",
+   "zoneMapId": 2482,
+   "x": 31.4,
+   "y": 58.7,
+   "npc": "Barkskin Matriarch (244425)",
+   "reference": "AllTheThings: 29.0, 58.4 (2.4 away); not in QuestieDB",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 91696,
+   "action": "ACCEPT",
+   "zoneMapId": 2482,
+   "x": 31.4,
+   "y": 58.7,
+   "npc": "Barkskin Matriarch (244425)",
+   "reference": "AllTheThings: 29.0, 58.4 (2.4 away); not in QuestieDB",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 91698,
+   "action": "TURNIN",
+   "zoneMapId": 2482,
+   "x": 31.4,
+   "y": 58.7,
+   "npc": "Barkskin Matriarch (244425)",
+   "reference": "AllTheThings: 29.0, 58.4 (2.4 away); not in QuestieDB",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 97289,
+   "action": "TURNIN",
+   "zoneMapId": 1458,
+   "x": 45.9,
+   "y": 61.8,
+   "npc": "Unfinished Abomination (271613)",
+   "reference": "AllTheThings: 46.2, 63.0 (1.2 away); not in QuestieDB",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  },
+  {
+   "questId": 97290,
+   "action": "ACCEPT",
+   "zoneMapId": 1458,
+   "x": 45.9,
+   "y": 61.8,
+   "npc": "Unfinished Abomination (271613)",
+   "reference": "AllTheThings: 46.2, 63.0 (1.2 away); not in QuestieDB",
+   "confirmed": "confirmed in game by the owner, Dec 2026"
+  }
+ ]
+}

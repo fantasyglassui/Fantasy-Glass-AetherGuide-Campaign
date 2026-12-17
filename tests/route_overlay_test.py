@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools" / "packs"))
 
 import layout  # noqa: E402
 import objective_counts as OC  # noqa: E402
+import owner_confirmed as OWN  # noqa: E402
 import route_overlay as RO  # noqa: E402
 
 HEAD = ("-- AetherGuide_Campaign_Speed/Speed_Alliance.lua\n"
@@ -144,6 +145,53 @@ class Shipped(unittest.TestCase):
         for field in ("bindNearStep = true", "arrivalMapId = ", "manualEntrance = true", RO.GOAL_LINE.strip(),
                       "Kill 15 × Defias Trapper", "Choose a 12-20 route."):
             self.assertIn(field, text)
+
+
+class OwnerConfirmed(unittest.TestCase):
+    """Values the owner confirmed in game (Dec 2026) over QuestieDB's and
+    AllTheThings' (tools/data/owner_confirmed.json)."""
+
+    def test_entries_say_what_they_override(self):
+        self.assertEqual(OWN.problems(), [])
+        self.assertEqual(len(OWN.data()["counts"]), 2)
+        self.assertEqual(len(OWN.data()["positions"]), 8)
+
+    def test_his_counts_over_questiedb(self):
+        OC._data = None
+        try:
+            d = OC.data()
+            self.assertEqual(d["1168"]["counts"]["Firemane Scout"], 15)
+            self.assertEqual(d["1168"]["counts"]["Firemane Ash Tail"], 10, "only the confirmed objective")
+            self.assertEqual(d["7828"]["counts"]["Silvermane Howler"], 15)
+            self.assertEqual(d["7828"]["counts"]["Silvermane Stalker"], 10)
+            line = ('{ action = "COMPLETE", questId = 1168, objective = "Firemane Scout", objectiveType = "monster", '
+                    'objectiveSlot = 1, zoneMapId = 1427, x = 40.0, y = 40.0, '
+                    'note = "Army of the Black Dragon: Kill Firemane Scout." }')
+            out = OC.apply_text(HEAD + guide("speed_horde_scarlet_42_48", [line]) + "\n", "speed")
+            self.assertIn("Army of the Black Dragon: Kill 15 × Firemane Scout.", out)
+        finally:
+            OC._data = None
+
+    def test_positions_exact_only(self):
+        self.assertTrue(OWN.position_ok(91698, "ACCEPT", 2482, 31.4, 58.7))
+        self.assertTrue(OWN.position_ok(5644, "TURNIN", 1458, 49.1, 18.3))
+        self.assertFalse(OWN.position_ok(91698, "ACCEPT", 2482, 31.6, 58.7), "no wider tolerance")
+        self.assertFalse(OWN.position_ok(91698, "TURNIN", 2482, 29.0, 58.4))
+        self.assertFalse(OWN.position_ok(5644, "ACCEPT", 1458, 49.1, 18.3), "only the listed action")
+        self.assertFalse(OWN.position_ok(5645, "TURNIN", 1458, 49.1, 18.3), "only the listed quest")
+
+    def test_applied_in_the_route_files(self):
+        d = json.loads(RO.DATA.read_text(encoding="utf-8"))
+        self.assertEqual(d["rejected"], [], "the owner's edits are all applied")
+        horde = layout.route_path("Horde_Campaign_12_60.lua").read_text(encoding="utf-8")
+        alliance = layout.route_path("Alliance_Campaign_12_60.lua").read_text(encoding="utf-8")
+        self.assertIn("Army of the Black Dragon: Kill 15 × Firemane Scout.", horde)
+        self.assertIn("Stalking the Stalkers: Kill 15 × Silvermane Howler.", horde)
+        self.assertNotIn("Kill 10 × Silvermane Howler", horde)
+        for e in OWN.data()["positions"]:
+            text = alliance + horde
+            want = f'action = "{e["action"]}", questId = {e["questId"]}, zoneMapId = {e["zoneMapId"]}, x = {e["x"]}, y = {e["y"]}'
+            self.assertIn(want, text, e)
 
 
 if __name__ == "__main__":

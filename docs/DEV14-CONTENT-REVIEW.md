@@ -1,6 +1,6 @@
 # DEV14.132 content review
 
-The owner's DEV14.132 build ("leveling campaign library", AetherGuide_Content 9.0.0-test14-DEV14.132) edited 14 generated content modules of the 9.0.0-test14 build by hand: AetherGuide_Campaign_{Campaign, Gather, Duo, Quiet, Pvp, Healer, Group, Alt, Speed, Nogrind, Hardcoreduo, Hardcore, Dungeon, Runs}. This is what changed, how the repo now makes it, what was checked against QuestieDB (data/Forever, the authority), and what was left out.
+The owner's DEV14.132 build ("leveling campaign library", AetherGuide_Content 9.0.0-test14-DEV14.132) edited 14 generated content modules of the 9.0.0-test14 build by hand: AetherGuide_Campaign_{Campaign, Gather, Duo, Quiet, Pvp, Healer, Group, Alt, Speed, Nogrind, Hardcoreduo, Hardcore, Dungeon, Runs}. This is what changed, how the repo now makes it, and what was checked against QuestieDB (data/Forever, the authority). Every one of his edits is now applied: the 175 instances first held back because QuestieDB or AllTheThings disagreed were confirmed in game by the owner (Dec 2026) and are listed under "Owner-confirmed values" below.
 
 How it is made now: `tools/route_overlay.py` (the overlay, `tools/data/dev14_overlay.json`, and the level goal), `tools/objective_counts.py` (counts, `tools/data/objective_counts.json`), both run by `layout.write_route` on every generator's output, so a regeneration keeps them (tools/README.md, "Owner edits on top of the generators"). The overlay was made with `python3 tools/route_overlay.py derive <test14>/AetherGuide_Content <DEV14.132>/AetherGuide_Content`, then reviewed as below.
 
@@ -32,9 +32,9 @@ The overlay holds 1,261 step edits, 399 moves and 1 line edit (7,497, 4,643 and 
 His counts were compared with the number QuestieDB's objective text gives for the same objective (`objective_counts.quest_counts`: figures or words, plural or singular, by the full name or its last words when no other objective could be meant). His rule, as the data shows it: a plain note (`<Quest>: Kill|Collect <objective>[ from ...].`), not optional, count over one, families other than Runs and Dungeon. The pass makes the same notes everywhere but in the 36 instances below.
 
 - Agree: 1,076 instances.
-- **Rejected, 36 instances** (QuestieDB's text gives another number; the pass writes QuestieDB's):
+- **Owner-confirmed, 36 instances** (QuestieDB's text gives another number; first held back, now his count, confirmed in game by the owner, Dec 2026; the pass writes it from `tools/data/owner_confirmed.json`):
 
-| Quest | Objective | His | QuestieDB objective text | Instances |
+| Quest | Objective | His (applied) | QuestieDB objective text | Instances |
 | --- | --- | ---: | --- | ---: |
 | Army of the Black Dragon (1168) | Firemane Scout | 15 | "kill 10 Firemane Scouts, 10 Firemane Ash Tails, and 5 Firemane Scalebanes" | 13 |
 | Stalking the Stalkers (7828) | Silvermane Howler | 15 | "kill 10 Silvermane Stalkers and 10 Silvermane Howlers" | 23 |
@@ -49,9 +49,9 @@ Each changed position was compared with the quest's giver (pickups), ender (hand
 | --- | ---: | --- |
 | His position within 0.15 map units of a QuestieDB spawn | 4,019 | his |
 | Farther from QuestieDB than the old one, but within 1 unit (64 places, all 0.4 or closer) | 1,079 | his (within the 1-unit tolerance `tools/verify.py` uses) |
-| More than 1 unit from QuestieDB's only spawn | 39 | **generated (rejected)** |
+| More than 1 unit from QuestieDB's only spawn | 39 | his (**owner-confirmed**, below) |
 | Quest not in QuestieDB (Forever's new quests): giver found by name in QuestieDB, within 1 unit | 65 | his |
-| Quest and NPC not in QuestieDB | 216 | his, except 100 below |
+| Quest and NPC not in QuestieDB | 216 | his (100 of them owner-confirmed, below) |
 
 Farthest of the accepted "within 1 unit" moves (old, his, QuestieDB):
 
@@ -63,15 +63,26 @@ Farthest of the accepted "within 1 unit" moves (old, his, QuestieDB):
 | ACCEPT 7481 | Sage Korolusk (14373) | 75.2, 43.8 | 75.0, 43.8 | 75.24, 43.76 | 0.24 |
 | ACCEPT 159, TURNIN 156, 158 | Tavernkeep Smitts (273) | 73.8, 44.5 | 73.9, 44.7 | 73.78, 44.49 | 0.24 |
 
-**Rejected positions** (139 instances; listed in the overlay's `rejected` with the same reasons):
+**Owner-confirmed positions** (139 instances; first held back in the overlay's `rejected`, now applied, confirmed in game by the owner, Dec 2026):
 
-| Step | His | Kept | Evidence for his | Evidence for the kept one |
+| Step | His (applied) | Was generated | Evidence for his | What the reference data says |
 | --- | --- | --- | --- | --- |
-| Priest: TURNIN Devouring Plague 5644, 5646, 5679 (Horde, Stonetalon part, 13 families) | Undercity 49.1, 18.3 | 49.3, 17.1 | his edit | QuestieDB: Aelthalyste (4606), the ender of all three, has one spawn, 49.26, 17.12; his point is 1.19 away |
-| ACCEPT Barkskin Breakout 91698, Open Season 91696, TURNIN 91698 (Mount Hyjal, both sides, 13 families) | 31.4, 58.7 | 29.0, 58.4 | his edit | QuestieDB has neither the quests nor the Barkskin Matriarch (244425); AllTheThings has her at 29.0, 58.4, 2.4 away, and `tools/verify.py` holds givers to 1 unit of it. His build also left the TURNIN of 91696 at 29.0, 58.4 |
-| TURNIN Unending Torment (2/5) 97289, ACCEPT (3/5) 97290 (Horde, Silverpine part, 11 families) | Undercity 45.9, 61.8 | 46.2, 63.0 | his edit | QuestieDB has neither quest nor the Unfinished Abomination (271613); AllTheThings has it at 46.2, 63.0, 1.2 away |
+| Priest: TURNIN Devouring Plague 5644, 5646, 5679 (Horde, Stonetalon part, 13 families) | Undercity 49.1, 18.3 | 49.3, 17.1 | confirmed in game by the owner, Dec 2026 | QuestieDB: Aelthalyste (4606), the ender of all three, has one spawn, 49.26, 17.12; his point is 1.19 away |
+| ACCEPT Barkskin Breakout 91698, Open Season 91696, TURNIN 91698 (Mount Hyjal, both sides, 13 families) | 31.4, 58.7 | 29.0, 58.4 | confirmed in game by the owner, Dec 2026 | QuestieDB has neither the quests nor the Barkskin Matriarch (244425); AllTheThings has her at 29.0, 58.4, 2.4 away, and `tools/verify.py` holds givers to 1 unit of it. His build also left the TURNIN of 91696 at 29.0, 58.4 |
+| TURNIN Unending Torment (2/5) 97289, ACCEPT (3/5) 97290 (Horde, Silverpine part, 11 families) | Undercity 45.9, 61.8 | 46.2, 63.0 | confirmed in game by the owner, Dec 2026 | QuestieDB has neither quest nor the Unfinished Abomination (271613); AllTheThings has it at 46.2, 63.0, 1.2 away |
 
-To accept one of these after checking in game: for a QuestieDB NPC, report the position to QuestieDB; for an AllTheThings-only NPC, add the fix to `tools/data/corrections.json` with its evidence and move the entry from `rejected` back into `guides`.
+### Owner-confirmed values
+
+The owner checked the 36 counts and 139 positions above in game (Dec 2026) and decided his values stand. How the repo holds them:
+
+- The overlay applies them like his other edits (`tools/data/dev14_overlay.json`, each marked `"confirmed"`; `rejected` is empty).
+- `tools/data/owner_confirmed.json` lists each value with what QuestieDB or AllTheThings says and "confirmed in game by the owner, Dec 2026" (`tools/owner_confirmed.py` reads it):
+  - counts: Army of the Black Dragon (1168) Firemane Scout 15 (QuestieDB 10); Stalking the Stalkers (7828) Silvermane Howler 15 (QuestieDB 10). `tools/objective_counts.py` writes these over QuestieDB's, so a regenerated route says 15 too, and `--check` agrees with the files;
+  - positions: TURNIN 5644, 5646, 5679 at Undercity (1458) 49.1, 18.3; ACCEPT 91698, ACCEPT 91696, TURNIN 91698 at Mount Hyjal (2482) 31.4, 58.7; TURNIN 97289, ACCEPT 97290 at Undercity (1458) 45.9, 61.8. `tools/verify.py --questiedb` accepts exactly these steps at exactly these positions (0.05 for rounding); every other step keeps the 1-unit rule, and these steps are checked as usual again if they move.
+- They are not in `tools/data/corrections.json`: that file only takes fixes QuestieDB confirms, and `verify.py` checks each against it.
+- Still worth sending upstream: Aelthalyste's position to QuestieDB; the Barkskin Matriarch and the Unfinished Abomination to AllTheThings.
+
+The engine: its quest facts (`tools/quest_facts.py`, `AetherGuide_QuestFacts/Data.lua`) give `ic` counts for objective items only. Both quests' objectives are creatures ([1168]={k={4329,4331,4328}}, [7828]={k={2926,2925}}), so no `ic` count exists for them and the buy lists aren't affected; the game's quest log gives the live count. Nothing in the engine needs changing for these values.
 
 **Accepted, QuestieDB has no data, to confirm in game** (hand-in NPCs; AllTheThings records no turn-in NPC, so the generators sent these back to the giver):
 
@@ -106,7 +117,7 @@ QuestieDB has none of these quests, so his values are kept; they are the owner's
 
 ## Result
 
-`ENGINE=../9.0 python3 tools/build_content.py --version 9.0.0-dev14` against his install, per module: Dungeon and Runs identical; every other module differs only by the rejected edits above and the 3 cluster moves in the Horde file (Campaign 18 lines, Gather 36, Duo, Quiet, Pvp, Healer 18, Group, Alt, Speed 16, Nogrind 17, Hardcore and Hardcoreduo 14). Every other module is identical to test14 except AetherGuide_Campaign (RouteData.lua, above).
+`ENGINE=../9.0 python3 tools/build_content.py --version 9.0.0-owner` against his install, per module, leaving out the guide sections and chapter descriptions added since (`tools/section_names.py`): Dungeon, Runs, Hardcore and Hardcoreduo identical; Campaign, Alt, Duo, Group, Healer, Nogrind, Pvp, Quiet and Speed differ only by the 3 Krol'dok cluster moves in the Horde file (8 lines), Gather by the same in Mining and Herbalism (16); AetherGuide_Campaign only by RouteData.lua's pace estimates (above). Every owner-confirmed value is as he wrote it.
 
 ## What the engine has to read
 
