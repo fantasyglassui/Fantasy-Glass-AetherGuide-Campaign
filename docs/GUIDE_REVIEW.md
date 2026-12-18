@@ -20,7 +20,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | campaign_horde_stonetalon_20_30 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 490 | nothing |
 | campaign_horde_stv_30_37 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 587 | nothing |
 | campaign_horde_shendralas_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 54 | nothing |
-| campaign_horde_riverglades_37_42 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 246 | nothing |
+| campaign_horde_riverglades_37_42 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 246 | split 1 |
 | campaign_horde_scarlet_42_48 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 501 | nothing |
 | campaign_horde_endgame_48_55 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 905 | split 5 |
 | campaign_horde_hyjal_55_60 | AetherGuide_Campaign_Campaign/Horde_Campaign_12_60.lua | 336 | nothing |
@@ -31,14 +31,14 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | speed_alliance_shendralas_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 86 | nothing |
 | speed_alliance_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 300 | nothing |
 | speed_alliance_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 400 | nothing |
-| speed_alliance_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 741 | split 1 |
+| speed_alliance_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 741 | split 3 |
 | speed_alliance_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 348 | nothing |
 | speed_alliance_finish_60 | AetherGuide_Campaign_Speed/Speed_Alliance.lua | 299 | nothing |
 | speed_horde_barrens_12_20 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 292 | nothing |
 | speed_horde_stonetalon_20_30 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 463 | nothing |
 | speed_horde_stv_30_37 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 542 | nothing |
 | speed_horde_shendralas_48 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 54 | nothing |
-| speed_horde_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 243 | nothing |
+| speed_horde_riverglades_37_42 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 243 | split 1 |
 | speed_horde_scarlet_42_48 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 461 | nothing |
 | speed_horde_endgame_48_55 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 883 | split 5 |
 | speed_horde_hyjal_55_60 | AetherGuide_Campaign_Speed/Speed_Horde.lua | 336 | nothing |
@@ -56,7 +56,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | alt_horde_stonetalon_20_30 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 481 | nothing |
 | alt_horde_stv_30_37 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 589 | nothing |
 | alt_horde_shendralas_48 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 54 | nothing |
-| alt_horde_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 243 | nothing |
+| alt_horde_riverglades_37_42 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 243 | split 1 |
 | alt_horde_scarlet_42_48 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 491 | nothing |
 | alt_horde_endgame_48_55 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 890 | split 5 |
 | alt_horde_hyjal_55_60 | AetherGuide_Campaign_Alt/Alt_Horde.lua | 336 | nothing |
@@ -77,7 +77,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | hardcore_horde_shendralas_48 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 54 | nothing |
 | hardcore_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 236 | nothing |
 | hardcore_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 398 | nothing |
-| hardcore_horde_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 715 | split 7 |
+| hardcore_horde_endgame_48_55 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 715 | split 9 |
 | hardcore_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 340 | nothing |
 | hardcore_horde_finish_60 | AetherGuide_Campaign_Hardcore/Hardcore_Horde.lua | 274 | nothing |
 | group_alliance_westfall_12_20 | AetherGuide_Campaign_Group/Group_Alliance.lua | 746 | split 2 |
@@ -98,7 +98,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | group_horde_scarlet_42_48 | AetherGuide_Campaign_Group/Group_Horde.lua | 501 | nothing |
 | group_horde_endgame_48_55 | AetherGuide_Campaign_Group/Group_Horde.lua | 912 | split 5 |
 | group_horde_hyjal_55_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 336 | nothing |
-| group_horde_finish_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 345 | nothing |
+| group_horde_finish_60 | AetherGuide_Campaign_Group/Group_Horde.lua | 345 | split 3 |
 | duo_alliance_westfall_12_20 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 741 | split 4 |
 | duo_alliance_duskwood_20_30 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 580 | nothing |
 | duo_alliance_stv_30_37 | AetherGuide_Campaign_Duo/Duo_Alliance.lua | 514 | nothing |
@@ -134,7 +134,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | hardcoreduo_horde_shendralas_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 54 | nothing |
 | hardcoreduo_horde_riverglades_37_42 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 239 | nothing |
 | hardcoreduo_horde_scarlet_42_48 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 415 | nothing |
-| hardcoreduo_horde_endgame_48_55 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 747 | split 7 |
+| hardcoreduo_horde_endgame_48_55 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 747 | split 9 |
 | hardcoreduo_horde_hyjal_55_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 340 | nothing |
 | hardcoreduo_horde_finish_60 | AetherGuide_Campaign_Hardcoreduo/HardcoreDuo_Horde.lua | 294 | nothing |
 | healer_alliance_westfall_12_20 | AetherGuide_Campaign_Healer/Healer_Alliance.lua | 741 | split 2 |
@@ -245,7 +245,7 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | nogrind_horde_scarlet_42_48 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 498 | nothing |
 | nogrind_horde_endgame_48_55 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 591 | split 2 |
 | nogrind_horde_hyjal_55_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 336 | nothing |
-| nogrind_horde_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 308 | nothing |
+| nogrind_horde_finish_60 | AetherGuide_Campaign_Nogrind/NoGrind_Horde.lua | 308 | split 1 |
 | mining_alliance_westfall_12_20 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 761 | split 4 |
 | mining_alliance_duskwood_20_30 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 580 | nothing |
 | mining_alliance_stv_30_37 | AetherGuide_Campaign_Gather/Mining_Alliance.lua | 531 | nothing |
@@ -293,9 +293,9 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | campaign_alliance_dungeon_scarlet_monastery | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 9 | nothing |
 | campaign_alliance_dungeon_razorfen_downs | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 12 | nothing |
 | campaign_alliance_dungeon_uldaman | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 50 | nothing |
-| campaign_alliance_dungeon_zul_farrak | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 28 | nothing |
-| campaign_alliance_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 23 | nothing |
-| campaign_alliance_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 25 | nothing |
+| campaign_alliance_dungeon_zul_farrak | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 28 | split 1 |
+| campaign_alliance_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 23 | split 2 |
+| campaign_alliance_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 25 | split 1 |
 | campaign_alliance_dungeon_blackrock_depths | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 69 | nothing |
 | campaign_alliance_dungeon_blackrock_spire | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 149 | nothing |
 | campaign_alliance_dungeon_dire_maul | AetherGuide_Campaign_Dungeon/Alliance_Dungeon_Quests.lua | 71 | nothing |
@@ -311,8 +311,8 @@ Found: what the checks found in the guide (see tools/audit/REPORT.md for each st
 | campaign_horde_dungeon_razorfen_downs | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 17 | nothing |
 | campaign_horde_dungeon_uldaman | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 33 | nothing |
 | campaign_horde_dungeon_zul_farrak | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 28 | nothing |
-| campaign_horde_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 23 | nothing |
-| campaign_horde_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 29 | nothing |
+| campaign_horde_dungeon_maraudon | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 23 | split 2 |
+| campaign_horde_dungeon_the_temple_of_atal_hakkar | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 29 | split 1 |
 | campaign_horde_dungeon_blackrock_depths | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 79 | nothing |
 | campaign_horde_dungeon_blackrock_spire | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 146 | nothing |
 | campaign_horde_dungeon_dire_maul | AetherGuide_Campaign_Dungeon/Horde_Dungeon_Quests.lua | 71 | nothing |

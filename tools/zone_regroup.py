@@ -64,7 +64,7 @@ def universal(s):
 
 def movable(s):
     return (s.get("action") in MOVABLE and universal(s) and not s.get("rep") and s.get("x") is not None
-            and s.get("zoneMapId"))
+            and s.get("zoneMapId") and not s.get("_ownerPlaced"))
 
 
 def chains(parts):

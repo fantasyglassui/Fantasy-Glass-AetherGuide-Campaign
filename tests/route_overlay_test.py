@@ -194,5 +194,54 @@ class OwnerConfirmed(unittest.TestCase):
             self.assertIn(want, text, e)
 
 
+class AddEdits(unittest.TestCase):
+    """10.0 (10-806): route_overlay.py add merges derived edits into the overlay."""
+
+    def overlay(self):
+        return {"about": "x", "guides": {"alliance_westfall_12_20": {"steps": [
+            {"in": ["campaign", "speed"], "step": "ACCEPT:q64#1", "was": {"x": 60.0}, "set": {"x": 59.8}}]}}}
+
+    def test_a_later_edit_of_the_same_step_keeps_the_generators_value_as_was(self):
+        edits = {"guides": {"alliance_westfall_12_20": {"steps": [
+            {"in": ["campaign"], "step": "ACCEPT:q64#1", "was": {"x": 59.8, "note": "Old."},
+             "set": {"x": 59.7, "note": "New."}}]}}}
+        got = RO.merge_overlay(self.overlay(), edits)["guides"]["alliance_westfall_12_20"]["steps"]
+        self.assertIn({"in": ["speed"], "step": "ACCEPT:q64#1", "was": {"x": 60.0}, "set": {"x": 59.8}}, got)
+        self.assertIn({"in": ["campaign"], "step": "ACCEPT:q64#1", "was": {"x": 60.0, "note": "Old."},
+                       "set": {"x": 59.7, "note": "New."}}, got)
+        # Applied to what the generator writes, the merged overlay gives the new value.
+        base = HEAD + guide("campaign_alliance_westfall_12_20", [B])
+        text, problems = RO.apply_overlay(base.replace("Accept The Forgotten Heirloom from Farmer Furlbrow.", "Old."),
+                                          "campaign", RO.merge_overlay(self.overlay(), edits))
+        self.assertEqual(problems, [])
+        self.assertIn('x = 59.7, y = 19.4, minLevel = 9, note = "New."', text)
+
+    def test_an_edit_back_to_the_generators_value_goes(self):
+        edits = {"guides": {"alliance_westfall_12_20": {"steps": [
+            {"in": ["campaign", "speed"], "step": "ACCEPT:q64#1", "was": {"x": 59.8}, "set": {"x": 60.0}}]}}}
+        self.assertEqual(RO.merge_overlay(self.overlay(), edits)["guides"], {})
+
+    def test_a_new_move_replaces_the_old_one(self):
+        ov = {"guides": {"g": {"moves": [{"in": ["campaign"], "step": "TURNIN:q1#1", "after": "ACCEPT:q2#1"}]}}}
+        edits = {"guides": {"g": {"moves": [{"in": ["campaign"], "step": "TURNIN:q1#1", "after": "ACCEPT:q3#1"}]}}}
+        self.assertEqual(RO.merge_overlay(ov, edits)["guides"]["g"]["moves"],
+                         [{"in": ["campaign"], "step": "TURNIN:q1#1", "after": "ACCEPT:q3#1"}])
+
+    def test_section_edits_are_left_out_of_derive(self):
+        entry = {"lines": [{"was": '    shortTitle = "Westfall campaign",', "now": '    shortTitle = "Westfall",'}],
+                 "steps": [{"step": "TRAVEL:m1433#1", "was": {"section": "Redridge Mountains", "x": 1.0},
+                            "set": {"section": "Off to Redridge", "x": 2.0}}], "moves": []}
+        dropped = []
+        got = RO.drop_section_edits(entry, "campaign_x", dropped)
+        self.assertEqual(got["lines"], [])
+        self.assertEqual(got["steps"], [{"step": "TRAVEL:m1433#1", "was": {"x": 1.0}, "set": {"x": 2.0}}])
+        self.assertEqual(len(dropped), 2)
+
+    def test_the_overlay_file_is_written_as_it_was(self):
+        d = RO.data()
+        again = RO.dump_overlay(dict(d, guides=RO._regroup(RO._atoms(d))))
+        self.assertEqual(again, RO.DATA.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -202,7 +202,7 @@ python3 tools/starter_routes.py --questiedb ../QuestieDB --out ../Fantasy-Glass-
 python3 tools/class_walkthroughs.py ../Fantasy-Glass-AetherGuide/AetherGuide_Starter/*.lua
 ```
 
-The free starter routes are planned by `starter_routes.py`, which also adds their class quests up to level 12 (`build_route.insert_class_quests`), for the zone's own races. A class chain that starts in the zone or its capital is followed to its end wherever it leads (Call of Fire into the Barrens, The Shade of Elura into Darkshore, Veteran Uzzek, The Tome of Divinity); a quest started from an item an earlier quest gives (the Tome of Divinity) is picked up where that quest is handed in, and an objective found everywhere (Linen Cloth) is placed in the starting zone. Then run the walkthroughs and commit the result in the public repo; regenerate the campaign and its variants after, since they count the starter's quests as done. (`add_class_quests.py` is the older script that patched class quests into hand-written starter routes; don't run it on the generated ones.)
+10.0: the engine's files are the one copy of the starter routes. `starter_routes.py` and `starter_zephras.py` keep every step line the engine's file already has as it's written there (notes, section names, spots: `tools/starter_keep.py`) and only add the steps the plan adds; `--check` writes nothing and fails if a run would change a file (`tests/check.sh` runs it with ENGINE and QUESTIEDB set). The free starter routes are planned by `starter_routes.py`, which also adds their class quests up to level 12 (`build_route.insert_class_quests`), for the zone's own races. A class chain that starts in the zone or its capital is followed to its end wherever it leads (Call of Fire into the Barrens, The Shade of Elura into Darkshore, Veteran Uzzek, The Tome of Divinity); a quest started from an item an earlier quest gives (the Tome of Divinity) is picked up where that quest is handed in, and an objective found everywhere (Linen Cloth) is placed in the starting zone. Then run the walkthroughs and commit the result in the public repo; regenerate the campaign and its variants after, since they count the starter's quests as done. (`add_class_quests.py` is the older script that patched class quests into hand-written starter routes; don't run it on the generated ones.)
 
 ### Forever's own class quests
 
@@ -242,7 +242,10 @@ python3 tools/route_overlay.py              # put the edits and counts on every 
 python3 tools/route_overlay.py --check      # tests/check.sh runs this: fails on a stale edit
 python3 tools/objective_counts.py --questiedb ../QuestieDB --refresh   # reread the counts after a QuestieDB update
 python3 tools/route_overlay.py derive OLD/AetherGuide_Content NEW/AetherGuide_Content --out edits.json
+python3 tools/route_overlay.py add edits.json   # 10.0: into the overlay and the route files, then checked
 ```
+
+Step by step, with a worked example: `docs/OWNER-ROUTE-EDITS.md`.
 
 The owner's DEV14.132 build edited the generated content modules by hand. Those edits are data now, put back on top of every generator run by `layout.write_route` (`route_overlay.finish`), in this order: the class quest walkthroughs (above), objective counts, the level goal, the overlay.
 

@@ -259,5 +259,41 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
+# 10.0 (10-802): no merge-conflict markers in any tracked file, and the hooks
+# that refuse them (tools/hooks/: git config core.hooksPath tools/hooks).
+if ! bash tools/check_conflict_markers.sh; then fail=1; fi
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 tests/conflict_markers_test.py >/dev/null 2>&1; then
+    echo "MARKERS: python3 tests/conflict_markers_test.py fails"; fail=1
+  fi
+  # 10.0 (10-801): the release dry run sets up the same tools as the release.
+  if ! python3 tools/workflow_tools.py >/dev/null; then python3 tools/workflow_tools.py; fail=1; fi
+  if ! python3 tests/workflow_tools_test.py >/dev/null 2>&1; then
+    echo "DRY RUN: python3 tests/workflow_tools_test.py fails"; fail=1
+  fi
+  # 10.0 (10-804, 10-102): the engine's starter routes are the one copy; planning
+  # again keeps their text and section names (with ENGINE and QUESTIEDB set,
+  # tools/starter_routes.py --check runs against the engine's files).
+  if ! ENGINE="${ENGINE:-}" QUESTIEDB="${QUESTIEDB:-}" python3 tests/starter_keep_test.py > /tmp/ag_sk_$$.txt 2>&1; then
+    grep FAIL /tmp/ag_sk_$$.txt; echo "STARTER: python3 tests/starter_keep_test.py fails"; fail=1
+  fi
+  rm -f /tmp/ag_sk_$$.txt
+  if [[ -n "${ENGINE:-}" && -n "${ATT:-}" ]] && ! python3 tools/starter_zephras.py --att "$ATT" \
+      --out "$ENGINE/AetherGuide_Starter/Skyborne_ZephrasIsle.lua" --check > /dev/null; then
+    echo "STARTER: python3 tools/starter_zephras.py --att ... --out ... --check fails"; fail=1
+  fi
+fi
+# 10.0 (10-805): every shipped guide passes the engine's own guide-format check
+# (ENGINE: a checkout of the engine's matching branch; CI clones it).
+if [[ -n "${ENGINE:-}" ]] && command -v lua5.1 >/dev/null 2>&1; then
+  if ! lua5.1 tools/guide_format.lua > /tmp/ag_gf_$$.txt; then
+    grep -v "^Guide format" /tmp/ag_gf_$$.txt | head -30; echo "GUIDE FORMAT: lua5.1 tools/guide_format.lua fails"; fail=1
+  fi
+  rm -f /tmp/ag_gf_$$.txt
+  if ! python3 tests/guide_format_test.py > /dev/null 2>&1; then
+    echo "GUIDE FORMAT: python3 tests/guide_format_test.py fails"; fail=1
+  fi
+fi
+
 if [[ $fail -eq 0 ]]; then echo "All checks passed."; fi
 exit $fail
