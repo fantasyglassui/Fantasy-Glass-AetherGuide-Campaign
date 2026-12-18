@@ -404,6 +404,15 @@ def finish(name, text, overlay=None, problems=None):
     text = objective_counts.apply_text(text, family)
     text = apply_goal(text, family)
     text, found = apply_overlay(text, family, overlay, name)
+    # Moves name a step by its place among the same quest's steps ("#2"), and
+    # moving can change those places: apply again until nothing changes, so
+    # the result is the same whether it starts from a generator's output or
+    # from a route file the overlay already went over.
+    for _ in range(5):
+        again, _ = apply_overlay(text, family, overlay, name)
+        if again == text:
+            break
+        text = again
     if problems is not None:
         problems += found
     else:
