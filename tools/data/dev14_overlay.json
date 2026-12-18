@@ -555,7 +555,13 @@
     {"in": ["alt", "campaign", "duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "TURNIN:q94890#1", "after": "COMPLETE:q94890#1"},
     {"in": ["alt", "campaign", "duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "ACCEPT:q94983#1", "after": "TURNIN:q94890#1"},
     {"in": ["alt", "campaign", "duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "ACCEPT:q94894#1", "after": "TURNIN:q94891#1"},
-    {"in": ["alt", "campaign", "duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "TURNIN:q94894#1", "after": "ACCEPT:q94894#1"}
+    {"in": ["alt", "campaign", "duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "TURNIN:q94894#1", "after": "ACCEPT:q94894#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95122#1", "after": "COMPLETE:q95123#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95120#1", "after": "COMPLETE:q95267#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "TURNIN:q95120#1", "after": "COMPLETE:q95120#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95124#1", "after": "ACCEPT:q95165#1"},
+    {"in": ["hardcore"], "step": "COMPLETE:q94617#1", "after": "COMPLETE:q95913#1"},
+    {"in": ["hardcoreduo"], "step": "COMPLETE:q94617#1", "after": "ACCEPT:q95913#1"}
    ]
   },
   "alliance_scarlet_42_48": {
@@ -808,6 +814,15 @@
     {"in": ["nogrind"], "step": "COMPLETE:q4296#1", "was": {"x": 65.2, "y": 23.9}, "set": {"x": 53.0, "y": 40.0}},
     {"in": ["nogrind"], "step": "COMPLETE:q4726#1", "was": {"x": 65.2, "y": 23.9}, "set": {"x": 88.5, "y": 32.4}},
     {"in": ["nogrind"], "step": "COMPLETE:q4262#1", "was": {"note": "Overmaster Pyron: Kill Overmaster Pyron.", "x": 85.4, "y": 70.1}, "set": {"note": "Overmaster Pyron: Enter Blackrock Mountain and kill Overmaster Pyron, who guards the quarry at the Blackrock Depths entrance.", "x": 29.4, "y": 38.0}}
+   ],
+   "moves": [
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "COMPLETE:q7028/kalimdor#1", "after": "ACCEPT:q7041/kalimdor#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "COMPLETE:q7065/kalimdor#1", "after": "COMPLETE:q7028/kalimdor#1"},
+    {"in": ["hardcoreduo"], "step": "TURNIN:q7028/kalimdor#1", "after": "TURNIN:q7041/kalimdor#1"},
+    {"in": ["hardcoreduo"], "step": "TURNIN:q7065/kalimdor#1", "after": "TURNIN:q7028/kalimdor#1"},
+    {"in": ["hardcoreduo"], "step": "ACCEPT:q7067/kalimdor#1", "after": "TURNIN:q7065/kalimdor#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q7028#1", "after": "ACCEPT:q7041#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q7065#1", "after": "COMPLETE:q7028#1"}
    ]
   },
   "alliance_hyjal_55_60": {
@@ -1016,7 +1031,12 @@
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "ACCEPT:q96301#1", "after": "TURNIN:q93444#1"},
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "COMPLETE:q96301#1", "after": "ACCEPT:q96301#1"},
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet", "speed"], "step": "TURNIN:q96301#1", "after": "COMPLETE:q96301#1"},
-    {"in": ["nogrind"], "step": "TURNIN:q96676#1", "after": "TURNIN:q93551#1"}
+    {"in": ["nogrind"], "step": "TURNIN:q96676#1", "after": "TURNIN:q93551#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "ACCEPT:q96674#1", "after": "COMPLETE:q95027#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q96674#1", "after": "ACCEPT:q96674#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "TURNIN:q96674#1", "after": "COMPLETE:q96674#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q92449#1", "after": "TURNIN:q90702#1"},
+    {"in": ["duo", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "TURNIN:q92449#1", "after": "COMPLETE:q92449#1"}
    ]
   },
   "alliance_finish_60": {
@@ -1093,7 +1113,9 @@
     {"in": ["pvp", "quiet"], "step": "COMPLETE:q1560#1", "was": {"x": 31.8, "y": 74.2}, "set": {"x": 66.6, "y": 25.6}}
    ],
    "moves": [
-    {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet", "speed"], "step": "TURNIN:q96676#1", "after": "TURNIN:q95925#1"}
+    {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet", "speed"], "step": "TURNIN:q96676#1", "after": "TURNIN:q95925#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q5282#1", "after": "COMPLETE:q5243#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q5282#1", "after": "COMPLETE:q5282#1"}
    ]
   },
   "horde_barrens_12_20": {
@@ -1527,7 +1549,12 @@
     {"in": ["hardcore", "hardcoreduo"], "step": "ACCEPT:q94672#1", "after": "TURNIN:q95955#1"},
     {"in": ["hardcore", "hardcoreduo"], "step": "ACCEPT:q94972#1", "after": "TURNIN:q95432#1"},
     {"in": ["hardcore", "hardcoreduo"], "step": "TURNIN:q94972#1", "after": "COMPLETE:q94972#1"},
-    {"in": ["hardcore", "hardcoreduo"], "step": "ACCEPT:q95433#1", "after": "TURNIN:q94972#1"}
+    {"in": ["hardcore", "hardcoreduo"], "step": "ACCEPT:q95433#1", "after": "TURNIN:q94972#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q93788#1", "after": "ACCEPT:q95951#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95955#1", "after": "ACCEPT:q94480#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95120#1", "after": "COMPLETE:q95267#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "TURNIN:q95120#1", "after": "COMPLETE:q95120#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q95124#1", "after": "ACCEPT:q95165#1"}
    ]
   },
   "horde_scarlet_42_48": {
@@ -1650,6 +1677,12 @@
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q3124#1", "was": {"x": 74.4, "y": 43.4}, "set": {"x": 55.2, "y": 71.2}},
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q3125#1", "was": {"x": 74.4, "y": 43.4}, "set": {"x": 68.0, "y": 47.5}},
     {"in": ["campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q348#1", "was": {"note": "Stranglethorn Fever: Collect Heart of Mokk from Mokk the Savage.", "x": 27.2, "y": 76.9}, "set": {"note": "Stranglethorn Fever: Talk to Witch Doctor Unbagwa in the cave north of the small valley above Booty Bay; he summons gorilla waves, then Mokk the Savage. Kill Mokk for his heart.", "x": 35.2, "y": 60.4}}
+   ],
+   "moves": [
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "COMPLETE:q2987#1", "after": "COMPLETE:q2975#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "nogrind", "pvp", "quiet"], "step": "TURNIN:q2987#1", "after": "COMPLETE:q2987#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q209#1", "after": "COMPLETE:q598#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q2932#1", "after": "ACCEPT:q586#1"}
    ]
   },
   "horde_endgame_48_55": {
@@ -1872,7 +1905,23 @@
    ],
    "moves": [
     {"in": ["nogrind"], "step": "TURNIN:q97007#1", "after": "ACCEPT:q5050#1"},
-    {"in": ["nogrind"], "step": "TURNIN:q97000#1", "after": "TURNIN:q97007#1"}
+    {"in": ["nogrind"], "step": "TURNIN:q97000#1", "after": "TURNIN:q97007#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "COMPLETE:q3127/kalimdor#1", "after": "COMPLETE:q7003/kalimdor#1"},
+    {"in": ["duo", "group", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "TURNIN:q3127/kalimdor#1", "after": "COMPLETE:q3127/kalimdor#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "ACCEPT:q7064/kalimdor#1", "after": "ACCEPT:q7029/kalimdor#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "ACCEPT:q7067/kalimdor#1", "after": "ACCEPT:q7064/kalimdor#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "COMPLETE:q7067/kalimdor#1", "after": "ACCEPT:q7067/kalimdor#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "TURNIN:q7029/kalimdor#1", "after": "TURNIN:q7064/kalimdor#1"},
+    {"in": ["hardcoreduo"], "step": "COMPLETE:q7044/kalimdor#1", "after": "ACCEPT:q7067/kalimdor#1"},
+    {"in": ["hardcoreduo"], "step": "TURNIN:q7044/kalimdor#1", "after": "COMPLETE:q7044/kalimdor#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q3127#1", "after": "COMPLETE:q7003#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q3127#1", "after": "COMPLETE:q3127#1"},
+    {"in": ["nogrind"], "step": "ACCEPT:q7064#1", "after": "ACCEPT:q7029#1"},
+    {"in": ["nogrind"], "step": "ACCEPT:q7067#1", "after": "ACCEPT:q7064#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q7067#1", "after": "ACCEPT:q7067#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q7029#1", "after": "TURNIN:q7064#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q1445#1", "after": "TURNIN:q97186#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q4146#1", "after": "TURNIN:q1445#1"}
    ]
   },
   "horde_hyjal_55_60": {
@@ -2158,7 +2207,12 @@
    ],
    "moves": [
     {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet", "speed"], "step": "TURNIN:q97007#1", "after": "ACCEPT:q5050#1"},
-    {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet", "speed"], "step": "TURNIN:q97000#1", "after": "TURNIN:q97007#1"}
+    {"in": ["alt", "campaign", "duo", "group", "hardcore", "hardcoreduo", "healer", "herbalism", "mining", "pvp", "quiet", "speed"], "step": "TURNIN:q97000#1", "after": "TURNIN:q97007#1"},
+    {"in": ["duo", "group", "healer", "herbalism", "mining", "pvp", "quiet"], "step": "COMPLETE:q93406#1", "after": "COMPLETE:q977#1"},
+    {"in": ["group"], "step": "COMPLETE:q5282#1", "after": "COMPLETE:q6041#1"},
+    {"in": ["group"], "step": "TURNIN:q5282#1", "after": "COMPLETE:q5282#1"},
+    {"in": ["nogrind"], "step": "COMPLETE:q97490#1", "after": "COMPLETE:q969#1"},
+    {"in": ["nogrind"], "step": "TURNIN:q97490#1", "after": "COMPLETE:q97490#1"}
    ]
   },
   "alliance_dungeon_the_deadmines": {
@@ -2279,6 +2333,10 @@
     {"in": ["runs"], "step": "TURNIN:q7028#1", "was": {"x": 62.2, "y": 39.6}, "set": {"x": 62.1, "y": 39.5}},
     {"in": ["runs"], "step": "COMPLETE:q7041#1", "was": {"note": "Vyletongue Corruption: Heal Vylestem Vines; collect Filled Cerulean Vial.", "x": 68.5, "y": 8.9}, "set": {"note": "Vyletongue Corruption: In Maraudon's orange side, fill the vial at the orange crystal pool and use it on the Vylestem Vines to free the Noxxious Scions.", "x": 29.1, "y": 62.5}},
     {"in": ["runs"], "step": "COMPLETE:q7067#1", "was": {"note": "The Pariah's Instructions: Collect Amulet of Union.", "x": 50.4, "y": 86.7}, "set": {"note": "The Pariah's Instructions: In Maraudon, kill Veng and Maraudos (the Fifth and Fourth Khans) in the outer caves for the Amulet of Union halves.", "x": 29.1, "y": 62.5}}
+   ],
+   "moves": [
+    {"in": ["runs"], "step": "TURNIN:q7067#1", "after": "COMPLETE:q7070#1"},
+    {"in": ["runs"], "step": "TURNIN:q7041#1", "after": "TURNIN:q7067#1"}
    ]
   },
   "alliance_blackrock_depths": {
@@ -2311,6 +2369,10 @@
     {"in": ["runs"], "step": "TURNIN:q7028#1", "was": {"x": 62.2, "y": 39.6}, "set": {"x": 62.1, "y": 39.5}},
     {"in": ["runs"], "step": "COMPLETE:q7067#1", "was": {"note": "The Pariah's Instructions: Collect Amulet of Union.", "x": 50.4, "y": 86.7}, "set": {"note": "The Pariah's Instructions: In Maraudon, kill Veng and Maraudos (the Fifth and Fourth Khans) in the outer caves for the Amulet of Union halves.", "x": 29.1, "y": 62.5}},
     {"in": ["runs"], "step": "COMPLETE:q7029#1", "was": {"note": "Vyletongue Corruption: Heal Vylestem Vines; collect Filled Cerulean Vial.", "x": 23.2, "y": 70.3}, "set": {"note": "Vyletongue Corruption: In Maraudon's orange side, fill the vial at the orange crystal pool and use it on the Vylestem Vines to free the Noxxious Scions.", "x": 29.1, "y": 62.5}}
+   ],
+   "moves": [
+    {"in": ["runs"], "step": "TURNIN:q7029#1", "after": "COMPLETE:q7068#1"},
+    {"in": ["runs"], "step": "TURNIN:q7067#1", "after": "TURNIN:q7029#1"}
    ]
   },
   "horde_the_temple_of_atal_hakkar": {

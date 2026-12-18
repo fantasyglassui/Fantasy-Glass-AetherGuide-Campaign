@@ -98,6 +98,9 @@ def best_alternatives(db, parts):
             for i, j in og.splits(listed):
                 a, b = listed[i], listed[j]
                 row = (parts[gi][0]["id"], (a["action"], a.get("questId")), (b["action"], b.get("questId")))
+                if a.get("_ownerPlaced") or b.get("_ownerPlaced"):
+                    rows.append(row + (0.0, "your own route edit places this step: it stays where you put it"))
+                    continue
                 if not (zr.movable(a) and zr.movable(b)):
                     rows.append(row + (0.0, "a class, race or reputation step: it stays where it was fitted in"))
                     continue
@@ -150,11 +153,45 @@ def judge(p, gi, block, anchor, before, level):
     return gain, None
 
 
+def owner_placed(text, family):
+    """For each guide block in the file: the step positions that the overlay
+    (tools/data/dev14_overlay.json, the owner's own route edits) moves or
+    places another step after. The pass leaves those where the owner put them."""
+    import route_overlay as ro
+    data = ro.data()
+    out = []
+    for g in ro.split_guides(text):
+        if not isinstance(g, ro.Guide):
+            continue
+        if not g.id:
+            out.append(set())
+            continue
+        pre, gid = ro.prefix_split(g.id)
+        entry = data["guides"].get(gid) or {}
+        named = set()
+        for e in entry.get("moves", []):
+            if pre in e["in"]:
+                named.add(e["step"])
+                if e.get("after"):
+                    named.add(e["after"])
+        keys = ro.step_keys([ro.Step(g.lines[i]) for i in g.step_rows()])
+        out.append({k for k, key in enumerate(keys) if key in named})
+    return out
+
+
 def run_file(db, path, write=True):
     """(moves, minutes saved, log, splits before, splits after, review rows)."""
+    import layout
     import verify
     text = path.read_text()
     guides = verify.load_guides(path)
+    # Steps the owner's own route edits place stay where they are (10.0).
+    placed = owner_placed(text, layout.FAMILY_OF.get(path.name))
+    if len(placed) == len(guides):
+        for g, keep in zip(guides, placed):
+            for k in keep:
+                if k < len(g["steps"]):
+                    g["steps"][k]["_ownerPlaced"] = True
     parts = [(g, g["steps"]) for g in guides]
     before = og.count(parts)
     log = []

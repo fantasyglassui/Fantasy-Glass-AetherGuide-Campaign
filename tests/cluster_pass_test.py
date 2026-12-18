@@ -120,7 +120,8 @@ class Shipped(unittest.TestCase):
 
     def test_the_review_explains_every_split_left(self):
         text = (ROOT / "docs" / "CLUSTER_REVIEW.md").read_text()
-        self.assertIn("Runs_Horde.lua | 2 | 1 | 12.00 | 0 |", text)
+        # The numbers are the last run's (moves it applied); the Ragefire run has no split left.
+        self.assertRegex(text, r"Runs_Horde\.lua \| \d+ \| \d+ \| \d+\.\d\d \| 0 \|")
         for line in text.splitlines():
             if line.startswith("- left in "):
                 self.assertRegex(line, r"best alternative saves \d+\.\d\d min; .+")
