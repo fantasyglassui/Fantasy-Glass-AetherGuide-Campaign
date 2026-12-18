@@ -4118,7 +4118,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -4205,6 +4205,11 @@
    "sections": [
     [
      1,
+     "Feralas",
+     "kalimdor"
+    ],
+    [
+     24,
      "Desolace",
      "kalimdor"
     ],
@@ -4234,13 +4239,8 @@
      "kalimdor"
     ],
     [
-     363,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     398,
-     "Blackrock Depths",
+     384,
+     "Alcaz Prison",
      "kalimdor"
     ],
     [
@@ -4347,10 +4347,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -4394,7 +4390,7 @@
   },
   "campaign_horde_barrens_12_20": {
    "shortTitle": "The Barrens campaign",
-   "description": "Horde leveling, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde leveling, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -4402,14 +4398,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -4489,8 +4477,8 @@
      "Shadowfang Keep"
     ],
     [
-     478,
-     "Thunder Bluff"
+     484,
+     "Thousand Needles"
     ]
    ]
   },
@@ -4535,7 +4523,7 @@
     ],
     [
      319,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -4572,11 +4560,6 @@
      573,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     583,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -4589,7 +4572,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -4611,7 +4594,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -4634,7 +4617,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -4819,10 +4802,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -5093,7 +5072,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -5322,10 +5301,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -5369,7 +5344,7 @@
   },
   "speed_horde_barrens_12_20": {
    "shortTitle": "The Barrens speed route",
-   "description": "Horde speed route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde speed route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -5377,14 +5352,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -5423,10 +5390,6 @@
     ],
     [
      323,
-     "Undercity"
-    ],
-    [
-     328,
      "Ashenvale"
     ],
     [
@@ -5439,7 +5402,11 @@
     ],
     [
      453,
-     "Thunder Bluff"
+     "Hillsbrad Foothills"
+    ],
+    [
+     459,
+     "Freewind Post"
     ]
    ]
   },
@@ -5521,11 +5488,6 @@
      523,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     537,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -5538,7 +5500,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -5560,12 +5522,12 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
      217,
-     "Gadgetzan"
+     "Tanaris"
     ],
     [
      226,
@@ -5768,10 +5730,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -6042,7 +6000,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -6271,10 +6229,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -6318,7 +6272,7 @@
   },
   "alt_horde_barrens_12_20": {
    "shortTitle": "The Barrens alt route",
-   "description": "Horde alt route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde alt route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -6326,14 +6280,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -6380,15 +6326,15 @@
     ],
     [
      460,
-     "Honor's Stand"
-    ],
-    [
-     465,
      "Shadowfang Keep"
     ],
     [
      471,
-     "Thunder Bluff"
+     "Hillsbrad Foothills"
+    ],
+    [
+     477,
+     "Freewind Post"
     ]
    ]
   },
@@ -6475,11 +6421,6 @@
      570,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     584,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -6492,7 +6433,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -6514,12 +6455,12 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
      217,
-     "Gadgetzan"
+     "Tanaris"
     ],
     [
      226,
@@ -6537,7 +6478,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Undercity"
     ],
     [
      92,
@@ -6722,10 +6663,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -6961,7 +6898,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -6977,10 +6914,6 @@
     [
      1,
      "The Riverglades"
-    ],
-    [
-     22,
-     "Turner's Logging Camp"
     ],
     [
      33,
@@ -7000,7 +6933,7 @@
     ],
     [
      259,
-     "Gadgetzan"
+     "Tanaris"
     ],
     [
      268,
@@ -7048,7 +6981,7 @@
   },
   "hardcore_alliance_endgame_48_55": {
    "shortTitle": "Feralas hardcore-safe route",
-   "description": "Alliance hardcore-safe route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
+   "description": "Alliance hardcore-safe route, 48-55: Feralas, Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -7174,10 +7107,6 @@
     [
      314,
      "Mount Hyjal"
-    ],
-    [
-     344,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -7195,7 +7124,7 @@
     ],
     [
      117,
-     "Pestilent Scar"
+     "Eastern Plaguelands"
     ],
     [
      201,
@@ -7221,7 +7150,7 @@
   },
   "hardcore_horde_barrens_12_20": {
    "shortTitle": "The Barrens hardcore-safe route",
-   "description": "Horde hardcore-safe route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde hardcore-safe route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -7232,11 +7161,11 @@
      "The Forgotten Pools"
     ],
     [
-     44,
-     "The Crossroads"
+     40,
+     "The Barrens"
     ],
     [
-     51,
+     57,
      "Ratchet"
     ],
     [
@@ -7386,11 +7315,6 @@
      533,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     542,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -7403,7 +7327,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -7425,7 +7349,7 @@
      "Powderfuse Port"
     ],
     [
-     108,
+     106,
      "The Riverglades"
     ],
     [
@@ -7433,12 +7357,12 @@
      "Bolder'ok"
     ],
     [
-     151,
+     150,
      "The Riverglades"
     ],
     [
      211,
-     "Gadgetzan"
+     "Tanaris"
     ],
     [
      220,
@@ -7612,10 +7536,6 @@
     [
      307,
      "Mount Hyjal"
-    ],
-    [
-     337,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -7886,7 +7806,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -8043,11 +7963,6 @@
     ],
     [
      555,
-     "Morgan's Vigil",
-     "eastern"
-    ],
-    [
-     562,
      "Burning Steppes",
      "eastern"
     ],
@@ -8120,10 +8035,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -8167,7 +8078,7 @@
   },
   "group_horde_barrens_12_20": {
    "shortTitle": "The Barrens group route",
-   "description": "Horde group route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde group route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -8180,10 +8091,6 @@
     [
      40,
      "The Barrens"
-    ],
-    [
-     247,
-     "Orgrimmar"
     ],
     [
      262,
@@ -8239,7 +8146,7 @@
     ],
     [
      187,
-     "Thunder Bluff"
+     "The Sepulcher"
     ],
     [
      207,
@@ -8263,7 +8170,7 @@
     ],
     [
      501,
-     "Thunder Bluff"
+     "Hillsbrad Foothills"
     ]
    ]
   },
@@ -8308,7 +8215,7 @@
     ],
     [
      321,
-     "Stonetalon Mountains",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -8345,11 +8252,6 @@
      571,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     581,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -8362,7 +8264,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -8384,7 +8286,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -8407,7 +8309,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -8592,10 +8494,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -8861,7 +8759,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -8948,6 +8846,11 @@
    "sections": [
     [
      1,
+     "Feralas",
+     "kalimdor"
+    ],
+    [
+     24,
      "Desolace",
      "kalimdor"
     ],
@@ -8977,13 +8880,8 @@
      "kalimdor"
     ],
     [
-     363,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     398,
-     "Blackrock Depths",
+     384,
+     "Alcaz Prison",
      "kalimdor"
     ],
     [
@@ -9018,11 +8916,6 @@
     ],
     [
      552,
-     "Morgan's Vigil",
-     "eastern"
-    ],
-    [
-     559,
      "Burning Steppes",
      "eastern"
     ],
@@ -9095,10 +8988,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -9142,7 +9031,7 @@
   },
   "duo_horde_barrens_12_20": {
    "shortTitle": "The Barrens duo route",
-   "description": "Horde duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde duo route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -9150,14 +9039,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -9238,7 +9119,7 @@
     ],
     [
      481,
-     "Thunder Bluff"
+     "Hillsbrad Foothills"
     ]
    ]
   },
@@ -9283,7 +9164,7 @@
     ],
     [
      319,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -9320,11 +9201,6 @@
      573,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     583,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -9337,7 +9213,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -9359,7 +9235,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -9382,7 +9258,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -9567,10 +9443,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -9806,7 +9678,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -9822,10 +9694,6 @@
     [
      1,
      "The Riverglades"
-    ],
-    [
-     22,
-     "Turner's Logging Camp"
     ],
     [
      33,
@@ -9893,7 +9761,7 @@
   },
   "hardcoreduo_alliance_endgame_48_55": {
    "shortTitle": "Feralas hardcore duo route",
-   "description": "Alliance hardcore duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood, Azshara and Winterspring, then on to Mount Hyjal (54-60).",
+   "description": "Alliance hardcore duo route, 48-55: Tanaris, The Hinterlands, Un'Goro Crater, Felwood and Azshara, then on to Mount Hyjal (54-60).",
    "sections": [
     [
      1,
@@ -10014,10 +9882,6 @@
     [
      314,
      "Mount Hyjal"
-    ],
-    [
-     344,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -10061,7 +9925,7 @@
   },
   "hardcoreduo_horde_barrens_12_20": {
    "shortTitle": "The Barrens hardcore duo route",
-   "description": "Horde hardcore duo route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde hardcore duo route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -10072,7 +9936,7 @@
      "The Forgotten Pools"
     ],
     [
-     42,
+     40,
      "The Barrens"
     ],
     [
@@ -10090,10 +9954,6 @@
     [
      276,
      "Ragefire Chasm"
-    ],
-    [
-     279,
-     "Thunder Bluff"
     ]
    ]
   },
@@ -10226,11 +10086,6 @@
      538,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     547,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -10243,7 +10098,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -10265,7 +10120,7 @@
      "Powderfuse Port"
     ],
     [
-     108,
+     106,
      "The Riverglades"
     ],
     [
@@ -10273,7 +10128,7 @@
      "Bolder'ok"
     ],
     [
-     151,
+     150,
      "The Riverglades"
     ],
     [
@@ -10462,10 +10317,6 @@
     [
      307,
      "Mount Hyjal"
-    ],
-    [
-     337,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -10736,7 +10587,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -10965,10 +10816,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -11012,7 +10859,7 @@
   },
   "healer_horde_barrens_12_20": {
    "shortTitle": "The Barrens healer route",
-   "description": "Horde healer route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde healer route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -11020,14 +10867,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -11108,7 +10947,7 @@
     ],
     [
      481,
-     "Thunder Bluff"
+     "Hillsbrad Foothills"
     ]
    ]
   },
@@ -11153,7 +10992,7 @@
     ],
     [
      321,
-     "Stonetalon Mountains",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -11190,11 +11029,6 @@
      576,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     586,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -11207,7 +11041,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -11229,7 +11063,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -11252,7 +11086,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -11437,10 +11271,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -11706,7 +11536,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -11887,7 +11717,7 @@
      "kalimdor"
     ],
     [
-     658,
+     659,
      "Nethergarde Keep",
      "kalimdor"
     ],
@@ -11909,11 +11739,6 @@
     [
      677,
      "Searing Gorge",
-     "kalimdor"
-    ],
-    [
-     685,
-     "Gadgetzan",
      "kalimdor"
     ]
    ]
@@ -11945,10 +11770,6 @@
     [
      314,
      "Mount Hyjal"
-    ],
-    [
-     344,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -11992,7 +11813,7 @@
   },
   "pvp_horde_barrens_12_20": {
    "shortTitle": "The Barrens PvP realm route",
-   "description": "Horde PvP realm route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde PvP realm route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -12000,14 +11821,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -12087,8 +11900,8 @@
      "Shadowfang Keep"
     ],
     [
-     478,
-     "Thunder Bluff"
+     484,
+     "Thousand Needles"
     ]
    ]
   },
@@ -12133,7 +11946,7 @@
     ],
     [
      319,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -12170,11 +11983,6 @@
      573,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     583,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -12187,7 +11995,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -12209,7 +12017,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -12232,7 +12040,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -12417,10 +12225,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -12686,7 +12490,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -12867,7 +12671,7 @@
      "kalimdor"
     ],
     [
-     658,
+     659,
      "Nethergarde Keep",
      "kalimdor"
     ],
@@ -12889,11 +12693,6 @@
     [
      677,
      "Searing Gorge",
-     "kalimdor"
-    ],
-    [
-     685,
-     "Gadgetzan",
      "kalimdor"
     ]
    ]
@@ -12925,10 +12724,6 @@
     [
      314,
      "Mount Hyjal"
-    ],
-    [
-     344,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -12972,7 +12767,7 @@
   },
   "quiet_horde_barrens_12_20": {
    "shortTitle": "The Barrens quiet route",
-   "description": "Horde quiet route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde quiet route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -12980,14 +12775,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -13067,8 +12854,8 @@
      "Shadowfang Keep"
     ],
     [
-     478,
-     "Thunder Bluff"
+     484,
+     "Thousand Needles"
     ]
    ]
   },
@@ -13113,7 +12900,7 @@
     ],
     [
      319,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -13150,11 +12937,6 @@
      573,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     583,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -13167,7 +12949,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -13189,7 +12971,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -13212,7 +12994,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      97,
@@ -13397,10 +13179,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -13670,11 +13448,7 @@
    "sections": [
     [
      1,
-     "Sardor Isle"
-    ],
-    [
-     8,
-     "Dire Maul"
+     "Feralas"
     ]
    ]
   },
@@ -14031,7 +13805,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -14220,7 +13994,7 @@
   },
   "nogrind_horde_barrens_12_20": {
    "shortTitle": "The Barrens no-grind route",
-   "description": "Horde no-grind route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde no-grind route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -14228,14 +14002,6 @@
     ],
     [
      26,
-     "The Forgotten Pools"
-    ],
-    [
-     38,
-     "The Crossroads"
-    ],
-    [
-     47,
      "The Barrens"
     ],
     [
@@ -14375,7 +14141,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -14397,7 +14163,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -14416,7 +14182,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      96,
@@ -14482,7 +14248,7 @@
     ],
     [
      539,
-     "Tanaris"
+     "Gadgetzan"
     ]
    ]
   },
@@ -14517,10 +14283,6 @@
     [
      201,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -14786,7 +14548,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -14873,6 +14635,11 @@
    "sections": [
     [
      1,
+     "Feralas",
+     "kalimdor"
+    ],
+    [
+     24,
      "Desolace",
      "kalimdor"
     ],
@@ -14902,13 +14669,8 @@
      "kalimdor"
     ],
     [
-     371,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     406,
-     "Blackrock Depths",
+     392,
+     "Alcaz Prison",
      "kalimdor"
     ],
     [
@@ -15015,10 +14777,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -15062,7 +14820,7 @@
   },
   "mining_horde_barrens_12_20": {
    "shortTitle": "The Barrens mining route",
-   "description": "Horde mining route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde mining route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -15074,14 +14832,6 @@
     ],
     [
      28,
-     "The Forgotten Pools"
-    ],
-    [
-     40,
-     "The Crossroads"
-    ],
-    [
-     49,
      "The Barrens"
     ],
     [
@@ -15161,8 +14911,8 @@
      "Shadowfang Keep"
     ],
     [
-     478,
-     "Thunder Bluff"
+     484,
+     "Thousand Needles"
     ]
    ]
   },
@@ -15207,7 +14957,7 @@
     ],
     [
      336,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -15244,11 +14994,6 @@
      599,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     609,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -15261,7 +15006,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -15283,7 +15028,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -15306,7 +15051,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      106,
@@ -15491,10 +15236,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -15760,7 +15501,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ],
     [
@@ -15847,6 +15588,11 @@
    "sections": [
     [
      1,
+     "Feralas",
+     "kalimdor"
+    ],
+    [
+     24,
      "Desolace",
      "kalimdor"
     ],
@@ -15876,13 +15622,8 @@
      "kalimdor"
     ],
     [
-     379,
-     "Winterspring",
-     "kalimdor"
-    ],
-    [
-     422,
-     "Blackrock Depths",
+     400,
+     "Alcaz Prison",
      "kalimdor"
     ],
     [
@@ -15989,10 +15730,6 @@
     [
      316,
      "Mount Hyjal"
-    ],
-    [
-     346,
-     "Redridge Mountains"
     ]
    ]
   },
@@ -16036,7 +15773,7 @@
   },
   "herbalism_horde_barrens_12_20": {
    "shortTitle": "The Barrens herbalism route",
-   "description": "Horde herbalism route, 12-20: The Barrens, then on to Stonetalon, Hillsbrad and Ashenvale (20-30).",
+   "description": "Horde herbalism route, 12-20: The Barrens, then on to Stonetalon and Hillsbrad (20-30).",
    "sections": [
     [
      1,
@@ -16048,14 +15785,6 @@
     ],
     [
      27,
-     "The Forgotten Pools"
-    ],
-    [
-     39,
-     "The Crossroads"
-    ],
-    [
-     48,
      "The Barrens"
     ],
     [
@@ -16139,8 +15868,8 @@
      "Shadowfang Keep"
     ],
     [
-     487,
-     "Thunder Bluff"
+     493,
+     "Thousand Needles"
     ]
    ]
   },
@@ -16185,7 +15914,7 @@
     ],
     [
      327,
-     "Thunder Bluff",
+     "Undercity",
      "stranglethorn"
     ],
     [
@@ -16222,11 +15951,6 @@
      581,
      "Excavation Site: Wetlands",
      "hillsbrad"
-    ],
-    [
-     591,
-     "Thunder Bluff",
-     "hillsbrad"
     ]
    ]
   },
@@ -16239,7 +15963,7 @@
      "Evenshade's Overlook"
     ],
     [
-     12,
+     10,
      "Shen'dralas"
     ]
    ]
@@ -16261,7 +15985,7 @@
      "Powderfuse Port"
     ],
     [
-     111,
+     109,
      "The Riverglades"
     ],
     [
@@ -16284,7 +16008,7 @@
    "sections": [
     [
      1,
-     "Arathi Highlands"
+     "Ratchet"
     ],
     [
      98,
@@ -16469,10 +16193,6 @@
     [
      303,
      "Mount Hyjal"
-    ],
-    [
-     333,
-     "Redridge Mountains"
     ]
    ]
   },
