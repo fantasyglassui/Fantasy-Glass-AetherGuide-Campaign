@@ -148,7 +148,7 @@ What's in it:
   is placed by level, with Forever's own class quests from AllTheThings (`tools/forever_class_quests.py`,
   see `tools/README.md`: Skyborne druids, Undead paladins, Dwarf shamans and the rest, race-filtered,
   `race = { "Skyborne" }` for the Skyborne); from level 12 on, each chain's pickup also says which campaign part it fits into
-  (`routeGuide` names that guide). The abilities worth knowing at a level ride on the first class
+  (`x_routeGuide` names that guide: route data of its own, which the engine doesn't read). The abilities worth knowing at a level ride on the first class
   quest of that level ("New around level N: ..."; levels without a class quest get none). Quests whose
   NPCs the data has no position for are left out; the generator prints them. A class and faction
   with no trainer QuestieDB knows (Horde paladins, Alliance shamans) still gets its guide when it has

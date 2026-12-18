@@ -38,6 +38,16 @@ are already in place are left alone, so running it twice changes nothing.
     python3 tools/route_overlay.py --check      # fail if a file would change or an edit is stale
     python3 tools/route_overlay.py derive OLD NEW --out overlay.json
         # the edits that turn one built AetherGuide_Content folder into another
+    python3 tools/route_overlay.py add overlay.json
+        # 10.0: put derived edits into tools/data/dev14_overlay.json and the route files
+
+derive leaves out edits to section names, chapter descriptions and short titles
+(tools/section_names.py makes those again on every build, so an edit there
+would be lost) and says so. add merges the edits into the overlay (an edit to
+a step the overlay already edits updates that edit, keeping what the generator
+wrote as "was"; a new move of a step replaces its old move), writes them into
+the route files, makes the sections again, and checks that every file is what
+the generators plus the overlay give. docs/OWNER-ROUTE-EDITS.md walks through it.
 """
 import argparse
 import collections
@@ -474,7 +484,33 @@ def derive_guide(a, b):
     return entry if any(entry.values()) else None
 
 
-def derive(old_files, new_files):
+# Fields and lines tools/section_names.py writes again on every build: an edit to them can't be kept.
+SECTION_MADE = ("section",)
+SECTION_LINES = ("    description = ", "    shortTitle = ")
+
+
+def drop_section_edits(entry, gid, dropped):
+    """Takes the section, description and short title edits out of a derived entry (listed in dropped)."""
+    for e in list(entry["lines"]):
+        if e["now"].startswith(SECTION_LINES) or e["was"].startswith(SECTION_LINES):
+            entry["lines"].remove(e)
+            dropped.append(f"{gid}: {e['now'].strip()[:70]}")
+    for e in list(entry["steps"]):
+        for f in SECTION_MADE:
+            if f in e["set"] or f in e.get("unset", []):
+                dropped.append(f"{gid}: {e['step']} {f} = {e['set'].get(f)}")
+                e["set"].pop(f, None)
+                e["was"].pop(f, None)
+                if f in e.get("unset", []):
+                    e["unset"].remove(f)
+                    if not e["unset"]:
+                        e.pop("unset")
+        if not e["set"] and not e.get("unset"):
+            entry["steps"].remove(e)
+    return entry if any(entry.values()) else None
+
+
+def derive(old_files, new_files, dropped=None):
     """{guide suffix: entry} with an "in" list of family prefixes on every edit."""
     import layout
     grouped = collections.OrderedDict()   # (suffix, kind, canonical edit) -> [prefixes]
@@ -492,6 +528,8 @@ def derive(old_files, new_files):
             if h is None:
                 raise ValueError(f"{name}: guide {g.id} missing in the new build")
             entry = derive_guide(g, h)
+            if entry:
+                entry = drop_section_edits(entry, g.id, dropped if dropped is not None else [])
             if not entry:
                 continue
             pre, suffix = prefix_split(g.id)
@@ -510,6 +548,159 @@ def derive(old_files, new_files):
     return out
 
 
+# -- add: derived edits into the overlay ------------------------------------------------
+def _atoms(overlay):
+    """[(suffix, kind, family, edit without "in")] in the overlay's order."""
+    out = []
+    for suffix, entry in overlay["guides"].items():
+        for kind, edits in entry.items():
+            for e in edits:
+                body = {k: v for k, v in e.items() if k != "in"}
+                for fam in e["in"]:
+                    out.append((suffix, kind, fam, body))
+    return out
+
+
+def _regroup(atoms):
+    """The overlay's "guides" from atoms: one edit per distinct body, with every family it's in."""
+    grouped = collections.OrderedDict()
+    for suffix, kind, fam, body in atoms:
+        key = (suffix, kind, json.dumps(body, sort_keys=True, ensure_ascii=False))
+        grouped.setdefault(key, []).append(fam)
+    out = collections.OrderedDict()
+    for (suffix, kind, canon), fams in grouped.items():
+        e = json.loads(canon)
+        ordered = {"in": sorted(set(fams))}
+        for f in ("step", "becomes", "after", "was", "now", "set", "unset"):
+            if f in e:
+                ordered[f] = e[f]
+        for f in e:                       # notes kept with an edit ("confirmed", "by")
+            ordered.setdefault(f, e[f])
+        out.setdefault(suffix, {}).setdefault(kind, []).append(ordered)
+    return out
+
+
+def dump_overlay(d):
+    """The overlay file's own layout: one edit a line."""
+    out = ["{"]
+    keys = list(d)
+    for i, k in enumerate(keys):
+        end = "," if i < len(keys) - 1 else ""
+        if k != "guides":
+            out.append(f" {json.dumps(k)}: {json.dumps(d[k], ensure_ascii=False)}{end}")
+            continue
+        out.append(' "guides": {')
+        gs = list(d["guides"].items())
+        for gi, (suffix, entry) in enumerate(gs):
+            out.append(f"  {json.dumps(suffix)}: {{")
+            kinds = list(entry.items())
+            for ki, (kind, edits) in enumerate(kinds):
+                out.append(f"   {json.dumps(kind)}: [")
+                for ei, e in enumerate(edits):
+                    out.append("    " + json.dumps(e, ensure_ascii=False) + ("," if ei < len(edits) - 1 else ""))
+                out.append("   ]" + ("," if ki < len(kinds) - 1 else ""))
+            out.append("  }" + ("," if gi < len(gs) - 1 else ""))
+        out.append(" }" + end)
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def merge_step(old, new):
+    """One step edit with a later one on top: the result goes from the generator's value to the newest."""
+    m = {"step": old["step"], "was": dict(old.get("was", {})), "set": dict(old.get("set", {}))}
+    if old.get("becomes"):
+        m["becomes"] = old["becomes"]
+    unset = list(old.get("unset", []))
+    for f, v in new.get("set", {}).items():
+        if f not in m["set"] and f not in unset and f in new.get("was", {}):
+            m["was"][f] = new["was"][f]
+        m["set"][f] = v
+        if f in unset:
+            unset.remove(f)
+    for f in new.get("unset", []):
+        m["set"].pop(f, None)
+        if f in m["was"]:
+            unset.append(f)
+        elif f in new.get("was", {}):
+            m["was"][f] = new["was"][f]
+            unset.append(f)
+    for f in list(m["set"]):
+        if f in m["was"] and m["was"][f] == m["set"][f]:
+            del m["set"][f], m["was"][f]            # back to what the generator writes
+    if unset:
+        m["unset"] = sorted(set(unset))
+    return m if (m["set"] or unset) else None
+
+
+def merge_overlay(overlay, edits):
+    """The overlay with derived edits merged in (pure: for the tests)."""
+    atoms = _atoms(overlay)
+    for suffix, kind, fam, new in _atoms(edits):
+        same = None
+        for i, (s2, k2, f2, old) in enumerate(atoms):
+            if (s2, k2, f2) != (suffix, kind, fam):
+                continue
+            if kind == "steps" and new["step"] in (old["step"], old.get("becomes")):
+                same = i
+            elif kind == "moves" and new["step"] == old["step"]:
+                same = i
+            elif kind == "lines" and new["was"] == old["now"]:
+                same = i
+        if same is None:
+            atoms.append((suffix, kind, fam, new))
+            continue
+        old = atoms[same][3]
+        if kind == "steps":
+            body = merge_step(old, new)
+        elif kind == "moves":
+            body = new
+        else:
+            body = None if new["now"] == old["was"] else {"was": old["was"], "now": new["now"]}
+        if body is None:
+            atoms.pop(same)
+        else:
+            atoms[same] = (suffix, kind, fam, body)
+    out = dict(overlay)
+    out["guides"] = _regroup(atoms)
+    return out
+
+
+def add(path):
+    """Merges derived edits (route_overlay.py derive --out) into the overlay and the route files."""
+    import layout
+    import section_names
+    edits = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    merged = merge_overlay(data(), edits)
+    problems = []
+    for p in layout.files():
+        text = p.read_text(encoding="utf-8")
+        new, found = apply_overlay(text, layout.FAMILY_OF[p.name], edits, p.name)
+        problems += found
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+            print("wrote " + str(p.relative_to(ROOT)))
+    if problems:
+        for pr in problems:
+            print("problem: " + pr)
+        print("Not added to the overlay: the edits don't fit the route files (were they derived from this build?).")
+        return 1
+    DATA.write_text(dump_overlay(merged), encoding="utf-8")
+    global _data
+    _data = None
+    print(f"added to {DATA.relative_to(ROOT)}")
+    for p in section_names.run():
+        print("sections made again: " + str(pathlib.Path(p).name))
+    bad = []
+    for p in layout.files():
+        text = p.read_text(encoding="utf-8")
+        again = section_names.apply_text(finish(p.name, text, None, bad), layout.FAMILY_OF[p.name])
+        if again != text:
+            bad.append(f"{p.name} isn't what the generators plus the overlay give")
+    for b in bad:
+        print("CHECK: " + b)
+    return 1 if bad else 0
+
+
 # -- command line ----------------------------------------------------------------------
 def main(argv=None):
     import layout
@@ -519,11 +710,18 @@ def main(argv=None):
     d.add_argument("old")
     d.add_argument("new")
     d.add_argument("--out", required=True)
+    a = sub.add_parser("add", help="put derived edits into the overlay and the route files")
+    a.add_argument("edits")
     ap.add_argument("--check", action="store_true", help="fail if a route file would change or an edit is stale")
     args = ap.parse_args(argv)
+    if args.cmd == "add":
+        return add(args.edits)
     if args.cmd == "derive":
         old, new = module_files(args.old), module_files(args.new)
-        guides = derive(old, new)
+        dropped = []
+        guides = derive(old, new, dropped)
+        for d in dropped:
+            print("left out (tools/section_names.py makes these): " + d)
         pathlib.Path(args.out).write_text(json.dumps({"guides": guides}, indent=1, ensure_ascii=False) + "\n",
                                           encoding="utf-8")
         bad = []
@@ -531,11 +729,15 @@ def main(argv=None):
             problems = []
             got = finish(name, old[name], {"guides": guides}, problems)
             if got != new.get(name):
-                bad.append(name)
+                import section_names
+                # The left-out section edits are the only difference allowed.
+                if not (dropped and section_names.strip(got) == section_names.strip(new.get(name) or "")):
+                    bad.append(name)
             for p in problems:
                 print("problem: " + p)
         print(f"{sum(len(v) for g in guides.values() for v in g.values())} edits in {len(guides)} guides; "
-              + ("every file reproduced" if not bad else f"NOT reproduced: {bad}"))
+              + ("every file reproduced" + (" (but the left-out section edits)" if dropped else "")
+                 if not bad else f"NOT reproduced: {bad}"))
         return 1 if bad else 0
     changed, problems = [], []
     for path in layout.files():
