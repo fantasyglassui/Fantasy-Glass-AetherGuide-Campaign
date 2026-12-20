@@ -62,7 +62,7 @@ KEEP_META = ("Version", "X-Part-Of", "X-AetherGuide-Family", "X-AetherGuide-MinE
 TOC_HEADER = [
     "## Interface: 16001",
     "## Title: AetherGuide - Content",
-    "## Notes: The AetherGuide campaign and guide packs you own.",
+    "## Notes: The AetherGuide 12-60 campaign and every guide pack, free.",
     "## Author: Jon",
     "## Version: {version}",
     "## Dependencies: AetherGuide",
